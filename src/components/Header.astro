@@ -3,6 +3,7 @@ import { SITE } from '../data/site.config';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
 import { EN_SERVICE_NAMES, getLanguageSwitchPath, localizeNavLink } from '../data/i18n';
+import ContactButton from './ContactButton.astro';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
@@ -68,7 +69,7 @@ const serviceLinks = [
     </ul>
 
     <div class="nav-cta">
-      <a href={`tel:${SITE.phone}`} class="nav-phone">{SITE.phoneDisplay}</a>
+      <ContactButton lang={lang} variant="header" />
       {languageSwitch && <a class="lang-switch" data-language-switch href={languageSwitch} hreflang={isEnglish ? 'fr' : 'en'} lang={isEnglish ? 'fr' : 'en'} aria-label={isEnglish ? 'Version française' : 'English version'}>{isEnglish ? 'FR' : 'EN'}</a>}
       <a href={`${quote}?source=navigation`} class="btn btn-primary">{isEnglish ? 'Free quote' : 'Devis gratuit'}</a>
     </div>
@@ -228,18 +229,9 @@ const serviceLinks = [
     flex-shrink: 0;
   }
 
-  .nav-phone {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text-on-dark);
-    text-decoration: none;
-    transition: color 0.2s;
-    white-space: nowrap;
-    letter-spacing: 0.01em;
-  }
-
-  .nav-phone:hover {
-    color: var(--accent);
+  @media (min-width: 1024px) {
+    /* Let the contact disclosure extend below the sticky bar. */
+    .site-nav { overflow: visible; }
   }
   .lang-switch {
     display: inline-grid;
@@ -465,10 +457,6 @@ const serviceLinks = [
   }
 
   @media (max-width: 480px) {
-    .nav-phone {
-      display: none;
-    }
-
     .nav-inner {
       padding-left: max(16px, env(safe-area-inset-left));
       padding-right: max(16px, env(safe-area-inset-right));
