@@ -114,4 +114,4 @@ Quand une pièce est vide, vérifiez placards, prises, cave et balcon. Relevez l
 - **J-2 :** kit essentiel, appareils, clés et documents.
 - **Jour J :** briefing, contrôles pièce par pièce, compteurs et réception.
 
-Pour obtenir un chiffrage adapté, envoyez votre inventaire, les deux adresses et des photos d'accès via notre [formulaire de devis](/devis/?source=article-checklist&service=demenagement-local&depart=Carcassonne). Plus les informations sont précises, plus le prix et l'organisation le seront aussi.
+Pour obtenir un chiffrage adapté, indiquez votre inventaire, les deux adresses et les difficultés d’accès dans notre [formulaire de devis](/devis/?source=article-checklist&service=demenagement-local&depart=Carcassonne). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.

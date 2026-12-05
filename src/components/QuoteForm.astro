@@ -17,6 +17,7 @@ const {
   lang = 'fr',
 } = Astro.props;
 const isEnglish = lang === 'en';
+const allowQueryPrefill = isEnglish && /^\/en\/quote\/?$/.test(Astro.url.pathname);
 const isBespokeLogistics = prefilledService === 'mission-logistique';
 const formTitle = title ?? (isEnglish ? 'Request your free quote' : 'Demandez votre devis gratuit');
 const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, access and preferred date' : 'Décrivez votre projet · réponse selon nos disponibilités');
@@ -38,6 +39,8 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       action={isEnglish ? '/en/thank-you/' : '/merci/'}
       data-netlify="true"
       netlify-honeypot="bot-field"
+      data-query-prefill={allowQueryPrefill ? 'english-quote' : undefined}
+      data-static-service={prefilledService || undefined}
     >
       <input type="hidden" name="form-name" value="devis-transport" />
       <input type="hidden" name="language" value={isEnglish ? 'en' : 'fr'} />
@@ -187,6 +190,19 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     </form>
   </div>
 </section>
+
+<script>
+  import { resolveQuotePrefill } from '../data/quoteContext';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-query-prefill="english-quote"]').forEach((form) => {
+    const select = form.elements.namedItem('type_demenagement');
+    if (!(select instanceof HTMLSelectElement)) return;
+    const prefill = resolveQuotePrefill(form.dataset.staticService || '', window.location.search, true);
+    if (!prefill.service || !select.querySelector(`option[value="${CSS.escape(prefill.service)}"]`)) return;
+    select.value = prefill.service;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+</script>
 
 <style>
   .qf-section {

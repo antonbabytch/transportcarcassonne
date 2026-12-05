@@ -5,10 +5,9 @@ import Footer from '../components/Footer.astro';
 import CTA from '../components/CTA.astro';
 import Calculator from '../components/Calculator.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { SITE } from '../data/site.config';
 
-const title = 'Tarifs indicatifs de déménagement à Carcassonne';
-const description = `Tarifs indicatifs de déménagement à Carcassonne selon le volume, les accès, le trajet et les options. Prix confirmé uniquement sur devis. ${SITE.phoneDisplay}`;
+const title = 'Tarifs de déménagement à Carcassonne | Estimation et devis';
+const description = 'Quel budget prévoir pour un déménagement à Carcassonne ? Comparez les tarifs indicatifs, estimez votre budget en ligne et demandez un devis personnalisé.';
 
 const localPrices = [
   { label: 'Studio / T1', price: 450, note: '≤ 30 m²' },
@@ -55,10 +54,10 @@ const nonInclus = [
 ];
 
 const tarifFaqs = [
-  { q: 'Comment calculez-vous le prix d\'un déménagement ?', a: 'Le prix dépend notamment du volume, de la distance, des accès, du stationnement, de la date et des options choisies. Ces éléments sont recueillis avant l’émission d’un devis personnalisé.' },
+  { q: 'Pourquoi deux logements de même taille peuvent-ils coûter différemment ?', a: 'La surface donne un repère, mais le prix dépend du volume réel à transporter et des accès aux deux adresses. Un ascenseur trop petit, une longue distance de portage ou des meubles à démonter peuvent demander plus de temps.' },
   { q: 'Le prix affiché sur cette page est-il définitif ?', a: 'Non. Les montants de cette page sont des repères indicatifs et non contractuels. Seul le devis écrit précise le prix, le périmètre et les conditions applicables au projet.' },
   { q: 'Y a-t-il un acompte à verser ?', a: 'Les modalités d’acompte et de règlement doivent être vérifiées sur le devis et les conditions qui vous sont remis avant acceptation.' },
-  { q: 'Quel est le tarif pour un petit déménagement (1 ou 2 meubles) ?', a: 'Le repère affiché commence à 150 €, mais le montant varie selon la manutention, les accès et le trajet. Demandez un devis pour obtenir un prix adapté au projet.' },
+  { q: 'Quel est le tarif pour un petit déménagement (1 ou 2 meubles) ?', a: 'Le repère de 150 € est indicatif, pas un forfait. Indiquez les dimensions des meubles, les deux adresses, les étages et les possibilités de stationnement pour obtenir un devis adapté.' },
   { q: 'Faites-vous des remises pour les étudiants ou seniors ?', a: 'Toute remise éventuellement proposée doit figurer explicitement sur le devis. Cette page ne promet aucune réduction générale ou cumul automatique.' },
   { q: 'Que se passe-t-il si le volume réel est supérieur à celui annoncé ?', a: 'Signalez toute modification avant l’intervention. Ses conséquences éventuelles sur les moyens, le planning ou le prix doivent être convenues par écrit.' },
   { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Les moyens, échéances et éventuels frais de paiement applicables sont précisés dans les documents remis avant acceptation.' },
@@ -82,10 +81,10 @@ const tarifFaqs = [
   <section class="tarifs-hero">
     <div class="container">
       <span class="section-label">Repères tarifaires</span>
-      <h1>Estimer le budget de votre déménagement</h1>
+      <h1>Tarifs de déménagement à Carcassonne</h1>
       <p class="tarifs-hero-sub">
-        Nos tarifs sont basés sur le volume réel, la distance et les options choisies.
-        Les montants ci-dessous sont indicatifs et non contractuels ; seul le devis écrit confirme le prix.
+        Consultez les repères par logement ou calculez une première fourchette.
+        Le volume réel, les accès, le trajet et les options déterminent le prix, confirmé uniquement sur devis écrit.
       </p>
     </div>
   </section>
@@ -219,9 +218,12 @@ const tarifFaqs = [
 
       <!-- Notes -->
       <div class="tarif-notes">
-        <h3>Conditions et précisions</h3>
+        <h3>Du repère de prix au devis écrit</h3>
         <ul>
-          <li>Tous les montants affichés sont des <strong>repères indicatifs et non contractuels</strong>.</li>
+          <li><strong>Repère :</strong> les tableaux vous situent par type de logement et de trajet. La surface n’est pas le volume à transporter.</li>
+          <li><strong>Estimation :</strong> le <a class="tarif-cta" href="#calc">calculateur de prix</a> donne une fourchette indicative selon le logement, le trajet, les étages et quelques options. Pour détailler les meubles et cartons, utilisez le <a class="tarif-cta" href="/calculateur-volume-demenagement/">calculateur de volume en m³</a>.</li>
+          <li><strong>Confirmation :</strong> <a class="tarif-cta" href="/devis/?source=tarifs">demandez un devis écrit</a> avec l’inventaire, les accès, le stationnement, la date souhaitée et les options. Seul ce devis confirme le prix et les prestations retenues.</li>
+          <li>Pour un <a class="tarif-cta" href="/demenagement-entreprise-carcassonne/">déménagement de bureaux</a>, les repères pour les logements ne s’appliquent pas. Le prix est étudié selon le mobilier, l’accès et le planning.</li>
           <li>Le devis doit préciser le matériel de protection, la manutention et les options effectivement retenus.</li>
           <li>Le traitement fiscal applicable et le montant total sont indiqués sur le devis.</li>
           <li>Les modalités d’acompte et de paiement sont celles indiquées dans les documents remis avant acceptation.</li>
@@ -251,6 +253,7 @@ const tarifFaqs = [
   <CTA
     title="Obtenez un devis adapté à votre projet"
     subtitle="Indiquez le volume, les accès, le trajet et la date souhaitée pour recevoir une proposition personnalisée."
+    btnHref="/devis/?source=tarifs"
   />
 
   <Footer />

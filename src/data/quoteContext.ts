@@ -1,0 +1,71 @@
+export const QUOTE_SERVICE_PARAMS = [
+  'demenagement-local',
+  'demenagement-longue-distance',
+  'demenagement-international',
+  'transport-meubles',
+  'livraison-leboncoin-carcassonne',
+  'transport-box-stockage-carcassonne',
+  'transport-etudiant-carcassonne',
+  'transport-piano',
+  'evacuation-dechets-metaux',
+  'mission-logistique',
+] as const;
+
+export type QuoteServiceParam = typeof QUOTE_SERVICE_PARAMS[number];
+export type QuoteBusinessContext = 'business';
+
+const quoteServiceParams = new Set<string>(QUOTE_SERVICE_PARAMS);
+
+function toSearchParams(search: string | URLSearchParams) {
+  return typeof search === 'string'
+    ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
+    : search;
+}
+
+function normaliseQuotePath(pathname: string) {
+  const clean = pathname.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, '');
+  return clean ? `/${clean}/` : '/';
+}
+
+export function getEnglishQuotePrefill(search: string | URLSearchParams = '') {
+  const params = toSearchParams(search);
+  const requestedService = params.get('service');
+  const context: QuoteBusinessContext | null = params.get('context') === 'business' ? 'business' : null;
+  const service = requestedService && quoteServiceParams.has(requestedService)
+    ? requestedService as QuoteServiceParam
+    : context === 'business' ? 'demenagement-local' : null;
+
+  return { service, context };
+}
+
+export function resolveQuotePrefill(
+  prefilledService: string,
+  search: string | URLSearchParams,
+  allowQueryPrefill: boolean,
+) {
+  if (prefilledService) return { service: prefilledService, context: null };
+  return allowQueryPrefill ? getEnglishQuotePrefill(search) : { service: null, context: null };
+}
+
+export function getQuoteLanguageSwitchPath(pathname: string, search: string | URLSearchParams = '') {
+  const path = normaliseQuotePath(pathname);
+  if (path !== '/devis/' && path !== '/en/quote/') return null;
+
+  const english = path === '/en/quote/';
+  const destination = english ? '/devis/' : '/en/quote/';
+  const source = toSearchParams(search);
+  const safe = new URLSearchParams();
+
+  if (english) {
+    const prefill = getEnglishQuotePrefill(source);
+    if (prefill.service) safe.set('service', prefill.service);
+    if (prefill.context === 'business') safe.set('logement', 'bureau');
+  } else {
+    const requestedService = source.get('service');
+    if (requestedService && quoteServiceParams.has(requestedService)) safe.set('service', requestedService);
+    if (source.get('logement') === 'bureau') safe.set('context', 'business');
+  }
+
+  const query = safe.toString();
+  return query ? `${destination}?${query}` : destination;
+}

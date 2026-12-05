@@ -16,12 +16,14 @@ import {
 } from '../data/reviews.config';
 
 interface Props {
+  id?: string;
   title?: string;
   subtitle?: string;
   lang?: 'fr' | 'en';
 }
 
 const {
+  id,
   title,
   subtitle,
   lang = 'fr',
@@ -40,7 +42,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
 
 {hasGoogleReviews && (
-  <section class="section section--alt gr">
+  <section id={id} class="section section--alt gr">
     <div class="container">
       <div class="section-header">
         <span class="section-label">{isEnglish ? 'Customer reviews' : 'Avis clients'}</span>
@@ -113,6 +115,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 )}
 
 <style>
+  .gr[id] { scroll-margin-top: 100px; }
   .gr__sub { color: var(--color-text-light); font-size: .95rem; margin-top: 6px; }
   .gr .section-label { color: var(--color-accent-dark); }
   .gr__rating { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: .95rem; }

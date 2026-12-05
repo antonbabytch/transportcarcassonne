@@ -169,6 +169,6 @@ Pour estimer l’espace occupé par les protections et les cartons, complétez a
 - [ ] Cartons numérotés et étiquetés sur deux faces.
 - [ ] Documents, bijoux et médicaments conservés séparément.
 
-Vous pouvez joindre l’inventaire et les photographies à votre [demande de devis](/devis/?source=article-fragiles&service=demenagement-local&depart=Carcassonne). Signalez toute pièce dont la valeur, la fragilité, le poids ou les dimensions sortent du contenu domestique courant.
+Décrivez votre inventaire dans la [demande de devis](/devis/?source=article-fragiles&service=demenagement-local&depart=Carcassonne). Signalez les objets particulièrement fragiles, lourds, volumineux ou de valeur. Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
 
 > Ce guide fournit une méthode générale. Les instructions du fabricant, les conditions contractuelles et la nature réelle de l’objet restent prioritaires.

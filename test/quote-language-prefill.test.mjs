@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  QUOTE_SERVICE_PARAMS,
+  getEnglishQuotePrefill,
+  getQuoteLanguageSwitchPath,
+  resolveQuotePrefill,
+} from '../src/data/quoteContext.ts';
+import { getLanguageSwitchPath } from '../src/data/i18n.ts';
+
+test('English quote query prefill accepts only services rendered by QuoteForm', () => {
+  assert.deepEqual([...QUOTE_SERVICE_PARAMS], [
+    'demenagement-local',
+    'demenagement-longue-distance',
+    'demenagement-international',
+    'transport-meubles',
+    'livraison-leboncoin-carcassonne',
+    'transport-box-stockage-carcassonne',
+    'transport-etudiant-carcassonne',
+    'transport-piano',
+    'evacuation-dechets-metaux',
+    'mission-logistique',
+  ]);
+
+  for (const service of QUOTE_SERVICE_PARAMS) {
+    assert.deepEqual(getEnglishQuotePrefill(`?service=${service}`), { service, context: null });
+  }
+  assert.deepEqual(getEnglishQuotePrefill('?service=demenagement-entreprise&email=person%40example.com'), {
+    service: null,
+    context: null,
+  });
+});
+
+test('business is the only automatic English quote context', () => {
+  assert.deepEqual(getEnglishQuotePrefill('?context=business'), {
+    service: 'demenagement-local',
+    context: 'business',
+  });
+  assert.deepEqual(getEnglishQuotePrefill('?context=private&service=transport-piano'), {
+    service: 'transport-piano',
+    context: null,
+  });
+});
+
+test('static prefilled embeds retain precedence and query prefill is opt-in', () => {
+  assert.deepEqual(
+    resolveQuotePrefill('transport-piano', '?service=demenagement-local&context=business', true),
+    { service: 'transport-piano', context: null },
+  );
+  assert.deepEqual(
+    resolveQuotePrefill('', '?service=transport-meubles', false),
+    { service: null, context: null },
+  );
+});
+
+test('quote language switches preserve only allowlisted service and business context', () => {
+  const cases = [
+    [
+      '/devis/',
+      '?service=demenagement-local&logement=bureau&source=home&depart=Carcassonne&utm_source=campaign&email=person%40example.com',
+      '/en/quote/?service=demenagement-local&context=business',
+    ],
+    [
+      '/en/quote/',
+      '?service=demenagement-local&context=business&source=home&arrivee=London&name=Person',
+      '/devis/?service=demenagement-local&logement=bureau',
+    ],
+    ['/en/quote/', '?context=business', '/devis/?service=demenagement-local&logement=bureau'],
+    ['/en/quote/', '?service=unsupported&context=private&telephone=123', '/devis/'],
+  ];
+
+  for (const [pathname, search, expected] of cases) {
+    assert.equal(getQuoteLanguageSwitchPath(pathname, search), expected);
+    assert.equal(getLanguageSwitchPath(pathname, search), expected);
+  }
+});

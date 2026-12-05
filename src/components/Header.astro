@@ -19,6 +19,7 @@ const desktopLinks: (ReturnType<typeof navLink> & { urgent?: boolean })[] = [
   { ...navLink('/transport-urgent-carcassonne/', 'Express 24–48 h', 'Express 24–48 h'), urgent: true },
   navLink('/tarifs/', 'Tarifs', 'Prices'),
   navLink('/outils-demenagement/', 'Outils', 'Tools'),
+  navLink('/aide/', 'Aide', 'Help'),
   navLink('/blog/', 'Blog', 'Blog'),
 ];
 
@@ -35,6 +36,7 @@ const mobileLinks = [
   navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
   navLink('/mission-logistique-longue-distance/', 'Mission logistique sur mesure', 'Bespoke logistics assistance'),
   navLink('/blog/', 'Conseils', 'Blog'),
+  navLink('/aide/', 'Aide', 'Help'),
   navLink('/a-propos/', 'À propos', 'About'),
   navLink('/contact/', 'Contact', 'Contact'),
 ];
@@ -465,8 +467,16 @@ const serviceLinks = [
 </style>
 
 <script>
+  import { getQuoteLanguageSwitchPath } from '../data/quoteContext';
+
   const burgerBtn = document.getElementById('burger-btn');
   const mobileMenu = document.getElementById('mobile-menu');
+  if (/^\/(?:devis|en\/quote)\/?$/.test(window.location.pathname)) {
+    const quoteLanguageSwitch = getQuoteLanguageSwitchPath(window.location.pathname, window.location.search);
+    document.querySelectorAll<HTMLAnchorElement>('a[data-language-switch]').forEach((link) => {
+      if (quoteLanguageSwitch) link.href = quoteLanguageSwitch;
+    });
+  }
 
   // Both homepages share this section ID. Do not carry unknown fragments to other pages.
   if ((location.pathname === '/' || /^\/en\/?$/.test(location.pathname)) && document.getElementById('services')) {

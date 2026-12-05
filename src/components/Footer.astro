@@ -24,6 +24,7 @@ const serviceLinks = [
   ...ADDITIONAL_SERVICES.map(service => navLink(`/${service.slug}/`, service.title, service.englishTitle)),
 ];
 const resourceLinks = [
+  navLink('/aide/', 'Aide et questions fréquentes', 'Help and common questions'),
   navLink('/outils-demenagement/', 'Tous les outils', 'All moving tools'),
   navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
   navLink('/calculateur-cartons-demenagement/', 'Calculateur de cartons', 'Box calculator'),

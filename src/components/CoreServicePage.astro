@@ -419,7 +419,7 @@ const pageDescription = content.metaDescription;
     title={en ? 'Ready to plan your move?' : `Prêt pour votre ${service.name.toLowerCase()} ?`}
     subtitle={en ? 'Tell us what you need. We’ll get back to you about availability.' : 'Décrivez votre projet · réponse selon nos disponibilités.'}
     btnLabel={en ? 'Free quote →' : undefined}
-    btnHref={en ? `${quote}?service=${service.slug}&source=cta` : undefined}
+    btnHref={`${quote}?service=${service.slug}&source=cta`}
   />
 
   <Footer lang={lang} />

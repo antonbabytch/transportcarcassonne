@@ -1,10 +1,13 @@
 import { ADDITIONAL_SERVICES } from './additionalServices.ts';
+import { getQuoteLanguageSwitchPath } from './quoteContext.ts';
+export { QUOTE_SERVICE_PARAMS, getEnglishQuotePrefill, resolveQuotePrefill } from './quoteContext.ts';
 
 const ROUTES = [
   ...ADDITIONAL_SERVICES.map(service => [`/${service.slug}/`, `/en/${service.englishSlug}/`] as const),
   ['/', '/en/'],
   ['/devis/', '/en/quote/'],
   ['/contact/', '/en/contact/'],
+  ['/aide/', '/en/help/'],
   ['/tarifs/', '/en/removal-prices-carcassonne/'],
   ['/a-propos/', '/en/about-transport-carcassonne/'],
   ['/nos-garanties/', '/en/why-choose-us/'],
@@ -57,10 +60,14 @@ export function getLanguageAlternates(pathname: string) {
   return english ? { french: path, english } : null;
 }
 
-export function getLanguageSwitchPath(pathname: string) {
+export function getLanguageSwitchPath(pathname: string, search: string | URLSearchParams = '') {
+  const quoteSwitch = getQuoteLanguageSwitchPath(pathname, search);
+  if (quoteSwitch) return quoteSwitch;
   const alternatives = getLanguageAlternates(pathname);
   if (!alternatives) return null;
-  return normalise(pathname).startsWith('/en/') ? alternatives.french : alternatives.english;
+  const path = normalise(pathname);
+  const english = path.startsWith('/en/');
+  return english ? alternatives.french : alternatives.english;
 }
 
 export function localizeNavLink(href: string, french: string, english: string, lang: 'fr' | 'en') {

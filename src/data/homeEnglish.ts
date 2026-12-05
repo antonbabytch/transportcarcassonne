@@ -44,7 +44,7 @@ export const HOME_EN = {
     { q: 'Can you pack my boxes?', a: 'Packing can be added to your quote. It should specify who supplies the boxes, what will be packed and which materials are included.' },
     { q: 'How do you protect the items you transport?', a: 'Protection and handling depend on the inventory, access and declared value. The quote specifies the arrangements, especially for fragile or high-value items.' },
     { q: 'Can you move just one or two pieces of furniture?', a: 'Yes, we can assess small loads and a few pieces of furniture based on the route, access, weight and schedule. The written quote confirms your price.' },
-    { q: 'Do you move pianos and heavy items?', a: 'We check the type and weight of the item, the passageways and floors, and the equipment needed. Describe the item and include photos with your quote request.' },
+    { q: 'Do you move pianos and heavy items?', a: 'Describe the item, its weight if known, and the access. After our first reply, we will let you know which photographs would help us assess the move.' },
     { q: 'How can I get a quote?', a: `Use the online quote form or call us on ${SITE.phoneDisplay}. Have the route, date, load size and any access restrictions ready.` },
   ],
   marquee: ['Local express transport', 'Shop collections', 'Local removals', 'Long distance', 'International', 'Furniture transport', 'Pianos & heavy items', 'Bulky waste removal', 'Small moves'],

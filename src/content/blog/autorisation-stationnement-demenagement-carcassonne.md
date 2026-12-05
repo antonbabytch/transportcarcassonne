@@ -88,6 +88,6 @@ La veille, contrôlez que la signalisation demandée est bien en place et que le
 - [ ] Confirmer par écrit qui gère l'autorisation.
 - [ ] Garder l'arrêté disponible le jour J.
 
-Vous préparez un déménagement dans une rue étroite de Carcassonne ? [Envoyez-nous les deux adresses et quelques photos](/devis/?source=article-stationnement&service=demenagement-local&depart=Carcassonne) : nous pourrons intégrer les contraintes d'accès au devis.
+Vous préparez un déménagement dans une rue étroite de Carcassonne ? [Indiquez les deux adresses et décrivez l’accès dans la demande de devis](/devis/?source=article-stationnement&service=demenagement-local&depart=Carcassonne). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
 
 > Informations vérifiées le 19 juillet 2026 à partir de la page officielle de la Ville de Carcassonne. Les prescriptions figurant sur votre arrêté municipal restent prioritaires.

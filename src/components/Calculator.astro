@@ -60,7 +60,7 @@
           <span class="calc-result-label">Estimation indicative</span>
           <span class="calc-result-value" id="calc-out">— €</span>
         </div>
-        <a href="/devis/?source=calculateur-prix" class="btn btn--primary btn--lg">Affiner mon estimation →</a>
+        <a href="/devis/?source=calculateur-prix" id="calc-quote" class="btn btn--primary btn--lg">Affiner mon estimation →</a>
       </div>
       <p class="calc-note">
         Estimation non contractuelle. Le montant final est confirmé sur devis après évaluation
@@ -105,10 +105,13 @@
     };
     var $ = function (id) { return document.getElementById(id); };
     var out = $('calc-out');
+    var quote = $('calc-quote');
     if (!out) return;
     function n(v) { return new Intl.NumberFormat('fr-FR').format(v); }
     function compute() {
-      var p = BASE[$('calc-dist').value][$('calc-type').value];
+      var distance = $('calc-dist').value;
+      var logement = $('calc-type').value;
+      var p = BASE[distance][logement];
       if (!$('calc-ed').checked) p += parseInt($('calc-fd').value, 10) * 25;
       if (!$('calc-ea').checked) p += parseInt($('calc-fa').value, 10) * 25;
       if ($('opt-emb').checked) p += 280;
@@ -117,6 +120,10 @@
       var low = Math.round(p / 10) * 10;
       var high = Math.round(p * 1.18 / 10) * 10;
       out.textContent = n(low) + ' – ' + n(high) + ' €';
+      if (quote) {
+        var params = new URLSearchParams({ source: 'calculateur-prix', logement: logement, distance: distance });
+        quote.href = '/devis/?' + params.toString();
+      }
     }
     ['calc-type', 'calc-dist', 'calc-fd', 'calc-fa', 'calc-ed', 'calc-ea', 'opt-emb', 'opt-dem', 'opt-piano']
       .forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', compute); });

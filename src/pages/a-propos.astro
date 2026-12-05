@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CTA from '../components/CTA.astro';
 import { SITE } from '../data/site.config';
+import { workImage } from '../data/workGallery';
 
 const title = 'À propos | Transport Carcassonne — Déménageur dans l’Aude';
 const description = `Découvrez Transport Carcassonne, son organisation et les informations à vérifier avant une prestation de déménagement ou de transport. SIRET ${SITE.siret}.`;
@@ -60,9 +61,24 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
 
         <h2 style="margin-top:40px">Organisation de la prestation</h2>
         <p>Le devis doit préciser les moyens humains prévus, les rôles nécessaires, le véhicule et les éventuels partenaires intervenant sur le projet. Demandez ces informations avant d’accepter la proposition.</p>
-        <div class="team-placeholder">
-          <img src="/images/equipe.webp" alt="Illustration d’une organisation de déménagement" width="1200" height="675" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px" />
-        </div>
+        <figure class="team-placeholder">
+          <img
+            src={workImage('transport-carcassonne-cartons-escalier')}
+            srcset={`${workImage('transport-carcassonne-cartons-escalier', true)} 540w, ${workImage('transport-carcassonne-cartons-escalier')} 1080w`}
+            sizes="(max-width: 700px) 96vw, 680px"
+            alt="Cartons regroupés près de l’escalier pour le chargement"
+            width="1080"
+            height="1440"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;display:block"
+          />
+          <figcaption>
+            Photo réelle publiée dans notre galerie : des cartons regroupés près d’un escalier,
+            à côté du fourgon ouvert, avant leur chargement.
+            <a href="/realisations/">Voir toutes les photos de nos interventions</a>.
+          </figcaption>
+        </figure>
 
         <h2 style="margin-top:40px">Nos engagements</h2>
         <div class="engagements-grid">
@@ -156,7 +172,9 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
   .fleet-specs li { font-size: .8rem; color: var(--color-text-light); padding-left: 12px; position: relative; }
   .fleet-specs li::before { content: '·'; position: absolute; left: 0; }
 
-  .team-placeholder { margin-top: 20px; border-radius: var(--radius); overflow: hidden; }
+  .team-placeholder { margin: 20px 0 0; border-radius: var(--radius); overflow: hidden; background: var(--color-bg-alt); }
+  .team-placeholder figcaption { padding: 12px 16px 14px; font-size: .84rem; line-height: 1.55; color: var(--color-text-light); }
+  .team-placeholder figcaption a { color: var(--color-accent); font-weight: 600; }
 
   .engagements-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
   .engagement-item {

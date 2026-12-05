@@ -17,6 +17,7 @@ import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
 import { HOME_EN } from '../data/homeEnglish';
 import { getLanguageAlternates } from '../data/i18n';
+import { hasGoogleReviews } from '../data/reviews.config';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
@@ -29,6 +30,12 @@ const localLink = (href: string) => {
   return alternate ? { href: alternate.english + href.slice(path.length) } : { href, hreflang: 'fr' };
 };
 const frenchOnly = (href: string) => en && !getLanguageAlternates(href) ? ' (FR)' : '';
+const quickServices = [
+  { href: '/services/demenagement-local/', fr: 'Déménagement', en: 'Home removals' },
+  { href: '/services/transport-meubles/', fr: 'Transport de meubles', en: 'Furniture transport' },
+  { href: '/services/transport-piano/', fr: 'Piano et objets lourds', en: 'Pianos and heavy items' },
+  { href: '/demenagement-entreprise-carcassonne/', fr: 'Déménagement de bureaux', en: 'Office removals' },
+] as const;
 
 const title = en ? HOME_EN.title : 'Déménageur & transport à Carcassonne | Devis rapide';
 const description = en ? HOME_EN.description : `Transport express et déménagement à Carcassonne : meubles, petit volume, retrait magasin et demande urgente aujourd’hui ou demain selon disponibilité. ${SITE.phoneDisplay}`;
@@ -77,7 +84,7 @@ const faqs = en ? HOME_EN.faqs : [
   { q: 'Proposez-vous l\'emballage des cartons ?', a: 'L’emballage peut être étudié comme option. Le devis doit préciser qui fournit les cartons, quels objets sont emballés et quels matériaux sont compris.' },
   { q: 'Comment protégez-vous les objets transportés ?', a: 'Les protections et la manutention prévues dépendent de l’inventaire, des accès et de la valeur déclarée. Elles doivent être décrites dans le devis, notamment pour les objets fragiles ou de grande valeur.' },
   { q: 'Faites-vous un petit déménagement (1-2 meubles) ?', a: 'Les petits volumes et transports de quelques meubles peuvent être étudiés selon le trajet, les accès, le poids et le planning. Le prix applicable est celui du devis écrit.' },
-  { q: 'Transportez-vous les pianos et objets lourds ?', a: 'La faisabilité doit être vérifiée à partir du type d’objet, de son poids, des passages, des étages et des moyens nécessaires. Décrivez précisément l’objet et joignez des photos au devis.' },
+  { q: 'Transportez-vous les pianos et objets lourds ?', a: 'Décrivez l’objet, son poids si vous le connaissez et les accès. Après notre premier échange, nous vous indiquerons quelles photos peuvent aider à vérifier la faisabilité.' },
   { q: 'Comment obtenir un devis ?', a: 'Remplissez le devis intelligent ou appelez-nous directement au ' + SITE.phoneDisplay + '. Préparez le trajet, la date, le volume et les contraintes d’accès pour faciliter l’évaluation.' },
 ];
 
@@ -124,9 +131,16 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   <!-- ============ DELIVERY HERO (corner video card, scrubbed) ============ -->
   <DeliveryHero lang={lang} />
 
+  <nav class="container home-quick" aria-label={en ? 'Find the right service' : 'Choisir une prestation'}>
+    {quickServices.map(service => (
+      <a class="zone-city" {...localLink(service.href)}>{service[lang]}</a>
+    ))}
+    {hasGoogleReviews && <a class="home-quick__reviews" href="#avis-clients">{en ? 'Google reviews' : 'Avis Google'}</a>}
+  </nav>
+
   <UrgentTransportSpotlight lang={lang} />
 
-  <GoogleReviews lang={lang} />
+  <GoogleReviews lang={lang} id="avis-clients" />
   <div class="container"><InsuranceNotice lang={lang} /></div>
   <WorkGallery preview lang={lang} />
 
@@ -360,6 +374,10 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   .display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -.02em; line-height: 1; }
   .display em, em { font-style: italic; color: var(--accent); }
   .mono-label { font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--accent); font-weight: 500; display: block; margin-bottom: 22px; }
+  .home-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 14px; }
+  .home-quick a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+  .home-quick__reviews { padding-inline: 8px; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .home-quick a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 
   .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .guide-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; }

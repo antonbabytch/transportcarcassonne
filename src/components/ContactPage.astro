@@ -2,16 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import QuoteForm from './QuoteForm.astro';
 import { SITE } from '../data/site.config';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
-const title = en ? 'Contact | Transport Carcassonne — Request a Quote' : 'Contact | Transport Carcassonne — Demande de devis';
+const questionSectionId = 'question';
+const quoteHref = en ? '/en/quote/?source=contact' : '/devis/?source=contact';
+const helpHref = en ? '/en/help/' : '/aide/';
+const title = en ? 'Contact | Transport Carcassonne — Questions and Quotes' : 'Contact | Transport Carcassonne — Questions et devis';
 const description = en
-  ? `Contact Transport Carcassonne for your move by phone on ${SITE.phoneDisplay}, WhatsApp or email. We work by appointment, 24/7.`
-  : `Contactez Transport Carcassonne pour votre déménagement. Téléphone : ${SITE.phoneDisplay}. WhatsApp et email. 24h/24, 7j/7, sur rendez-vous.`;
+  ? `Ask Transport Carcassonne a question by phone on ${SITE.phoneDisplay}, WhatsApp or email, or use the dedicated form to request a quote.`
+  : `Posez une question à Transport Carcassonne par téléphone au ${SITE.phoneDisplay}, WhatsApp ou email, ou utilisez le formulaire dédié pour demander un devis.`;
 ---
 
 <BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'}>
@@ -20,20 +22,33 @@ const description = en
   <section class="contact-hero">
     <div class="container">
       <span class="section-label">{en ? 'Contact us' : 'Nous contacter'}</span>
-      <h1>{en ? 'Request a free quote' : 'Demandez votre devis gratuit'}</h1>
+      <h1>{en ? 'Contact Transport Carcassonne' : 'Contactez Transport Carcassonne'}</h1>
       <p class="contact-hero-sub">
         {en
-          ? 'Tell us about your move at any time. Jobs are arranged by appointment, 24 hours a day, seven days a week.'
-          : 'Décrivez votre projet à tout moment. Les interventions sont organisées sur rendez-vous, 24h/24 et 7j/7.'}
+          ? 'Choose the right route: phone, WhatsApp or email for a question, or the dedicated form for a written quote request.'
+          : 'Choisissez le bon parcours : téléphone, WhatsApp ou email pour une question, ou le formulaire dédié pour une demande de devis écrite.'}
       </p>
+      <nav class="contact-hero-actions" aria-label={en ? 'Contact options' : 'Options de contact'}>
+        <a href={`#${questionSectionId}`} class="btn btn--white">{en ? 'Ask a question' : 'Poser une question'}</a>
+        <a href={quoteHref} class="btn btn--primary">{en ? 'Request a quote' : 'Demander un devis'}</a>
+      </nav>
+      <a class="contact-help-link" href={helpHref}>
+        {en ? 'Need help? Visit our help page' : 'Besoin d’aide ? Consultez notre page d’aide'}
+      </a>
     </div>
   </section>
 
   <section class="section">
     <div class="container contact-layout">
       <!-- Contact infos -->
-      <div class="contact-info">
-        <h2>{en ? 'Our contact details' : 'Nos coordonnées'}</h2>
+      <div class="contact-info" id={questionSectionId}>
+        <span class="section-label">{en ? 'Phone · WhatsApp · Email' : 'Téléphone · WhatsApp · Email'}</span>
+        <h2>{en ? 'Ask a question' : 'Poser une question'}</h2>
+        <p class="contact-info-intro">
+          {en
+            ? 'Use one of these channels for a question about availability, services or an existing request. For a price, use the separate quote form above.'
+            : 'Utilisez l’un de ces canaux pour une question sur les disponibilités, les services ou une demande en cours. Pour obtenir un prix, utilisez le formulaire de devis distinct ci-dessus.'}
+        </p>
 
         <div class="contact-cards">
           <a href={`tel:${SITE.phone}`} class="contact-card contact-card--primary">
@@ -117,8 +132,6 @@ const description = en
     </div>
   </section>
 
-  <QuoteForm lang={lang} />
-
   <Footer lang={lang} />
 </BaseLayout>
 
@@ -129,7 +142,10 @@ const description = en
     padding: 64px 0;
   }
   .contact-hero h1 { color: white; margin: 12px 0; }
-  .contact-hero-sub { color: rgba(255,255,255,.75); font-size: 1.05rem; max-width: 480px; }
+  .contact-hero-sub { color: rgba(255,255,255,.75); font-size: 1.05rem; max-width: 640px; }
+  .contact-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .contact-help-link { display: inline-block; margin-top: 16px; color: rgba(255,255,255,.78); text-decoration: underline; text-underline-offset: 3px; }
+  .contact-help-link:hover { color: var(--color-white); }
 
   .contact-layout {
     display: grid;
@@ -138,7 +154,9 @@ const description = en
     align-items: start;
   }
 
-  .contact-info h2 { margin-bottom: 28px; }
+  .contact-info { scroll-margin-top: 100px; }
+  .contact-info h2 { margin: 8px 0 10px; }
+  .contact-info-intro { max-width: 660px; margin-bottom: 28px; color: var(--color-text-light); line-height: 1.65; }
 
   .contact-cards {
     display: grid;
@@ -204,6 +222,7 @@ const description = en
     .contact-map { display: none; }
   }
   @media (max-width: 500px) {
+    .contact-hero-actions .btn { width: 100%; justify-content: center; }
     .contact-cards { grid-template-columns: 1fr; }
   }
 </style>
