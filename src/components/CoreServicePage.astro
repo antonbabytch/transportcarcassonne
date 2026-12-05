@@ -11,6 +11,7 @@ import { SITE } from '../data/site.config';
 import { INSURANCE_FAQS } from '../data/insurance';
 import type { EnglishPage } from '../data/englishPages';
 import { CORE_SERVICES_EN } from '../data/coreServicesEnglish';
+import { MOVING_ROUTES } from '../data/movingRoutes';
 
 interface Props {
   service: (typeof SERVICES)[number];
@@ -350,6 +351,26 @@ const pageDescription = content.metaDescription;
             <> For British routes, see <a href="/en/uk-france-removals-carcassonne/" style="text-decoration:underline">UK–France removals</a> or <a href="/en/moving-from-london-to-carcassonne/" style="text-decoration:underline">moving from London to Carcassonne</a>.</>
           )}</p>
         ))}
+        {!en && service.slug === 'transport-meubles' && (
+          <p class="svc-para">
+            Vous achetez un meuble à un particulier ? Consultez notre page sur la <a href="/livraison-leboncoin-carcassonne/"><u>livraison de meubles achetés sur Leboncoin</u></a>.
+            Si votre mobilier entre ou sort d’un box, voyez comment préparer le <a href="/transport-box-stockage-carcassonne/"><u>transport entre votre logement et le box de stockage</u></a>.
+          </p>
+        )}
+        {!en && service.slug === 'demenagement-longue-distance' && (
+          <section aria-labelledby="trajets-depart-carcassonne">
+            <h2 id="trajets-depart-carcassonne">Trajets au départ de Carcassonne</h2>
+            <p class="svc-para">Choisissez votre destination pour préparer le stationnement, les accès et le déchargement à l’arrivée.</p>
+            <ul class="svc-para">
+              {MOVING_ROUTES.map(route => (
+                <li><a href={`/demenagement-carcassonne-${route.slug}/`}><u>Carcassonne → {route.destination}</u></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {en && service.slug === 'demenagement-longue-distance' && (
+          <p class="svc-para">Crossing the Channel? Our <a href="/en/uk-france-removals-carcassonne/"><u>guide to moving between the UK and Carcassonne</u></a> covers collection, delivery and the paperwork to check before you book.</p>
+        )}
         {service.slug === 'transport-piano' && <p class="svc-para"><a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'} class="btn btn--outline">{en ? 'Explore our Pianoplan stair climber' : 'Découvrir notre monte-escalier Pianoplan'}</a></p>}
 
         <!-- Scope to be confirmed in the written quote -->
