@@ -1,8 +1,10 @@
 import { ADDITIONAL_SERVICES } from './additionalServices.ts';
+import { getPublishedRealisations, workStoryPath } from './realisations.ts';
 import { getQuoteLanguageSwitchPath } from './quoteContext.ts';
 export { QUOTE_SERVICE_PARAMS, getEnglishQuotePrefill, resolveQuotePrefill } from './quoteContext.ts';
 
 const ROUTES = [
+  ...getPublishedRealisations().flatMap(item => item.english ? [[workStoryPath(item.slug, 'fr'), workStoryPath(item.english.slug, 'en')] as const] : []),
   ...ADDITIONAL_SERVICES.map(service => [`/${service.slug}/`, `/en/${service.englishSlug}/`] as const),
   ['/', '/en/'],
   ['/devis/', '/en/quote/'],

@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CTA from './CTA.astro';
+import type { Realisation, RealisationImage } from '../data/realisations';
+import { SITE } from '../data/site.config';
+
+interface Props { realisation: Realisation; lang: 'fr' | 'en' }
+const { realisation, lang } = Astro.props;
+const en = lang === 'en';
+const locale = en ? 'en-GB' : 'fr-FR';
+const candidates = (img: RealisationImage) => img.smallSrc ? `${img.smallSrc} 480w, ${img.src} ${img.width}w` : undefined;
+const firstImage = realisation.images[0];
+const publishedDate = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(realisation.publishedAt));
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: realisation.title,
+  description: realisation.description,
+  datePublished: realisation.publishedAt,
+  dateModified: realisation.updatedAt ?? realisation.publishedAt,
+  image: realisation.images.map((image) => new URL(image.src, SITE.url).href),
+  author: { '@id': `${SITE.url}/#business` },
+  publisher: { '@id': `${SITE.url}/#business` },
+  inLanguage: locale,
+  mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
+};
+---
+
+<BaseLayout
+  lang={locale}
+  title={`${realisation.title} | Transport Carcassonne`}
+  description={realisation.description}
+  ogType="article"
+  ogImage={firstImage?.src}
+  ogImageAlt={firstImage?.alt}
+>
+  <Header lang={lang} />
+  <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: en ? 'Our work' : 'Réalisations', href: en ? '/en/our-work/' : '/realisations/' }, { name: realisation.title }]} />
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <main>
+    <article>
+      <header class="case-hero">
+        <div class:list={['container', 'case-hero__inner', { 'with-cover': firstImage }]}>
+          <div>
+          <p class="case-hero__eyebrow">{realisation.moveType} · {publishedDate}</p>
+          <h1>{realisation.title}</h1>
+          <p class="case-hero__description">{realisation.description}</p>
+          <dl class="case-facts">
+            <div><dt>{en ? 'Collected in' : 'Départ'}</dt><dd>{realisation.origin}</dd></div>
+            {realisation.destination && <div><dt>{en ? 'Destination' : 'Arrivée'}</dt><dd>{realisation.destination}</dd></div>}
+            {realisation.volumeM3 && <div><dt>Volume</dt><dd>{realisation.volumeM3} m³</dd></div>}
+            {realisation.durationLabel && <div><dt>{en ? 'Duration' : 'Durée'}</dt><dd>{realisation.durationLabel}</dd></div>}
+            {realisation.teamSize && <div><dt>{en ? 'Team' : 'Équipe'}</dt><dd>{realisation.teamSize} {en ? 'people' : 'personnes'}</dd></div>}
+          </dl>
+          </div>
+          {firstImage && <figure class="cover-image">
+            <a href={firstImage.src}><img src={firstImage.src} srcset={candidates(firstImage)} sizes="(max-width: 800px) 90vw, 370px" alt={firstImage.alt} width={firstImage.width} height={firstImage.height} fetchpriority="high" /></a>
+            {firstImage.caption && <figcaption>{firstImage.caption}</figcaption>}
+          </figure>}
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="container case-layout">
+          <div class="case-main">
+            <section>
+              <span class="section-label">{realisation.origin}</span>
+              <h2>{en ? 'What needed particular care?' : 'Le point d’attention'}</h2>
+              <ul>{realisation.constraints.map((item) => <li>{item}</li>)}</ul>
+            </section>
+            <section>
+              <h2>{en ? 'Preparing for the journey' : 'La préparation du transport'}</h2>
+              <ul>{realisation.response.map((item) => <li>{item}</li>)}</ul>
+            </section>
+            {realisation.images.length > 1 && (
+              <section>
+                <h2>{en ? 'The move in pictures' : 'Le transport en images'}</h2>
+                <div class="case-gallery">
+                  {realisation.images.slice(1).map((image) => (
+                    <figure>
+                      <a href={image.src}><img src={image.src} srcset={candidates(image)} sizes="(max-width: 560px) 92vw, 350px" alt={image.alt} width={image.width} height={image.height} loading="lazy" /></a>
+                      {image.caption && <figcaption>{image.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+            {realisation.outcome && <p>{realisation.outcome}</p>}
+            {realisation.review && (
+              <figure class="client-quote">
+                <blockquote>« {realisation.review.quote} »</blockquote>
+                <figcaption>
+                  {realisation.review.attribution}
+                  {realisation.review.sourceUrl && (
+                    <> · <a href={realisation.review.sourceUrl} target="_blank" rel="noopener noreferrer">{realisation.review.sourceLabel ?? 'Source'}</a></>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+
+          <aside class="case-sidebar">
+            <h2>{en ? 'Work carried out' : 'Prestations réalisées'}</h2>
+            <ul>{realisation.services.map((service) => <li>{service}</li>)}</ul>
+            {realisation.serviceLink && <p><a href={realisation.serviceLink.href}>{realisation.serviceLink.label}</a></p>}
+          </aside>
+        </div>
+      </section>
+    </article>
+
+    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.'} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={en ? '/en/quote/?service=transport-piano&source=our-work' : '/devis/?service=transport-piano&source=realisation'} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .case-hero { background: var(--color-navy); color: white; padding: 72px 0; }
+  .case-hero__inner.with-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 370px); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .case-hero__eyebrow { color: #d7a879; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .case-hero h1 { color: white; margin: 13px 0 16px; }
+  .case-hero__description { color: rgba(255,255,255,.74); max-width: 720px; font-size: 1.06rem; line-height: 1.7; }
+  .case-facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.15); }
+  .case-facts div { min-width: 100px; }
+  .case-facts dt { color: rgba(255,255,255,.48); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+  .case-facts dd { color: white; font-weight: 700; }
+  .cover-image { margin: 0; max-width: 420px; }
+  .cover-image img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  .cover-image figcaption { color: #ddd; font-size: .85rem; margin-top: 8px; }
+  .case-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }
+  .case-main { display: grid; gap: 52px; }
+  .case-main h2 { margin: 9px 0 18px; }
+  .case-main section > ul { display: grid; gap: 12px; }
+  .case-main section > ul li { padding: 15px 18px; background: var(--color-bg-alt); border-left: 3px solid var(--color-accent); color: var(--color-text); line-height: 1.65; }
+  .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .case-gallery img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  .case-gallery figcaption { color: var(--color-text-light); font-size: .78rem; margin-top: 6px; }
+  .client-quote { padding: 32px; border-radius: var(--radius-lg); background: var(--color-navy); color: white; }
+  .client-quote blockquote { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.45; }
+  .client-quote figcaption { margin-top: 18px; color: rgba(255,255,255,.6); font-size: .82rem; }
+  .client-quote a { color: #d7a879; text-decoration: underline; }
+  .case-sidebar { position: sticky; top: 90px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 25px; }
+  .case-sidebar h2 { font-family: var(--font-sans); font-size: 1rem; margin-bottom: 15px; }
+  .case-sidebar ul { display: grid; gap: 8px; margin-bottom: 20px; }
+  .case-sidebar li { color: var(--color-text); font-size: .87rem; padding-left: 16px; position: relative; }
+  .case-sidebar li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent); }
+  .case-sidebar p { border-top: 1px solid var(--color-border); padding-top: 16px; color: var(--color-text-light); font-size: .78rem; line-height: 1.55; }
+  .case-sidebar .btn { width: 100%; justify-content: center; margin-top: 18px; padding-inline: 14px; }
+
+  @media (max-width: 800px) {
+    .case-hero__inner.with-cover { grid-template-columns: 1fr; }
+    .case-layout { grid-template-columns: 1fr; gap: 40px; }
+    .case-sidebar { position: static; }
+  }
+  @media (max-width: 560px) {
+    .case-hero { padding: 54px 0; }
+    .case-gallery { grid-template-columns: 1fr; }
+  }
+</style>

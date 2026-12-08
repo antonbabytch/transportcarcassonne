@@ -1,0 +1,8 @@
+---
+import WorkStory from '../../../components/WorkStory.astro';
+import { getWorkStories } from '../../../data/realisations';
+export function getStaticPaths() {
+  return getWorkStories('en').map(realisation => ({ params: { slug: realisation.slug }, props: { realisation } }));
+}
+---
+<WorkStory realisation={Astro.props.realisation} lang="en" />
