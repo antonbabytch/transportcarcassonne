@@ -30,7 +30,7 @@ export const HOME_EN = {
     { num: '04', title: 'Delivery & handover', desc: 'Delivery and any reassembly follow the written scope of the quote.' },
   ],
   specialties: [
-    { title: 'Pianoplan stair climber · up to 600 kg', text: 'Our stair climber for pianos and heavy items. We check the load and access before moving it up or down.', href: '/monte-escalier-pianoplan-carcassonne/' },
+    { title: 'Heavy items upstairs or downstairs', text: 'A wide fridge, a cast-iron stove or a piano: our tracked Pianoplan is rated up to 600 kg. We check your staircase and landings before quoting.', href: '/monte-escalier-pianoplan-carcassonne/' },
     { title: 'Business removals', text: 'Moving offices and shops: plan the inventory, access and business continuity first.', href: '/demenagement-entreprise-carcassonne/' },
     { title: 'Removals for seniors', text: 'Prepare at a comfortable pace and agree on the support needed with the person moving.', href: '/demenagement-senior-carcassonne/' },
     { title: 'Packing and boxes', text: 'Materials, fragile items and responsibilities are set out in the package and quote.', href: '/emballage-cartons-carcassonne/' },

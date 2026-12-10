@@ -762,6 +762,10 @@ const {
         const piano = field('objet_piano') as HTMLInputElement | null;
         if (piano) piano.checked = true;
       }
+      if (service === 'objet-lourd') {
+        const heavy = field('objet_lourd') as HTMLInputElement | null;
+        if (heavy) heavy.checked = true;
+      }
       if (service === 'transport-meubles') {
         const housing = field('logement_depart');
         if (housing) housing.value = 'petit-volume';

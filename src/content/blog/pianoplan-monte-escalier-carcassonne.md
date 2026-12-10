@@ -33,7 +33,7 @@ Une demande utile ne se limite pas au poids. Avant tout devis, préparez trois g
 2. **Le cheminement aux deux adresses** : étage, largeur utile la plus étroite des portes et de l’escalier, dimensions des paliers, virages, hauteur libre, distance de portage et point de stationnement.
 3. **Le contexte** : villes ou adresses, date ou période souhaitée et contact sur place. Après notre première réponse, nous pouvons convenir d’un canal adapté pour les photos utiles de l’objet et des accès.
 
-Ne prenez pas de mesure en vous exposant : un plan existant ou une photo nette peut suffire pour commencer l’échange. Vous pouvez [transmettre ces informations dans une demande de devis](/devis/?service=transport-piano&source=article-pianoplan) ou nous appeler. Aucun transport ni usage du Pianoplan n’est confirmé sur le seul critère du poids.
+Ne prenez pas de mesure en vous exposant : un plan existant ou une photo nette peut suffire pour commencer l’échange. Vous pouvez [transmettre ces informations dans une demande de devis](/devis/?service=objet-lourd&source=article-pianoplan) ou nous appeler. Aucun transport ni usage du Pianoplan n’est confirmé sur le seul critère du poids.
 
 ## Notre travail en images
 

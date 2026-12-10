@@ -30,7 +30,7 @@ const articleSources: Record<string, string> = {
 };
 const quoteHref = `/devis/?${new URLSearchParams({
   source: articleSources[postSlug] ?? 'article-blog',
-  service: postSlug === 'pianoplan-monte-escalier-carcassonne' ? 'transport-piano' : 'demenagement-local',
+  service: postSlug === 'pianoplan-monte-escalier-carcassonne' ? 'objet-lourd' : 'demenagement-local',
   depart: 'Carcassonne',
 }).toString()}`;
 const image = post.data.image ?? '/images/og-default.jpg';

@@ -7,6 +7,7 @@ export const QUOTE_SERVICE_PARAMS = [
   'transport-box-stockage-carcassonne',
   'transport-etudiant-carcassonne',
   'transport-piano',
+  'objet-lourd',
   'evacuation-dechets-metaux',
   'mission-logistique',
 ] as const;

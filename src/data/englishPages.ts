@@ -323,6 +323,7 @@ const commercialPages: EnglishPage[] = [
     ],
     related: [
       { href: '/en/removal-prices-carcassonne/', title: 'How pricing works', text: 'Residential prices are a guide; office moves are quoted individually.' },
+      { href: '/en/pianoplan-stair-climber-carcassonne/#safe-removals', title: 'Moving an office safe', text: 'We can assess a single security cabinet, even if it is only moving between floors in the same office.' },
       { href: '/en/packing-service-carcassonne/', title: 'Packing options', text: 'Plan supplies, labelling and who packs what.' },
       { href: '/en/our-work/', title: 'See our work', text: 'Photos from our moving and transport jobs.' },
     ],

@@ -12,28 +12,39 @@ const en = lang === 'en';
 const photo = '/images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp';
 const source = 'https://www.hnvi.nl/gesloten/rupstraploper-pianoplan-type-600j-speedy-verticale-bouwjaar-2011-max-draaglast-600-kg/198054';
 const documentation = 'https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf';
-const quote = `${en ? '/en/quote/' : '/devis/'}?service=transport-piano&source=pianoplan`;
+const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan`;
 const gallery = en ? '/en/our-work/' : '/realisations/';
-const title = en ? 'Pianoplan stair climber in Carcassonne | Rated up to 600 kg' : 'Monte-escalier Pianoplan à Carcassonne | Charge nominale 600 kg';
+const title = en ? 'Moving heavy items on stairs in Carcassonne | Pianoplan' : 'Transport d’objets lourds en escalier à Carcassonne | Pianoplan';
 const description = en
-  ? 'Pianoplan 600J Speedy Vertical in Carcassonne. Its 600 kg maximum rated load never replaces an assessment of the item, staircase and complete route.'
-  : 'Pianoplan 600J Speedy Vertical à Carcassonne. Sa charge maximale nominale de 600 kg ne remplace jamais l’étude de l’objet, de l’escalier et du cheminement.';
+  ? 'Moving a safe, fridge, stove or heavy equipment in Carcassonne? We assess stairs and landings before quoting. Our Pianoplan stair climber is rated up to 600 kg.'
+  : 'Transport de coffre-fort, frigo américain, poêle ou matériel lourd à Carcassonne. Montée et descente par escalier sur étude. Pianoplan : charge maximale 600 kg.';
+const safeAnchor = en ? 'safe-removals' : 'transport-coffre-fort';
 const uses = en ? [
-  ['Upright pianos', 'Moving an instrument upstairs or downstairs, with its weight, dimensions, protection and route checked in advance.'],
-  ['Grand pianos', 'A tailored assessment of the instrument, turning space and preparation required. Dismantling and orientation are agreed before the move.'],
-  ['Heavy furniture & equipment', 'Large appliances, safes and bulky equipment: each load is assessed for its weight, balance, dimensions and suitability for the machine.'],
+  ['Moving a safe or security cabinet', 'Taking a safe out of a basement or moving a security cabinet to new offices? We assess empty, freestanding units. If yours is fixed to a wall or floor, tell us before booking. We do not open safes or remove fixings.'],
+  ['American-style fridges and large appliances', 'A wide fridge may fit through the front door but not turn on the landing. Tell us the model, its depth including the handles and the floor it needs to reach.'],
+  ['Wood-burning stoves and fireplace inserts', 'We can assess moving a freestanding cast-iron stove upstairs or bringing a heavy insert down. The appliance must be cold, disconnected and ready to move. The service does not include flue work or installation.'],
+  ['Upright and grand pianos', 'Tell us which kind of piano you have. An upright and a grand of similar weight need different handling and clearance on a turn.'],
+  ['Photocopiers and office equipment', 'Replacing a large copier on an upper floor? Give us the model and any transport instructions from the supplier so we can assess the move before delivery day.'],
+  ['Workshop machines and tool cabinets', 'For a drill press or a heavy tool cabinet, tell us its height, base dimensions and weight. We assess equipment that is disconnected and ready to move.'],
 ] : [
-  ['Pianos droits', 'Monter ou descendre un instrument en étudiant son poids, son encombrement, les protections et le cheminement avant l’intervention.'],
-  ['Pianos à queue', 'Une étude sur mesure de l’instrument, des virages et de la préparation nécessaire. Le démontage éventuel et l’orientation sont définis avant le transport.'],
-  ['Mobilier & équipements lourds', 'Gros électroménager, coffres-forts et équipements encombrants : poids, équilibre, dimensions et compatibilité avec le plateau sont examinés pour chaque charge.'],
+  ['Transport de coffre-fort ou d’armoire forte', 'Sortir un coffre-fort d’un sous-sol ou transférer une armoire forte vers de nouveaux bureaux ? Nous étudions le déplacement de matériel vide et non scellé. Si le coffre est fixé au mur ou au sol, signalez-le avant de réserver. Nous n’assurons ni l’ouverture ni le descellement.'],
+  ['Frigo américain et gros électroménager', 'Un réfrigérateur peut passer la porte d’entrée sans pouvoir tourner sur le palier. Indiquez-nous le modèle, sa profondeur avec les poignées et l’étage à desservir.'],
+  ['Poêle à bois et insert de cheminée', 'Nous étudions la montée d’un poêle en fonte ou la descente d’un insert lourd. L’appareil doit être froid, débranché, désolidarisé du conduit et prêt à transporter. La prestation ne comprend ni dépose du conduit ni installation.'],
+  ['Piano droit ou piano à queue', 'Précisez le type de piano. À poids comparable, un droit et un quart-de-queue ne se manipulent pas de la même façon et n’ont pas besoin du même espace pour tourner.'],
+  ['Photocopieur et matériel de bureau', 'Vous remplacez un gros photocopieur à l’étage ? Donnez-nous le modèle et les consignes de transport du fournisseur pour que nous puissions étudier la manutention avant la livraison.'],
+  ['Machine d’atelier et armoire à outils', 'Pour une perceuse à colonne ou une armoire à outils lourde, précisez la hauteur, les dimensions au sol et le poids. Nous étudions le transport de matériel débranché et prêt à déplacer.'],
 ];
 const faqs = en ? [
+  ['What if I don’t know how much my safe weighs?', 'Give us its make, model if known and outside dimensions. We can start the assessment without an exact figure, but need to confirm the weight before agreeing to move it. Please do not send a combination, key photo or details of the contents.'],
+  ['Can you move just one heavy item?', 'Yes. You can ask for a quote for a single item, whether it needs collecting at another address or moving between floors in the same building. Tell us where it is now and where it needs to go.'],
   ['Is the Pianoplan already part of your equipment?', 'Yes. The Pianoplan 600J Speedy Vertical is part of our equipment. The date, handling method and feasibility are still confirmed separately for every project before booking.'],
   ['Can you reach the first or second floor?', 'Possibly, but only on a suitable staircase after an access assessment. Floor count alone does not determine feasibility: steps, slope, landings, turns and structural load capacity must also be checked.'],
   ['Does 600 kg mean every item can be moved?', 'No. 600 kg is the machine’s maximum rated load, not a guarantee for every object or staircase. The load, attachments, balance and route must comply with the operating instructions. The stairs must support both the machine and the load.'],
   ['Is this an external furniture lift?', 'No. The Pianoplan travels on tracks along a suitable staircase. It is not a facade lift through a window or balcony. A different access solution requires a separate assessment.'],
   ['How much does the service cost?', 'We prepare a personalised quote based on the item, access at both addresses, floors, journey and team required. No fixed stair-climbing surcharge is assumed.'],
 ] : [
+  ['Peut-on faire appel à vous pour un seul objet lourd ?', 'Oui. Vous pouvez demander un devis pour une seule pièce, à récupérer à une autre adresse ou à déplacer entre deux étages du même bâtiment. Précisez où elle se trouve et où vous souhaitez la déposer.'],
+  ['Comment demander un devis si je ne connais pas le poids du coffre-fort ?', 'Indiquez sa marque, sa référence si vous la connaissez et ses dimensions extérieures. Cela suffit pour un premier échange ; le poids devra être confirmé avant de valider la manutention. Ne transmettez ni combinaison, ni photo de clé, ni détail sur le contenu.'],
   ['Le Pianoplan fait-il déjà partie de votre équipement ?', 'Oui. Le Pianoplan 600J Speedy Vertical fait partie de notre équipement. Le créneau, la méthode de manutention et la faisabilité restent confirmés séparément pour chaque projet avant réservation.'],
   ['Pouvez-vous monter au premier ou au deuxième étage ?', 'C’est parfois possible, mais uniquement sur un escalier compatible après étude des accès. Le nombre d’étages ne suffit pas : marches, pente, paliers, virages et résistance de l’escalier doivent aussi être vérifiés.'],
   ['600 kg signifie-t-il que tous les objets peuvent passer ?', 'Non. 600 kg est la charge maximale nominale de la machine, pas une garantie pour tout objet ou tout escalier. La charge, les accessoires, l’équilibre et le trajet doivent respecter la notice. L’escalier doit supporter la machine et sa charge.'],
@@ -64,20 +75,20 @@ const preQuoteSteps = en ? [
     })),
   })} />
   <Header lang={lang} />
-  <Breadcrumbs items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: 'Pianoplan 600J' }]} />
+  <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: en ? 'Heavy items on stairs' : 'Objets lourds en escalier' }]} />
   <main>
     <section class="lift-hero">
       <div class="container lift-layout">
         <div>
-          <span class="eyebrow">{en ? 'Our equipment · Assessment first' : 'Notre équipement · Étude préalable'}</span>
-          <h1>{en ? 'Pianoplan stair climber in Carcassonne' : 'Monte-escalier Pianoplan à Carcassonne'}</h1>
-          <p class="lift-intro">{en ? 'Moving pianos and heavy items up or down stairs' : 'Monter ou descendre un piano ou un objet lourd'}</p>
-          <p>{en ? 'Our Pianoplan 600J Speedy Vertical helps us move pianos, bulky furniture and heavy equipment upstairs and downstairs, after checking your access.' : 'Notre Pianoplan 600J Speedy Vertical nous accompagne pour monter et descendre pianos, meubles encombrants et équipements lourds, après vérification de vos accès.'}</p>
-          <div class="lift-actions"><a class="btn btn--primary" href={quote}>{en ? 'Discuss your project' : 'Étudier mon projet'}</a><a class="lift-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></div>
+          <span class="eyebrow">{en ? 'Carcassonne & the Aude · Pianoplan 600J' : 'Carcassonne et Aude · Pianoplan 600J'}</span>
+          <h1>{en ? 'Moving heavy items up and down stairs in Carcassonne' : 'Transport d’objets lourds en escalier à Carcassonne'}</h1>
+          <p class="lift-intro">{en ? 'A fridge to take up to the second floor? A cast-iron stove to bring downstairs?' : 'Un frigo américain à monter au deuxième étage ? Un poêle en fonte à redescendre ?'}</p>
+          <p>{en ? 'You don’t need to be moving house. Our team has its own tracked stair climber, the Pianoplan 600J Speedy Vertical. Tell us what needs moving and where: we’ll check whether the item can clear the doors, stairs and landings before we quote.' : 'Pas besoin de déménager tout le logement. Notre équipe dispose de son propre monte-escalier sur chenilles, le Pianoplan 600J Speedy Vertical. Dites-nous quel objet déplacer et entre quels lieux : nous étudions les portes, l’escalier et les paliers avant de vous proposer un devis.'}</p>
+          <div class="lift-actions"><a class="btn btn--primary" href={quote}>{en ? 'Get a quote for my heavy item' : 'Demander un devis pour mon objet lourd'}</a><a class="lift-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></div>
           <p class="capacity"><strong>600 kg</strong><span>{en ? 'Maximum rated load · subject to access assessment' : 'Charge maximale nominale · sous réserve de faisabilité'}</span></p>
         </div>
         <figure>
-          <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'The acquired Pianoplan 600J Speedy Vertical tracked stair climber, with tilting platform' : 'Pianoplan 600J Speedy Vertical acquis par Transport Carcassonne, chenilles et plateau inclinable'} fetchpriority="high" />
+          <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'Our Pianoplan 600J Speedy Vertical with its tracks and loading platform' : 'Notre monte-escalier Pianoplan 600J Speedy Vertical avec ses chenilles et son plateau de chargement'} fetchpriority="high" />
           <figcaption>{en ? 'Photo of the acquired machine from the ' : 'Photo de l’appareil acquis, issue de l’'}<a href={source} rel="noopener">{en ? 'HNVI listing' : 'annonce HNVI'}</a>.</figcaption>
         </figure>
       </div>
@@ -85,8 +96,8 @@ const preQuoteSteps = en ? [
     <section class="section">
       <div class="container">
         <span class="section-label">{en ? 'Pianos, furniture & equipment' : 'Pianos, mobilier & matériel'}</span>
-        <h2>{en ? 'One machine. Different moving projects.' : 'Un équipement, plusieurs types de transport.'}</h2>
-        <div class="lift-cards">{uses.map(([heading, text]) => <article><h3>{heading}</h3><p>{text}</p></article>)}</div>
+        <h2>{en ? 'What do you need to move?' : 'Quel objet devez-vous déplacer ?'}</h2>
+        <div class="lift-cards">{uses.map(([heading, text], i) => <article id={i === 0 ? safeAnchor : undefined}><h3>{heading}</h3><p>{text}</p></article>)}</div>
       </div>
     </section>
     <section class="section section--alt">
@@ -95,7 +106,7 @@ const preQuoteSteps = en ? [
         <div>
           <span class="section-label">Pianoplan 600J Speedy Vertical</span>
           <h2>{en ? 'The staircase is part of the plan.' : 'L’escalier fait partie de la préparation.'}</h2>
-          <p>{en ? 'Tracks and a tilting platform assist heavy-load handling. When a route includes stairs, we assess the complete path at both ends before deciding whether this equipment is suitable.' : 'Les chenilles et le plateau inclinable assistent la manutention des charges lourdes. Lorsqu’un trajet comporte un escalier, nous étudions le cheminement complet aux deux adresses avant de déterminer si cet équipement convient.'}</p>
+          <p>{en ? 'Even a move to the first floor can depend on one tight turn. We check the complete route, from where the item stands to where you want it, before choosing whether to use the Pianoplan.' : 'Même pour un premier étage, un seul virage peut décider de la faisabilité. Nous vérifions le parcours depuis l’emplacement de l’objet jusqu’à son point de dépose avant de retenir le Pianoplan.'}</p>
           <ul>
             <li>{en ? 'Item: type, actual weight, length, width and height.' : 'Objet : nature, poids réel, longueur, largeur et hauteur.'}</li>
             <li>{en ? 'Access: doorways, stair width, landings, bends and headroom.' : 'Accès : portes, largeur des marches, paliers, virages et hauteur libre.'}</li>

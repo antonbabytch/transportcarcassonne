@@ -10,13 +10,13 @@ test('Pianoplan has reciprocal language routes, honest load limits and quote lin
   assert.match(routes, /\['\/monte-escalier-pianoplan-carcassonne\/', '\/en\/pianoplan-stair-climber-carcassonne\/'\]/);
   assert.match(page, /600 kg est la charge maximale nominale/);
   assert.match(page, /L’escalier doit supporter la machine et sa charge/);
-  assert.match(page, /service=transport-piano&source=pianoplan/);
+  assert.match(page, /service=objet-lourd&source=pianoplan/);
   assert.match(page, /annonce HNVI/);
   assert.match(page, /Trois étapes pour une première étude utile/);
   assert.match(page, /Three steps for a useful first assessment/);
   assert.match(page, /Les photos du Pianoplan montrent le matériel/);
   assert.match(page, /The Pianoplan images show the equipment/);
-  assert.match(article, /demande de devis.*service=transport-piano&source=article-pianoplan/);
+  assert.match(article, /demande de devis.*service=objet-lourd&source=article-pianoplan/);
   assert.match(article, /montrent l’appareil, pas un chantier/);
 });
 

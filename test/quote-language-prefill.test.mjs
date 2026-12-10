@@ -18,6 +18,7 @@ test('English quote query prefill accepts only services rendered by QuoteForm', 
     'transport-box-stockage-carcassonne',
     'transport-etudiant-carcassonne',
     'transport-piano',
+    'objet-lourd',
     'evacuation-dechets-metaux',
     'mission-logistique',
   ]);
@@ -66,6 +67,8 @@ test('quote language switches preserve only allowlisted service and business con
       '/devis/?service=demenagement-local&logement=bureau',
     ],
     ['/en/quote/', '?context=business', '/devis/?service=demenagement-local&logement=bureau'],
+    ['/devis/', '?service=objet-lourd&source=pianoplan', '/en/quote/?service=objet-lourd'],
+    ['/en/quote/', '?service=objet-lourd&source=pianoplan', '/devis/?service=objet-lourd'],
     ['/en/quote/', '?service=unsupported&context=private&telephone=123', '/devis/'],
   ];
 

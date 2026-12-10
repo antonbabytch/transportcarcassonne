@@ -82,6 +82,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     ],
     related: [
       { label: 'Comprendre les tarifs', href: '/tarifs/', text: 'Les repères concernent les logements ; votre transfert professionnel est chiffré sur devis.' },
+      { label: 'Déplacer un coffre-fort ou une armoire forte', href: '/monte-escalier-pianoplan-carcassonne/#transport-coffre-fort', text: 'Une seule pièce à transférer ? Nous étudions aussi la manutention entre deux étages du même bureau.' },
       { label: 'Livraison pour les magasins à Carcassonne', href: '/prestataire-livraison-magasins-carcassonne/', text: 'Vous cherchez plutôt à faire livrer les achats de vos clients depuis votre magasin ? Découvrez le service destiné aux commerçants.' },
       { label: 'Préparer les cartons', href: '/emballage-cartons-carcassonne/', text: 'Organisation, fournitures et étiquetage par zone.' },
       { label: 'Voir nos réalisations', href: '/realisations/', text: 'Des photos de nos interventions de déménagement et de transport.' },
