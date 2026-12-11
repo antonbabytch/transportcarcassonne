@@ -6,6 +6,11 @@ interface ArticleSummary {
 
 // Card translations only; the linked articles are in French.
 export const BLOG_EN: Record<string, ArticleSummary> = {
+  'monter-objet-lourd-sans-ascenseur-carcassonne': {
+    title: 'Moving a heavy item upstairs without a lift in Carcassonne',
+    description: 'If the shop leaves your fridge at the entrance, check the handover point, doors and landings before booking a single-item move.',
+    category: 'Heavy items',
+  },
   'autorisation-stationnement-demenagement-carcassonne': {
     title: 'Parking permits in Carcassonne: how and when to apply',
     description: 'Where to apply, how much time to allow and which rules apply in the Bastide and the Cité.',

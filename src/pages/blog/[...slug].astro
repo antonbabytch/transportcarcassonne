@@ -22,16 +22,18 @@ const canonical = `${SITE.url}/blog/${postSlug}/`;
 const articleSources: Record<string, string> = {
   'autorisation-stationnement-demenagement-carcassonne': 'article-stationnement',
   'calcul-volume-demenagement-m3': 'article-volume',
+  'monter-objet-lourd-sans-ascenseur-carcassonne': 'article-escalier',
   'checklist-demenagement-4-semaines': 'article-checklist',
   'demenagement-ete-haute-saison': 'article-ete',
   'emballer-objets-fragiles-vaisselle-tableaux': 'article-fragiles',
   'prix-demenagement-carcassonne-scenarios': 'article-prix',
   'verifier-demenageur-legal-documents': 'article-verification',
 };
+const heavyItem = ['pianoplan-monte-escalier-carcassonne', 'monter-objet-lourd-sans-ascenseur-carcassonne'].includes(postSlug);
 const quoteHref = `/devis/?${new URLSearchParams({
   source: articleSources[postSlug] ?? 'article-blog',
-  service: postSlug === 'pianoplan-monte-escalier-carcassonne' ? 'objet-lourd' : 'demenagement-local',
-  depart: 'Carcassonne',
+  service: heavyItem ? 'objet-lourd' : 'demenagement-local',
+  ...(!heavyItem && { depart: 'Carcassonne' }),
 }).toString()}`;
 const image = post.data.image ?? '/images/og-default.jpg';
 const imageUrl = new URL(image, SITE.url).href;
@@ -92,7 +94,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
           <div class="article-cta">
             <p class="article-cta__label">Besoin d'un prix précis ?</p>
             <h2>Demandez un devis personnalisé</h2>
-            <p>Indiquez le volume, les deux adresses et les conditions d'accès.</p>
+            <p>{heavyItem ? 'Précisez l’objet, son poids si vous le connaissez, l’étage et les accès.' : "Indiquez le volume, les deux adresses et les conditions d'accès."}</p>
             <a class="btn btn--primary" href={quoteHref}>Demander un devis</a>
             <a class="article-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
           </div>
@@ -101,7 +103,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
     </article>
   </main>
 
-  <CTA title="Vous préparez votre déménagement ?" subtitle="Parlons de votre trajet, de votre volume et de vos accès." btnHref={quoteHref} />
+  <CTA title={heavyItem ? 'Un objet lourd à déplacer ?' : 'Vous préparez votre déménagement ?'} subtitle={heavyItem ? 'Décrivez le point de départ, la pièce d’arrivée et le passage le plus étroit.' : 'Parlons de votre trajet, de votre volume et de vos accès.'} btnHref={quoteHref} />
   <Footer />
 </BaseLayout>
 

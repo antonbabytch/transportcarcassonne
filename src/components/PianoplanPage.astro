@@ -137,6 +137,7 @@ const preQuoteSteps = en ? [
         <h2>{en ? 'Before arranging your move' : 'Avant d’organiser votre transport'}</h2>
         {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
         <nav class="lift-related" aria-label={en ? 'Related information' : 'Pour aller plus loin'}>
+          <a href="/blog/monter-objet-lourd-sans-ascenseur-carcassonne/" hreflang="fr">{en ? 'Getting a heavy item upstairs without a lift (French guide)' : 'Livraison au pied de l’immeuble : préparer la montée sans ascenseur'}</a>
           <a href={en ? '/en/piano-moving-carcassonne/' : '/services/transport-piano/'}>{en ? 'Piano moving service' : 'Transport de piano'}</a>
           <a href="/blog/pianoplan-monte-escalier-carcassonne/" hreflang="fr">{en ? 'Read our equipment news (French)' : 'L’arrivée du Pianoplan dans notre équipement'}</a>
         </nav>
