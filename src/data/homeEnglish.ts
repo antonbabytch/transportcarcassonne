@@ -9,7 +9,7 @@ export const HOME_EN = {
     { value: '50', sup: 'km', label: 'Local service area' },
     { value: '3', sup: '', label: 'Packages to compare' },
     { value: '4', sup: '', label: 'Free tools' },
-    { value: '7', sup: 'd/wk', label: '24 hours · by appointment' },
+    { value: '6', sup: 'd/wk', label: SITE.hoursEn },
   ],
   garanties: [
     { num: '01', title: 'Clear estimates', desc: 'The online range is a guide. The accepted quote confirms your price.' },
@@ -85,6 +85,6 @@ export const HOME_EN = {
     methodLead: 'How it', methodEm: 'works.', methodIntro: 'Four clear steps, from your first call to delivery at your new home.', step: 'Step',
     specialtiesLead: 'Different moves,', specialtiesEm: 'different needs.', specialtiesIntro: 'Explore the service that suits your move, with a quote that clearly spells out what is included.',
     serviceLink: 'View service', compareFormulas: 'Compare the three packages',
-    faqLead: 'Common', faqEm: 'questions.', quoteTitle: 'Request a free quote', quoteSubtitle: 'Route, volume, access and date · 24/7 by appointment',
+    faqLead: 'Common', faqEm: 'questions.', quoteTitle: 'Request a free quote', quoteSubtitle: `Route, volume, access and date · ${SITE.hoursEn}`,
   },
 };

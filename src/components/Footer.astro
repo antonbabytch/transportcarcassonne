@@ -112,7 +112,7 @@ const resourceLinks = [
             >WhatsApp</a>
           </li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li>{isEnglish ? 'By appointment · 24/7 enquiries' : SITE.hours}</li>
+          <li>{isEnglish ? SITE.hoursEn : SITE.hours}</li>
           <li>{isEnglish ? `Service area: ${SITE.hq.city} and surrounding towns` : `Zone d’intervention : ${SITE.hq.city} et alentours`}</li>
         </ul>
       </div>

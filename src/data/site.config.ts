@@ -1,3 +1,7 @@
+const opens = '08:00';
+const closes = '18:00';
+const timeRange = `${opens}–${closes}`;
+
 export const SITE = {
   name: 'Transport Carcassonne',
   legalName: 'Andriy KARPOV',
@@ -8,7 +12,9 @@ export const SITE = {
   phoneDisplay: '06 80 87 30 47',
   phoneWhatsapp: '33680873047',
   email: 'contact@transportcarcassonne.fr',
-  hours: 'Sur rendez-vous · 7j/7 · 24h/24',
+  opens, closes, timeRange,
+  hours: `Lundi au samedi · ${timeRange}`,
+  hoursEn: `Monday to Saturday · ${timeRange}`,
   siret: '104 166 780 00015',
   siren: '104 166 780',
   rcs: '104 166 780 R.C.S. Carcassonne',

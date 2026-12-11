@@ -43,4 +43,4 @@ Voici un exemple de message à adapter :
 
 > Bonjour, je cherche à faire monter un frigo américain au deuxième étage sans ascenseur à Carcassonne. Le magasin le dépose devant l’immeuble vendredi matin. Il y a trois marches avant le hall et un demi-tour entre les étages. J’ai la référence du frigo mais pas encore les dimensions du colis. Pouvez-vous étudier la montée jusque dans la cuisine ?
 
-Vous pouvez [demander un devis pour un objet lourd](/devis/?service=objet-lourd&source=article-escalier) avec les informations disponibles. Si des photos sont utiles, nous conviendrons avec vous de la manière de les transmettre après le premier échange.
+Vous pouvez [demander un devis pour un objet lourd](/devis/?service=objet-lourd&source=article-escalier) avec la commune, l’objet et les étages concernés. Les photos sont facultatives : joignez-les dans WhatsApp ou votre messagerie avant d’envoyer votre demande.

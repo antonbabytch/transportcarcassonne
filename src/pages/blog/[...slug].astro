@@ -82,6 +82,13 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
           </div>
           <h1>{post.data.title}</h1>
           <p>{post.data.description}</p>
+          {heavyItem && (
+            <div class="article-quick" data-photo-action>
+              <a class="btn btn--primary" href={quoteHref}>Devis pour un objet lourd</a>
+              <a class="article-wa" href={`https://wa.me/${SITE.phoneWhatsapp}?text=${encodeURIComponent('Bonjour, je souhaite un devis pour déplacer un objet lourd. Commune : … / Objet : … / Étage : …')}`} data-source="article-escalier" target="_blank" rel="noopener noreferrer">Envoyer mes photos sur WhatsApp →</a>
+              <small>Dans WhatsApp, vous pouvez joindre une photo de l’objet et de l’escalier, sans visage ni document personnel.</small>
+            </div>
+          )}
         </div>
       </header>
 
@@ -110,6 +117,14 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
 <style>
   .article-hero { background: var(--color-navy); color: white; padding: 72px 0; }
   .article-hero__inner { max-width: 900px; }
+  .article-quick { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .article-quick .btn { padding: 12px 18px; white-space: normal; }
+  .article-wa { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+  .article-quick small { flex-basis: 100%; color: #d6dfe7; }
+  @media (max-width: 600px) {
+    .article-hero:has(.article-quick) { padding: 26px 0 36px; }
+    .article-quick { font-size: .9rem; }
+  }
   .article-hero h1 { color: white; margin: 14px 0 18px; font-size: clamp(2rem, 5vw, 3.5rem); }
   .article-hero p { color: rgba(255,255,255,.78); max-width: 760px; font-size: 1.08rem; }
   .article-meta { color: #D09A67; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }

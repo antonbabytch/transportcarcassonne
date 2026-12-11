@@ -1,4 +1,5 @@
 import { CITIES } from './cities';
+import { SITE } from './site.config';
 import { ADDITIONAL_ENGLISH_PAGES } from './additionalServices';
 
 export interface EnglishPageSection {
@@ -49,7 +50,7 @@ const commercialPages: EnglishPage[] = [
     highlights: [
       { value: 'Carcassonne', label: 'Local base' },
       { value: '50 km', label: 'Core local area' },
-      { value: '24/7', label: 'Enquiries by appointment' },
+      { value: SITE.timeRange, label: 'Monday to Saturday' },
     ],
     sections: [
       {
@@ -730,14 +731,14 @@ const commercialPages: EnglishPage[] = [
     highlights: [{ value: '+33 6 80 87 30 47', label: 'International phone format' }, { value: 'WhatsApp', label: 'Written details' }, { value: 'Email', label: 'contact@transportcarcassonne.fr' }],
     sections: [
       { title: 'Choose the right contact method', paragraphs: ['Call for work needed today or tomorrow. Use WhatsApp or email for a written inventory, dimensions and access notes. Use the quote form for a complete planned move.'] },
-      { title: 'Opening and appointment information', paragraphs: ['Enquiries are accepted 24/7 and work is organised by appointment. An enquiry outside normal hours does not guarantee an immediate response or service slot.'] },
+      { title: 'Opening hours', paragraphs: [`${SITE.hoursEn}. Closed on Sundays. Please book your slot in advance.`] },
       { title: 'What to include in the first message', paragraphs: ['State both towns, the preferred date, the items, floors, lifts, parking and whether any item is heavy, fragile or needs dismantling.'] },
     ],
     steps: standardSteps,
     faqs: [
       { q: 'What number should I use from the UK?', a: 'Use +33 6 80 87 30 47. From a French telephone, use 06 80 87 30 47.' },
       { q: 'Can I contact you on WhatsApp?', a: 'Yes. Written details are useful, especially for item dimensions and access information.' },
-      { q: 'Are you available 24 hours a day?', a: 'Enquiries are accepted 24/7 and services are by appointment. Actual response and work depend on availability.' },
+      { q: 'When are you open?', a: `${SITE.hoursEn}. Closed on Sundays.` },
     ],
   },
 ];

@@ -31,7 +31,7 @@ Une demande utile ne se limite pas au poids. Avant tout devis, préparez trois g
 
 1. **L’objet** : nature, marque ou modèle s’ils sont connus, poids documenté ou estimé, longueur, largeur et hauteur. Signalez les éléments amovibles, sans rien démonter uniquement pour la demande.
 2. **Le cheminement aux deux adresses** : étage, largeur utile la plus étroite des portes et de l’escalier, dimensions des paliers, virages, hauteur libre, distance de portage et point de stationnement.
-3. **Le contexte** : villes ou adresses, date ou période souhaitée et contact sur place. Après notre première réponse, nous pouvons convenir d’un canal adapté pour les photos utiles de l’objet et des accès.
+3. **Le contexte** : commune, étages et date souhaitée si vous la connaissez. Vous pouvez joindre des photos de l’objet et des accès dans WhatsApp ou votre messagerie avant l’envoi.
 
 Ne prenez pas de mesure en vous exposant : un plan existant ou une photo nette peut suffire pour commencer l’échange. Vous pouvez [transmettre ces informations dans une demande de devis](/devis/?service=objet-lourd&source=article-pianoplan) ou nous appeler. Aucun transport ni usage du Pianoplan n’est confirmé sur le seul critère du poids.
 

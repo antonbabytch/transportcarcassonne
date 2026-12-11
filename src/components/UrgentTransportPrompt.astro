@@ -4,7 +4,7 @@ import { SITE } from '../data/site.config';
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const isEnglish = lang === 'en';
-const hideOnThisPage = Astro.url.pathname.startsWith('/transport-urgent-carcassonne') || Astro.url.pathname.startsWith('/en/urgent-transport-carcassonne');
+const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-carcassonne|devis|en\/quote|merci|en\/thank-you)\/?$/.test(Astro.url.pathname);
 ---
 
 {!hideOnThisPage && (
@@ -14,8 +14,8 @@ const hideOnThisPage = Astro.url.pathname.startsWith('/transport-urgent-carcasso
     <strong>{isEnglish ? 'Local transport in Carcassonne' : 'Transport local à Carcassonne'}</strong>
     <p>{isEnglish ? 'A sofa, a shop purchase or a small move? Call us and we will check the next available slot.' : 'Un meuble, un achat magasin ou un petit déménagement ? Appelez : nous vérifions le créneau en direct.'}</p>
     <div class="urgent-prompt__actions">
-      <a href={`tel:${SITE.phone}`} data-source="urgent-prompt">{isEnglish ? 'Call' : 'Appeler'} · {SITE.phoneDisplay}</a>
-      <a href={isEnglish ? '/en/urgent-transport-carcassonne/' : '/transport-urgent-carcassonne/'}>{isEnglish ? 'Details' : 'Détails'} →</a>
+      <a href={`tel:${SITE.phone}`} data-source="urgent-prompt">{isEnglish ? 'Call' : 'Appeler'}<span class="desktop-label"> · {SITE.phoneDisplay}</span></a>
+      <a href={isEnglish ? '/en/urgent-transport-carcassonne/' : '/transport-urgent-carcassonne/'}><span class="desktop-label">{isEnglish ? 'Details' : 'Détails'}</span><span class="mobile-label">{isEnglish ? 'Urgent move?' : 'Urgence ?'}</span> →</a>
     </div>
   </aside>
 )}
@@ -56,8 +56,27 @@ const hideOnThisPage = Astro.url.pathname.startsWith('/transport-urgent-carcasso
   .urgent-prompt__actions a:first-child { background: var(--accent); color: #15100a; border-radius: 6px; padding: 10px 13px; font-weight: 800; }
   .urgent-prompt__actions a:last-child { color: var(--accent-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (max-width: 1023px) {
-    .urgent-prompt { left: 12px; bottom: 150px; width: calc(100vw - 24px); }
+  .mobile-label { display: none; }
+  @media (width < 1024px) {
+    .urgent-prompt {
+      left: max(10px, env(safe-area-inset-left));
+      right: calc(68px + max(20px, env(safe-area-inset-right)));
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      max-width: 300px;
+      padding: 3px 44px 3px 4px;
+      font-size: .8rem;
+    }
+    .urgent-prompt > p, .urgent-prompt > strong, .desktop-label { display: none; }
+    .mobile-label { display: inline; }
+    .urgent-prompt__actions { margin: 0; gap: 4px; justify-content: space-evenly; }
+    .urgent-prompt__actions a { display: flex; align-items: center; min-height: 44px; gap: 3px; }
+    .urgent-prompt__actions a:first-child { padding: 6px 10px; }
+    .urgent-prompt__close { top: 50%; transform: translateY(-50%); right: 0; width: 44px; height: 44px; }
+    .urgent-prompt.near-action, :global(body:has(form :focus)) .urgent-prompt { visibility: hidden; }
+  }
+  @media (max-height: 440px) {
+    .urgent-prompt { display: none; }
   }
 </style>
 
@@ -74,6 +93,32 @@ const hideOnThisPage = Astro.url.pathname.startsWith('/transport-urgent-carcasso
         return;
       }
       prompt.removeAttribute('hidden');
+      // Leave the bottom of the viewport free when an action scrolls into it.
+      if (!window.IntersectionObserver) return;
+      var actions = document.querySelectorAll('.btn, .lift-actions, form, [data-photo-action], h1, .article-body');
+      var nearby = new Set();
+      var observer;
+      function updateVisibility(entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) nearby.add(entry.target);
+          else nearby.delete(entry.target);
+        });
+        prompt.classList.toggle('near-action', nearby.size > 0);
+      }
+      function watchBottom() {
+        if (observer) observer.disconnect();
+        nearby.clear();
+        observer = new IntersectionObserver(updateVisibility, {
+          rootMargin: (110 - window.innerHeight) + 'px 0px 0px 0px'
+        });
+        actions.forEach(function (action) { observer.observe(action); });
+      }
+      watchBottom();
+      window.addEventListener('resize', watchBottom);
+      prompt.querySelector('.urgent-prompt__close').addEventListener('click', function () {
+        observer.disconnect();
+        window.removeEventListener('resize', watchBottom);
+      });
     };
 
     window.setTimeout(showWhenClear, 6500);

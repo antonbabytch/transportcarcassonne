@@ -44,7 +44,7 @@ const stats = en ? HOME_EN.stats : [
   { value: '50', sup: 'km', label: 'Zone locale annoncée' },
   { value: '3', sup: '', label: 'Formules à comparer' },
   { value: '4', sup: '', label: 'Outils gratuits' },
-  { value: '7', sup: 'j/7', label: '24h/24 · sur rendez-vous' },
+  { value: '6', sup: 'j/7', label: SITE.hours },
 ];
 
 const garanties = en ? HOME_EN.garanties : [
@@ -366,7 +366,7 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   <RoadDivider />
 
   <ComboOffer lang={lang} />
-  <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : 'Trajet, volume, accès et date · 24h/24, 7j/7 sur rendez-vous'} />
+  <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`} />
   <Footer lang={lang} />
 </BaseLayout>
 

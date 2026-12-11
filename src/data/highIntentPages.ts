@@ -75,7 +75,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
       text: 'Signalez dès la demande un escalier étroit, une armoire hors gabarit, un coffre ou une machine. Nous vérifions les moyens nécessaires avant de confirmer ce qui peut être pris en charge dans le devis.',
     },
     faqs: [
-      { q: 'Peut-on déplacer les bureaux par étapes ou hors des heures d’ouverture ?', a: 'Indiquez vos priorités et les créneaux possibles. Un transfert par lots, le soir ou le week-end peut être étudié selon les disponibilités et les règles d’accès. Le planning retenu est confirmé dans le devis.' },
+      { q: 'Peut-on déplacer les bureaux par étapes ou hors des heures d’ouverture ?', a: 'Un transfert par lots ou le samedi peut être étudié selon nos horaires, les disponibilités et les règles d’accès de vos locaux. Le planning retenu est confirmé dans le devis.' },
       { q: 'Qui déconnecte les ordinateurs et le réseau ?', a: 'Votre équipe informatique ou votre prestataire organise la sauvegarde, la déconnexion et la remise en service. Le devis précise quels équipements sont confiés au transport et les précautions convenues.' },
       { q: 'L’emballage ou le démontage des bureaux est-il compris ?', a: 'Pas automatiquement. Signalez ce que vos équipes préparent et ce pour quoi vous souhaitez de l’aide. L’emballage, le démontage ou le remontage ne sont inclus que s’ils figurent au devis.' },
       { q: 'Comment est calculé le prix d’un déménagement de bureaux ?', a: 'Le prix dépend du mobilier, du trajet, des accès, du nombre de personnes nécessaires, du créneau et des options retenues. Selon le projet, des photos ou un repérage peuvent être utiles avant le devis écrit.' },

@@ -1,0 +1,82 @@
+---
+import { SITE } from '../data/site.config';
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<template id="heavy-quote">
+  <section class="single-item">
+    <div class="container">
+      <span class="section-label">{en ? 'Free quote · One item' : 'Devis gratuit · Un seul objet'}</span>
+      <div class="item-title" data-heading={en ? 'What do you need moved?' : 'Quel objet faut-il déplacer ?'}></div>
+      <p>{en ? 'Up or down stairs, even within the same building. We’ll check access before confirming a price.' : 'Montée ou descente, même dans le même bâtiment. Nous vérifions les accès avant de confirmer le prix.'}</p>
+      <form id="item-draft" data-phone={SITE.phoneWhatsapp} data-email={SITE.email}>
+        <label>{en ? 'Item' : 'Objet'}
+          <input required maxlength="100" placeholder={en ? 'American fridge, safe, stove…' : 'Frigo américain, coffre-fort, poêle…'} />
+        </label>
+        <label>{en ? 'Town or route' : 'Commune ou trajet'}
+          <input required maxlength="100" placeholder="Carcassonne" />
+        </label>
+        <label>{en ? 'From where to where?' : 'De quel étage à quel étage ?'}
+          <input required maxlength="120" placeholder={en ? 'Ground floor to 2nd floor' : 'Du rez-de-chaussée au 2e étage'} />
+        </label>
+        <p>{en ? 'Choose where to open your draft. You can attach photos of the item and stairs before sending. Avoid faces, codes and documents.' : 'Ouvrez votre brouillon puis, si vous le souhaitez, joignez des photos de l’objet et de l’escalier avant l’envoi. Évitez les visages, codes et documents.'}</p>
+        <div class="draft-actions">
+          <button type="submit" class="btn btn--primary" value="whatsapp">{en ? 'Open WhatsApp' : 'Ouvrir WhatsApp'}</button>
+          <button type="submit" class="btn btn--outline" value="email">{en ? 'Open email' : 'Ouvrir mon e-mail'}</button>
+        </div>
+      </form>
+      <p><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a> · {en ? SITE.hoursEn : SITE.hours}</p>
+      <a href={en ? '/en/quote/' : '/devis/'}>{en ? 'Planning a full move? Use our standard form' : 'Un déménagement complet ? Accéder au formulaire classique'}</a>
+    </div>
+  </section>
+</template>
+<script is:inline>
+  // Activate before the standard quote scripts run. No project details in
+  // form posts, page URLs, analytics or saved wizard drafts.
+  if (new URLSearchParams(location.search).get('service') === 'objet-lourd') {
+    const template = document.getElementById('heavy-quote');
+    const main = document.querySelector('main');
+    const form = template.content.querySelector('form');
+    const en = document.documentElement.lang.startsWith('en');
+    const subject = en ? 'Heavy item quote' : 'Devis pour un objet lourd';
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const inputs = Array.from(form.querySelectorAll('input'));
+      const empty = inputs.find(input => !input.value.trim());
+      if (empty) {
+        empty.value = '';
+        empty.reportValidity();
+        return;
+      }
+      const [item, town, floors] = inputs.map(input => input.value.trim());
+      const message = en
+        ? `Hello, could I get a quote for moving one item?\nItem: ${item}\nTown or route: ${town}\nFrom / to: ${floors}`
+        : `Bonjour, je souhaite un devis pour déplacer un seul objet.\nObjet : ${item}\nCommune ou trajet : ${town}\nÉtages : ${floors}`;
+      const body = encodeURIComponent(message);
+      if (event.submitter?.value === 'email') {
+        location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
+      } else {
+        window.open('https://wa.me/' + form.dataset.phone + '?text=' + body, '_blank', 'noopener,noreferrer');
+      }
+    });
+    const title = template.content.querySelector('.item-title');
+    const heading = document.createElement('h1');
+    heading.textContent = title.dataset.heading;
+    title.append(heading);
+    main.replaceChildren(template.content);
+    document.title = subject + ' | Transport Carcassonne';
+  }
+</script>
+<style>
+  .single-item { padding: clamp(24px, 5vw, 64px) 0 120px; }
+  .single-item .container { max-width: 680px; }
+  .item-title { margin: 8px 0 12px; }
+  p { color: var(--text-muted); line-height: 1.5; font-size: .94rem; }
+  form { margin: 22px 0; display: grid; gap: 14px; }
+  label { font-weight: 600; font-size: .93rem; min-width: 0; }
+  input { display: block; margin-top: 4px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; width: 100%; color: var(--text); font: 400 1rem var(--font-sans); }
+  .draft-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { flex: 1 1 155px; justify-content: center; padding: 13px 10px; font-size: .9rem; white-space: normal; }
+  a { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin: 6px 0; }
+</style>

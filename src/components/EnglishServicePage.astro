@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import QuoteForm from './QuoteForm.astro';
+import HeavyItemQuote from './HeavyItemQuote.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import InsuranceNotice from './InsuranceNotice.astro';
 import { SITE } from '../data/site.config';
@@ -204,6 +205,7 @@ const structuredData = {
       />
     </div>
   </main>
+  {page.slug === 'quote' && <HeavyItemQuote lang="en" />}
 
   <Footer lang="en" />
 </BaseLayout>

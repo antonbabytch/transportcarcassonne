@@ -30,7 +30,7 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
     notIncluded: ['Box packing (paid option)', 'Furniture dismantling and reassembly (paid option)', 'External lifting equipment if needed (by quote)', 'Any storage arrangement not listed in the quote'],
     faqs: [
       { q: 'How far ahead should I book a local move?', a: 'It depends on availability, volume, route and access. A slot is not guaranteed before written confirmation.' },
-      { q: 'Do you offer weekend slots?', a: 'Weekend requests are assessed according to availability. Timing and conditions are confirmed in your quote.' },
+      { q: 'Do you offer weekend slots?', a: 'Saturday slots are subject to availability. We are closed on Sundays.' },
       { q: 'How is the price of a local move calculated?', a: 'It depends on volume, distance, access, parking, timing and options. The €450 starting guide is indicative; the written quote gives the actual price.' },
       { q: 'What if something changes on moving day?', a: 'The cancellation and rescheduling terms and any associated charges are the ones supplied before you accepted. Contact us as soon as possible if anything changes.' },
       { q: 'Do I need to be there throughout the move?', a: 'We recommend that you or an authorised representative be present at collection and delivery. Any different arrangements should be agreed in writing beforehand.' },

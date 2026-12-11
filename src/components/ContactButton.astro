@@ -27,7 +27,7 @@ const source = inHeader ? 'header-contact' : 'contact-menu';
       </span>
       <span><strong>WhatsApp</strong><small>{en ? 'Open WhatsApp' : 'Ouvrir WhatsApp'}</small></span>
     </a>
-    <p class="contact-fab__note">{en ? 'By appointment · 7 days a week' : 'Sur rendez-vous · 7j/7'}</p>
+    <p class="contact-fab__note">{en ? SITE.hoursEn : SITE.hours}</p>
   </div>
 </details>
 
@@ -97,6 +97,7 @@ const source = inHeader ? 'header-contact' : 'contact-menu';
   .header-contact .contact-fab__panel { top: calc(100% + 17px); bottom: auto; }
   @media (width < 1024px) {
     .header-contact { display: none; }
+    :global(body:has(#item-draft)) .contact-fab { display: none; }
     :global(body:has(.contact-fab[open]) .urgent-prompt) { visibility: hidden; }
   }
   @media (min-width: 1024px) { .contact-fab { display: none; } }
