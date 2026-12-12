@@ -68,7 +68,35 @@ const houseImage = (key: 'camion' | 'mobilier', alt: string, caption: string): R
   width: 800, height: key === 'camion' ? 1041 : 1413, alt, caption,
 });
 
+const flatImage = (key: string, alt: string, caption: string): RealisationImage => ({
+  src: `/images/realisations/appartement-carcassonne/${key}-720.webp`, smallSrc: `/images/realisations/appartement-carcassonne/${key}-480.webp`,
+  width: 720, height: 960, alt, caption,
+});
+
 export const REALISATIONS: Realisation[] = [{
+  slug: 'demenagement-appartement-carcassonne-sans-ascenseur', status: 'published', publishedAt: '2026-12-12',
+  origin: 'Carcassonne', featured: true, clientPublicationConsent: true, imagePublicationConsent: true,
+  title: 'À Carcassonne, d’un box à un appartement au 5ᵉ étage',
+  moveType: 'Déménagement d’appartement',
+  description: 'À Carcassonne, notre équipe a déménagé environ 200 cartons depuis un box de stockage vers un appartement au cinquième étage, sans ascenseur.',
+  services: ['Enlèvement des cartons au box', 'Transport et portage à l’étage'],
+  constraints: ['À l’arrivée, le fourgon pouvait amener les cartons au pied de l’immeuble, mais pas au seuil du logement : cinq étages les séparaient, sans ascenseur.'],
+  response: ['Nous avons récupéré les affaires au box, puis déchargé les cartons près de l’entrée de l’immeuble. Notre équipe a porté chaque carton à la main par l’escalier.'],
+  outcome: 'Environ 200 cartons ont ainsi rejoint l’appartement de notre cliente au cinquième étage.',
+  images: [flatImage('fourgon', 'Cartons empilés dans le fourgon ouvert à Carcassonne', 'Une partie des cartons à décharger au pied de l’immeuble.'), flatImage('palier', 'Cartons sur un palier, près de la rampe d’escalier', 'Du fourgon à l’appartement, le trajet se poursuit par l’escalier.')],
+  serviceLink: { href: '/services/demenagement-local/#appartement', label: 'Préparer mon déménagement d’appartement' },
+  english: {
+    slug: 'carcassonne-fifth-floor-flat-move', moveType: 'Flat removal',
+    title: 'From a storage unit to a fifth-floor flat in Carcassonne',
+    description: 'Our team moved around 200 boxes from a storage unit in Carcassonne to a fifth-floor flat. With no lift in the building, we carried every box upstairs.',
+    services: ['Collection from storage', 'Transport and carrying boxes upstairs'],
+    constraints: ['At the destination, the van could get the boxes to the building entrance. The flat was five floors above it, with no lift.'],
+    response: ['We collected the belongings from storage and unloaded the boxes by the entrance. From there our team carried each box upstairs by hand.'],
+    outcome: 'Around 200 boxes made it from the storage unit to our customer’s fifth-floor flat.',
+    images: [flatImage('fourgon', 'Moving boxes stacked inside the open van in Carcassonne', 'Some of the boxes ready to unload outside the building.'), flatImage('palier', 'Boxes on a landing next to the stair rail', 'The stairs were the only way up to the flat.')],
+    serviceLink: { href: '/en/local-removals-carcassonne/#appartement', label: 'Plan my flat move' },
+  },
+}, {
   slug: 'demenagement-maison-moussoulens-grazailles', status: 'published', publishedAt: '2026-12-12',
   origin: 'Moussoulens', destination: 'Grazailles, Carcassonne', vehicleCapacityM3: 50, featured: true,
   clientPublicationConsent: true, imagePublicationConsent: true,
