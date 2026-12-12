@@ -1,286 +1,136 @@
 ---
 import { SITE } from '../data/site.config';
-import { SERVICES } from '../data/services';
-import { CITIES } from '../data/cities';
-import { ADDITIONAL_SERVICES } from '../data/additionalServices';
-import { EN_SERVICE_NAMES, localizeNavLink } from '../data/i18n';
+import { localizeNavLink } from '../data/i18n';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
-const isEnglish = lang === 'en';
-const navLink = (href: string, fr: string, en: string) => localizeNavLink(href, fr, en, lang);
-const serviceLinks = [
-  navLink('/petit-demenagement/', 'Petit déménagement', 'Small removals'),
-  navLink('/transport-urgent-carcassonne/', 'Transport express aujourd’hui / demain', 'Express transport today / tomorrow'),
-  navLink('/livraison-meubles-magasins-carcassonne/', 'Livraison de meubles depuis un magasin', 'Furniture delivery from shops'),
-  ...SERVICES.map(service => navLink(`/services/${service.slug}/`, service.name, EN_SERVICE_NAMES[service.slug])),
-  navLink('/demenagement-entreprise-carcassonne/', 'Déménagement d’entreprise', 'Office removals'),
-  navLink('/monte-escalier-pianoplan-carcassonne/', 'Objets lourds en escalier · Pianoplan', 'Heavy items on stairs · Pianoplan'),
-  navLink('/demenagement-senior-carcassonne/', 'Déménagement senior', 'Senior removals'),
-  navLink('/emballage-cartons-carcassonne/', 'Emballage et cartons', 'Packing and boxes'),
-  navLink('/mission-logistique-longue-distance/', 'Mission logistique sur mesure', 'Bespoke logistics assistance'),
-  navLink('/formules/', 'Nos formules', 'Our service packages'),
-  navLink('/tarifs/', 'Nos tarifs', 'Our prices'),
-  ...ADDITIONAL_SERVICES.map(service => navLink(`/${service.slug}/`, service.title, service.englishTitle)),
-];
-const resourceLinks = [
-  navLink('/aide/', 'Aide et questions fréquentes', 'Help and common questions'),
-  navLink('/outils-demenagement/', 'Tous les outils', 'All moving tools'),
-  navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
-  navLink('/calculateur-cartons-demenagement/', 'Calculateur de cartons', 'Box calculator'),
-  navLink('/checklist-demenagement/', 'Checklist interactive', 'Interactive checklist'),
-  navLink('/trajets-groupes/', 'Trajets groupés', 'Shared trips'),
-  navLink('/realisations/', 'Réalisations', 'Our work'),
-  navLink('/nos-garanties/', 'Nos garanties', 'Our safeguards'),
-  navLink('/assurance-demenagement/', 'Assurance et protection', 'Insurance & protection'),
-  navLink('/blog/', 'Blog : conseils et actualités', 'Blog: tips and news'),
+const en = lang === 'en';
+const home = en ? '/en/' : '/';
+const navLink = (href: string, fr: string, english: string, hash = '') => {
+  const item = localizeNavLink(href, fr, english, lang);
+  return { ...item, href: item.href + hash };
+};
+const groups = [
+  { title: en ? 'Our services' : 'Nos services', links: [
+    navLink('/services/demenagement-local/', 'Appartement', 'Flat removals', '#appartement'),
+    navLink('/services/demenagement-local/', 'Maison', 'House removals', '#maison'),
+    navLink('/demenagement-entreprise-carcassonne/', 'Bureaux', 'Office removals'),
+    navLink('/monte-escalier-pianoplan-carcassonne/', 'Pianos et objets lourds', 'Pianos and heavy items'),
+    navLink('/services/demenagement-longue-distance/', 'Longue distance', 'Long-distance moves'),
+    navLink('/', 'Tous nos services', 'Explore our services', '#services'),
+  ]},
+  { title: en ? 'Plan your move' : 'Préparer son déménagement', links: [
+    navLink('/tarifs/', 'Tarifs', 'Prices'),
+    navLink('/realisations/', 'Nos réalisations', 'Our work'),
+    navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
+    navLink('/aide/', 'Questions fréquentes', 'Help and FAQs'),
+    navLink('/', 'Zones desservies', 'Areas we cover', '#zones'),
+    navLink('/assurance-demenagement/', 'Assurance', 'Insurance'),
+  ]},
 ];
 ---
-
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand reveal" data-i="0">
-        <a href={isEnglish ? '/en/' : '/'} class="logo">
-          <img
-            class="logo-mark"
-            src="/brand/logo-mark.svg"
-            width="50"
-            height="50"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-          />
-          <span class="logo-text">
-            <strong>Transport Carcassonne</strong>
-            <small>{isEnglish ? 'Removals & transport' : 'Déménagement & transport'}</small>
-          </span>
+    <div class="footer-invite">
+      <h2>{en ? 'Moving in Carcassonne' : 'Vous déménagez à Carcassonne'}<br/><em>{en ? 'or the Aude?' : 'ou dans l’Aude ?'}</em></h2>
+      <div class="actions">
+        <a class="action primary" href={en ? '/en/quote/' : '/devis/'}>{en ? 'Request a quote' : 'Demander un devis'}
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
         </a>
-        <p>{isEnglish
-          ? <>Local removals and transport in Carcassonne and across the Aude. French registered business, SIRET {SITE.siret}.</>
-          : <>Déménagement et transport à Carcassonne et dans l'Aude. Entreprise identifiée sous le SIRET {SITE.siret}.</>}
-        </p>
-        <p class="sister-site">
-          {isEnglish ? 'Need a house clearance as a separate service? Visit ' : "Besoin d'un débarras ou d'un vide maison ? Consulter le site "}
-          <a href="https://debarras-carcassonne.fr/" rel="noopener">
-            Débarras Carcassonne
-          </a>
-          {isEnglish ? ' (website in French).' : ' pour étudier cette prestation séparément.'}
-        </p>
-      </div>
-
-      <div class="reveal" data-i="1">
-        <p class="footer-title">Services</p>
-        <ul>
-          {serviceLinks.map(item => <li><a href={item.href} hreflang={item.hreflang}>{item.label}</a></li>)}
-        </ul>
-      </div>
-
-      <div class="reveal" data-i="2">
-        <p class="footer-title">{isEnglish ? 'Service area' : 'Zone'}</p>
-        <ul>
-          {CITIES.slice(0, 6).map(c => (
-            <li><a href={isEnglish ? `/en/removals-${c.slug}/` : `/demenagement-${c.slug}/`}>{c.name}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="reveal" data-i="3">
-        <p class="footer-title">{isEnglish ? 'Resources' : 'Ressources'}</p>
-        <ul>
-          {resourceLinks.map(item => <li><a href={item.href} hreflang={item.hreflang}>{item.label}</a></li>)}
-          {isEnglish && (
-            <>
-              <li><a href="/en/uk-france-removals-carcassonne/">UK to Carcassonne removals</a></li>
-              <li><a href="/en/moving-from-london-to-carcassonne/">Moving from London</a></li>
-              <li><a href="/en/second-home-removals-carcassonne/">Second-home removals</a></li>
-              <li><a href="/en/quote/">Request a quote</a></li>
-            </>
-          )}
-        </ul>
-      </div>
-
-      <div class="reveal" data-i="4">
-        <p class="footer-title">Contact</p>
-        <ul>
-          <li><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></li>
-          <li>
-            <a
-              href={`https://wa.me/${SITE.phoneWhatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >WhatsApp</a>
-          </li>
-          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li>{isEnglish ? SITE.hoursEn : SITE.hours}</li>
-          <li>{isEnglish ? `Service area: ${SITE.hq.city} and surrounding towns` : `Zone d’intervention : ${SITE.hq.city} et alentours`}</li>
-        </ul>
+        <a class="action" href={`tel:${SITE.phone}`}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 3 3 1 1 4-2 2c1 3 3 5 6 6l2-2 4 1 1 3c0 2-2 3-4 3C10 20 4 14 3 7c0-2 1-4 3-4Z"/></svg>
+          {en ? 'Call us' : 'Appeler'}
+        </a>
+        <a class="action" href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3 20.5l1.3-4.8a8.6 8.6 0 1 1 16.2-4.1Z"/><path d="M8.2 7.9c-.8 2.8 3.2 7.2 6.4 7.3.8 0 1.4-.7 1.5-1.6l-2-.9-.8.8a7 7 0 0 1-3.1-3.1l.6-.9-.8-1.8Z"/></svg>
+          WhatsApp
+        </a>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div>© 2021 {SITE.name} · SIRET {SITE.siret}</div>
-      <div class="footer-legal">
-        <a href="/paiement-securise/" hreflang="fr">{isEnglish ? 'Secure payment' : 'Paiement sécurisé'}</a>
-        <span>·</span>
-        <a href="/mentions-legales/" hreflang="fr">{isEnglish ? 'Legal notice (FR)' : 'Mentions légales'}</a>
-        <span>·</span>
-        <a href="/politique-confidentialite/" hreflang="fr">{isEnglish ? 'Privacy (FR)' : 'Politique de confidentialité'}</a>
-        <span>·</span>
-        <button type="button" class="footer-cookie" onclick="window.__ccManage&&window.__ccManage()">{isEnglish ? 'Cookie settings' : 'Gérer les cookies'}</button>
+    <div class="footer-grid">
+      <div class="identity">
+        <a class="wordmark" href={home}><img src="/brand/logo-mark.svg" width="46" height="46" alt="" loading="lazy"/><strong>{SITE.name}</strong></a>
+        <p>{en ? 'Home and office removals in Carcassonne and across the Aude.' : 'Déménagements de particuliers et de professionnels à Carcassonne et dans l’Aude.'}</p>
+      </div>
+      {groups.map(group => <nav aria-label={group.title}>
+        <details open data-footer-group>
+          <summary>{group.title}</summary>
+          <ul>{group.links.map(item => <li><a href={item.href} hreflang={item.hreflang}>{item.label}</a></li>)}</ul>
+        </details>
+      </nav>)}
+      <div class="contact">
+        <h3>Contact</h3>
+        <a class="number" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
+        <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p>{en ? 'Mon–Sat' : 'Lun.–sam.'} · {SITE.timeRange}<br/>{en ? 'Sunday: closed' : 'Dimanche : fermé'}</p>
+      </div>
+    </div>
+    <div class="fineprint">
+      <span>© {SITE.name} · SIRET {SITE.siret}</span>
+      <div>
+        <a href="https://debarras-carcassonne.fr/" hreflang="fr">Débarras Carcassonne{en ? ' (FR)' : ''}</a>
+        <a href="/paiement-securise/" hreflang="fr">{en ? 'Secure payment (FR)' : 'Paiement sécurisé'}</a>
+        <a href="/mentions-legales/" hreflang="fr">{en ? 'Legal notice (FR)' : 'Mentions légales'}</a>
+        <a href="/politique-confidentialite/" hreflang="fr">{en ? 'Privacy (FR)' : 'Confidentialité'}</a>
+        <button type="button" onclick="window.__ccManage&&window.__ccManage()">{en ? 'Cookie settings' : 'Gérer les cookies'}</button>
       </div>
     </div>
   </div>
 </footer>
-
+<script>
+  const mobile = window.matchMedia('(max-width: 700px)');
+  function syncFooter() {
+    document.querySelectorAll<HTMLDetailsElement>('[data-footer-group]').forEach(group => { group.open = !mobile.matches; });
+  }
+  syncFooter();
+  mobile.addEventListener('change', syncFooter);
+</script>
 <style>
-  .site-footer {
-    background: var(--bg-dark);
-    color: var(--text-on-dark);
-    padding: 64px 0 32px;
-    border-top: 1px solid var(--line-dark);
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
-    gap: 42px;
-    margin-bottom: 60px;
-  }
-
-  .footer-brand .logo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    color: var(--text-on-dark);
-    margin-bottom: 20px;
-  }
-
-  .footer-brand .logo-mark {
-    width: 50px;
-    height: 50px;
-    flex-shrink: 0;
-    display: block;
-  }
-
-  .footer-brand .logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-
-  .footer-brand .logo-text strong {
-    font-weight: 500;
-    font-size: 16px;
-  }
-
-  .footer-brand .logo-text small {
-    font-family: 'Inter', sans-serif;
-    font-size: 10px;
-    color: var(--text-on-dark-muted);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-top: 3px;
-  }
-
-  .footer-brand p {
-    color: var(--text-on-dark-muted);
-    font-size: 14px;
-    line-height: 1.65;
-    max-width: 340px;
-  }
-
-  .footer-brand .sister-site {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-dark);
-    font-size: 13px;
-  }
-
-  .footer-brand .sister-site a {
-    color: var(--accent);
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .footer-brand .sister-site a:hover {
-    color: var(--text-on-dark);
-  }
-
-  .footer-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    margin-bottom: 22px;
-    font-weight: 500;
-  }
-
-  ul {
-    list-style: none;
-  }
-
-  li {
-    margin-bottom: 11px;
-  }
-
-  a {
-    color: var(--text-on-dark);
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-  }
-
-  a:hover {
-    color: var(--accent);
-  }
-
-  .footer-bottom {
-    border-top: 1px solid var(--line-dark);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    color: var(--text-on-dark-muted);
-    font-size: 13px;
-  }
-
-  .footer-bottom a {
-    color: var(--text-on-dark-muted);
-  }
-
-  .footer-legal {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .footer-cookie {
-    background: none;
-    border: none;
-    padding: 0;
-    font: inherit;
-    font-size: 13px;
-    color: var(--text-on-dark-muted);
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .footer-cookie:hover { color: var(--accent); }
-
-  @media (max-width: 900px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-    }
+  .site-footer { color:var(--text-on-dark); background:var(--bg-dark); border-top:1px solid #383e40; }
+  .footer-invite { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:clamp(2rem,4vw,3.8rem) 0; border-bottom:1px solid #394042; }
+  .footer-invite h2 { font:400 clamp(2.1rem,3.4vw,3.25rem)/1.04 var(--font-display); color:inherit; margin:0; }
+  .footer-invite em { color:#e4b689; }
+  .actions { display:flex; flex-wrap:wrap; gap:.55rem; }
+  a { color:inherit; text-decoration:none; }
+  .action { display:inline-flex; justify-content:center; align-items:center; gap:.5rem; min-height:48px; padding:.65rem 1rem; border:1px solid #657071; border-radius:5px; font-size:.91rem; font-weight:600; }
+  .action.primary { color:#201913; background:#dfae7f; border-color:#dfae7f; }
+  .action:hover { background:#2b3133; color:white; }
+  .action.primary:hover { background:#edc298; color:#201913; }
+  .action svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+  .footer-grid { display:grid; grid-template-columns:1.2fr .85fr 1fr 1fr; gap:clamp(1.2rem,3.5vw,4rem); padding:2.6rem 0; }
+  .footer-grid > * { min-width:0; }
+  .wordmark { display:inline-flex; gap:.7rem; align-items:center; line-height:1.2; }
+  .wordmark img { width:46px; height:46px; }
+  .identity p,.contact p { color:#bdc4c6; font-size:.88rem; line-height:1.6; margin:.8rem 0 0; }
+  .identity p { max-width:32ch; }
+  summary,.contact h3 { font:600 .94rem/1.35 var(--font-body,inherit); font-family:inherit; font-size:.94rem; font-weight:600; color:#e4b689; margin:0 0 .7rem; }
+  summary { list-style:none; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  ul { list-style:none; margin:0; padding:0; }
+  li a,.email { display:inline-block; padding:.22rem 0; font-size:.89rem; line-height:1.5; }
+  .number { display:block; font-size:1.28rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .email { overflow-wrap:anywhere; }
+  .footer-grid a:hover,.fineprint :is(a,button):hover { color:#f1c89d; text-decoration:underline; text-underline-offset:3px; }
+  .fineprint { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.65rem 1.5rem; padding:1.2rem 0 1.6rem; border-top:1px solid #394042; color:#b8c0c2; font-size:.78rem; }
+  .fineprint div { display:flex; flex-wrap:wrap; gap:.45rem 1rem; }
+  .fineprint button { border:0; background:none; padding:0; font:inherit; color:inherit; cursor:pointer; }
+  .site-footer :is(a,button,summary):focus-visible { outline:2px solid #edc298; outline-offset:3px; }
+  @media(max-width:980px) { .footer-invite { flex-wrap:wrap; } .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:700px) {
+    .footer-invite { display:grid; grid-template-columns:minmax(0,1fr); gap:1.35rem; padding:2rem 0 1.4rem; }
+    .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .primary { grid-column:1/-1; }
+    .footer-grid { grid-template-columns:minmax(0,1fr); gap:0; padding:1.3rem 0 0; }
+    .contact { grid-row:1; padding-bottom:1.3rem; }
+    .contact h3 { margin-bottom:.4rem; }
+    .identity { grid-row:2; border-top:1px solid #394042; padding:1.3rem 0; }
+    .identity p { max-width:40ch; margin-top:.4rem; }
+    nav { border-top:1px solid #394042; }
+    summary { display:flex; justify-content:space-between; align-items:center; min-height:49px; margin:0; }
+    summary::after { content:'+'; font-size:1.3rem; font-weight:400; }
+    details[open] summary::after { content:'−'; }
+    li a { display:flex; align-items:center; min-height:44px; }
+    ul { padding-bottom:.6rem; }
+    .fineprint { display:grid; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom)); }
   }
 </style>
