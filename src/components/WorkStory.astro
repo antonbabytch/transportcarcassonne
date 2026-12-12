@@ -13,7 +13,8 @@ const en = lang === 'en';
 const locale = en ? 'en-GB' : 'fr-FR';
 const candidates = (img: RealisationImage) => img.smallSrc ? `${img.smallSrc} 480w, ${img.src} ${img.width}w` : undefined;
 const firstImage = realisation.images[0];
-const houseMove = !!realisation.vehicleCapacityM3;
+const housing = realisation.serviceLink?.href.split('#')[1];
+const localMove = housing === 'maison' || housing === 'appartement';
 const publishedDate = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(realisation.publishedAt));
 
 const articleSchema = {
@@ -122,7 +123,7 @@ const articleSchema = {
       </section>
     </article>
 
-    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={houseMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.')} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={houseMove ? (en ? '/en/quote/?service=demenagement-local&source=our-work#quote' : '/devis/?service=demenagement-local&logement=maison&source=realisation') : (en ? '/en/quote/?service=transport-piano&source=our-work' : '/devis/?service=transport-piano&source=realisation')} />
+    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={localMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.')} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={localMove ? (en ? '/en/quote/?service=demenagement-local&source=our-work#quote' : `/devis/?service=demenagement-local&logement=${housing}&source=realisation`) : (en ? '/en/quote/?service=transport-piano&source=our-work' : '/devis/?service=transport-piano&source=realisation')} />
   </main>
 
   <Footer lang={lang} />
