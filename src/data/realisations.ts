@@ -39,6 +39,8 @@ export interface Realisation {
   destination?: string;
   moveType: string;
   volumeM3?: number;
+  vehicleCapacityM3?: number;
+  clip?: { src: string; caption: { fr: string; en: string } };
   durationLabel?: string;
   teamSize?: number;
   services: string[];
@@ -61,7 +63,37 @@ const photo = (name: string, alt: string, caption: string): RealisationImage => 
   width: 1080, height: 1440, alt, caption,
 });
 
+const houseImage = (key: 'camion' | 'mobilier', alt: string, caption: string): RealisationImage => ({
+  src: `/images/realisations/moussoulens/${key}-800.webp`, smallSrc: `/images/realisations/moussoulens/${key}-480.webp`,
+  width: 800, height: key === 'camion' ? 1041 : 1413, alt, caption,
+});
+
 export const REALISATIONS: Realisation[] = [{
+  slug: 'demenagement-maison-moussoulens-grazailles', status: 'published', publishedAt: '2026-12-12',
+  origin: 'Moussoulens', destination: 'Grazailles, Carcassonne', vehicleCapacityM3: 50, featured: true,
+  clientPublicationConsent: true, imagePublicationConsent: true,
+  title: 'Déménagement d’une maison de Moussoulens à Grazailles',
+  moveType: 'Déménagement de maison',
+  description: 'Pour vider une grande maison à Moussoulens, nous avons utilisé un camion d’une capacité de 50 m³. Destination : le quartier de Grazailles, à Carcassonne.',
+  services: ['Chargement du mobilier et des cartons', 'Manutention d’un appareil de jeu', 'Transport jusqu’à Grazailles'],
+  constraints: ['Il fallait vider toute la maison. L’accès du camion et le stationnement étaient difficiles.', 'Dans la remise, un lourd appareil de jeu se trouvait en hauteur.'],
+  response: ['Nous avons descendu l’appareil avant de le charger. Le fauteuil rouge, les chaises en bois et le coffre bleu visibles sur les photos faisaient aussi partie du déménagement.'],
+  outcome: 'La maison a été entièrement vidée. Toutes les affaires, y compris l’appareil de jeu, sont arrivées à Grazailles sans dommage.',
+  images: [houseImage('mobilier', 'Fauteuil rouge, chaises et meubles en bois dans le camion', 'Une partie du mobilier de la maison de Moussoulens.'), houseImage('camion', 'Vue depuis le hayon : diable, coffre bleu et couvertures', 'Le chargement vu depuis l’arrière du camion.')],
+  clip: { src: '/video/realisations/moussoulens-chargement.mp4', caption: { fr: 'Le chargement à bord du camion (extrait sans son).', en: 'A look inside the loaded truck (silent clip).' } },
+  serviceLink: { href: '/services/demenagement-local/#maison', label: 'Préparer un déménagement de maison à Carcassonne' },
+  english: {
+    slug: 'house-move-moussoulens-grazailles', moveType: 'House removal',
+    title: 'Moving a house from Moussoulens to Grazailles in Carcassonne',
+    description: 'We used a truck with a capacity of 50 m³ to move the contents of a large house in Moussoulens to Grazailles, a neighbourhood in Carcassonne.',
+    services: ['Loading furniture and boxes', 'Handling a heavy games machine', 'Transport to Grazailles'],
+    constraints: ['Getting the truck to the property was difficult, and so was finding a place to park.', 'A heavy games machine was stored up high in an outbuilding.'],
+    response: ['We brought the machine down before loading it. The red armchair, wooden chairs and blue chest in the photos were also part of the move.'],
+    outcome: 'We emptied the entire house. Everything, including the games machine, arrived in Grazailles undamaged.',
+    images: [houseImage('mobilier', 'Red armchair, chairs and wooden furniture inside the truck', 'Some of the furniture from the house in Moussoulens.'), houseImage('camion', 'Sack truck, blue chest and blankets seen from the tail lift', 'The load seen from the rear of the truck.')],
+    serviceLink: { href: '/en/local-removals-carcassonne/#maison', label: 'Plan a house move in Carcassonne' },
+  },
+}, {
   slug: 'transport-piano-ginoles', status: 'published', publishedAt: '2026-12-08',
   origin: 'Ginoles (11500)', moveType: 'Transport de piano droit',
   clientPublicationConsent: true, imagePublicationConsent: true, featured: true,

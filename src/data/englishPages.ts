@@ -297,8 +297,8 @@ const commercialPages: EnglishPage[] = [
     title: 'Office Removals in Carcassonne | Free Quote',
     description: 'Moving an office, shop or practice in Carcassonne? Plan the inventory, access at both sites and reopening date. Request a free written quote.',
     eyebrow: 'Business removals · Carcassonne',
-    heading: 'Office moves planned around your reopening',
-    intro: 'Moving an office, shop or practice in Carcassonne? We plan the furniture and boxes to be moved, access at both addresses and the delivery order with you to help limit disruption.',
+    heading: 'Office removals in Carcassonne',
+    intro: 'Moving your team to new premises? We move desks, chairs and archive boxes. Tell us both addresses, how many workstations you have and when you need to reopen. We will prepare a written quote and agree which rooms to deliver to first.',
     frenchPath: '/demenagement-entreprise-carcassonne/',
     image: '/images/demenagement-ville.webp',
     imageAlt: 'Office removal service in Carcassonne',
@@ -307,7 +307,7 @@ const commercialPages: EnglishPage[] = [
     highlights: [{ value: 'Inventory', label: 'Equipment and furniture' }, { value: 'Access', label: 'Checked at both sites' }, { value: 'Quote', label: 'Scope agreed in writing' }],
     sections: [
       { title: 'List what needs moving', paragraphs: ['Count desks, chairs, cabinets and boxes by work area. Flag anything heavy or oversized and any furniture that needs dismantling. Label items by their destination room.'], bullets: ['Named contact at each address', 'Loading times and parking', 'Lift dimensions and stairs', 'Distance from the vehicle to the entrance', 'Priority desks or equipment for reopening'] },
-      { title: 'Plan around your reopening date', paragraphs: ['Tell us which areas need to be ready first and when the building can be accessed. A move in stages or outside opening hours can be assessed, subject to availability and building rules.'] },
+      { title: 'Plan around your reopening date', paragraphs: ['If reception needs to open first, mark its desk, chairs and boxes on the inventory. We can plan to deliver those before the archives. A move in stages or outside opening hours depends on availability and building access.'] },
       { title: 'Agree who prepares what', paragraphs: ['Your IT team or provider handles backups, disconnection and reconnection. Let us know which equipment needs transport and whether you need packing or furniture dismantling. Agreed work is listed in the written quote.'] },
     ],
     steps: [
@@ -561,7 +561,7 @@ const commercialPages: EnglishPage[] = [
     ],
     related: [
       { href: '/tarifs/#calc', title: 'Price calculator (in French)', text: 'Get an indicative range based on property type, route, floors and selected options.' },
-      { href: '/calculateur-volume-demenagement/', title: 'Volume calculator (in French)', text: 'Estimate cubic metres from your furniture and boxes.' },
+      { href: '/en/local-removals-carcassonne/#appartement', title: 'Flat and house moves', text: 'Prepare lift and parking details for a flat, or include the garage and garden equipment for a house.' },
       { href: '/en/office-removals-carcassonne/', title: 'Office moves', text: 'Business moves are priced individually according to inventory, access and timing.' },
     ],
   },

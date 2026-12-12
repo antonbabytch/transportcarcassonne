@@ -31,14 +31,15 @@ const localLink = (href: string) => {
 };
 const frenchOnly = (href: string) => en && !getLanguageAlternates(href) ? ' (FR)' : '';
 const quickServices = [
-  { href: '/services/demenagement-local/', fr: 'Déménagement', en: 'Home removals' },
+  { href: '/services/demenagement-local/#appartement', fr: 'Déménagement d’appartement', en: 'Flat removals' },
+  { href: '/services/demenagement-local/#maison', fr: 'Déménagement de maison', en: 'House removals' },
+  { href: '/demenagement-entreprise-carcassonne/', fr: 'Déménagement de bureaux', en: 'Office removals' },
   { href: '/services/transport-meubles/', fr: 'Transport de meubles', en: 'Furniture transport' },
   { href: '/services/transport-piano/', fr: 'Piano et objets lourds', en: 'Pianos and heavy items' },
-  { href: '/demenagement-entreprise-carcassonne/', fr: 'Déménagement de bureaux', en: 'Office removals' },
 ] as const;
 
-const title = en ? HOME_EN.title : 'Déménageur & transport à Carcassonne | Devis rapide';
-const description = en ? HOME_EN.description : `Transport express et déménagement à Carcassonne : meubles, petit volume, retrait magasin et demande urgente aujourd’hui ou demain selon disponibilité. ${SITE.phoneDisplay}`;
+const title = en ? HOME_EN.title : 'Déménageur à Carcassonne et dans l’Aude | Devis gratuit';
+const description = en ? HOME_EN.description : 'Vous déménagez un appartement, une maison ou des bureaux à Carcassonne ? Préparez votre déménagement avec notre équipe et demandez un devis gratuit.';
 
 const stats = en ? HOME_EN.stats : [
   { value: '50', sup: 'km', label: 'Zone locale annoncée' },

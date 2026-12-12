@@ -2,8 +2,8 @@ import { INSURANCE_FAQS } from './insurance.ts';
 import { SITE } from './site.config.ts';
 
 export const HOME_EN = {
-  title: 'Removals & Transport in Carcassonne | Quick Quote',
-  description: `Express transport and removals in Carcassonne: furniture, small loads, shop collections and urgent requests today or tomorrow, subject to availability. ${SITE.phoneDisplay}`,
+  title: 'Removals in Carcassonne and the Aude | Free Quote',
+  description: 'Moving a flat, house or office in Carcassonne? Check local moving prices, plan access at both addresses and ask our team for a free quote.',
   ogImageAlt: 'Transport Carcassonne van used for removals in the Aude',
   stats: [
     { value: '50', sup: 'km', label: 'Local service area' },

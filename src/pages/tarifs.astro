@@ -99,7 +99,7 @@ const tarifFaqs = [
         <div class="tarif-block__header">
           <div class="tarif-block__icon">🏠</div>
           <div>
-            <h2>Déménagement local</h2>
+            <h2 id="logements">Déménagement local : appartements et maisons</h2>
             <p>Dans un rayon de 50 km autour de Carcassonne</p>
           </div>
         </div>
@@ -119,6 +119,8 @@ const tarifFaqs = [
             </div>
           ))}
         </div>
+        <p>Pour un <a class="tarif-cta" href="/services/demenagement-local/#appartement">déménagement d’appartement</a>, précisez les étages et l’ascenseur. Pour une <a class="tarif-cta" href="/services/demenagement-local/#maison">maison</a>, incluez le garage et les dépendances. Ces montants sont des repères, pas des devis.</p>
+        <p>Vous changez de locaux ? La grille des logements ne s’applique pas : <a class="tarif-cta" href="/demenagement-entreprise-carcassonne/">préparer un déménagement de bureaux</a>.</p>
       </div>
 
       <!-- Longue distance -->
@@ -260,6 +262,7 @@ const tarifFaqs = [
 </BaseLayout>
 
 <style>
+  #logements { scroll-margin-top: 100px; }
   .tarifs-hero {
     background: var(--color-navy);
     color: white;

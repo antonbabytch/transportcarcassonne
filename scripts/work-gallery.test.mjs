@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import sharp from 'sharp';
 import { WORK_PHOTOS } from '../src/data/workGallery.ts';
+import { getPublishedRealisations } from '../src/data/realisations.ts';
 
 const source = p => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
 test('gallery has reciprocal language routes and homepage entry points', async () => {
@@ -14,7 +15,19 @@ test('gallery has reciprocal language routes and homepage entry points', async (
 });
 test('all public portfolio images have responsive copies without EXIF metadata', async () => {
   const directory = new URL('../public/images/realisations/', import.meta.url);
-  const files = await readdir(directory);
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = entries.filter(entry => entry.isFile()).map(entry => entry.name);
+  const storyFiles = new Set(getPublishedRealisations().flatMap(story =>
+    [...story.images, ...(story.english?.images ?? [])].flatMap(image => [image.src, image.smallSrc])
+  ).filter(Boolean).map(path => path.replace('/images/realisations/', '')));
+  const nested = (await readdir(directory, { recursive: true })).map(p => p.replaceAll('\\', '/')).filter(p => p.includes('/'));
+  assert.deepEqual(nested.sort(), [...storyFiles].sort(), 'Story assets must match published reports');
+  for (const path of storyFiles) {
+    const meta = await sharp(await readFile(new URL(path, directory))).metadata();
+    assert.equal(meta.format, 'webp');
+    assert.equal(meta.exif, undefined);
+    assert.equal(meta.xmp, undefined);
+  }
   assert.equal(files.length, WORK_PHOTOS.length * 2);
   assert.equal(new Set(WORK_PHOTOS.map(photo => photo.id)).size, WORK_PHOTOS.length);
   assert.ok(files.every(file => file.endsWith('.webp')));

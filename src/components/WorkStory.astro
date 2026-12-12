@@ -13,6 +13,7 @@ const en = lang === 'en';
 const locale = en ? 'en-GB' : 'fr-FR';
 const candidates = (img: RealisationImage) => img.smallSrc ? `${img.smallSrc} 480w, ${img.src} ${img.width}w` : undefined;
 const firstImage = realisation.images[0];
+const houseMove = !!realisation.vehicleCapacityM3;
 const publishedDate = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(realisation.publishedAt));
 
 const articleSchema = {
@@ -32,7 +33,7 @@ const articleSchema = {
 
 <BaseLayout
   lang={locale}
-  title={`${realisation.title} | Transport Carcassonne`}
+  title={realisation.title.length + ' | Transport Carcassonne'.length <= 65 ? `${realisation.title} | Transport Carcassonne` : realisation.title}
   description={realisation.description}
   ogType="article"
   ogImage={firstImage?.src}
@@ -54,6 +55,7 @@ const articleSchema = {
             <div><dt>{en ? 'Collected in' : 'Départ'}</dt><dd>{realisation.origin}</dd></div>
             {realisation.destination && <div><dt>{en ? 'Destination' : 'Arrivée'}</dt><dd>{realisation.destination}</dd></div>}
             {realisation.volumeM3 && <div><dt>Volume</dt><dd>{realisation.volumeM3} m³</dd></div>}
+            {realisation.vehicleCapacityM3 && <div><dt>{en ? 'Truck capacity' : 'Capacité du camion'}</dt><dd>{realisation.vehicleCapacityM3} m³</dd></div>}
             {realisation.durationLabel && <div><dt>{en ? 'Duration' : 'Durée'}</dt><dd>{realisation.durationLabel}</dd></div>}
             {realisation.teamSize && <div><dt>{en ? 'Team' : 'Équipe'}</dt><dd>{realisation.teamSize} {en ? 'people' : 'personnes'}</dd></div>}
           </dl>
@@ -90,6 +92,13 @@ const articleSchema = {
                 </div>
               </section>
             )}
+            {realisation.clip && <figure class="case-clip">
+              <video controls playsinline preload="none" poster={realisation.images[1]?.smallSrc} width="464" height="832" aria-label={realisation.clip.caption[lang]}>
+                <source src={realisation.clip.src} type="video/mp4"/>
+                <a href={realisation.clip.src}>{en ? 'Open the video' : 'Ouvrir la vidéo'}</a>
+              </video>
+              <figcaption>{realisation.clip.caption[lang]}</figcaption>
+            </figure>}
             {realisation.outcome && <p>{realisation.outcome}</p>}
             {realisation.review && (
               <figure class="client-quote">
@@ -113,13 +122,14 @@ const articleSchema = {
       </section>
     </article>
 
-    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.'} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={en ? '/en/quote/?service=transport-piano&source=our-work' : '/devis/?service=transport-piano&source=realisation'} />
+    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={houseMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.')} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={houseMove ? (en ? '/en/quote/?service=demenagement-local&source=our-work#quote' : '/devis/?service=demenagement-local&logement=maison&source=realisation') : (en ? '/en/quote/?service=transport-piano&source=our-work' : '/devis/?service=transport-piano&source=realisation')} />
   </main>
 
   <Footer lang={lang} />
 </BaseLayout>
 
 <style>
+  .case-clip video { display: block; width: min(100%, 360px); height: auto; border-radius: var(--radius); }
   .case-hero { background: var(--color-navy); color: white; padding: 72px 0; }
   .case-hero__inner.with-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 370px); gap: clamp(24px, 5vw, 72px); align-items: center; }
   .case-hero__eyebrow { color: #d7a879; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }

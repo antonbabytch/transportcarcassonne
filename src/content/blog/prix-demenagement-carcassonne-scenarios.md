@@ -13,6 +13,8 @@ Les scénarios ci-dessous utilisent les **tarifs de départ actuellement publié
 
 ## Les cinq variables qui font réellement le prix
 
+Vous préparez déjà votre inventaire ? Retrouvez les points à vérifier pour [un déménagement d’appartement](/services/demenagement-local/#appartement) ou [un déménagement de maison](/services/demenagement-local/#maison). Pour des locaux professionnels, [le transfert de bureaux](/demenagement-entreprise-carcassonne/) est chiffré séparément, selon le nombre de postes et votre calendrier de reprise.
+
 Avant de comparer les scénarios, séparez les postes suivants :
 
 1. **le volume réel**, en incluant cave, garage, balcon et cartons ;

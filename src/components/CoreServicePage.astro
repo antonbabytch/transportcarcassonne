@@ -12,6 +12,7 @@ import { INSURANCE_FAQS } from '../data/insurance';
 import type { EnglishPage } from '../data/englishPages';
 import { CORE_SERVICES_EN } from '../data/coreServicesEnglish';
 import { MOVING_ROUTES } from '../data/movingRoutes';
+import { getWorkStories, workStoryPath } from '../data/realisations';
 
 interface Props {
   service: (typeof SERVICES)[number];
@@ -24,6 +25,7 @@ const home = en ? '/en/' : '/';
 const quote = en ? '/en/quote/' : '/devis/';
 const quoteService = `${quote}?service=${service.slug}&source=service`;
 const servicePath = en ? `/en/${englishPage.slug}/` : `/services/${service.slug}/`;
+const houseStories = getWorkStories(lang).filter(story => story.serviceLink?.href === servicePath + '#maison');
 const englishCopy = en ? CORE_SERVICES_EN[service.slug] : undefined;
 const serviceName = englishCopy?.name ?? service.name;
 const price = en ? `€${new Intl.NumberFormat('en-GB', { useGrouping: true }).format(service.priceFrom)}` : `${service.priceFrom} €`;
@@ -346,6 +348,16 @@ const pageDescription = content.metaDescription;
   <section class="section">
     <div class="container svc-layout">
       <div class="svc-body">
+        {service.slug === 'demenagement-local' && <>
+          <h2 id="appartement">{en ? 'Moving out of a flat in Carcassonne' : 'Déménagement d’appartement à Carcassonne'}</h2>
+          <p class="svc-para">{en ? 'From a studio to a family flat, tell us which floor you are on at each address, whether the lift fits your largest piece of furniture and where the van can stop. No volume estimate? A list of furniture and boxes is enough to get started.' : 'Du studio au T4, indiquez l’étage à chaque adresse, si votre plus grand meuble passe dans l’ascenseur et où le camion peut stationner. Vous ne connaissez pas le volume ? Une liste des meubles et des cartons suffit pour commencer.'} <a href={quoteService}><u>{en ? 'Get a quote for my flat move' : 'Demander un devis pour mon appartement'}</u></a>.</p>
+          <p class="svc-para">{en ? 'For an initial budget, compare the studio, T2 and T3 rows in our ' : 'Pour un premier budget, comparez les lignes studio, T2 et T3 de notre '}<a href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}><u>{en ? 'local moving price guide' : 'grille des tarifs locaux'}</u></a>.</p>
+          <h2 id="maison">{en ? 'Moving house in Carcassonne and the Aude' : 'Déménagement de maison à Carcassonne et dans l’Aude'}</h2>
+          {houseStories.map(story => <p class="svc-para">{en ? 'From the field: ' : 'Sur le terrain : '}<a href={workStoryPath(story.slug, lang)}><u>{story.title}</u></a>.</p>)}
+          <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteService : quoteService + '&logement=maison'}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
+          <p class="svc-para"><a href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The garage contents, access and furniture to dismantle matter as much as floor area.' : 'Le contenu du garage, les accès et les meubles à démonter comptent autant que la surface.'}</p>
+          <p class="svc-para">{en ? 'Moving your workplace instead? See ' : 'Vous changez de locaux professionnels ? Consultez notre service de '}<a href={en ? '/en/office-removals-carcassonne/' : '/demenagement-entreprise-carcassonne/'}><u>{en ? 'office removals in Carcassonne' : 'déménagement de bureaux à Carcassonne'}</u></a>.</p>
+        </>}
         {content.body.map((para, index) => (
           <p class="svc-para">{para}{en && service.slug === 'demenagement-international' && index === 1 && (
             <> For British routes, see <a href="/en/uk-france-removals-carcassonne/" style="text-decoration:underline">UK–France removals</a> or <a href="/en/moving-from-london-to-carcassonne/" style="text-decoration:underline">moving from London to Carcassonne</a>.</>
@@ -448,6 +460,7 @@ const pageDescription = content.metaDescription;
 </BaseLayout>
 
 <style>
+  #appartement, #maison { scroll-margin-top: 100px; }
   .svc-hero {
     background: var(--color-navy);
     color: white;
