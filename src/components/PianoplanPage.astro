@@ -10,7 +10,6 @@ interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
 const photo = '/images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp';
-const source = 'https://www.hnvi.nl/gesloten/rupstraploper-pianoplan-type-600j-speedy-verticale-bouwjaar-2011-max-draaglast-600-kg/198054';
 const documentation = 'https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf';
 const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan`;
 const gallery = en ? '/en/our-work/' : '/realisations/';
@@ -89,7 +88,7 @@ const preQuoteSteps = en ? [
         </div>
         <figure>
           <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'Our Pianoplan 600J Speedy Vertical with its tracks and loading platform' : 'Notre monte-escalier Pianoplan 600J Speedy Vertical avec ses chenilles et son plateau de chargement'} fetchpriority="high" />
-          <figcaption>{en ? 'Photo of the acquired machine from the ' : 'Photo de l’appareil acquis, issue de l’'}<a href={source} rel="noopener">{en ? 'HNVI listing' : 'annonce HNVI'}</a>.</figcaption>
+          <figcaption>{en ? 'Our Pianoplan stair climber. Photo: HNVI.' : 'Notre monte-escalier Pianoplan. Photo : HNVI.'}</figcaption>
         </figure>
       </div>
     </section>
