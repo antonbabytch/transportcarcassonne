@@ -5,6 +5,7 @@ interface Props {
   title?: string;
   subtitle?: string;
   prefilledCity?: string;
+  routeExample?: readonly [string, string];
   prefilledService?: string;
   lang?: 'fr' | 'en';
 }
@@ -13,6 +14,7 @@ const {
   title,
   subtitle,
   prefilledCity = '',
+  routeExample,
   prefilledService = '',
   lang = 'fr',
 } = Astro.props;
@@ -117,6 +119,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
         </div>
       </div>
 
+      <slot name="routes" />
       <div class="qf__row qf__row--2">
         <div class="qf__field">
           <label class="qf__label" for="qf-depart">{isEnglish ? 'Collection town' : 'Ville de départ'} *</label>
@@ -125,7 +128,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
             type="text"
             id="qf-depart"
             name="depart_ville"
-            placeholder="Carcassonne"
+            placeholder={routeExample?.[0] ?? 'Carcassonne'}
             value={prefilledCity}
             required
             autocomplete="address-level2"
@@ -138,7 +141,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
             type="text"
             id="qf-arrivee"
             name="arrivee_ville"
-            placeholder={isEnglish ? 'Carcassonne' : 'Paris'}
+            placeholder={routeExample?.[1] ?? (isEnglish ? 'Carcassonne' : 'Paris')}
             required
             autocomplete="address-level2"
           />

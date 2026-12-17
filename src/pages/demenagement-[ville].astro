@@ -11,7 +11,8 @@ import { SERVICES } from '../data/services';
 import { SITE } from '../data/site.config';
 
 export function getStaticPaths() {
-  return CITIES.map(c => ({ params: { ville: c.slug }, props: { city: c } }));
+  // Limoux has its own bilingual template at the same public URL.
+  return CITIES.filter(c => c.slug !== 'limoux').map(c => ({ params: { ville: c.slug }, props: { city: c } }));
 }
 
 const { city } = Astro.props;
@@ -35,10 +36,6 @@ const cityContent: Record<string, { intro: string; specifics: string; note?: str
   trebes: {
     intro: `Trèbes est une commune de l'Aude située à environ 8 km à l'est de Carcassonne, le long du Canal du Midi. Une demande dans ce secteur peut être étudiée selon le trajet et le planning.`,
     specifics: `À Trèbes, les maisons individuelles et les lotissements peuvent offrir des accès plus directs, mais le stationnement et le portage restent à vérifier à chaque adresse.`,
-  },
-  limoux: {
-    intro: `Limoux, sous-préfecture de l'Aude à 25 km au sud de Carcassonne dans la vallée de l'Aude, est un bassin de vie important avec ses 9 700 habitants. Connue pour la Blanquette de Limoux et son carnaval, la ville attire résidents permanents et résidences secondaires.`,
-    specifics: `Le centre historique de Limoux, avec ses ruelles et son architecture traditionnelle, peut présenter des contraintes de stationnement et de portage à signaler avant l’estimation.`,
   },
   castelnaudary: {
     intro: `Castelnaudary, sous-préfecture de l'Aude, se situe à environ 38 km à l'ouest de Carcassonne sur l'axe Toulouse-Méditerranée. Une demande dans ce secteur doit être confirmée selon le trajet et les disponibilités.`,
@@ -89,12 +86,6 @@ const cityExtra: Record<string, Extra> = {
     acces: "Urbanisme accessible : maisons individuelles avec accès direct et voiries larges dans les lotissements. Stationnement aisé au pied du logement dans la majorité des cas.",
     routes: [{ to: 'Carcassonne', price: 'dès 350 €' }, { to: 'Narbonne', price: 'dès 400 €' }, { to: 'Toulouse', price: 'dès 650 €' }],
     faq: [{ q: 'Intervenez-vous le long du Canal du Midi à Trèbes ?', a: 'Une demande peut être étudiée. Pour les habitations proches des berges, transmettez des photos et les dimensions d’accès afin de confirmer le véhicule et le portage.' }],
-  },
-  limoux: {
-    quartiers: ['Centre / Place de la République', 'Flassian', 'Saint-Antoine', 'Pont Neuf'],
-    acces: "Centre historique aux ruelles étroites : le point de stationnement et la distance de portage doivent être vérifiés. Les quartiers récents peuvent présenter des accès différents selon l’adresse.",
-    routes: [{ to: 'Carcassonne', price: 'dès 380 €' }, { to: 'Toulouse', price: 'dès 700 €' }, { to: 'Perpignan', price: 'dès 650 €' }],
-    faq: [{ q: 'Déménagez-vous dans le centre ancien de Limoux ?', a: 'La faisabilité dépend de l’adresse. Les ruelles autour de la Place de la République peuvent demander une organisation particulière du stationnement et du portage à préciser au devis.' }],
   },
   castelnaudary: {
     quartiers: ['Centre / Grand Bassin', 'En Tourre', 'La Capelle', 'Zones pavillonnaires'],
@@ -149,7 +140,6 @@ const extra: Extra | undefined = cityExtra[city.slug];
 const cityHeroSub: Record<string, string> = {
   carcassonne: "De la Cité aux quartiers pavillonnaires de Maquens ou de Grazailles, chaque adresse de Carcassonne pose ses propres contraintes d'accès. Le devis les reprend une par une.",
   trebes: "À 8 km de Carcassonne le long du Canal du Midi, Trèbes se déménage souvent depuis un accès direct — le stationnement reste à vérifier adresse par adresse.",
-  limoux: "Entre les ruelles du centre ancien et les quartiers plus récents, un déménagement à Limoux se prépare à 25 km de notre base, dans la vallée de l'Aude.",
   castelnaudary: "Sur l'axe Toulouse-Méditerranée à 38 km de Carcassonne, Castelnaudary mêle maisons de ville du centre historique et périphérie pavillonnaire.",
   narbonne: "Narbonne se situe à 60 km, au-delà du rayon de 50 km affiché comme zone principale : chaque demande passe d'abord par une vérification de faisabilité.",
   'lezignan-corbieres': "Maisons vigneronnes, pavillons récents et copropriétés : à 35 km de Carcassonne, Lézignan-Corbières demande de décrire caves et dépendances dès la prise de contact.",
@@ -184,10 +174,6 @@ const cityGuides: Record<string, Guide> = {
   trebes: {
     lead: "Les accès sont souvent directs à Trèbes : l'essentiel se joue sur l'estimation du volume et la préparation des cartons.",
     links: [VOLUME, CARTONS, CHECKLIST],
-  },
-  limoux: {
-    lead: "Pour une adresse dans le centre ancien de Limoux, la question du stationnement se règle avant le jour J, pas le matin même.",
-    links: [STATIONNEMENT, VOLUME, CHECKLIST],
   },
   castelnaudary: {
     lead: "Entre centre historique et quartiers pavillonnaires, la préparation diffère beaucoup d'une adresse de Castelnaudary à l'autre.",

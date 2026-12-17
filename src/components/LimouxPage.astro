@@ -1,0 +1,282 @@
+---
+import { getImage, Image } from 'astro:assets';
+import movingVan from '../assets/demenagement-limoux-materiel-fourgon.jpeg';
+import wrappedFurniture from '../assets/demenagement-limoux-protection-meubles.jpeg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import QuoteForm from './QuoteForm.astro';
+import { SITE } from '../data/site.config';
+import { CITIES } from '../data/cities';
+import { SERVICES } from '../data/services';
+import { getWorkStories, workStoryPath } from '../data/realisations';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const city = CITIES.find(c => c.slug === 'limoux')!;
+const local = SERVICES.find(s => s.slug === 'demenagement-local')!;
+const price = en ? `€${local.priceFrom}` : `${local.priceFrom} €`;
+const home = en ? '/en/' : '/';
+const localPath = en ? '/en/local-removals-carcassonne/' : '/services/demenagement-local/';
+const url = new URL(Astro.url.pathname, SITE.url).href;
+const title = en ? 'Removals in Limoux | House & flat moves, free quotes' : 'Déménagement à Limoux (11300) | Appartement, maison et devis';
+const heading = en ? 'Removals in Limoux' : 'Déménagement à Limoux';
+const description = en
+  ? 'Moving house or flat in Limoux, or between Limoux and Carcassonne? Check parking, stairs and costs, then request a free written quote in English.'
+  : 'Déménageur à Limoux (11300) pour votre appartement ou maison. Trajets Limoux–Carcassonne, accès en centre-ville, tarifs et devis gratuit par écrit.';
+const image = await getImage({
+  src: movingVan, width: 1200, widths: [480, 800, 1200], format: 'webp', quality: 82,
+});
+const imageSizes = '(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 48px), (max-width: 1160px) calc(50vw - 52px), 528px';
+const imageAlt = en
+  ? 'Sack trucks, moving blankets and traffic cones inside the removal van'
+  : 'Diables, couvertures de déménagement et cônes de signalisation dans le fourgon';
+const stories = getWorkStories(lang);
+const homes = [
+  {
+    id: 'appartement',
+    title: en ? 'Moving flat in the town centre' : 'Déménager un appartement en centre-ville',
+    text: en
+      ? 'Will your sofa fit round the turn in the stairs? Tell us the floor at each end, whether there’s a lift and how far the entrance is from the nearest parking space.'
+      : 'Votre canapé passe-t-il dans le tournant de l’escalier ? Indiquez l’étage à chaque adresse, la présence d’un ascenseur et la distance entre le camion et l’entrée.',
+    example: en ? 'Carcassonne: around 200 boxes up five floors without a lift' : 'Carcassonne : environ 200 cartons au 5ᵉ sans ascenseur',
+    story: stories.find(s => s.slug === (en ? 'carcassonne-fifth-floor-flat-move' : 'demenagement-appartement-carcassonne-sans-ascenseur')),
+  },
+  {
+    id: 'maison',
+    title: en ? 'Moving house in Limoux' : 'Déménager une maison à Limoux',
+    text: en
+      ? 'Look beyond the main rooms. Include tools in the garage, garden furniture and anything in the cellar. Can the van pass through the gate or will we need to carry everything down the drive?'
+      : 'Pensez aussi aux outils du garage, au salon de jardin et au contenu de la cave. Le camion peut-il franchir le portail ou faudra-t-il porter les meubles jusqu’au bout de l’allée ?',
+    example: en ? 'Moussoulens to Grazailles: a whole house and a heavy games machine' : 'Moussoulens → Grazailles : une maison entière et un appareil de jeu à descendre',
+    story: stories.find(s => s.slug === (en ? 'house-move-moussoulens-grazailles' : 'demenagement-maison-moussoulens-grazailles')),
+  },
+];
+const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name, city.name]] as const;
+const faq = en ? [
+  { q: 'Can you move me from Carcassonne to Limoux as well?', a: 'Yes. We cover both directions and moves within Limoux. Tell us when you get the keys so we can check the loading and delivery times before confirming a date.' },
+  { q: 'Can I get a quote without knowing the volume?', a: 'Yes. List the main pieces of furniture and roughly how many boxes you have. If a wardrobe needs taking apart or the stairs are tight, mention that too.' },
+  { q: 'What if I only need a few pieces of furniture moved?', a: 'Select “Furniture transport or delivery” in the form. Include the dimensions of each item, the floors and where we can park at both addresses.' },
+] : [
+  { q: 'Faites-vous aussi le trajet Carcassonne–Limoux ?', a: 'Oui, nous intervenons dans les deux sens et pour les déménagements dans Limoux. Précisez l’heure de remise des clés pour que nous puissions vérifier les horaires de chargement et de livraison avant de confirmer la date.' },
+  { q: 'Puis-je demander un devis sans connaître le volume en m³ ?', a: 'Oui. Listez les meubles principaux et donnez un nombre approximatif de cartons. Précisez si une armoire doit être démontée ou si le passage dans l’escalier est étroit.' },
+  { q: 'Et si je n’ai que quelques meubles à transporter ?', a: 'Sélectionnez « Transport de meubles » dans le formulaire. Indiquez les dimensions de chaque meuble, les étages et les possibilités de stationnement aux deux adresses.' },
+];
+---
+<BaseLayout lang={en ? 'en-GB' : 'fr-FR'} title={title} description={description}
+  ogImage={image.src} ogImageAlt={imageAlt}>
+  <link slot="head" rel="preload" as="image" imagesrcset={image.srcSet.attribute} imagesizes={imageSizes} fetchpriority="high" />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'Service', '@id': url + '#service', name: heading, url, description,
+      serviceType: en ? 'House and flat removals' : 'Déménagement de maison et d’appartement',
+      provider: { '@id': SITE.url + '/#business' },
+      areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: 'Aude' } },
+      availableChannel: { '@type': 'ServiceChannel', serviceUrl: url + '#quote' },
+    }, {
+      '@type': 'FAQPage', '@id': url + '#faq',
+      mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    }],
+  })} />
+  <Header lang={lang} quoteHref="#quote" />
+  <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: home }, { name: heading }]} />
+  <main>
+    <section class="section section--navy hero">
+      <div class="container split">
+        <div>
+          <span class="section-label">{en ? 'Local removals' : 'Déménageur local'} · 11300 · Aude</span>
+          <h1>{heading}</h1>
+          <p>{en
+            ? `Moving to a flat in the centre or a house with a garden? Our team is based in Carcassonne, about ${city.distance} km away. We handle moves within Limoux and between the two towns in either direction.`
+            : `Un appartement en centre-ville ou une maison avec jardin ? Notre équipe, basée à Carcassonne à environ ${city.distance} km de Limoux, vous accompagne pour un changement de quartier ou un déménagement entre les deux villes.`}</p>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="#quote">{en ? 'Free quote for Limoux' : 'Devis gratuit pour Limoux'} →</a>
+            <a class="phone" href={`tel:${SITE.phone}`} data-source="limoux-hero">{en ? 'Call +33 6 80 87 30 47' : 'Appeler le ' + SITE.phoneDisplay}</a>
+          </div>
+        </div>
+        <img src={image.src} srcset={image.srcSet.attribute} sizes={imageSizes} alt={imageAlt}
+          width={movingVan.width} height={movingVan.height} fetchpriority="high" />
+      </div>
+    </section>
+
+    <section class="section container">
+      <span class="section-label">{en ? 'Planning your move' : 'Préparer votre déménagement'}</span>
+      <h2>{en ? 'What do we need to know about your home?' : 'Appartement ou maison : que faut-il prévoir ?'}</h2>
+      <div class="grid-2 homes">
+        {homes.map(({ id, title, text, story, example }) => (
+          <article id={id}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            {story && (
+              <a class="example" href={workStoryPath(story.slug, lang)}>
+                {story.images[0] && <img src={story.images[0].smallSrc ?? story.images[0].src}
+                  alt={story.images[0].alt} width={story.images[0].width} height={story.images[0].height} loading="lazy" decoding="async" />}
+                <span><small>{en ? 'Our work in the Aude · Photos' : 'Nos réalisations dans l’Aude · Photos'}</small>{example} →</span>
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container split planning">
+        <div>
+          <span class="section-label">{en ? 'Town centre' : 'Centre-ville'}</span>
+          <h2>{en ? 'Where can the van park in Limoux?' : 'Où stationner le camion à Limoux ?'}</h2>
+          <p>{en
+            ? 'Moving near Place de la République on a Friday? The market takes place in the square and surrounding streets. Check where the van can stop before agreeing a time.'
+            : 'Vous déménagez près de la place de la République un vendredi ? Le marché se tient sur la place et dans le centre. Vérifiez où le camion pourra s’arrêter avant de fixer le créneau.'}</p>
+          <p>{en
+            ? 'If you need to reserve public space for the move, Limoux town hall requires a written request and charges a fee. Give your name, the dates, the space you need and any impact on traffic.'
+            : 'Pour occuper le domaine public lors du déménagement, la mairie demande une autorisation préalable et applique une redevance. Dans votre demande écrite, précisez votre identité, les dates, l’espace nécessaire et la gêne éventuelle pour la circulation.'}</p>
+          <a class="link" href="https://www.limoux.fr/votre-mairie/limoux-pratique/occupation-du-domaine-public/" hreflang="fr">
+            {en ? 'Limoux town hall: how to apply (in French)' : 'Consulter la démarche sur le site de la mairie de Limoux'} →
+          </a>
+        </div>
+        <div class="budget">
+          <span class="section-label">{en ? 'Moving costs' : 'Budget'}</span>
+          <h2>{en ? 'How much does a Limoux–Carcassonne move cost?' : 'Quel prix pour un déménagement Limoux–Carcassonne ?'}</h2>
+          <p>{en
+            ? `Our local guide starts at ${price} for a studio. This isn’t a flat rate for the route. Two identical flats can cost different amounts to move if one has a lift and the other is three floors up a narrow staircase.`
+            : `Notre grille locale commence à ${price} pour un studio. Ce n’est pas un forfait pour ce trajet. À volume égal, un troisième étage sans ascenseur demande plus de temps qu’un rez-de-chaussée accessible au camion.`}</p>
+          <p>{en ? 'Your written quote confirms the price for your belongings, access and chosen services.' : 'Le devis écrit précise le prix selon vos meubles, les accès et les prestations retenues.'}</p>
+          <a class="link" href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}>{en ? 'Compare flat and house prices' : 'Comparer les tarifs par logement'} →</a>
+          <a class="btn btn--primary" href="#quote">{en ? 'Request my quote' : 'Obtenir mon devis gratuit'} →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section split faq" id="faq">
+      <div>
+        <h2>{en ? 'Questions about moving in Limoux' : 'Vos questions sur le déménagement à Limoux'}</h2>
+        {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        <a class="link" href={localPath}>{en ? 'Our local removals in the Aude' : 'Nos déménagements locaux dans l’Aude'} →</a>
+      </div>
+      <figure id="protection-meubles">
+        <Image src={wrappedFurniture} width={1200} widths={[480, 800, 1200]} sizes={imageSizes}
+          format="webp" quality={82} loading="lazy" decoding="async"
+          alt={en ? 'Wrapped furniture and moving blankets inside the removal van' : 'Meubles emballés et couvertures de protection dans le camion'} />
+        <figcaption>{en
+          ? 'Moving a fragile piece of furniture? Tell us when you request a quote so we can bring the right protective materials.'
+          : 'Un meuble fragile à transporter ? Signalez-le dès la demande de devis pour que nous prévoyions les protections adaptées.'}</figcaption>
+      </figure>
+    </section>
+
+    <div id="quote">
+      <QuoteForm lang={lang} prefilledService={local.slug} routeExample={routes[0]}
+        title={en ? 'Your free quote for Limoux' : 'Votre devis gratuit pour Limoux'}
+        subtitle={en ? 'Tell us about both homes, the items to move and your preferred date. You can write in English.' : 'Décrivez les deux logements, les meubles à transporter et la date souhaitée.'}>
+        <div slot="routes" class="routes" role="group" aria-labelledby="route-label" hidden>
+          <p id="route-label">{en ? 'Fill in a route or enter your own towns below' : 'Choisissez un trajet ou saisissez vos villes ci-dessous'}</p>
+          {routes.map(([from, to]) => (
+            <button type="button" data-from={from} data-to={to}>
+              {from === to ? (en ? 'Within Limoux' : 'Dans Limoux') : `${from} → ${to}`}
+            </button>
+          ))}
+          <span role="status" aria-live="polite"></span>
+        </div>
+      </QuoteForm>
+    </div>
+  </main>
+  <Footer lang={lang} quoteHref="#quote" />
+</BaseLayout>
+
+<script>
+  const routes = document.querySelector<HTMLElement>('#quote .routes');
+  const form = routes?.closest('form');
+  const from = form?.elements.namedItem('depart_ville');
+  const to = form?.elements.namedItem('arrivee_ville');
+  if (routes && from instanceof HTMLInputElement && to instanceof HTMLInputElement) {
+    routes.hidden = false;
+    routes.querySelectorAll<HTMLButtonElement>('button[data-from]').forEach(button => {
+      button.addEventListener('click', () => {
+        from.value = button.dataset.from!;
+        to.value = button.dataset.to!;
+        routes.querySelector('[role=status]')!.textContent = from.value + ' → ' + to.value;
+      });
+    });
+  }
+
+  // Keep the floating contact menu clear of links and form controls on narrow screens.
+  const contact = document.querySelector<HTMLDetailsElement>('.contact-fab');
+  if (contact && 'IntersectionObserver' in window) {
+    const mobile = window.matchMedia('(width < 1024px)');
+    const controls = document.querySelectorAll('main a, main summary, main form, .footer-invite');
+    let observer: IntersectionObserver | undefined;
+    const watchContactArea = () => {
+      observer?.disconnect();
+      contact.classList.remove('over-action');
+      if (!mobile.matches) return;
+      const covered = new Set<Element>();
+      const rect = contact.getBoundingClientRect();
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) covered.add(entry.target);
+          else covered.delete(entry.target);
+        }
+        contact.classList.toggle('over-action', covered.size > 0);
+      }, { rootMargin: `${8 - rect.top}px 0px ${rect.bottom + 8 - innerHeight}px ${8 - rect.left}px` });
+      controls.forEach(control => observer!.observe(control));
+    };
+    watchContactArea();
+    window.addEventListener('resize', watchContactArea);
+  }
+</script>
+
+<style>
+  .split { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:56px; align-items:center; }
+  .hero { padding:72px 0; background:radial-gradient(ellipse at 70% 40%, rgba(234,125,58,.12), transparent 60%), var(--bg-dark); }
+  .hero h1 { color:var(--text-on-dark); }
+  :global(.contact-fab.over-action:not([open]):not(:focus-within)) { visibility:hidden; }
+  .hero .section-label { color:#d09a67; }
+  .hero img { width:100%; aspect-ratio:1200/896; object-fit:cover; object-position:50% 72%; border-radius:var(--radius-lg); }
+  .hero p { margin:16px 0 28px; color:rgba(255,255,255,.82); font-size:1.05rem; }
+  .actions { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+  .phone { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:6px; }
+  .btn, #quote :global(.qf__submit) { white-space:normal; text-align:center; text-wrap:balance; justify-content:center; }
+  .btn:hover { color:var(--text-on-dark); }
+  .homes { margin-top:28px; }
+  article, .budget, details { background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:28px; }
+  article { display:flex; flex-direction:column; }
+  article p, .planning p, details p { margin:14px 0 20px; color:var(--text-muted); line-height:1.7; }
+  .example { display:flex; gap:20px; align-items:center; padding-top:20px; border-top:1px solid var(--line); margin-top:auto; font-size:.94rem; font-weight:600; }
+  .example img { width:92px; height:108px; object-fit:cover; border-radius:var(--radius); flex:none; }
+  .example small { display:block; font-size:.78rem; margin-bottom:6px; color:var(--accent-deep); }
+  .example:hover span, .link { text-decoration:underline; text-underline-offset:3px; }
+  .link { color:var(--accent-deep); font-weight:600; }
+  .budget .btn { display:flex; margin-top:20px; }
+  .faq { align-items:start; }
+  .faq figure { margin:0; scroll-margin-top:100px; }
+  .faq img { width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 80%; border-radius:var(--radius-lg); }
+  .faq figcaption { margin-top:12px; color:var(--text-muted); font-size:.94rem; line-height:1.55; }
+  .faq h2 { margin-bottom:24px; text-wrap:balance; }
+  details { margin-bottom:12px; padding:16px 20px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin-bottom:0; }
+  .faq .link { display:inline-block; margin-top:12px; }
+  .routes { margin-bottom:20px; font-size:.88rem; }
+  .routes button { color:inherit; font:inherit; cursor:pointer; background:none; border:1px solid var(--text-on-dark-muted); border-radius:var(--radius); padding:10px; margin:8px 6px 0 0; min-height:44px; }
+  .routes button:is(:hover, :focus-visible) { background:var(--bg); color:var(--text); }
+  .routes span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #quote :global(.qf-section) { padding-top:48px; }
+  #quote :global(.qf-header) { margin-bottom:20px; }
+  @media (max-width:900px) {
+    .split, .homes { grid-template-columns: minmax(0, 1fr); gap:28px; }
+    .hero { padding:44px 0; }
+  }
+  @media (max-width:600px) {
+    .faq { padding-block:40px; }
+    :global(.site-nav .logo) { flex-shrink:1; }
+    .routes button { display:block; width:100%; margin-right:0; }
+    .actions .btn { width:100%; }
+    article, .budget { padding:20px; }
+    .example { gap:14px; }
+    .example img { width:72px; height:94px; }
+    .actions { justify-content:center; }
+    .btn, #quote :global(.qf__submit) { padding:14px 16px; }
+  }
+</style>
