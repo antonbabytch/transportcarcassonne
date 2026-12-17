@@ -2,8 +2,8 @@
 import { SITE } from '../data/site.config';
 import { localizeNavLink } from '../data/i18n';
 
-interface Props { lang?: 'fr' | 'en'; }
-const { lang = 'fr' } = Astro.props;
+interface Props { lang?: 'fr' | 'en'; quoteHref?: string; }
+const { lang = 'fr', quoteHref } = Astro.props;
 const en = lang === 'en';
 const home = en ? '/en/' : '/';
 const navLink = (href: string, fr: string, english: string, hash = '') => {
@@ -34,7 +34,7 @@ const groups = [
     <div class="footer-invite">
       <h2>{en ? 'Moving in Carcassonne' : 'Vous déménagez à Carcassonne'}<br/><em>{en ? 'or the Aude?' : 'ou dans l’Aude ?'}</em></h2>
       <div class="actions">
-        <a class="action primary" href={en ? '/en/quote/' : '/devis/'}>{en ? 'Request a quote' : 'Demander un devis'}
+        <a class="action primary" href={quoteHref ?? (en ? '/en/quote/' : '/devis/')}>{en ? 'Request a quote' : 'Demander un devis'}
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
         </a>
         <a class="action" href={`tel:${SITE.phone}`}>
