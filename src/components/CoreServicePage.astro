@@ -357,7 +357,12 @@ const pageDescription = content.metaDescription;
           {houseStories.map(story => <p class="svc-para">{en ? 'From the field: ' : 'Sur le terrain : '}<a href={workStoryPath(story.slug, lang)}><u>{story.title}</u></a>.</p>)}
           <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteService : quoteService + '&logement=maison'}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
           <p class="svc-para"><a href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The garage contents, access and furniture to dismantle matter as much as floor area.' : 'Le contenu du garage, les accès et les meubles à démonter comptent autant que la surface.'}</p>
-          <p class="svc-para">{en ? 'Moving to or from Limoux? Check ' : 'Vous partez de Limoux ou vous y emménagez ? Consultez nos conseils pour le '}<a href={en ? '/en/removals-limoux/' : '/demenagement-limoux/'}><u>{en ? 'parking and access for your move in Limoux' : 'stationnement et les accès lors d’un déménagement à Limoux'}</u></a>.</p>
+          <p class="svc-para">
+            {en ? 'Where can the van park? See our guides to ' : 'Où stationner le camion ? Consultez nos conseils pour un '}
+            <a href={en ? '/en/removals-limoux/' : '/demenagement-limoux/'}><u>{en ? 'moving in Limoux' : 'déménagement à Limoux'}</u></a>
+            {en ? ' or ' : ' ou un '}
+            <a href={en ? '/en/removals-castelnaudary/' : '/demenagement-castelnaudary/'}><u>{en ? 'moving in Castelnaudary' : 'déménagement à Castelnaudary'}</u></a>.
+          </p>
           <p class="svc-para">{en ? 'Moving your workplace instead? See ' : 'Vous changez de locaux professionnels ? Consultez notre service de '}<a href={en ? '/en/office-removals-carcassonne/' : '/demenagement-entreprise-carcassonne/'}><u>{en ? 'office removals in Carcassonne' : 'déménagement de bureaux à Carcassonne'}</u></a>.</p>
         </>}
         {content.body.map((para, index) => (

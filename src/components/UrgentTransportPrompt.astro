@@ -4,7 +4,7 @@ import { SITE } from '../data/site.config';
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const isEnglish = lang === 'en';
-const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-carcassonne|devis|en\/quote|merci|en\/thank-you|demenagement-limoux|en\/removals-limoux)\/?$/.test(Astro.url.pathname);
+const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-carcassonne|devis|en\/quote|merci|en\/thank-you|(?:demenagement|en\/removals)-(?:limoux|castelnaudary))\/?$/.test(Astro.url.pathname);
 ---
 
 {!hideOnThisPage && (

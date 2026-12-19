@@ -11,8 +11,9 @@ import { SERVICES } from '../data/services';
 import { SITE } from '../data/site.config';
 
 export function getStaticPaths() {
-  // Limoux has its own bilingual template at the same public URL.
-  return CITIES.filter(c => c.slug !== 'limoux').map(c => ({ params: { ville: c.slug }, props: { city: c } }));
+  // These towns use LocalMovePage at the same public URLs.
+  return CITIES.filter(c => !['limoux', 'castelnaudary'].includes(c.slug))
+    .map(c => ({ params: { ville: c.slug }, props: { city: c } }));
 }
 
 const { city } = Astro.props;
@@ -36,10 +37,6 @@ const cityContent: Record<string, { intro: string; specifics: string; note?: str
   trebes: {
     intro: `Trèbes est une commune de l'Aude située à environ 8 km à l'est de Carcassonne, le long du Canal du Midi. Une demande dans ce secteur peut être étudiée selon le trajet et le planning.`,
     specifics: `À Trèbes, les maisons individuelles et les lotissements peuvent offrir des accès plus directs, mais le stationnement et le portage restent à vérifier à chaque adresse.`,
-  },
-  castelnaudary: {
-    intro: `Castelnaudary, sous-préfecture de l'Aude, se situe à environ 38 km à l'ouest de Carcassonne sur l'axe Toulouse-Méditerranée. Une demande dans ce secteur doit être confirmée selon le trajet et les disponibilités.`,
-    specifics: `Castelnaudary est desservie par l'autoroute A61 et présente un tissu mixte : maisons de ville dans le centre historique et quartiers pavillonnaires en périphérie. Le véhicule et le portage sont à adapter à l’adresse.`,
   },
   narbonne: {
     intro: `Narbonne se situe à environ 60 km de Carcassonne, au-delà du rayon de 50 km affiché comme zone principale. Toute demande vers ou depuis Narbonne doit donc faire l’objet d’une vérification de faisabilité.`,
@@ -86,12 +83,6 @@ const cityExtra: Record<string, Extra> = {
     acces: "Urbanisme accessible : maisons individuelles avec accès direct et voiries larges dans les lotissements. Stationnement aisé au pied du logement dans la majorité des cas.",
     routes: [{ to: 'Carcassonne', price: 'dès 350 €' }, { to: 'Narbonne', price: 'dès 400 €' }, { to: 'Toulouse', price: 'dès 650 €' }],
     faq: [{ q: 'Intervenez-vous le long du Canal du Midi à Trèbes ?', a: 'Une demande peut être étudiée. Pour les habitations proches des berges, transmettez des photos et les dimensions d’accès afin de confirmer le véhicule et le portage.' }],
-  },
-  castelnaudary: {
-    quartiers: ['Centre / Grand Bassin', 'En Tourre', 'La Capelle', 'Zones pavillonnaires'],
-    acces: "Ville desservie par l'A61. Le centre historique comporte des rues plus étroites ; le véhicule et le stationnement doivent être vérifiés selon l’adresse.",
-    routes: [{ to: 'Carcassonne', price: 'dès 420 €' }, { to: 'Toulouse', price: 'dès 550 €' }, { to: 'Castres', price: 'dès 600 €' }],
-    faq: [{ q: 'Comment estimer le trajet Castelnaudary–Toulouse ?', a: 'Le repère affiché est indicatif. Le devis tient compte du volume, des accès, du créneau, du trajet et des éventuels frais associés.' }],
   },
   narbonne: {
     quartiers: ['Centre / Les Halles', 'Razimbaud', 'Saint-Jean Saint-Pierre', 'Bourg', 'Cité'],
@@ -140,7 +131,6 @@ const extra: Extra | undefined = cityExtra[city.slug];
 const cityHeroSub: Record<string, string> = {
   carcassonne: "De la Cité aux quartiers pavillonnaires de Maquens ou de Grazailles, chaque adresse de Carcassonne pose ses propres contraintes d'accès. Le devis les reprend une par une.",
   trebes: "À 8 km de Carcassonne le long du Canal du Midi, Trèbes se déménage souvent depuis un accès direct — le stationnement reste à vérifier adresse par adresse.",
-  castelnaudary: "Sur l'axe Toulouse-Méditerranée à 38 km de Carcassonne, Castelnaudary mêle maisons de ville du centre historique et périphérie pavillonnaire.",
   narbonne: "Narbonne se situe à 60 km, au-delà du rayon de 50 km affiché comme zone principale : chaque demande passe d'abord par une vérification de faisabilité.",
   'lezignan-corbieres': "Maisons vigneronnes, pavillons récents et copropriétés : à 35 km de Carcassonne, Lézignan-Corbières demande de décrire caves et dépendances dès la prise de contact.",
   bram: "La circulade médiévale de Bram, à 23 km à l'ouest de Carcassonne, impose de repérer le point de chargement avant le jour du déménagement.",
@@ -174,10 +164,6 @@ const cityGuides: Record<string, Guide> = {
   trebes: {
     lead: "Les accès sont souvent directs à Trèbes : l'essentiel se joue sur l'estimation du volume et la préparation des cartons.",
     links: [VOLUME, CARTONS, CHECKLIST],
-  },
-  castelnaudary: {
-    lead: "Entre centre historique et quartiers pavillonnaires, la préparation diffère beaucoup d'une adresse de Castelnaudary à l'autre.",
-    links: [VOLUME, STATIONNEMENT, PRIX],
   },
   narbonne: {
     lead: "Narbonne étant hors du rayon principal, un volume estimé sérieusement en amont rend la vérification de faisabilité plus rapide.",
