@@ -1,0 +1,48 @@
+---
+import { SITE } from '../data/site.config';
+
+interface Props {
+  town: string;
+  lang: 'fr' | 'en';
+}
+const { town, lang } = Astro.props;
+const en = lang === 'en';
+const routes = [[town, SITE.hq.city], [SITE.hq.city, town], [town, town]];
+---
+
+<div class="routes" role="group" aria-labelledby="route-label" hidden>
+  <p id="route-label">{en ? 'Fill in a route or enter your own towns below' : 'Choisissez un trajet ou saisissez vos villes ci-dessous'}</p>
+  {routes.map(([from, to]) => (
+    <button type="button" data-from={from} data-to={to}>
+      {from === to ? (en ? `Within ${town}` : `Dans ${town}`) : `${from} → ${to}`}
+    </button>
+  ))}
+  <span role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  const routes = document.querySelector<HTMLElement>('#quote .routes');
+  const form = routes?.closest('form');
+  const from = form?.elements.namedItem('depart_ville');
+  const to = form?.elements.namedItem('arrivee_ville');
+  if (routes && from instanceof HTMLInputElement && to instanceof HTMLInputElement) {
+    routes.hidden = false;
+    routes.querySelectorAll<HTMLButtonElement>('button[data-from]').forEach(button => {
+      button.addEventListener('click', () => {
+        from.value = button.dataset.from!;
+        to.value = button.dataset.to!;
+        routes.querySelector('[role=status]')!.textContent = from.value + ' → ' + to.value;
+      });
+    });
+  }
+</script>
+
+<style>
+  .routes { margin-bottom:20px; font-size:.88rem; }
+  .routes button { color:inherit; font:inherit; cursor:pointer; background:none; border:1px solid var(--text-on-dark-muted); border-radius:var(--radius); padding:10px; margin:8px 6px 0 0; min-height:44px; }
+  .routes button:is(:hover, :focus-visible) { background:var(--bg); color:var(--text); }
+  .routes span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media (max-width:600px) {
+    .routes button { display:block; width:100%; margin-right:0; }
+  }
+</style>

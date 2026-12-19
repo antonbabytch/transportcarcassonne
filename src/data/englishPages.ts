@@ -1,11 +1,14 @@
 import { CITIES } from './cities';
 import { SITE } from './site.config';
 import { ADDITIONAL_ENGLISH_PAGES } from './additionalServices';
+import { getLocalMoveStories } from './realisations';
+import { housingPrices } from './removalPrices';
 
 export interface EnglishPageSection {
   title: string;
   paragraphs: string[];
   bullets?: string[];
+  link?: { href: string; label: string };
 }
 
 export interface EnglishPage {
@@ -21,6 +24,8 @@ export interface EnglishPage {
   serviceName?: string;
   formService?: string;
   highlights: Array<{ value: string; label: string }>;
+  detailsTitle?: string;
+  detailsIntro?: string;
   sections: EnglishPageSection[];
   steps: Array<{ title: string; text: string }>;
   faqs: Array<{ q: string; a: string }>;
@@ -34,54 +39,70 @@ const standardSteps = [
   { title: 'Plan collection and delivery', text: 'Final contact details and access arrangements are checked before the booked slot.' },
 ];
 
+const localStories = getLocalMoveStories('en');
+function localStoryLink(type: keyof typeof localStories) {
+  const story = localStories[type][0];
+  return story && { href: story.href, label: story.title };
+}
+
 const commercialPages: EnglishPage[] = [
   {
     slug: 'removals-carcassonne',
-    title: 'Moving Company in Carcassonne | English Enquiries',
-    description: 'Local moving company in Carcassonne for homes, villas, flats and furniture. English-language enquiries, clear written quotes and local access planning.',
-    eyebrow: 'Local moving company · Carcassonne, Aude',
-    heading: 'A local moving company in Carcassonne, with clear help in English',
-    intro: 'Moving into a villa, flat or second home around Carcassonne? Transport Carcassonne handles local removals, furniture transport and longer routes from a base in Carcassonne. Send your requirements in English and receive a quote based on the real volume, access and journey.',
+    title: 'Moving in Carcassonne: parking and access by neighbourhood',
+    description: 'Where can the removals van park in Carcassonne? Check access to the Cité, Bastide Saint-Louis and Grazailles, from the street to your flat or house.',
+    eyebrow: 'Carcassonne · Neighbourhood guide',
+    heading: 'Moving in Carcassonne: parking and access',
+    intro: 'Can the van stop near your front door? Will the sofa fit up the stairs? Here’s what to check at both ends of your move, from a flat in the Bastide to a house in Grazailles.',
     frenchPath: '/demenagement-carcassonne/',
     image: '/images/demenagement-ville.webp',
     imageAlt: 'Removal van serving homes in Carcassonne and the Aude',
-    serviceName: 'Moving company in Carcassonne',
     formService: 'demenagement-local',
     highlights: [
-      { value: 'Carcassonne', label: 'Local base' },
-      { value: '50 km', label: 'Core local area' },
-      { value: SITE.timeRange, label: 'Monday to Saturday' },
+      { value: 'Parking', label: 'Space for the van' },
+      { value: 'Carry distance', label: 'Metres to the front door' },
+      { value: 'Access', label: 'Gates, stairs and lifts' },
     ],
+    detailsTitle: 'From the van to your door',
+    detailsIntro: 'Walk the route from the nearest possible parking space. Note any steps, narrow turns and shared gates. Even a ground-floor flat across a courtyard can involve a long carry.',
     sections: [
       {
-        title: 'Removal planning for the property you actually bought',
+        title: 'La Cité and the Bastide Saint-Louis',
         paragraphs: [
-          'A modern villa outside town, a stone house in a village and a flat in the Bastide do not create the same moving plan. Vehicle access, gates, staircases, parking and the distance from the van to the front door all affect time and resources.',
-          'We ask for those facts before confirming the quote. This is especially useful when you are organising the move from abroad and cannot visit the property again before completion.',
+          'In the medieval Cité, check with the town hall where a vehicle can stop on your moving date. If the van cannot reach your street, look for steps and narrow archways between the loading point and your door.',
+          'In the Bastide, would other vehicles still be able to pass the parked van? Tell the town hall whether you need parking spaces or a street closure, as these are different requests.',
         ],
-        bullets: ['House and villa removals', 'Flats, upper floors and restricted access', 'Single items and part loads', 'Collection from shops, storage or another home'],
+        link: { href: '/blog/autorisation-stationnement-demenagement-carcassonne/', label: 'Parking permits in Carcassonne (in French)' },
       },
       {
-        title: 'A quote you can check before agreeing',
+        title: 'Flats above street level',
         paragraphs: [
-          'The online estimate is only an initial guide. The written quote should identify the route, declared inventory, access conditions, labour, vehicle, protections and any packing or dismantling included.',
-          'If your plans change, tell us before the move so the revised scope, timing and price can be agreed rather than discovered on arrival.',
+          'Measure both the lift door and the inside of the lift. If a wardrobe will have to go by the stairs, check the tightest turn on the landing and tell us how many floors are involved.',
         ],
+        link: localStoryLink('apartment'),
       },
       {
-        title: 'Local knowledge matters around Carcassonne',
+        title: 'Houses in Grazailles, Maquens and Montredon',
         paragraphs: [
-          'The Bastide Saint-Louis, the Cité, suburban estates and rural properties each have different access constraints. Narrow streets, market days, private lanes and long carries should be identified early.',
-          'For a move inside the Aude or onward elsewhere in France, the same local assessment is used before the longer route is planned.',
+          'Measure the gate and check whether the van can turn in the drive. If it has to stay on the street, include the path across the garden. A garage below street level or an outbuilding may have a separate entrance.',
         ],
+        link: localStoryLink('house'),
       },
     ],
-    steps: standardSteps,
+    steps: [
+      { title: 'Find the stopping point', text: 'Identify where the van could park at each address and how far it is from the entrance.' },
+      { title: 'Measure the tight spots', text: 'Compare gate, lift and stair dimensions with your largest pieces of furniture.' },
+      { title: 'Check the arrangements', text: 'Ask about access times and agree who will handle any parking request.' },
+      { title: 'Request a quote', text: 'Send your access notes, addresses, inventory and preferred date. You can write to us in English.' },
+    ],
     faqs: [
-      { q: 'Can I request my quote in English?', a: 'Yes. You can send the route, inventory and access information in English. The applicable service and price are confirmed in the written quote.' },
-      { q: 'Do you move furniture into villas outside Carcassonne?', a: 'Requests for villas and rural properties around Carcassonne are welcome. Please include gate width, private-road access, steps and the carrying distance from the parking point.' },
-      { q: 'Can you help with a move today or tomorrow?', a: 'Urgent local requests can be checked immediately, but a slot is never guaranteed until the volume, access, required labour and availability have been confirmed.' },
-      { q: 'How much does a removal in Carcassonne cost?', a: 'The current local guide starts at €450 for a studio-sized move. This is non-contractual: the written quote depends on volume, access, journey, date and options.' },
+      { q: 'Do I need to reserve parking for the van?', a: 'It depends on the street and how much space the van needs. Ask the mairie (town hall) about reserving spaces or closing the street, then agree with your mover who will apply.' },
+      { q: 'What if the van has to stay at the end of the street?', a: 'Estimate the distance in metres and describe slopes, steps or other obstacles. We use these details to plan how long the carry will take and how many people we need.' },
+      { q: 'How can I check access before I get the keys?', a: 'Ask the agent or owner for entrance and lift measurements and a view of the street from the door. Describe what you know on the form. We can arrange how to share photos afterwards.' },
+    ],
+    related: [
+      { href: '/en/local-removals-carcassonne/#appartement', title: 'Flat removals', text: 'List the furniture and boxes to be carried upstairs or by lift.' },
+      { href: '/en/local-removals-carcassonne/#maison', title: 'Moving house', text: 'Include the garage, garden and any furniture that needs dismantling.' },
+      { href: '/en/removal-prices-carcassonne/#details', title: 'Prices by property', text: 'Compare starting prices and see how stairs and parking affect your quote.' },
     ],
   },
   {
@@ -114,11 +135,11 @@ const commercialPages: EnglishPage[] = [
   },
   {
     slug: 'local-removals-carcassonne',
-    title: 'Local Removals Carcassonne | Homes and Flats',
-    description: 'Local removals in Carcassonne and nearby Aude towns. Help for houses, villas, flats, furniture and short-notice moves, with English enquiries welcome.',
+    title: 'Flat and house removals in Carcassonne and the Aude',
+    description: 'Plan a flat or house move within 50 km of Carcassonne. Check furniture protection, optional packing, stairs and delivery room by room. Get a free written quote.',
     eyebrow: 'Local removals · Within and around Carcassonne',
-    heading: 'Local removals planned around access, volume and timing',
-    intro: 'A short distance does not always mean a simple move. Stairs, old-town streets, gates, parking and carrying distances can matter more than the mileage. We check these points before confirming a local Carcassonne removal.',
+    heading: 'Flat and house removals in Carcassonne',
+    intro: 'Tell us what you are moving and what you want to pack yourself. We agree the work at each address, from loading and furniture protection to delivery in the rooms you choose.',
     frenchPath: '/services/demenagement-local/',
     image: '/images/demenagement-ville.webp',
     imageAlt: 'Local home removal in Carcassonne',
@@ -538,30 +559,55 @@ const commercialPages: EnglishPage[] = [
   },
   {
     slug: 'removal-prices-carcassonne',
-    title: 'Removal Prices in Carcassonne | Cost Guide and Quotes',
-    description: 'Indicative removal prices in Carcassonne: local studio moves from €450, T2 from €650 and long-distance studio moves from €950. Quote required.',
-    eyebrow: 'Indicative prices · Not a fixed offer',
-    heading: 'Removal price guides for Carcassonne',
-    intro: 'Use these prices for an initial budget. An online calculator can give you a rough range, but only the written quote confirms the price for your inventory, access, journey and date.',
+    title: 'Removal Prices in Carcassonne | Flat and House Moves',
+    description: 'Estimate moving costs in Carcassonne. Local moves start at €450 for a studio or €650 for a one-bedroom flat. Compare prices with and without a lift.',
+    eyebrow: 'Moving costs · Carcassonne and the Aude',
+    heading: 'How much does a move in Carcassonne cost?',
+    intro: 'Compare prices for flats and houses, then use the calculator to see how stairs, packing and the journey affect your budget. Only the written quote confirms the price.',
     frenchPath: '/tarifs/',
     image: '/images/transport.webp',
     imageAlt: 'Removal price planning in Carcassonne',
     serviceName: 'Removal quote in Carcassonne',
-    highlights: [{ value: '€450', label: 'Local studio guide from' }, { value: '€650', label: 'Local T2 guide from' }, { value: '€950', label: 'Long-distance studio guide from' }],
+    highlights: [{ value: 'From €450', label: 'Local studio move' }, { value: 'From €650', label: 'Local one-bedroom flat (T2)' }, { value: 'From €1,900', label: 'Local house move, over 100 m²' }],
+    detailsTitle: 'Flat and house moving costs',
+    detailsIntro: 'Use the starting price for your home as a guide. If a town page lists a price for a route, don’t add it to the figure here. We quote for the whole move based on your belongings, access and journey.',
     sections: [
-      { title: 'Current local starting guides', paragraphs: ['Studio/T1 from €450; T2 from €650; T3 from €950; T4/T5 from €1,400; house over 100 m² from €1,900. These figures are indicative and do not create an offer.'] },
-      { title: 'Why similar homes can cost different amounts', paragraphs: ['Floor area is only a guide. Two flats of the same size may have different inventories, and a narrow staircase or a long carry from the van can mean more handling time. A calculator cannot check those details.'], bullets: ['Packing materials and packing labour', 'Dismantling and reassembly', 'Heavy or fragile items', 'Difficult parking or long carries', 'Additional collection or delivery points'] },
-      { title: 'What to check in the quote', paragraphs: ['The written quote should show the addresses, declared volume or inventory, labour, vehicle, route, included protections, optional services, price and payment conditions.'] },
+      {
+        title: 'Local prices within 50 km of Carcassonne',
+        paragraphs: ['Floor area helps you choose a starting point. The amount of furniture and the number of boxes matter more than square metres alone.'],
+        bullets: housingPrices.map(row => `${row.en}, ${row.area}: from €${row.local.toLocaleString('en-GB')}`),
+        link: { href: '#calc', label: 'Estimate the cost of your move' },
+      },
+      {
+        title: 'A fifth-floor flat, with or without a lift',
+        paragraphs: [
+          'For a local one-bedroom move (T2) from the ground floor to the fifth floor, the calculator gives €650–€770 with a lift that fits the furniture and no optional services.',
+          'Without a lift, the same example comes to €750–€890 using “4th or higher”. Tell us the exact floor, how wide the stairs are and where the van can park for a written quote.',
+        ],
+        link: { href: '/en/local-removals-carcassonne/#appartement', label: 'Plan a flat move' },
+      },
+      {
+        title: 'A house with a garage and garden',
+        paragraphs: ['The €1,900 starting price is for a local move from a house over 100 m². List shelving, tools and garden furniture separately. Include the distance from the gate to the front door if the van cannot reach it.'],
+        link: { href: '/en/local-removals-carcassonne/#maison', label: 'Plan a house move' },
+      },
+      {
+        title: 'What to check in your written quote',
+        paragraphs: ['Check both addresses, the inventory, access, the team and vehicle, protection, timing, total cost and payment terms. Ask us to list any packing, dismantling or heavy items you need help with. These are not automatically included.'],
+        link: { href: '#quote', label: 'Request a free written quote' },
+      },
     ],
     steps: standardSteps,
     faqs: [
-      { q: 'Is €450 guaranteed for a studio?', a: 'No. It is an indicative local starting point. The actual price depends on the facts of the move and is only confirmed in writing.' },
+      { q: 'Is €450 a fixed price from Limoux to Carcassonne?', a: 'No. €450 is a local starting price for a studio, not a flat rate for that route. Please tell us what needs moving, the floors and the carrying distance at each address.' },
+      { q: 'How much does a 40 m³ house move cost?', a: '40 m³ measures the load, not the floor area. Tell us whether it includes the garage, cellar and garden furniture. We also check parking, the route and any dismantling before quoting.' },
+      { q: 'What about longer moves within France?', a: 'For a long-distance move in mainland France, guide prices start at €950 for a studio, €1,800 for a T2 or T3 and €2,800 for a house. The route and inventory need checking before we can confirm your price.' },
       { q: 'Are packing and dismantling included?', a: 'Only when specifically listed. Ask for each optional task to appear in the quote.' },
       { q: 'Can I receive an estimate online?', a: 'Yes. Send the inventory, addresses, access and date for an initial assessment followed by a checked written quote.' },
     ],
     related: [
-      { href: '/tarifs/#calc', title: 'Price calculator (in French)', text: 'Get an indicative range based on property type, route, floors and selected options.' },
-      { href: '/en/local-removals-carcassonne/#appartement', title: 'Flat and house moves', text: 'Prepare lift and parking details for a flat, or include the garage and garden equipment for a house.' },
+      { href: '/en/removals-carcassonne/', title: 'Access in Carcassonne', text: 'Check the street, parking and carrying distance before requesting a quote.' },
+      { href: '/en/removals-limoux/', title: 'Limoux to Carcassonne', text: 'Plan collection and delivery at both ends of a local move.' },
       { href: '/en/office-removals-carcassonne/', title: 'Office moves', text: 'Business moves are priced individually according to inventory, access and timing.' },
     ],
   },
@@ -743,18 +789,103 @@ const commercialPages: EnglishPage[] = [
   },
 ];
 
+type ResidentialTown = Extract<typeof CITIES[number], { localMove: unknown }>;
+
+const residentialGuides = {
+  trebes: {
+    description: 'Moving into a canalside flat or a house with a garden in Trèbes? Check parking and costs for your move in town or to Carcassonne. Free quotes in English.',
+    intro: 'Moving into a flat by the Canal du Midi or leaving a house with a garden? Our Carcassonne team handles moves within Trèbes and between the two towns in either direction.',
+    flat: 'For a canalside flat, tell us which street the front door opens onto. If the van has to stop further away, estimate the walking distance to the entrance and count the steps up to your flat.',
+    house: 'Include bikes in the garage, the garden table and tools in the shed. Can we load from the garage onto the street or will we need to carry everything through the house?',
+    access: 'Near Avenue Pierre Curie, look for a place where the van could stop on the same side as the entrance. Ask the town hall how to reserve space in the street if you need it.',
+    faqs: [
+      { q: 'Can the van park right outside my home by the canal?', a: 'It depends on the street and how much space is available. Describe the path from the nearest parking space. If a photo would help, we can arrange how to share it after you enquire.' },
+      { q: 'What if I’m only moving a few streets away?', a: 'Select “Within Trèbes” to fill in both towns. Tell us about the floors and access at each address even for a short move.' },
+      { q: 'Can you move just my living room furniture?', a: 'Choose “Furniture transport or delivery” and list the dimensions of your sofa, chairs and other items. The studio price is not a flat fee for a few pieces of furniture.' },
+    ],
+  },
+  'lezignan-corbieres': {
+    description: 'Moving a house with a cellar or a town-centre flat in Lézignan-Corbières? Check market-day access and prices for Carcassonne. Request a free quote in English.',
+    intro: 'Moving out of a winegrower’s house with a cellar or into a town-centre flat? We cover moves within Lézignan-Corbières and to or from Carcassonne.',
+    flat: 'For a town-centre flat, check the floor, lift dimensions and landing width. If a wardrobe will not fit in one piece, tell us whether you want dismantling included in the quote.',
+    house: 'The contents of a cellar or outbuilding can take up a surprising amount of van space. Count the boxes and furniture in each separately. A direct exit onto the street may save a trip up the indoor stairs.',
+    access: 'Moving near Rue Gambetta or Place Émile Cabrié? Bear the Wednesday morning market in mind. Check with the municipal police where the van can stop and whether you need permission before fixing a loading time.',
+    faqs: [
+      { q: 'How do I include the cellar or an outbuilding?', a: 'List the contents separately. Count any steps, measure the doorway and describe access from the road. Mention heavy items such as a workbench or freezer.' },
+      { q: 'Can you move me from Carcassonne to Lézignan-Corbières?', a: 'Yes, we cover both directions. Select your route in the form and tell us when you expect to collect the keys at your new home.' },
+      { q: 'Can I request a quote without knowing the volume?', a: 'Give us a rough box count and list the larger pieces of furniture room by room. Let us know what will stay in the house so we can exclude it from the load.' },
+    ],
+  },
+  pezens: {
+    description: 'Moving between Pezens and Carcassonne or within the village? Check driveway and stair access, compare local costs and request a free quote in English.',
+    intro: 'Leaving a flat in Carcassonne for a house in Pezens? We handle moves in both directions and within the village. We check access at each home before quoting.',
+    flat: 'If you’re moving into a flat in Carcassonne, will the bed fit up the stairs? Tell us the floor, the width of the narrowest passage and whether the building has a lift.',
+    house: 'Measure the gap between your gateposts. If the van cannot enter the drive, how far will we need to carry the sofa and boxes? Include patio furniture and the contents of the garage in your list.',
+    access: 'The RD 6113 runs through Pezens. If your house faces this road, tell us whether the van can pull into the courtyard or reach the garage from a side street. Ask the town hall about reserving space on the road if necessary.',
+    faqs: [
+      { q: 'Is a short move from Pezens to Carcassonne always cheaper?', a: 'The drive is short, but loading time varies. A sloping drive, stairs without a lift or a wardrobe to dismantle can all affect the price.' },
+      { q: 'What should I measure when moving from a flat to a house?', a: 'At the flat, check the width of the staircase or the lift dimensions. At the house, measure the gate and the narrowest doorway on the way to the room for your widest piece of furniture.' },
+      { q: 'Can you take just the large furniture?', a: 'Yes. Choose “Furniture transport or delivery” and list only the items you want us to move. Tell us if you’re taking the boxes yourself.' },
+    ],
+  },
+};
+
+function residentialPage({ slug, name, localMove, distance }: ResidentialTown): EnglishPage {
+  const copy = residentialGuides[slug];
+  const studioPrice = housingPrices.find(p => p.id === 'studio')!.local;
+  return {
+    slug: `removals-${slug}`,
+    title: `Removals in ${name} | House and flat moving quotes`,
+    description: copy.description,
+    eyebrow: `Local removals · ${localMove.postcode} · Aude`,
+    heading: `Removals in ${name}`,
+    intro: copy.intro,
+    frenchPath: `/demenagement-${slug}/`,
+    image: '/images/demenagement-ville.webp',
+    imageAlt: 'Removal van serving homes in the Aude',
+    serviceName: `House and flat removals in ${name}`,
+    formService: 'demenagement-local',
+    highlights: [
+      { value: `${distance} km`, label: 'Approx. from Carcassonne' },
+      { value: 'English', label: 'Written enquiries welcome' },
+      { value: 'Free quote', label: 'Based on your move' },
+    ],
+    detailsTitle: `Planning a move in ${name}`,
+    detailsIntro: 'Walk from the nearest parking space to your front door at both addresses. Note any narrow turns and check whether your largest piece of furniture will fit.',
+    sections: [
+      { title: 'Moving flat', paragraphs: [copy.flat], link: localStoryLink('apartment') },
+      { title: 'Moving house', paragraphs: [copy.house], link: localStoryLink('house') },
+      {
+        title: `Where can the van park in ${name}?`,
+        paragraphs: [copy.access],
+        link: { href: localMove.councilUrl, label: `${name} council contacts (in French)` },
+      },
+      {
+        title: `How much does a move from ${name} to Carcassonne cost?`,
+        paragraphs: [`The route guide starts at €${localMove.priceToCarcassonne}. This is not a flat rate for an entire home. Our local price guide for a studio starts at €${studioPrice}. The two figures are not added together. Your written quote confirms the price for your belongings, access and chosen services.`],
+        link: { href: '/en/removal-prices-carcassonne/#details', label: 'Compare flat and house prices' },
+      },
+    ],
+    steps: standardSteps,
+    faqs: copy.faqs,
+    related: [
+      { href: '/en/local-removals-carcassonne/#appartement', title: 'Flat moves', text: 'Plan for lifts, stairs and shared access.' },
+      { href: '/en/local-removals-carcassonne/#maison', title: 'House moves', text: 'Include the garage, garden and outbuildings.' },
+      { href: '/en/removals-carcassonne/', title: 'Moving in Carcassonne', text: 'Check parking and access by neighbourhood.' },
+    ],
+  };
+}
+
 const cityNotes: Record<string, string> = {
-  trebes: 'Trèbes sits about 8 km east of Carcassonne. Central streets, Canal du Midi surroundings and the exact parking position should be checked before the move.',
   narbonne: 'Narbonne is roughly 60 km from Carcassonne and sits just outside the stated 50 km core area, but routes can still be assessed individually.',
-  'lezignan-corbieres': 'Lézignan-Corbières is about 35 km east of Carcassonne. Village-centre access and onward rural roads into the Corbières should be described accurately.',
   bram: 'Bram is about 23 km west of Carcassonne. Property gates, village streets and the safe parking position are useful details for the quote.',
   capendu: 'Capendu is about 18 km east of Carcassonne. Narrow village access and rural delivery points should be checked before choosing the vehicle.',
-  pezens: 'Pezens is about 10 km west of Carcassonne. Local moves are straightforward to assess when gate width, parking and the household inventory are supplied.',
   alzonne: 'Alzonne is about 15 km west of Carcassonne. Older properties and nearby rural homes may require measurements for gates, stairs or private access roads.',
 };
 
 // Carcassonne, Limoux and Castelnaudary have dedicated pages.
-const cityPages: EnglishPage[] = CITIES.filter(city => !['carcassonne', 'limoux', 'castelnaudary'].includes(city.slug)).map(city => ({
+const cityPages: EnglishPage[] = CITIES.filter(city => !['carcassonne', 'limoux', 'castelnaudary'].includes(city.slug))
+  .map(city => 'localMove' in city ? residentialPage(city) : ({
   slug: `removals-${city.slug}`,
   title: `Removals in ${city.name} | English Enquiries`,
   description: `Local removals in ${city.name} near Carcassonne for homes, flats, villas, furniture and boxes. English enquiries and written quotes welcome.`,

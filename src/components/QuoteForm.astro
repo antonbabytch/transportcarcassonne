@@ -196,7 +196,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
 </section>
 
 <script>
-  import { resolveQuotePrefill } from '../data/quoteContext';
+  import { getPriceSelection, resolveQuotePrefill } from '../data/quoteContext';
 
   document.querySelectorAll<HTMLFormElement>('form[data-query-prefill="english-quote"]').forEach((form) => {
     const select = form.elements.namedItem('type_demenagement');
@@ -205,6 +205,11 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     if (!prefill.service || !select.querySelector(`option[value="${CSS.escape(prefill.service)}"]`)) return;
     select.value = prefill.service;
     select.dispatchEvent(new Event('change', { bubbles: true }));
+    const price = getPriceSelection(window.location.search);
+    const details = form.elements.namedItem('message');
+    if (price && price.service === prefill.service && details instanceof HTMLTextAreaElement && !details.value) {
+      details.value = `Property: ${price.housing.en}\n`;
+    }
   });
 </script>
 

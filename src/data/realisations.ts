@@ -32,6 +32,7 @@ export interface Realisation {
   slug: string;
   status: RealisationStatus;
   title: string;
+  shortTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
@@ -55,7 +56,7 @@ export interface Realisation {
   featured?: boolean;
   serviceLink?: { href: string; label: string };
   outcome?: string;
-  english?: Pick<Realisation, 'slug' | 'title' | 'description' | 'moveType' | 'services' | 'constraints' | 'response' | 'images' | 'outcome' | 'serviceLink'>;
+  english?: Pick<Realisation, 'slug' | 'title' | 'shortTitle' | 'description' | 'moveType' | 'services' | 'constraints' | 'response' | 'images' | 'outcome' | 'serviceLink'>;
 }
 
 const photo = (name: string, alt: string, caption: string): RealisationImage => ({
@@ -77,6 +78,7 @@ export const REALISATIONS: Realisation[] = [{
   slug: 'demenagement-appartement-carcassonne-sans-ascenseur', status: 'published', publishedAt: '2026-12-12',
   origin: 'Carcassonne', featured: true, clientPublicationConsent: true, imagePublicationConsent: true,
   title: 'À Carcassonne, d’un box à un appartement au 5ᵉ étage',
+  shortTitle: 'Appartement au 5ᵉ sans ascenseur',
   moveType: 'Déménagement d’appartement',
   description: 'À Carcassonne, notre équipe a déménagé environ 200 cartons depuis un box de stockage vers un appartement au cinquième étage, sans ascenseur.',
   services: ['Enlèvement des cartons au box', 'Transport et portage à l’étage'],
@@ -88,6 +90,7 @@ export const REALISATIONS: Realisation[] = [{
   english: {
     slug: 'carcassonne-fifth-floor-flat-move', moveType: 'Flat removal',
     title: 'From a storage unit to a fifth-floor flat in Carcassonne',
+    shortTitle: 'Fifth-floor flat with no lift',
     description: 'Our team moved around 200 boxes from a storage unit in Carcassonne to a fifth-floor flat. With no lift in the building, we carried every box upstairs.',
     services: ['Collection from storage', 'Transport and carrying boxes upstairs'],
     constraints: ['At the destination, the van could get the boxes to the building entrance. The flat was five floors above it, with no lift.'],
@@ -101,6 +104,7 @@ export const REALISATIONS: Realisation[] = [{
   origin: 'Moussoulens', destination: 'Grazailles, Carcassonne', vehicleCapacityM3: 50, featured: true,
   clientPublicationConsent: true, imagePublicationConsent: true,
   title: 'Déménagement d’une maison de Moussoulens à Grazailles',
+  shortTitle: 'Maison de Moussoulens à Grazailles',
   moveType: 'Déménagement de maison',
   description: 'Pour vider une grande maison à Moussoulens, nous avons utilisé un camion d’une capacité de 50 m³. Destination : le quartier de Grazailles, à Carcassonne.',
   services: ['Chargement du mobilier et des cartons', 'Manutention d’un appareil de jeu', 'Transport jusqu’à Grazailles'],
@@ -113,6 +117,7 @@ export const REALISATIONS: Realisation[] = [{
   english: {
     slug: 'house-move-moussoulens-grazailles', moveType: 'House removal',
     title: 'Moving a house from Moussoulens to Grazailles in Carcassonne',
+    shortTitle: 'House move from Moussoulens to Grazailles',
     description: 'We used a truck with a capacity of 50 m³ to move the contents of a large house in Moussoulens to Grazailles, a neighbourhood in Carcassonne.',
     services: ['Loading furniture and boxes', 'Handling a heavy games machine', 'Transport to Grazailles'],
     constraints: ['Getting the truck to the property was difficult, and so was finding a place to park.', 'A heavy games machine was stored up high in an outbuilding.'],
@@ -167,4 +172,13 @@ export function getWorkStories(lang: 'fr' | 'en') {
 }
 export const workStoryPath = (slug: string, lang: 'fr' | 'en') =>
   `${lang === 'en' ? '/en/our-work' : '/realisations'}/${slug}/`;
+
+export function getLocalMoveStories(lang: 'fr' | 'en') {
+  const service = lang === 'en' ? '/en/local-removals-carcassonne/' : '/services/demenagement-local/';
+  const published = getWorkStories(lang);
+  const forSection = (section: 'appartement' | 'maison') => published
+    .filter(story => story.serviceLink?.href === `${service}#${section}`)
+    .map(story => ({ ...story, href: workStoryPath(story.slug, lang) }));
+  return { apartment: forSection('appartement'), house: forSection('maison') };
+}
 

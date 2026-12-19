@@ -14,7 +14,7 @@ test('both home URLs use the same localized hero, layouts and quote form', async
     assert.match(html, element);
   }
   const home = await source('src/components/HomePage.astro');
-  for (const component of ['DeliveryHero', 'UrgentTransportSpotlight', 'GoogleReviews', 'AdditionalServices', 'ComboOffer', 'QuoteForm']) {
+  for (const component of ['DeliveryHero', 'HomeMoveSpotlight', 'GoogleReviews', 'AdditionalServices', 'ComboOffer', 'QuoteForm']) {
     assert.match(home, new RegExp(`<${component} lang=\\{lang\\}`));
   }
   const hero = await source('src/components/DeliveryHero.astro');

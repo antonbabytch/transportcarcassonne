@@ -5,17 +5,10 @@ import Footer from '../components/Footer.astro';
 import CTA from '../components/CTA.astro';
 import Calculator from '../components/Calculator.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { housingPrices } from '../data/removalPrices';
 
-const title = 'Tarifs de déménagement à Carcassonne | Estimation et devis';
-const description = 'Quel budget prévoir pour un déménagement à Carcassonne ? Comparez les tarifs indicatifs, estimez votre budget en ligne et demandez un devis personnalisé.';
-
-const localPrices = [
-  { label: 'Studio / T1', price: 450, note: '≤ 30 m²' },
-  { label: 'T2', price: 650, note: '31–55 m²' },
-  { label: 'T3', price: 950, note: '56–75 m²' },
-  { label: 'T4 / T5', price: 1400, note: '76–100 m²' },
-  { label: 'Maison', price: 1900, note: '> 100 m²' },
-];
+const title = 'Tarifs de déménagement à Carcassonne | Appartement et maison';
+const description = 'Quel prix pour un déménagement à Carcassonne ? Studio dès 450 €, T2 dès 650 € en local. Comparez les tarifs et estimez le coût selon les étages et les accès.';
 
 const longDistancePrices = [
   { label: 'Studio', price: 950, note: 'Toute la France' },
@@ -54,7 +47,8 @@ const nonInclus = [
 ];
 
 const tarifFaqs = [
-  { q: 'Pourquoi deux logements de même taille peuvent-ils coûter différemment ?', a: 'La surface donne un repère, mais le prix dépend du volume réel à transporter et des accès aux deux adresses. Un ascenseur trop petit, une longue distance de portage ou des meubles à démonter peuvent demander plus de temps.' },
+  { q: 'Quel tarif prévoir pour un déménagement de Limoux à Carcassonne ?', a: 'Pour un studio, les tarifs locaux commencent à 450 €. Ce n’est pas un forfait Limoux–Carcassonne. Indiquez les meubles, les cartons, les étages et la distance entre le camion et chaque porte pour obtenir un devis.' },
+  { q: 'Comment estimer le déménagement d’une maison de 40 m³ ?', a: 'Les 40 m³ indiquent le volume à transporter, pas la surface du logement. Précisez si ce volume comprend le garage, la cave et le mobilier de jardin. Nous vérifions aussi le stationnement, le trajet et les meubles à démonter avant de chiffrer le déménagement.' },
   { q: 'Le prix affiché sur cette page est-il définitif ?', a: 'Non. Les montants de cette page sont des repères indicatifs et non contractuels. Seul le devis écrit précise le prix, le périmètre et les conditions applicables au projet.' },
   { q: 'Y a-t-il un acompte à verser ?', a: 'Les modalités d’acompte et de règlement doivent être vérifiées sur le devis et les conditions qui vous sont remis avant acceptation.' },
   { q: 'Quel est le tarif pour un petit déménagement (1 ou 2 meubles) ?', a: 'Le repère de 150 € est indicatif, pas un forfait. Indiquez les dimensions des meubles, les deux adresses, les étages et les possibilités de stationnement pour obtenir un devis adapté.' },
@@ -83,8 +77,8 @@ const tarifFaqs = [
       <span class="section-label">Repères tarifaires</span>
       <h1>Tarifs de déménagement à Carcassonne</h1>
       <p class="tarifs-hero-sub">
-        Consultez les repères par logement ou calculez une première fourchette.
-        Le volume réel, les accès, le trajet et les options déterminent le prix, confirmé uniquement sur devis écrit.
+        En local, comptez à partir de 450 € pour un studio et de 650 € pour un T2.
+        Comparez les <a href="#logements"><u>tarifs par logement</u></a> ou estimez votre budget selon les étages et les options. Seul le devis écrit confirme le prix.
       </p>
     </div>
   </section>
@@ -100,27 +94,35 @@ const tarifFaqs = [
           <div class="tarif-block__icon">🏠</div>
           <div>
             <h2 id="logements">Déménagement local : appartements et maisons</h2>
-            <p>Dans un rayon de 50 km autour de Carcassonne</p>
+            <p>Prix de départ indicatifs dans un rayon de 50 km autour de Carcassonne</p>
           </div>
         </div>
         <div class="tarif-table">
           <div class="tarif-table__head">
             <span>Type de logement</span>
             <span>Surface</span>
-            <span>Repère indicatif</span>
+            <span>Prix de départ</span>
             <span></span>
           </div>
-          {localPrices.map((row, i) => (
+          {housingPrices.map((row, i) => (
             <div class:list={['tarif-table__row', i % 2 === 0 && 'tarif-table__row--alt']}>
-              <span class="tarif-name">{row.label}</span>
-              <span class="tarif-note">{row.note}</span>
-              <span class="tarif-price">{row.price} €</span>
-              <a href={`/devis/?logement=${encodeURIComponent(row.label)}&distance=local&source=tarifs`} class="tarif-cta">Devis →</a>
+              <span class="tarif-name">{row.fr}</span>
+              <span class="tarif-note">{row.area}</span>
+              <span class="tarif-price">{row.local.toLocaleString('fr-FR')} €</span>
+              <a href={`/devis/?logement=${row.id}&distance=local&source=tarifs`} class="tarif-cta" aria-label={`Demander un devis pour un déménagement local : ${row.fr}`}>Devis →</a>
             </div>
           ))}
+          <p>Ces prix de départ concernent le logement. Si une page locale affiche un prix pour le trajet entre deux villes, ne l’ajoutez pas au montant du tableau. Pour un déménagement complet, nous établissons un seul devis selon l’inventaire et les accès.</p>
         </div>
-        <p>Pour un <a class="tarif-cta" href="/services/demenagement-local/#appartement">déménagement d’appartement</a>, précisez les étages et l’ascenseur. Pour une <a class="tarif-cta" href="/services/demenagement-local/#maison">maison</a>, incluez le garage et les dépendances. Ces montants sont des repères, pas des devis.</p>
-        <p>Vous changez de locaux ? La grille des logements ne s’applique pas : <a class="tarif-cta" href="/demenagement-entreprise-carcassonne/">préparer un déménagement de bureaux</a>.</p>
+        <div class="tarif-notes">
+          <h3>Exemples de prix : un T2 au 5e étage et une maison avec garage</h3>
+          <ul>
+            <li><strong>Avec ascenseur :</strong> pour un <a class="tarif-cta" href="/services/demenagement-local/#appartement">déménagement d’appartement</a> en local, du rez-de-chaussée au 5e étage avec un ascenseur adapté, le calculateur indique 650 à 770 € sans option.</li>
+            <li><strong>Sans ascenseur :</strong> pour le même T2, il indique 750 à 890 € en choisissant « 4e et + ». Précisez l’étage exact, la largeur de l’escalier et les <a class="tarif-cta" href="/demenagement-carcassonne/">possibilités de stationnement à Carcassonne</a> pour le devis.</li>
+            <li><strong>Maison avec garage :</strong> le repère de 1 900 € concerne une <a class="tarif-cta" href="/services/demenagement-local/#maison">maison de plus de 100 m²</a>. Ajoutez à l’inventaire les étagères, outils et meubles de jardin, même s’ils ne sont pas dans les pièces à vivre.</li>
+            <li><a class="tarif-cta" href="#calc">Comparer les options dans le calculateur</a> ou <a class="tarif-cta" href="/devis/?source=tarifs&distance=local">demander un devis pour mon déménagement local</a>.</li>
+          </ul>
+        </div>
       </div>
 
       <!-- Longue distance -->

@@ -1,9 +1,11 @@
+import { housingPrices } from './removalPrices.ts';
+
 export const SERVICES = [
   {
     slug: 'demenagement-local',
     name: 'Déménagement local',
     description: 'Carcassonne et environs (rayon 50 km)',
-    priceFrom: 450,
+    priceFrom: housingPrices.find(home => home.id === 'studio')!.local,
     icon: '🏠',
   },
   {
