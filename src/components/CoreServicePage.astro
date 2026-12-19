@@ -12,7 +12,8 @@ import { INSURANCE_FAQS } from '../data/insurance';
 import type { EnglishPage } from '../data/englishPages';
 import { CORE_SERVICES_EN } from '../data/coreServicesEnglish';
 import { MOVING_ROUTES } from '../data/movingRoutes';
-import { getWorkStories, workStoryPath } from '../data/realisations';
+import { getLocalMoveStories } from '../data/realisations';
+import { CITIES } from '../data/cities';
 
 interface Props {
   service: (typeof SERVICES)[number];
@@ -23,9 +24,14 @@ const en = !!englishPage;
 const lang = en ? 'en' : 'fr';
 const home = en ? '/en/' : '/';
 const quote = en ? '/en/quote/' : '/devis/';
+const isLocal = service.slug === 'demenagement-local';
 const quoteService = `${quote}?service=${service.slug}&source=service`;
+const quoteAnchor = isLocal ? (en ? '#quote' : '#devis-wizard-title') : '';
+const quoteHref = quoteService + quoteAnchor;
 const servicePath = en ? `/en/${englishPage.slug}/` : `/services/${service.slug}/`;
-const houseStories = getWorkStories(lang).filter(story => story.serviceLink?.href === servicePath + '#maison');
+const localStories = getLocalMoveStories(lang);
+const towns = CITIES.filter(city => city.distance > 0 && city.distance <= SITE.serviceRadius);
+const priceGuide = en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements';
 const englishCopy = en ? CORE_SERVICES_EN[service.slug] : undefined;
 const serviceName = englishCopy?.name ?? service.name;
 const price = en ? `€${new Intl.NumberFormat('en-GB', { useGrouping: true }).format(service.priceFrom)}` : `${service.priceFrom} €`;
@@ -43,23 +49,20 @@ type ServiceContent = {
 
 const serviceContent: Record<string, ServiceContent> = {
   'demenagement-local': {
-    title: 'Déménagement local à Carcassonne et dans l\'Aude',
-    metaTitle: 'Déménagement local à Carcassonne | dès 450 €',
-    metaDescription: `Déménagement local à Carcassonne et dans l'Aude (≤ 50 km). Repère indicatif dès 450 €, prix confirmé sur devis selon le projet. ${SITE.phoneDisplay}`,
+    title: 'Déménagement d’appartement ou de maison à Carcassonne',
+    metaTitle: 'Déménagement local à Carcassonne : appartement ou maison',
+    metaDescription: 'Déménagement d’appartement ou de maison dans un rayon de 50 km autour de Carcassonne : protection des meubles, transport et mise en place. Devis écrit gratuit.',
     body: [
-      `Vous déménagez à Carcassonne ou dans les environs ? La demande est étudiée selon le volume, les adresses, les accès, le trajet et le créneau souhaité.`,
-      `Une demande locale peut concerner Carcassonne, Trèbes, Pezens, Alzonne, Capendu, Bram, Lézignan-Corbières, Limoux ou Castelnaudary. La zone, le véhicule et les moyens humains restent à confirmer sur le devis.`,
-      `Le devis détaille le volume déclaré, les contraintes d'accès (étage, solution de levage éventuelle, distance de portage), les prestations retenues, le prix et les conditions applicables.`,
-      `Le jour du déménagement, les moyens et protections prévus doivent correspondre au devis accepté. Signalez avant l’intervention tout bien fragile, lourd ou de valeur et toute modification d’accès.`,
-      `À l'arrivée, nous déchargeons et déposons vos affaires dans les pièces indiquées. Sur demande, nous proposons également le remontage des meubles démontés. Vos meubles sont protégés (couvertures, housses) et soigneusement calés dans le fourgon, pour votre tranquillité d'esprit.`,
-      `Que vous soyez locataire ou propriétaire, en appartement ou en maison, le créneau n’est confirmé qu’après vérification du planning et acceptation des conditions convenues.`,
+      'Vous préparez vos cartons ? Notez la pièce de destination sur chacun. Si vous préférez nous confier l’emballage ou le démontage d’une armoire, indiquez-le dès la demande pour que ces options figurent au devis.',
+      'À partir de votre inventaire et des accès, nous prévoyons le véhicule et l’équipe. Signalez les objets lourds ou fragiles. Le devis écrit précise les prestations, le prix et les conditions avant la réservation.',
+      'Le jour du départ, nous protégeons les meubles avec des couvertures et les calons dans le véhicule. À l’arrivée, nous les déposons dans les pièces indiquées. Le remontage est prévu si vous avez retenu cette option.',
     ],
     included: [
-      'Déchargement et chargement du fourgon',
+      'Chargement des meubles et des cartons',
       'Protection des meubles (couvertures)',
       'Transport sécurisé jusqu\'à destination',
       'Déchargement et mise en place',
-      'Meubles protégés, calés et sanglés',
+      'Calage et sanglage dans le véhicule',
       'Devis détaillé écrit',
     ],
     notIncluded: [
@@ -69,6 +72,8 @@ const serviceContent: Record<string, ServiceContent> = {
       'Solution de stockage éventuelle, uniquement si elle figure au devis',
     ],
     faqs: [
+      { q: 'Peut-on déménager un appartement sans ascenseur ?', a: 'Oui, après vérification des accès. Indiquez l’étage, la largeur de l’escalier, les virages et les dimensions des meubles encombrants. Nous vérifierons ce qui peut passer par l’escalier et ce qui demande une autre solution.' },
+      { q: 'Comment estimer le volume de ma maison sans connaître les mètres cubes ?', a: 'Listez les meubles et les cartons pièce par pièce, puis faites un second tour du garage, de la cave et du jardin. Pour un meuble à démonter, donnez ses dimensions et précisez qui le démontera.' },
       { q: 'Quel est le délai pour réserver un déménagement local ?', a: 'Le délai dépend du planning, du volume, du trajet et des accès. Aucun créneau n’est garanti avant confirmation écrite.' },
       { q: 'Proposez-vous des créneaux le week-end ?', a: 'Le samedi, selon les disponibilités. Nous sommes fermés le dimanche.' },
       { q: 'Comment est calculé le prix d\'un déménagement local ?', a: 'Le prix dépend du volume, de la distance, des accès, du stationnement, du créneau et des options. Le montant applicable figure sur le devis écrit.' },
@@ -266,7 +271,7 @@ const pageDescription = content.metaDescription;
   description={pageDescription}
   preloadImage={content?.image}
   ogImage={content?.image}
-  ogImageAlt={englishPage ? englishPage.imageAlt : `${content.title} à Carcassonne`}
+  ogImageAlt={englishPage ? englishPage.imageAlt : isLocal ? content.title : `${content.title} à Carcassonne`}
   lang={en ? 'en-GB' : 'fr-FR'}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
@@ -300,7 +305,7 @@ const pageDescription = content.metaDescription;
       })),
     })} />
   )}
-  <Header lang={lang} />
+  <Header lang={lang} quoteHref={isLocal ? quoteHref : undefined} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: home }, { name: 'Services', href: `${home}#services` }, { name: content.title }]} />
 
   <!-- Page Hero -->
@@ -313,12 +318,12 @@ const pageDescription = content.metaDescription;
           <span>{en ? 'Quoted individually' : 'Service sur devis'}</span>
         </div>
         <h1>{content?.title ?? service.name}</h1>
-        <p class="svc-hero-desc">{englishCopy?.summary ?? service.description}</p>
+        <p class="svc-hero-desc">{englishCopy?.summary ?? (isLocal ? `Du chargement à la mise en place, dans un rayon de ${SITE.serviceRadius} km.` : service.description)}</p>
         <div class="svc-hero-price">
-          {en ? 'Indicative from ' : 'Repère indicatif dès '}<strong>{price}</strong>{en ? ' · confirmed by quote' : ' · confirmé sur devis'}
+          {isLocal ? (en ? 'Studio flat from ' : 'Studio dès ') : (en ? 'Indicative from ' : 'Repère indicatif dès ')}<strong>{price}</strong>{en ? ' · confirmed by quote' : ' · confirmé sur devis'}
         </div>
         <div class="svc-hero-ctas">
-          <a href={quoteService} class="btn btn--primary btn--lg">{en ? 'Free quote →' : 'Devis gratuit →'}</a>
+          <a href={quoteHref} class="btn btn--primary btn--lg">{en ? 'Free quote →' : 'Devis gratuit →'}</a>
           <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
         </div>
       </div>
@@ -348,28 +353,36 @@ const pageDescription = content.metaDescription;
   <section class="section">
     <div class="container svc-layout">
       <div class="svc-body">
-        {service.slug === 'demenagement-local' && <>
-          <h2 id="appartement">{en ? 'Moving out of a flat in Carcassonne' : 'Déménagement d’appartement à Carcassonne'}</h2>
-          <p class="svc-para">{en ? 'From a studio to a family flat, tell us which floor you are on at each address, whether the lift fits your largest piece of furniture and where the van can stop. No volume estimate? A list of furniture and boxes is enough to get started.' : 'Du studio au T4, indiquez l’étage à chaque adresse, si votre plus grand meuble passe dans l’ascenseur et où le camion peut stationner. Vous ne connaissez pas le volume ? Une liste des meubles et des cartons suffit pour commencer.'} <a href={quoteService}><u>{en ? 'Get a quote for my flat move' : 'Demander un devis pour mon appartement'}</u></a>.</p>
-          <p class="svc-para">{en ? 'For an initial budget, compare the studio, T2 and T3 rows in our ' : 'Pour un premier budget, comparez les lignes studio, T2 et T3 de notre '}<a href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}><u>{en ? 'local moving price guide' : 'grille des tarifs locaux'}</u></a>.</p>
-          {getWorkStories(lang).filter(story => story.serviceLink?.href === servicePath + '#appartement').map(story => <p class="svc-para">{en ? 'From the field: ' : 'Sur le terrain : '}<a href={workStoryPath(story.slug, lang)}><u>{story.title}</u></a>.</p>)}
+        {isLocal && <>
+          <h2 id="appartement">{en ? 'Moving into or out of a flat' : 'Déménagement d’appartement à Carcassonne'}</h2>
+          <p class="svc-para">{en ? 'Tell us which floor you are on at each address, whether your largest piece of furniture fits in the lift and where the van can stop. No volume estimate? A list of furniture and boxes is enough to get started.' : 'Du studio au T4, indiquez l’étage à chaque adresse, si votre plus grand meuble passe dans l’ascenseur et où le camion peut stationner. Vous ne connaissez pas le volume ? Une liste des meubles et des cartons suffit pour commencer.'} <a href={quoteHref}><u>{en ? 'Get a quote for my flat move' : 'Demander un devis pour mon appartement'}</u></a>.</p>
+          <p class="svc-para">{en ? 'Compare studios, one-bedroom (T2) and two-bedroom flats (T3) in our ' : 'Pour un premier budget, comparez les lignes studio, T2 et T3 de notre '}<a href={priceGuide}><u>{en ? 'local moving price guide' : 'grille des tarifs locaux'}</u></a>.</p>
+          {localStories.apartment.map(story => <p class="svc-para">{en ? 'A flat move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
           <h2 id="maison">{en ? 'Moving house in Carcassonne and the Aude' : 'Déménagement de maison à Carcassonne et dans l’Aude'}</h2>
-          {houseStories.map(story => <p class="svc-para">{en ? 'From the field: ' : 'Sur le terrain : '}<a href={workStoryPath(story.slug, lang)}><u>{story.title}</u></a>.</p>)}
-          <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteService : quoteService + '&logement=maison'}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
-          <p class="svc-para"><a href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The garage contents, access and furniture to dismantle matter as much as floor area.' : 'Le contenu du garage, les accès et les meubles à démonter comptent autant que la surface.'}</p>
-          <p class="svc-para">
-            {en ? 'Where can the van park? See our guides to ' : 'Où stationner le camion ? Consultez nos conseils pour un '}
-            <a href={en ? '/en/removals-limoux/' : '/demenagement-limoux/'}><u>{en ? 'moving in Limoux' : 'déménagement à Limoux'}</u></a>
-            {en ? ' or ' : ' ou un '}
-            <a href={en ? '/en/removals-castelnaudary/' : '/demenagement-castelnaudary/'}><u>{en ? 'moving in Castelnaudary' : 'déménagement à Castelnaudary'}</u></a>.
-          </p>
-          <p class="svc-para">{en ? 'Moving your workplace instead? See ' : 'Vous changez de locaux professionnels ? Consultez notre service de '}<a href={en ? '/en/office-removals-carcassonne/' : '/demenagement-entreprise-carcassonne/'}><u>{en ? 'office removals in Carcassonne' : 'déménagement de bureaux à Carcassonne'}</u></a>.</p>
+          <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteHref : quoteService + '&logement=maison' + quoteAnchor}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
+          <p class="svc-para"><a href={priceGuide}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The price depends on what you take with you, not just the floor area.' : 'À surface égale, le budget varie selon ce que vous emportez.'}</p>
+          {localStories.house.map(story => <p class="svc-para">{en ? 'A house move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
+          <h2>{en ? 'From packing to delivery: who does what?' : 'Des cartons à la livraison : qui fait quoi ?'}</h2>
         </>}
         {content.body.map((para, index) => (
           <p class="svc-para">{para}{en && service.slug === 'demenagement-international' && index === 1 && (
             <> For British routes, see <a href="/en/uk-france-removals-carcassonne/" style="text-decoration:underline">UK–France removals</a> or <a href="/en/moving-from-london-to-carcassonne/" style="text-decoration:underline">moving from London to Carcassonne</a>.</>
           )}</p>
         ))}
+        {isLocal && <>
+          <p class="svc-para">
+            {en ? 'Where can the van park? Check ' : 'Où garer le camion ? Consultez notre '}
+            <a href={en ? '/en/removals-carcassonne/' : '/demenagement-carcassonne/'}><u>{en ? 'parking and access by neighbourhood in Carcassonne' : 'guide des accès et du stationnement par quartier à Carcassonne'}</u></a>.
+          </p>
+          <p class="svc-para">
+            {en ? 'Moving to or from a nearby town? Choose your location: ' : 'Vous déménagez dans les environs ? Sélectionnez votre commune : '}
+            {towns.map((town, index) => <>
+              {index > 0 && ', '}
+              <a href={en ? `/en/removals-${town.slug}/` : `/demenagement-${town.slug}/`}><u>{town.name}</u></a>
+            </>)}.
+          </p>
+          <p class="svc-para">{en ? 'Moving your workplace instead? See ' : 'Vous changez de locaux professionnels ? Consultez notre service de '}<a href={en ? '/en/office-removals-carcassonne/' : '/demenagement-entreprise-carcassonne/'}><u>{en ? 'office removals in Carcassonne' : 'déménagement de bureaux à Carcassonne'}</u></a>.</p>
+        </>}
         {!en && service.slug === 'transport-meubles' && (
           <p class="svc-para">
             Vous achetez un meuble à un particulier ? Consultez notre page sur la <a href="/livraison-leboncoin-carcassonne/"><u>livraison de meubles achetés sur Leboncoin</u></a>.
@@ -415,8 +428,10 @@ const pageDescription = content.metaDescription;
         <div class="price-block">
           <div class="price-block__label">{en ? 'Price guide' : 'Repère indicatif'}</div>
           <div class="price-block__price">{en ? 'From ' : 'Dès '}{price}</div>
-          <p class="price-block__note">{en ? 'Indicative only; confirmed in your quote' : 'Montant non contractuel, confirmé sur devis'}</p>
-          <a href={quoteService} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:12px">
+          <p class="price-block__note">{isLocal
+            ? (en ? 'Studio flat only. Ask for a quote for your move.' : 'Repère pour un studio. Le prix de votre déménagement est confirmé sur devis.')
+            : (en ? 'Indicative only; confirmed in your quote' : 'Montant non contractuel, confirmé sur devis')}</p>
+          <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:12px">
             {en ? 'Request a quote' : 'Demander un devis'}
           </a>
           <a href={`tel:${SITE.phone}`} class="btn btn--outline" style="width:100%;justify-content:center">
@@ -460,10 +475,10 @@ const pageDescription = content.metaDescription;
     title={en ? 'Ready to plan your move?' : `Prêt pour votre ${service.name.toLowerCase()} ?`}
     subtitle={en ? 'Tell us what you need. We’ll get back to you about availability.' : 'Décrivez votre projet · réponse selon nos disponibilités.'}
     btnLabel={en ? 'Free quote →' : undefined}
-    btnHref={`${quote}?service=${service.slug}&source=cta`}
+    btnHref={`${quote}?service=${service.slug}&source=cta${quoteAnchor}`}
   />
 
-  <Footer lang={lang} />
+  <Footer lang={lang} quoteHref={isLocal ? quoteHref : undefined} />
 </BaseLayout>
 
 <style>

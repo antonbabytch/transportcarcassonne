@@ -11,7 +11,7 @@ import AdditionalServices from './AdditionalServices.astro';
 import InsuranceNotice from './InsuranceNotice.astro';
 import WorkGallery from './WorkGallery.astro';
 import { INSURANCE_FAQS } from '../data/insurance';
-import UrgentTransportSpotlight from './UrgentTransportSpotlight.astro';
+import HomeMoveSpotlight from './HomeMoveSpotlight.astro';
 import { SITE } from '../data/site.config';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
@@ -34,15 +34,15 @@ const quickServices = [
   { href: '/services/demenagement-local/#appartement', fr: 'Déménagement d’appartement', en: 'Flat removals' },
   { href: '/services/demenagement-local/#maison', fr: 'Déménagement de maison', en: 'House removals' },
   { href: '/demenagement-entreprise-carcassonne/', fr: 'Déménagement de bureaux', en: 'Office removals' },
-  { href: '/services/transport-meubles/', fr: 'Transport de meubles', en: 'Furniture transport' },
+  { href: '/transport-urgent-carcassonne/', fr: 'Transport express', en: 'Express transport' },
   { href: '/services/transport-piano/', fr: 'Piano et objets lourds', en: 'Pianos and heavy items' },
 ] as const;
 
 const title = en ? HOME_EN.title : 'Déménageur à Carcassonne et dans l’Aude | Devis gratuit';
-const description = en ? HOME_EN.description : 'Vous déménagez un appartement, une maison ou des bureaux à Carcassonne ? Préparez votre déménagement avec notre équipe et demandez un devis gratuit.';
+const description = en ? HOME_EN.description : `Déménagement d’appartement ou de maison à Carcassonne et dans un rayon de ${SITE.serviceRadius} km. Consultez nos tarifs par logement et demandez votre devis écrit gratuit.`;
 
 const stats = en ? HOME_EN.stats : [
-  { value: '50', sup: 'km', label: 'Zone locale annoncée' },
+  { value: String(SITE.serviceRadius), sup: 'km', label: 'Autour de Carcassonne' },
   { value: '3', sup: '', label: 'Formules à comparer' },
   { value: '4', sup: '', label: 'Outils gratuits' },
   { value: '6', sup: 'j/7', label: SITE.hours },
@@ -78,10 +78,12 @@ const specialties = en ? HOME_EN.specialties : [
 ];
 
 const faqs = en ? HOME_EN.faqs : [
+  { q: 'Combien coûte un déménagement à Carcassonne ?', a: 'Les repères publiés commencent actuellement à 450 € pour un studio et 650 € pour un T2 local. Ils restent indicatifs : le volume, la distance, les accès, la date et les options déterminent le devis personnalisé.' },
+  { q: 'Pouvez-vous déménager un appartement sans ascenseur ?', a: 'Oui. Indiquez l’étage, la largeur de l’escalier et la distance entre le camion et l’entrée. Pour un canapé ou une armoire, les dimensions des paliers nous aident à vérifier le passage.' },
+  { q: 'Que faut-il compter pour déménager toute une maison ?', a: 'Faites le tour de chaque pièce, y compris la cave, le garage et le jardin. Signalez les meubles à démonter, les outils lourds et les objets qui demandent une protection particulière.' },
+  { q: 'Intervenez-vous hors de Carcassonne ?', a: `Oui, dans un rayon de ${SITE.serviceRadius} km, notamment à Trèbes, Pezens, Limoux, Bram, Lézignan-Corbières et Castelnaudary. Nous desservons aussi Narbonne, au-delà de cette zone, et organisons des déménagements longue distance en France.` },
   ...INSURANCE_FAQS.fr.slice(0, 2),
   { q: 'Pouvez-vous intervenir aujourd’hui ou demain à Carcassonne ?', a: 'Une demande urgente locale peut être étudiée immédiatement selon le planning, le volume, les accès et les moyens nécessaires. Appelez avec les deux adresses, l’inventaire et l’heure limite ; le créneau et le tarif sont confirmés avant intervention.' },
-  { q: 'Combien coûte un déménagement à Carcassonne ?', a: 'Les repères publiés commencent actuellement à 450 € pour un studio et 650 € pour un T2 local. Ils restent indicatifs : le volume, la distance, les accès, la date et les options déterminent le devis personnalisé.' },
-  { q: 'Intervenez-vous hors de Carcassonne ?', a: `Oui, nous intervenons dans un rayon de ${SITE.serviceRadius} km autour de Carcassonne : Limoux, Castelnaudary, Lézignan-Corbières, Narbonne, Trèbes, Bram et environs. Nous réalisons aussi des déménagements longue distance vers toute la France.` },
   { q: 'Proposez-vous l\'emballage des cartons ?', a: 'L’emballage peut être étudié comme option. Le devis doit préciser qui fournit les cartons, quels objets sont emballés et quels matériaux sont compris.' },
   { q: 'Comment protégez-vous les objets transportés ?', a: 'Les protections et la manutention prévues dépendent de l’inventaire, des accès et de la valeur déclarée. Elles doivent être décrites dans le devis, notamment pour les objets fragiles ou de grande valeur.' },
   { q: 'Faites-vous un petit déménagement (1-2 meubles) ?', a: 'Les petits volumes et transports de quelques meubles peuvent être étudiés selon le trajet, les accès, le poids et le planning. Le prix applicable est celui du devis écrit.' },
@@ -89,12 +91,12 @@ const faqs = en ? HOME_EN.faqs : [
   { q: 'Comment obtenir un devis ?', a: 'Remplissez le devis intelligent ou appelez-nous directement au ' + SITE.phoneDisplay + '. Préparez le trajet, la date, le volume et les contraintes d’accès pour faciliter l’évaluation.' },
 ];
 
-const marquee = en ? HOME_EN.marquee : ['Transport express local', 'Retrait en magasin', 'Déménagement local', 'Longue distance', 'International', 'Transport de meubles', 'Piano & objets lourds', 'Évacuation déchets', 'Petit déménagement'];
+const marquee = en ? HOME_EN.marquee : ['Déménagement d’appartement', 'Déménagement de maison', 'Bureaux', 'Longue distance', 'International', 'Transport de meubles', 'Piano & objets lourds', 'Transport express', 'Retrait en magasin'];
 const guides = en ? HOME_EN.guides : [
   {
-    title: 'Autorisation de stationnement à Carcassonne',
-    desc: 'Délai, demande municipale et règles particulières pour la Bastide et la Cité.',
-    href: '/blog/autorisation-stationnement-demenagement-carcassonne/',
+    title: 'Déménager à Carcassonne, quartier par quartier',
+    desc: 'Repérez les accès, le stationnement du camion et le trajet jusqu’à votre porte.',
+    href: '/demenagement-carcassonne/',
   },
   {
     title: 'Checklist des 4 semaines avant le jour J',
@@ -139,7 +141,7 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
     {hasGoogleReviews && <a class="home-quick__reviews" href="#avis-clients">{en ? 'Google reviews' : 'Avis Google'}</a>}
   </nav>
 
-  <UrgentTransportSpotlight lang={lang} />
+  <HomeMoveSpotlight lang={lang} />
 
   <GoogleReviews lang={lang} id="avis-clients" />
   <div class="container"><InsuranceNotice lang={lang} /></div>

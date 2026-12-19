@@ -1,3 +1,5 @@
+import { housingPrices } from './removalPrices.ts';
+
 export const QUOTE_SERVICE_PARAMS = [
   'demenagement-local',
   'demenagement-longue-distance',
@@ -48,6 +50,19 @@ export function resolveQuotePrefill(
   return allowQueryPrefill ? getEnglishQuotePrefill(search) : { service: null, context: null };
 }
 
+// Only forward recognised calculator options, never customer-entered fields.
+export function getPriceSelection(search: string | URLSearchParams) {
+  const params = toSearchParams(search);
+  const source = params.get('source');
+  if (source !== 'calculateur-prix' && source !== 'tarifs') return null;
+  const housing = housingPrices.find(row => row.id === params.get('logement'));
+  const distance = params.get('distance');
+  if (!housing || (distance !== 'local' && distance !== 'longue') || params.has('context')) return null;
+  const service = distance === 'local' ? 'demenagement-local' : 'demenagement-longue-distance';
+  if (params.has('service') && params.get('service') !== service) return null;
+  return { source, housing, distance, service };
+}
+
 export function getQuoteLanguageSwitchPath(pathname: string, search: string | URLSearchParams = '') {
   const path = normaliseQuotePath(pathname);
   if (path !== '/devis/' && path !== '/en/quote/') return null;
@@ -57,7 +72,13 @@ export function getQuoteLanguageSwitchPath(pathname: string, search: string | UR
   const source = toSearchParams(search);
   const safe = new URLSearchParams();
 
-  if (english) {
+  const price = getPriceSelection(source);
+  if (price) {
+    safe.set('source', price.source);
+    safe.set('logement', price.housing.id);
+    safe.set('distance', price.distance);
+    if (!english) safe.set('service', price.service);
+  } else if (english) {
     const prefill = getEnglishQuotePrefill(source);
     if (prefill.service) safe.set('service', prefill.service);
     if (prefill.context === 'business') safe.set('logement', 'bureau');

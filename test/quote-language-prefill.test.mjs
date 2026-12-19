@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   QUOTE_SERVICE_PARAMS,
   getEnglishQuotePrefill,
+  getPriceSelection,
   getQuoteLanguageSwitchPath,
   resolveQuotePrefill,
 } from '../src/data/quoteContext.ts';
@@ -54,7 +55,21 @@ test('static prefilled embeds retain precedence and query prefill is opt-in', ()
   );
 });
 
-test('quote language switches preserve only allowlisted service and business context', () => {
+test('calculator selections survive a language switch without forwarding customer details', () => {
+  for (const [distance, service] of [['local', 'demenagement-local'], ['longue', 'demenagement-longue-distance']]) {
+    const choice = `?source=calculateur-prix&logement=t2&distance=${distance}`;
+    const en = getQuoteLanguageSwitchPath('/devis/', choice + '&email=private&message=private');
+    assert.equal(en, `/en/quote/${choice}&service=${service}`);
+    const params = new URL(en, 'https://example.test').searchParams;
+    assert.equal(getPriceSelection(params).housing.en, '1 bedroom (T2)');
+    assert.equal(getQuoteLanguageSwitchPath('/en/quote/', params), '/devis/' + choice);
+  }
+  for (const params of ['logement=other', 'logement=t2&context=business', 'logement=t2&service=objet-lourd']) {
+    assert.equal(getPriceSelection('?source=tarifs&distance=local&' + params), null);
+  }
+});
+
+test('other quote language switches preserve only allowlisted service and business context', () => {
   const cases = [
     [
       '/devis/',

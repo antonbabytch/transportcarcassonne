@@ -1,77 +1,72 @@
 ---
-// Working moving-cost estimator. Computes an indicative price range from housing
-// type, distance, floors (lift), and options — based on the published tariffs.
+import { housingPrices } from '../data/removalPrices';
+
+interface Props { lang?: 'fr' | 'en' }
+const { lang = 'fr' } = Astro.props;
+const en = lang === 'en';
+const floors = en
+  ? ['Ground floor', '1st', '2nd', '3rd', '4th or higher']
+  : ['Rez-de-chaussée', '1er', '2e', '3e', '4e et +'];
 ---
 <section class="calc" id="calc">
   <div class="container">
     <div class="calc-card">
       <div class="calc-head">
-        <span class="section-label">Estimation immédiate</span>
-        <h2>Estimez votre déménagement en 30 secondes</h2>
-        <p>Une fourchette indicative calculée à partir de repères généraux. Seul le devis écrit confirme le prix et les prestations.</p>
+        <span class="section-label">{en ? 'Instant estimate' : 'Estimation immédiate'}</span>
+        <h2>{en ? 'Estimate your moving costs' : 'Estimez le prix de votre déménagement'}</h2>
+        <p>{en ? 'Only tick the lift box if your furniture fits inside. Select “4th or higher” for a fifth-floor flat.' : 'Cochez l’ascenseur seulement si vos meubles y entrent. Pour un cinquième étage, choisissez « 4e et + ».'}</p>
       </div>
 
       <div class="calc-grid">
-        <label class="calc-field">Type de logement
+        <label class="calc-field">{en ? 'Property type' : 'Type de logement'}
           <select id="calc-type">
-            <option value="studio">Studio / T1</option>
-            <option value="t2" selected>T2</option>
-            <option value="t3">T3</option>
-            <option value="t4">T4 / T5</option>
-            <option value="maison">Maison</option>
+            {housingPrices.map(row => (
+              <option value={row.id} selected={row.id === 't2'} data-local={row.local} data-longue={row.longue}>{row[lang]}</option>
+            ))}
           </select>
         </label>
         <label class="calc-field">Distance
           <select id="calc-dist">
             <option value="local" selected>Local (≤ 50 km)</option>
-            <option value="longue">Longue distance (France)</option>
+            <option value="longue">{en ? 'Long distance (France)' : 'Longue distance (France)'}</option>
           </select>
         </label>
-        <label class="calc-field">Étage au départ
-          <select id="calc-fd">
-            <option value="0" selected>Rez-de-chaussée</option>
-            <option value="1">1er</option>
-            <option value="2">2e</option>
-            <option value="3">3e</option>
-            <option value="4">4e et +</option>
-          </select>
-        </label>
-        <label class="calc-field">Étage à l'arrivée
-          <select id="calc-fa">
-            <option value="0" selected>Rez-de-chaussée</option>
-            <option value="1">1er</option>
-            <option value="2">2e</option>
-            <option value="3">3e</option>
-            <option value="4">4e et +</option>
-          </select>
-        </label>
+        {[
+          { id: 'calc-fd', label: en ? 'Collection floor' : 'Étage au départ' },
+          { id: 'calc-fa', label: en ? 'Delivery floor' : 'Étage à l’arrivée' },
+        ].map(field => (
+          <label class="calc-field">{field.label}
+            <select id={field.id}>
+              {floors.map((floor, i) => <option value={i}>{floor}</option>)}
+            </select>
+          </label>
+        ))}
       </div>
 
       <div class="calc-checks">
-        <label class="calc-check"><input type="checkbox" id="calc-ed" /> Ascenseur au départ</label>
-        <label class="calc-check"><input type="checkbox" id="calc-ea" /> Ascenseur à l'arrivée</label>
-        <label class="calc-check"><input type="checkbox" id="opt-emb" /> Emballage des cartons <span>repère +280 €</span></label>
-        <label class="calc-check"><input type="checkbox" id="opt-dem" /> Démontage / remontage <span>repère +120 €</span></label>
-        <label class="calc-check"><input type="checkbox" id="opt-piano" /> Transport d'un piano <span>repère +350 €</span></label>
+        <label class="calc-check"><input type="checkbox" id="calc-ed" /> {en ? 'Lift at collection' : 'Ascenseur au départ'}</label>
+        <label class="calc-check"><input type="checkbox" id="calc-ea" /> {en ? 'Lift at delivery' : 'Ascenseur à l’arrivée'}</label>
+        <label class="calc-check"><input type="checkbox" id="opt-emb" /> {en ? 'Packing boxes' : 'Emballage des cartons'} <span>{en ? 'guide +€280' : 'repère +280 €'}</span></label>
+        <label class="calc-check"><input type="checkbox" id="opt-dem" /> {en ? 'Dismantling / reassembly' : 'Démontage / remontage'} <span>{en ? 'guide +€120' : 'repère +120 €'}</span></label>
+        <label class="calc-check"><input type="checkbox" id="opt-piano" /> {en ? 'Moving a piano' : 'Transport d’un piano'} <span>{en ? 'guide +€350' : 'repère +350 €'}</span></label>
       </div>
 
       <div class="calc-result">
         <div class="calc-result-box">
-          <span class="calc-result-label">Estimation indicative</span>
-          <span class="calc-result-value" id="calc-out">— €</span>
+          <span class="calc-result-label">{en ? 'Estimated range' : 'Estimation indicative'}</span>
+          <span class="calc-result-value" id="calc-out" lang={lang} aria-live="polite">— €</span>
         </div>
-        <a href="/devis/?source=calculateur-prix" id="calc-quote" class="btn btn--primary btn--lg">Affiner mon estimation →</a>
+        <a href={en ? '/en/quote/?source=calculateur-prix#quote' : '/devis/?source=calculateur-prix'} id="calc-quote" class="btn btn--primary btn--lg">{en ? 'Get a quote' : 'Mon devis gratuit'} →</a>
       </div>
       <p class="calc-note">
-        Estimation non contractuelle. Le montant final est confirmé sur devis après évaluation
-        du volume réel, des accès, de la distance et des prestations retenues.
+        {en ? 'This is a guide, not a fixed price. We confirm the cost in writing after checking your inventory, access, route and options.' : 'Estimation non contractuelle. Le devis écrit confirme le prix après vérification du volume, des accès, du trajet et des options.'}
       </p>
     </div>
   </div>
 </section>
 
 <style>
-  .calc { padding: 56px 0; background: var(--color-bg-alt); }
+  .calc { padding: 56px 0; background: var(--color-bg-alt); scroll-margin-top: 100px; }
   .calc-card { background: var(--color-white); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 36px; max-width: 880px; margin: 0 auto; box-shadow: var(--shadow); }
   .calc-head { text-align: center; margin-bottom: 28px; }
   .calc-head h2 { margin: 8px 0 8px; }
@@ -93,25 +88,22 @@
     .calc-card { padding: 24px 18px; }
     .calc-grid, .calc-checks { grid-template-columns: 1fr; }
     .calc-result { flex-direction: column; align-items: stretch; text-align: center; }
-    .calc-result .btn { justify-content: center; }
+    .calc-result .btn { justify-content: center; white-space: normal; text-align: center; }
   }
 </style>
 
 <script is:inline>
   (function () {
-    var BASE = {
-      local: { studio: 450, t2: 650, t3: 950, t4: 1400, maison: 1900 },
-      longue: { studio: 950, t2: 1800, t3: 1800, t4: 2800, maison: 2800 }
-    };
     var $ = function (id) { return document.getElementById(id); };
     var out = $('calc-out');
     var quote = $('calc-quote');
     if (!out) return;
-    function n(v) { return new Intl.NumberFormat('fr-FR').format(v); }
+    var en = out.lang === 'en';
+    var format = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR');
     function compute() {
       var distance = $('calc-dist').value;
       var logement = $('calc-type').value;
-      var p = BASE[distance][logement];
+      var p = Number($('calc-type').selectedOptions[0].dataset[distance]);
       if (!$('calc-ed').checked) p += parseInt($('calc-fd').value, 10) * 25;
       if (!$('calc-ea').checked) p += parseInt($('calc-fa').value, 10) * 25;
       if ($('opt-emb').checked) p += 280;
@@ -119,10 +111,13 @@
       if ($('opt-piano').checked) p += 350;
       var low = Math.round(p / 10) * 10;
       var high = Math.round(p * 1.18 / 10) * 10;
-      out.textContent = n(low) + ' – ' + n(high) + ' €';
+      out.textContent = en
+        ? '€' + format.format(low) + ' – €' + format.format(high)
+        : format.format(low) + ' – ' + format.format(high) + ' €';
       if (quote) {
         var params = new URLSearchParams({ source: 'calculateur-prix', logement: logement, distance: distance });
-        quote.href = '/devis/?' + params.toString();
+        if (en) params.set('service', distance === 'local' ? 'demenagement-local' : 'demenagement-longue-distance');
+        quote.href = en ? '/en/quote/?' + params.toString() + '#quote' : '/devis/?' + params.toString();
       }
     }
     ['calc-type', 'calc-dist', 'calc-fd', 'calc-fa', 'calc-ed', 'calc-ea', 'opt-emb', 'opt-dem', 'opt-piano']

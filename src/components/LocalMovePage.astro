@@ -9,6 +9,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import QuoteForm from './QuoteForm.astro';
+import LocalRoutePicker from './LocalRoutePicker.astro';
 import { SITE } from '../data/site.config';
 import { CITIES } from '../data/cities';
 import { SERVICES } from '../data/services';
@@ -70,7 +71,6 @@ const homes = [
     story: stories.find(s => s.slug === (en ? 'house-move-moussoulens-grazailles' : 'demenagement-maison-moussoulens-grazailles')),
   },
 ];
-const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name, city.name]] as const;
 ---
 <BaseLayout lang={en ? 'en-GB' : 'fr-FR'} title={title} description={description}
   ogImage={image.src} ogImageAlt={photos.heroAlt}>
@@ -165,18 +165,10 @@ const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name
     </section>
 
     <div id="quote">
-      <QuoteForm lang={lang} prefilledService={local.slug} routeExample={routes[0]}
+      <QuoteForm lang={lang} prefilledService={local.slug} routeExample={[city.name, SITE.hq.city]}
         title={en ? `Your free quote for ${city.name}` : `Votre devis gratuit pour ${city.name}`}
         subtitle={en ? 'Tell us about both homes, the items to move and your preferred date. You can write in English.' : 'Décrivez les deux logements, les meubles à transporter et la date souhaitée.'}>
-        <div slot="routes" class="routes" role="group" aria-labelledby="route-label" hidden>
-          <p id="route-label">{en ? 'Fill in a route or enter your own towns below' : 'Choisissez un trajet ou saisissez vos villes ci-dessous'}</p>
-          {routes.map(([from, to]) => (
-            <button type="button" data-from={from} data-to={to}>
-              {from === to ? (en ? `Within ${city.name}` : `Dans ${city.name}`) : `${from} → ${to}`}
-            </button>
-          ))}
-          <span role="status" aria-live="polite"></span>
-        </div>
+        <LocalRoutePicker slot="routes" town={city.name} lang={lang} />
       </QuoteForm>
     </div>
   </main>
@@ -184,21 +176,6 @@ const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name
 </BaseLayout>
 
 <script>
-  const routes = document.querySelector<HTMLElement>('#quote .routes');
-  const form = routes?.closest('form');
-  const from = form?.elements.namedItem('depart_ville');
-  const to = form?.elements.namedItem('arrivee_ville');
-  if (routes && from instanceof HTMLInputElement && to instanceof HTMLInputElement) {
-    routes.hidden = false;
-    routes.querySelectorAll<HTMLButtonElement>('button[data-from]').forEach(button => {
-      button.addEventListener('click', () => {
-        from.value = button.dataset.from!;
-        to.value = button.dataset.to!;
-        routes.querySelector('[role=status]')!.textContent = from.value + ' → ' + to.value;
-      });
-    });
-  }
-
   // Keep the floating contact menu clear of links and form controls on narrow screens.
   const contact = document.querySelector<HTMLDetailsElement>('.contact-fab');
   if (contact && 'IntersectionObserver' in window) {
@@ -258,10 +235,6 @@ const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name
   summary { cursor:pointer; font-weight:600; }
   details p { margin-bottom:0; }
   .faq .link { display:inline-block; margin-top:12px; }
-  .routes { margin-bottom:20px; font-size:.88rem; }
-  .routes button { color:inherit; font:inherit; cursor:pointer; background:none; border:1px solid var(--text-on-dark-muted); border-radius:var(--radius); padding:10px; margin:8px 6px 0 0; min-height:44px; }
-  .routes button:is(:hover, :focus-visible) { background:var(--bg); color:var(--text); }
-  .routes span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   #quote :global(.qf-section) { padding-top:48px; }
   #quote :global(.qf-header) { margin-bottom:20px; }
   @media (max-width:900px) {
@@ -271,7 +244,6 @@ const routes = [[city.name, SITE.hq.city], [SITE.hq.city, city.name], [city.name
   @media (max-width:600px) {
     .faq { padding-block:40px; }
     :global(.site-nav .logo) { flex-shrink:1; }
-    .routes button { display:block; width:100%; margin-right:0; }
     .actions .btn { width:100%; }
     article, .budget { padding:20px; }
     .example { gap:14px; }

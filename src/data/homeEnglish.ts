@@ -3,10 +3,10 @@ import { SITE } from './site.config.ts';
 
 export const HOME_EN = {
   title: 'Removals in Carcassonne and the Aude | Free Quote',
-  description: 'Moving a flat, house or office in Carcassonne? Check local moving prices, plan access at both addresses and ask our team for a free quote.',
+  description: `Moving house or flat in Carcassonne or within ${SITE.serviceRadius} km of the city? Check prices by property type and ask our local team for a free written quote.`,
   ogImageAlt: 'Transport Carcassonne van used for removals in the Aude',
   stats: [
-    { value: '50', sup: 'km', label: 'Local service area' },
+    { value: String(SITE.serviceRadius), sup: 'km', label: 'Around Carcassonne' },
     { value: '3', sup: '', label: 'Packages to compare' },
     { value: '4', sup: '', label: 'Free tools' },
     { value: '6', sup: 'd/wk', label: SITE.hoursEn },
@@ -37,19 +37,21 @@ export const HOME_EN = {
     { title: 'Bespoke logistics', text: 'Coordinate belongings, luggage, keys, a vehicle and several stops on a long-distance trip.', href: '/mission-logistique-longue-distance/' },
   ],
   faqs: [
+    { q: 'How much does a move in Carcassonne cost?', a: 'Our guide starts at €450 for a studio or €650 for a one-bedroom flat on a local move. Only the quote confirms the price, based on volume, distance, access, date and options.' },
+    { q: 'Can you move me into a flat without a lift?', a: 'Yes. Tell us the floor, the width of the stairs and the distance from the van to the entrance. Landing measurements help us check whether a sofa or wardrobe will fit around the corners.' },
+    { q: 'What should I include when moving a whole house?', a: 'Go room by room and include the cellar, garage and garden. Point out furniture that needs taking apart, heavy tools and anything that needs extra protection.' },
+    { q: 'Do you work outside Carcassonne?', a: `Yes. We cover a ${SITE.serviceRadius} km radius around Carcassonne, including Trèbes, Pezens, Limoux, Bram, Lézignan-Corbières and Castelnaudary. We also serve Narbonne beyond that radius and handle long-distance moves across France.` },
     ...INSURANCE_FAQS.en.slice(0, 2),
     { q: 'Can you help today or tomorrow in Carcassonne?', a: 'We can assess urgent local requests straight away, depending on availability, load, access and resources. Call with both addresses, your inventory and deadline. We confirm the time and price before the job.' },
-    { q: 'How much does a move in Carcassonne cost?', a: 'Our guide starts at €450 for a studio or €650 for a one-bedroom flat on a local move. Only the quote confirms the price, based on volume, distance, access, date and options.' },
-    { q: 'Do you work outside Carcassonne?', a: `Yes. We cover a ${SITE.serviceRadius} km radius around Carcassonne, including Limoux, Castelnaudary, Lézignan-Corbières, Narbonne, Trèbes and Bram. We also handle long-distance removals across France.` },
     { q: 'Can you pack my boxes?', a: 'Packing can be added to your quote. It should specify who supplies the boxes, what will be packed and which materials are included.' },
     { q: 'How do you protect the items you transport?', a: 'Protection and handling depend on the inventory, access and declared value. The quote specifies the arrangements, especially for fragile or high-value items.' },
     { q: 'Can you move just one or two pieces of furniture?', a: 'Yes, we can assess small loads and a few pieces of furniture based on the route, access, weight and schedule. The written quote confirms your price.' },
     { q: 'Do you move pianos and heavy items?', a: 'Describe the item, its weight if known, and the access. After our first reply, we will let you know which photographs would help us assess the move.' },
     { q: 'How can I get a quote?', a: `Use the online quote form or call us on ${SITE.phoneDisplay}. Have the route, date, load size and any access restrictions ready.` },
   ],
-  marquee: ['Local express transport', 'Shop collections', 'Local removals', 'Long distance', 'International', 'Furniture transport', 'Pianos & heavy items', 'Bulky waste removal', 'Small moves'],
+  marquee: ['Flat removals', 'House removals', 'Office moves', 'Long distance', 'International', 'Furniture transport', 'Pianos & heavy items', 'Express transport', 'Shop collections'],
   guides: [
-    { title: 'Parking permits in Carcassonne', desc: 'How to apply, lead times and special rules for the Bastide and the Cité.', href: '/blog/autorisation-stationnement-demenagement-carcassonne/' },
+    { title: 'Moving in Carcassonne by neighbourhood', desc: 'Plan vehicle access, parking and the route from the van to your door.', href: '/demenagement-carcassonne/' },
     { title: 'Four-week moving checklist', desc: 'A simple timeline for boxes, access, inventory and admin.', href: '/blog/checklist-demenagement-4-semaines/' },
     { title: 'Moving without a lift', desc: 'Floors, stairs, carrying distances and what to tell us before your quote.', href: '/blog/demenagement-sans-ascenseur-portage/' },
     { title: 'Preparing for a summer move', desc: 'Plan dates, parking and logistics early when booking slots are in demand.', href: '/blog/demenagement-ete-haute-saison/' },

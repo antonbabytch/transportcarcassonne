@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import LocalRoutePicker from '../components/LocalRoutePicker.astro';
 import CTA from '../components/CTA.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CITIES } from '../data/cities';
 import { SERVICES } from '../data/services';
+import { housingPrices } from '../data/removalPrices';
 import { SITE } from '../data/site.config';
+import { getLocalMoveStories } from '../data/realisations';
 
 export function getStaticPaths() {
   // These towns use LocalMovePage at the same public URLs.
@@ -17,26 +20,33 @@ export function getStaticPaths() {
 }
 
 const { city } = Astro.props;
+const localMove = 'localMove' in city ? city.localMove : undefined;
+const studioPrice = housingPrices.find(p => p.id === 'studio')!.local;
 
 const isBase = city.distance === 0;
 const distanceText = isBase ? 'notre ville de base' : `à ${city.distance} km de Carcassonne`;
 
 const title = isBase
-  ? 'Déménager à Carcassonne : quartiers, accès et tarifs'
+  ? 'Déménager à Carcassonne : accès et stationnement par quartier'
+  : localMove ? `Déménageur à ${city.name} (${localMove.postcode}) | Devis gratuit`
   : `Déménagement à ${city.name} | Accès et devis`;
-const description = isBase
-  ? `Guide pratique pour déménager à Carcassonne : quartiers, accès à la Cité et à la Bastide, stationnement, prestations et tarifs. Devis gratuit au ${SITE.phoneDisplay}.`
-  : `Préparer un déménagement à ${city.name} (${city.distance} km de Carcassonne) : accès, stationnement, transport de meubles et demande de devis personnalisée. ${SITE.phoneDisplay}`;
-const pageHeading = isBase ? 'Déménager à Carcassonne' : `Déménagement à ${city.name}`;
+const pageHeading = isBase ? 'Déménager à Carcassonne : les accès par quartier' : `Déménagement à ${city.name}`;
+const localQuote = isBase || !!localMove;
+const quoteHref = localQuote ? '#quote' : `/devis/?depart=${encodeURIComponent(city.name)}&source=ville`;
+const cityFacts = isBase
+  ? [['Rue', 'Place pour le camion'], ['Portage', 'Distance en mètres'], ['Entrée', 'Largeur du passage'], ['Étage', 'Escalier ou ascenseur']]
+  : [[city.population.toLocaleString('fr'), 'habitants'], [`${city.distance} km`, 'de Carcassonne'], ['Aude (11)', 'Occitanie'], ['En ligne', 'demande de devis']];
 
-const cityContent: Record<string, { intro: string; specifics: string; note?: string }> = {
+const cityContent: Record<string, { description?: string; intro: string; specifics: string; note?: string }> = {
   carcassonne: {
-    intro: `Carcassonne, chef-lieu de l'Aude et ville de base indiquée par Transport Carcassonne, présente des configurations variées : ruelles de la Cité, immeubles du centre-ville, quartiers résidentiels et zones pavillonnaires périphériques.`,
-    specifics: `Un déménagement à Carcassonne peut nécessiter d’anticiper les zones piétonnes, les règles de stationnement et les accès limités dans la Cité historique. Ces points doivent être vérifiés pour chaque adresse avant le devis.`,
+    description: 'Où garer le camion pour un déménagement à Carcassonne ? Préparez les accès à la Bastide Saint-Louis, dans la Cité ou à Grazailles, de la rue au logement.',
+    intro: 'À chaque adresse, partez de l’endroit où le camion peut stationner et faites le trajet jusqu’à la porte. Comptez les marches, estimez la distance à pied et repérez les passages étroits. Un rez-de-chaussée au fond d’une cour peut demander plus de portage qu’un étage avec ascenseur.',
+    specifics: 'Pour un appartement, comparez les dimensions du plus grand meuble à celles de la porte et de la cabine d’ascenseur. Pour une maison, mesurez la largeur du portail et vérifiez si le camion peut faire demi-tour dans l’allée.',
   },
   trebes: {
-    intro: `Trèbes est une commune de l'Aude située à environ 8 km à l'est de Carcassonne, le long du Canal du Midi. Une demande dans ce secteur peut être étudiée selon le trajet et le planning.`,
-    specifics: `À Trèbes, les maisons individuelles et les lotissements peuvent offrir des accès plus directs, mais le stationnement et le portage restent à vérifier à chaque adresse.`,
+    description: 'Déménagement à Trèbes : appartement au bord du canal du Midi ou maison avec jardin. Stationnement, tarifs et devis gratuit pour Trèbes et Carcassonne.',
+    intro: 'Pour un appartement près du canal du Midi, indiquez la rue où se trouve l’entrée de l’immeuble. Si le camion doit rester à distance, comptez les mètres jusqu’à la porte, puis les marches jusqu’au logement.',
+    specifics: 'Vous quittez un pavillon à Trèbes ? Pensez aux vélos du garage, à la table de jardin et aux outils de la remise. Précisez si le garage ouvre sur la rue ou s’il faut traverser la maison avec les meubles.',
   },
   narbonne: {
     intro: `Narbonne se situe à environ 60 km de Carcassonne, au-delà du rayon de 50 km affiché comme zone principale. Toute demande vers ou depuis Narbonne doit donc faire l’objet d’une vérification de faisabilité.`,
@@ -44,8 +54,9 @@ const cityContent: Record<string, { intro: string; specifics: string; note?: str
     note: 'Zone et disponibilité à confirmer. Le devis personnalisé précise le trajet et ses éventuels frais.',
   },
   'lezignan-corbieres': {
-    intro: `Lézignan-Corbières, cœur du vignoble des Corbières avec ses 11 000 habitants, est situé à 35 km au nord-est de Carcassonne. Cette ville viticole en plein développement attire de nouveaux résidents chaque année.`,
-    specifics: `Lézignan-Corbières présente un parc immobilier varié : maisons vigneronnes, pavillons récents et appartements en copropriété. Les caves, dépendances et accès doivent être décrits avant le devis.`,
+    description: 'Déménagement à Lézignan-Corbières : maison vigneronne, cave ou appartement en centre-ville. Préparez les accès et demandez un devis gratuit pour Carcassonne.',
+    intro: 'Dans une maison vigneronne, le contenu de la cave et de la remise peut représenter une bonne partie du chargement. Comptez à part les caisses et les meubles de chaque dépendance. Un accès direct sur la rue évite parfois de tout remonter par l’escalier intérieur.',
+    specifics: 'Pour un appartement en centre-ville, relevez l’étage, la taille de l’ascenseur et la largeur du palier. Si votre armoire ne passe pas montée, dites-nous si vous souhaitez inclure son démontage dans le devis.',
   },
   bram: {
     intro: `Bram, commune audoise de 3 500 habitants à 23 km à l'ouest de Carcassonne sur la plaine lauragaise, est un village typique du Lauragais avec son plan circulaire médiéval unique.`,
@@ -56,8 +67,9 @@ const cityContent: Record<string, { intro: string; specifics: string; note?: str
     specifics: `Capendu dispose d'un tissu résidentiel principalement composé de maisons individuelles et de mas. Pour les biens isolés, l’état du chemin et l’espace de manœuvre doivent être vérifiés.`,
   },
   pezens: {
-    intro: `Pezens, commune rurale de 1 700 habitants à 10 km au nord-ouest de Carcassonne, est une commune résidentielle appréciée pour sa proximité avec Carcassonne tout en offrant un cadre de vie plus calme.`,
-    specifics: `Pezens est proche de Carcassonne. Le prix d’un projet dépend néanmoins du volume, des accès, du trajet complet et du créneau retenu.`,
+    description: 'Déménagement entre Pezens et Carcassonne ou dans le village ? Préparez les accès au portail et aux étages, comparez les tarifs et demandez un devis gratuit.',
+    intro: 'Pour une maison à Pezens, mesurez l’ouverture du portail entre les piliers. Si le camion ne peut pas entrer dans l’allée, quelle distance reste-t-il à parcourir avec le canapé et les cartons ? Ajoutez le mobilier de terrasse et le contenu du garage à votre liste.',
+    specifics: 'Si vous emménagez dans un appartement à Carcassonne, pensez aussi à l’arrivée : le lit passe-t-il dans l’escalier ? Indiquez la largeur du passage le plus étroit, l’étage et la présence d’un ascenseur.',
   },
   alzonne: {
     intro: `Alzonne, village de 1 400 habitants à 15 km à l'ouest de Carcassonne sur la plaine lauragaise, est une commune résidentielle tranquille avec un tissu pavillonnaire bien développé.`,
@@ -65,6 +77,8 @@ const cityContent: Record<string, { intro: string; specifics: string; note?: str
   },
 };
 
+const description = cityContent[city.slug]?.description
+  ?? `Préparer un déménagement à ${city.name} (${city.distance} km de Carcassonne) : accès, stationnement, transport de meubles et demande de devis personnalisée. ${SITE.phoneDisplay}`;
 const content = cityContent[city.slug] ?? {
   intro: `${city.name} est une commune de l'Aude située ${distanceText}. Une demande de déménagement dans ce secteur peut être étudiée selon le trajet et les disponibilités.`,
   specifics: `Les accès, le stationnement, les étages, le volume et le créneau doivent être vérifiés pour chaque logement avant l’émission du devis.`,
@@ -74,15 +88,23 @@ type Extra = { quartiers: string[]; acces: string; routes: { to: string; price: 
 const cityExtra: Record<string, Extra> = {
   carcassonne: {
     quartiers: ['La Cité', 'Bastide Saint-Louis', 'Grazailles', 'La Conte', 'Montredon', 'Maquens', 'Le Viguier'],
-    acces: "Zones piétonnes et stationnement réglementé autour de la Cité et de la Bastide : les points de chargement doivent être repérés et une autorisation de voirie peut être nécessaire.",
-    routes: [{ to: 'Toulouse', price: 'dès 600 €' }, { to: 'Narbonne', price: 'dès 350 €' }, { to: 'Montpellier', price: 'dès 750 €' }],
-    faq: [{ q: 'Pouvez-vous déménager dans la Cité médiévale ?', a: "La faisabilité doit être vérifiée selon l'adresse, les restrictions d'accès et les autorisations. Le portage ou un véhicule adapté sont à prévoir au devis si nécessaire." }],
+    acces: 'Vérifiez avec la mairie où le véhicule peut s’arrêter à la date prévue. Si la rue est inaccessible au camion, notez le chemin depuis le point de chargement possible, y compris les marches et les passages sous porche.',
+    routes: [],
+    faq: [
+      { q: 'Faut-il réserver une place pour le camion à Carcassonne ?', a: 'Cela dépend de la rue et de la place nécessaire. Si vous devez réserver un emplacement ou bloquer la circulation, décrivez la manœuvre à la mairie. Précisez ensuite avec le déménageur qui s’occupe de la demande.' },
+      { q: 'Et si le camion doit rester au bout de la rue ?', a: 'Indiquez la distance approximative en mètres, la pente éventuelle et les obstacles jusqu’à la porte. Ces détails permettent de prévoir le temps de portage et les moyens nécessaires.' },
+      { q: 'Je n’ai pas encore les clés. Comment vérifier les accès ?', a: 'Demandez à l’agence ou au propriétaire la largeur de l’entrée, les dimensions de l’ascenseur et une vue de la rue depuis la porte. Décrivez ce que vous savez dans le formulaire. Nous conviendrons ensuite de la façon de transmettre les photos utiles.' },
+    ],
   },
   trebes: {
-    quartiers: ['Centre / Canal du Midi', 'Les Bordes', 'Millepetit', 'Lotissements est'],
-    acces: "Urbanisme accessible : maisons individuelles avec accès direct et voiries larges dans les lotissements. Stationnement aisé au pied du logement dans la majorité des cas.",
-    routes: [{ to: 'Carcassonne', price: 'dès 350 €' }, { to: 'Narbonne', price: 'dès 400 €' }, { to: 'Toulouse', price: 'dès 650 €' }],
-    faq: [{ q: 'Intervenez-vous le long du Canal du Midi à Trèbes ?', a: 'Une demande peut être étudiée. Pour les habitations proches des berges, transmettez des photos et les dimensions d’accès afin de confirmer le véhicule et le portage.' }],
+    quartiers: ['Centre', 'Canal du Midi', 'Avenue Pierre Curie', 'Millepetit'],
+    acces: 'Près de l’avenue Pierre Curie, repérez un emplacement accessible au camion du côté de votre entrée. Si vous devez réserver une place dans la rue, demandez à la mairie quelle démarche suivre pour la date prévue.',
+    routes: [{ to: 'Narbonne', price: 'dès 400 €' }, { to: 'Toulouse', price: 'dès 650 €' }],
+    faq: [
+      { q: 'Le camion peut-il se garer devant chez moi au bord du canal ?', a: 'Cela dépend de la rue et de la place disponible. Décrivez le chemin depuis le stationnement possible. Si une photo de l’accès est utile, nous vous indiquerons comment la transmettre après votre demande.' },
+      { q: 'Je déménage dans Trèbes, faut-il indiquer deux fois la ville ?', a: 'Choisissez « Dans Trèbes » pour remplir les deux champs. Indiquez ensuite les étages et les accès de chaque logement, même si vous ne changez que de rue.' },
+      { q: 'Et si je ne déplace que le mobilier du salon ?', a: 'Sélectionnez « Transport de meubles » et précisez les dimensions du canapé, des fauteuils et des autres pièces à transporter. Le tarif d’un studio n’est pas un forfait pour quelques meubles.' },
+    ],
   },
   narbonne: {
     quartiers: ['Centre / Les Halles', 'Razimbaud', 'Saint-Jean Saint-Pierre', 'Bourg', 'Cité'],
@@ -91,10 +113,14 @@ const cityExtra: Record<string, Extra> = {
     faq: [{ q: 'Narbonne est à 60 km : y a-t-il un supplément ?', a: 'Un léger supplément de distance peut s\'appliquer selon le volume. Nous établissons un devis personnalisé pour Narbonne et ses quartiers.' }],
   },
   'lezignan-corbieres': {
-    quartiers: ['Centre / Cours de la République', 'Avenue des Vignerons', 'Quartiers récents'],
-    acces: "Parc immobilier varié (maisons vigneronnes, pavillons, copropriétés). Certaines ruelles du cœur ancien demandent une vérification préalable du stationnement et du portage.",
-    routes: [{ to: 'Carcassonne', price: 'dès 420 €' }, { to: 'Narbonne', price: 'dès 350 €' }, { to: 'Béziers', price: 'dès 500 €' }],
-    faq: [{ q: 'Déménagez-vous les maisons vigneronnes des Corbières ?', a: 'Une demande peut être étudiée. Les caves et dépendances doivent être signalées afin de chiffrer la manutention et les accès.' }],
+    quartiers: ['Centre-ville', 'Cours de la République', 'Rue Gambetta', 'Place Émile Cabrié'],
+    acces: 'Près de la rue Gambetta ou de la place Émile Cabrié, pensez au marché du mercredi matin. Avant de fixer le chargement, vérifiez avec la police municipale où le camion pourra stationner et si une autorisation est nécessaire.',
+    routes: [{ to: 'Narbonne', price: 'dès 350 €' }, { to: 'Béziers', price: 'dès 500 €' }],
+    faq: [
+      { q: 'Comment inclure une cave ou une remise dans le devis ?', a: 'Listez leur contenu séparément, en précisant le nombre de marches, la largeur de la porte et l’accès depuis la rue. Signalez les objets lourds comme un établi ou un congélateur.' },
+      { q: 'Faites-vous le trajet Carcassonne → Lézignan-Corbières ?', a: 'Oui, dans les deux sens. Sélectionnez votre trajet dans le formulaire et indiquez à partir de quelle heure vous pourrez récupérer les clés à l’arrivée.' },
+      { q: 'Comment demander un devis si je ne connais pas le volume ?', a: 'Donnez une estimation du nombre de cartons et listez les gros meubles pièce par pièce. Précisez ce qui reste dans la maison pour ne pas le compter dans le chargement.' },
+    ],
   },
   bram: {
     quartiers: ['Circulade (centre médiéval)', 'Périphérie pavillonnaire', 'Route de Fanjeaux'],
@@ -109,10 +135,14 @@ const cityExtra: Record<string, Extra> = {
     faq: [{ q: 'Intervenez-vous pour les mas isolés autour de Capendu ?', a: 'La faisabilité est étudiée à partir de l’adresse et des accès. Les chemins et l’éloignement éventuel doivent être décrits et chiffrés au devis.' }],
   },
   pezens: {
-    quartiers: ['Centre village', 'Lotissements', 'Route de Toulouse'],
-    acces: "Commune proche de Carcassonne. Les accès, le stationnement et le trajet complet restent à vérifier pour chaque projet.",
-    routes: [{ to: 'Carcassonne', price: 'dès 320 €' }, { to: 'Toulouse', price: 'dès 600 €' }, { to: 'Castelnaudary', price: 'dès 380 €' }],
-    faq: [{ q: 'Pezens étant proche de Carcassonne, le tarif est-il réduit ?', a: 'La distance est un facteur parmi d’autres. Le prix dépend aussi du volume, des accès, du créneau et des services retenus ; seul le devis le confirme.' }],
+    quartiers: ['Centre du village', 'Lotissements', 'RD 6113'],
+    acces: 'La RD 6113 traverse Pezens. Si votre maison donne sur cet axe, précisez si le véhicule peut entrer dans la cour ou accéder au garage par une rue latérale. Pour réserver un emplacement sur la voie publique, renseignez-vous auprès de la mairie.',
+    routes: [{ to: 'Toulouse', price: 'dès 600 €' }, { to: 'Castelnaudary', price: 'dès 380 €' }],
+    faq: [
+      { q: 'Le court trajet Pezens–Carcassonne suffit-il à réduire le prix ?', a: 'Le trajet est court, mais le temps de chargement peut varier. Une allée en pente, un étage sans ascenseur ou une armoire à démonter comptent dans le devis, tout comme le volume à transporter.' },
+      { q: 'Je quitte un appartement à Carcassonne pour une maison à Pezens. Que faut-il mesurer ?', a: 'Au départ, relevez la largeur de la cage d’escalier ou les dimensions de l’ascenseur. À Pezens, mesurez le portail, puis le passage jusqu’à la pièce où ira le meuble le plus large.' },
+      { q: 'Puis-je faire transporter seulement les meubles volumineux ?', a: 'Oui. Choisissez « Transport de meubles » et listez uniquement ce que vous souhaitez nous confier. Précisez si vous transportez vous-même les cartons.' },
+    ],
   },
   alzonne: {
     quartiers: ['Centre village', 'Zones pavillonnaires', 'Plaine lauragaise'],
@@ -122,6 +152,10 @@ const cityExtra: Record<string, Extra> = {
   },
 };
 const extra: Extra | undefined = cityExtra[city.slug];
+const routes = localMove
+  ? [{ to: SITE.hq.city, price: `dès ${localMove.priceToCarcassonne} €` }, ...extra.routes]
+  : extra.routes;
+const hasLocalRates = !isBase && city.distance <= SITE.serviceRadius;
 
 /**
  * Sous-titre du hero propre à chaque commune.
@@ -129,13 +163,13 @@ const extra: Extra | undefined = cityExtra[city.slug];
  * tissu urbain. Aucune promesse de délai, de prix ni de couverture.
  */
 const cityHeroSub: Record<string, string> = {
-  carcassonne: "De la Cité aux quartiers pavillonnaires de Maquens ou de Grazailles, chaque adresse de Carcassonne pose ses propres contraintes d'accès. Le devis les reprend une par une.",
-  trebes: "À 8 km de Carcassonne le long du Canal du Midi, Trèbes se déménage souvent depuis un accès direct — le stationnement reste à vérifier adresse par adresse.",
+  carcassonne: 'Où garer le camion ? Le canapé passera-t-il dans l’escalier ? De la Bastide aux maisons de Grazailles, voici les points à vérifier au départ et à l’arrivée.',
+  trebes: 'Un appartement au bord du canal du Midi ou une maison avec jardin ? Notre équipe basée à Carcassonne organise votre déménagement dans Trèbes et entre les deux villes, dans les deux sens.',
   narbonne: "Narbonne se situe à 60 km, au-delà du rayon de 50 km affiché comme zone principale : chaque demande passe d'abord par une vérification de faisabilité.",
-  'lezignan-corbieres': "Maisons vigneronnes, pavillons récents et copropriétés : à 35 km de Carcassonne, Lézignan-Corbières demande de décrire caves et dépendances dès la prise de contact.",
+  'lezignan-corbieres': 'D’une maison vigneronne avec dépendances à un appartement en centre-ville, nous déménageons votre mobilier dans Lézignan-Corbières, vers Carcassonne ou au départ de Carcassonne.',
   bram: "La circulade médiévale de Bram, à 23 km à l'ouest de Carcassonne, impose de repérer le point de chargement avant le jour du déménagement.",
   capendu: "Entre Carcassonne et Narbonne, à 18 km de notre base, Capendu compte de nombreux mas et maisons isolées dont les chemins d'accès se vérifient en amont.",
-  pezens: "À 10 km au nord-ouest de Carcassonne, Pezens est proche — mais la proximité seule ne fixe pas le prix d'un déménagement.",
+  pezens: 'Vous quittez un appartement à Carcassonne pour une maison à Pezens ? Nous organisons le trajet dans les deux sens, ainsi que les déménagements dans le village. Le devis tient compte des accès aux deux logements.',
   alzonne: "Tissu pavillonnaire et maisons à jardin : à 15 km de Carcassonne sur la plaine lauragaise, Alzonne offre le plus souvent des accès directs.",
 };
 
@@ -155,14 +189,15 @@ const STATIONNEMENT = { href: '/blog/autorisation-stationnement-demenagement-car
 const CHECKLIST = { href: '/checklist-demenagement/', label: 'Checklist des 4 semaines avant le jour J' };
 const PRIX = { href: '/blog/prix-demenagement-carcassonne-scenarios/', label: 'Prix d\'un déménagement : 4 scénarios expliqués' };
 const FRAGILE = { href: '/blog/emballer-objets-fragiles-vaisselle-tableaux/', label: 'Emballer vaisselle, tableaux et objets fragiles' };
+const localStories = getLocalMoveStories('fr');
 
 const cityGuides: Record<string, Guide> = {
   carcassonne: {
-    lead: "Les zones piétonnes de la Cité et de la Bastide demandent d'anticiper le point de chargement, parfois avec une autorisation de voirie.",
-    links: [STATIONNEMENT, VOLUME, PRIX],
+    lead: 'Consultez les démarches pour le stationnement et découvrez comment notre équipe a géré les accès sur des déménagements à Carcassonne.',
+    links: [STATIONNEMENT],
   },
   trebes: {
-    lead: "Les accès sont souvent directs à Trèbes : l'essentiel se joue sur l'estimation du volume et la préparation des cartons.",
+    lead: 'Pour estimer le volume à charger à Trèbes, comptez aussi les cartons et les meubles rangés hors du logement.',
     links: [VOLUME, CARTONS, CHECKLIST],
   },
   narbonne: {
@@ -182,7 +217,7 @@ const cityGuides: Record<string, Guide> = {
     links: [VOLUME, CHECKLIST, FRAGILE],
   },
   pezens: {
-    lead: "Pezens est à dix minutes de Carcassonne : le volume et les accès expliquent l'essentiel de l'écart de prix entre deux projets.",
+    lead: 'Pour comparer deux devis entre Pezens et Carcassonne, partez du même inventaire et précisez qui démonte les meubles.',
     links: [PRIX, VOLUME, CARTONS],
   },
   alzonne: {
@@ -209,12 +244,13 @@ const cityFaq = extra?.faq ?? [];
   ogImage="/images/demenagement-ville.webp"
   ogImageAlt={`Déménagement à ${city.name} avec Transport Carcassonne`}
 >
-  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
+  {!isBase && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${SITE.url}/demenagement-${city.slug}/#service`,
     name: pageHeading,
-    serviceType: 'Service de déménagement',
+    serviceType: localMove ? 'Déménagement de maison et d’appartement' : 'Service de déménagement',
+    availableChannel: localMove ? { '@type': 'ServiceChannel', serviceUrl: `${SITE.url}/demenagement-${city.slug}/#quote` } : undefined,
     url: `${SITE.url}/demenagement-${city.slug}/`,
     provider: { '@id': `${SITE.url}/#business` },
     areaServed: {
@@ -222,7 +258,7 @@ const cityFaq = extra?.faq ?? [];
       name: city.name,
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Aude' },
     },
-  })} />
+  })} />}
   {cityFaq.length > 0 && (
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -230,7 +266,7 @@ const cityFaq = extra?.faq ?? [];
       mainEntity: cityFaq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     })} />
   )}
-  <Header />
+  <Header quoteHref={localQuote ? quoteHref : undefined} />
   <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: `Déménagement ${city.name}` }]} />
 
   <!-- Hero -->
@@ -239,12 +275,12 @@ const cityFaq = extra?.faq ?? [];
     <div class="container city-hero-inner">
       <div class="city-hero-content">
         <div class="city-badge">
-          📍 {isBase ? 'Notre ville' : `${city.distance} km de Carcassonne`}
+          📍 {isBase ? 'Guide pratique' : `${city.distance} km de Carcassonne`}
         </div>
         <h1>{pageHeading}</h1>
         <p class="city-hero-sub">{heroSub}</p>
         <div class="city-hero-ctas">
-          <a href={`/devis/?depart=${encodeURIComponent(city.name)}&source=ville`} class="btn btn--primary btn--lg">Devis gratuit →</a>
+          <a href={quoteHref} class="btn btn--primary btn--lg">Devis gratuit →</a>
           <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
         </div>
       </div>
@@ -258,7 +294,7 @@ const cityFaq = extra?.faq ?? [];
   <section class="section">
     <div class="container city-layout">
       <div class="city-body">
-        <h2>Votre déménageur à {city.name}</h2>
+        <h2>{isBase ? 'Du camion à la porte : que faut-il mesurer ?' : `Votre déménageur à ${city.name}`}</h2>
         <p class="city-para">{content.intro}</p>
         <p class="city-para">{content.specifics}</p>
 
@@ -270,22 +306,9 @@ const cityFaq = extra?.faq ?? [];
 
         <!-- Key facts -->
         <div class="city-facts">
-          <div class="city-fact">
-            <strong>{city.population.toLocaleString('fr')}</strong>
-            <span>habitants</span>
-          </div>
-          <div class="city-fact">
-            <strong>{isBase ? 'Base' : `${city.distance} km`}</strong>
-            <span>de Carcassonne</span>
-          </div>
-          <div class="city-fact">
-            <strong>Aude (11)</strong>
-            <span>Occitanie</span>
-          </div>
-          <div class="city-fact">
-            <strong>En ligne</strong>
-            <span>demande de devis</span>
-          </div>
+          {cityFacts.map(([value, label]) => (
+            <div class="city-fact"><strong>{value}</strong><span>{label}</span></div>
+          ))}
         </div>
       </div>
 
@@ -294,7 +317,7 @@ const cityFaq = extra?.faq ?? [];
         <div class="city-cta-block">
           <h3>Devis pour {city.name}</h3>
           <p>Décrivez votre projet ; la demande est étudiée selon les disponibilités.</p>
-          <a href={`/devis/?depart=${encodeURIComponent(city.name)}&source=ville`} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:10px">
+          <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:10px">
             Demander un devis
           </a>
           <a href={`tel:${SITE.phone}`} class="btn btn--outline" style="width:100%;justify-content:center">
@@ -319,21 +342,38 @@ const cityFaq = extra?.faq ?? [];
         <div class="ce-grid">
           <div class="ce-quartiers">
             <span class="section-label">Repères locaux</span>
-            <h2>Quartiers à anticiper à {city.name}</h2>
+            <h2>{isBase ? 'Où stationner selon le quartier ?' : localMove ? `Où garer le camion à ${city.name} ?` : `Quartiers à anticiper à ${city.name}`}</h2>
             <div class="ce-chips">
               {extra.quartiers.map(q => <span class="ce-chip">{q}</span>)}
             </div>
-            <p class="ce-acces"><strong>Accès &amp; stationnement —</strong> {extra.acces}</p>
+            <p class="ce-acces"><strong>{isBase ? 'Cité médiévale' : 'Accès & stationnement'} —</strong> {extra.acces}</p>
+            {localMove && <a class="ce-link" href={localMove.councilUrl}>Stationnement : contacter la commune de {city.name} →</a>}
+            {isBase && <>
+              <p class="ce-acces"><strong>Bastide Saint-Louis —</strong> Dans une rue étroite, regardez si les voitures peuvent encore passer une fois le camion garé. Distinguez une réservation de places d’une fermeture de rue lorsque vous contactez la mairie.</p>
+              <p class="ce-acces"><strong>Grazailles, Maquens et Montredon —</strong> Si le camion reste dans la rue, comptez aussi le trajet dans le jardin. Pour un garage en contrebas ou une remise derrière la maison, précisez si les meubles passent par un accès séparé.</p>
+            </>}
           </div>
           <div class="ce-routes">
-            <h3>Repères indicatifs depuis {city.name}</h3>
-            <p>Exemples non contractuels : le prix réel est confirmé sur devis.</p>
-            <ul>
-              {extra.routes.map(r => (
-                <li><span>{city.name} → {r.to}</span><strong>{r.price}</strong></li>
-              ))}
-            </ul>
-            <a href="/tarifs/" class="ce-link">Voir tous nos tarifs →</a>
+            {isBase ? <>
+              <h3>Préparer le déménagement de votre logement</h3>
+              <p>Une fois les accès repérés, choisissez les prestations à prévoir selon votre logement.</p>
+              <ul>
+                <li><a href="/services/demenagement-local/#appartement"><u>Déménager mon appartement</u></a></li>
+                <li><a href="/services/demenagement-local/#maison"><u>Déménager ma maison</u></a></li>
+              </ul>
+              <a href="/tarifs/#logements" class="ce-link">Voir les tarifs par logement →</a>
+            </> : <>
+              <h3>Repères indicatifs depuis {city.name}</h3>
+              <p>{hasLocalRates
+                ? `Ces prix par trajet ne sont pas des forfaits pour un logement entier. Pour un studio, la grille locale commence à ${studioPrice} €. Les montants ne s’additionnent pas. Seul le devis écrit confirme le prix selon le volume et les accès.`
+                : 'Exemples non contractuels : le prix réel est confirmé sur devis.'}</p>
+              <ul>
+                {routes.map(r => (
+                  <li><span>{city.name} → {r.to}</span><strong>{r.price}</strong></li>
+                ))}
+              </ul>
+              <a href={hasLocalRates ? '/tarifs/#logements' : '/tarifs/'} class="ce-link">{hasLocalRates ? 'Comparer les tarifs par logement' : 'Voir tous nos tarifs'} →</a>
+            </>}
           </div>
         </div>
 
@@ -353,6 +393,9 @@ const cityFaq = extra?.faq ?? [];
             <ul class="ce-guides-list">
               {guide.links.map(l => (
                 <li><a href={l.href}>{l.label}</a></li>
+              ))}
+              {localQuote && [...localStories.apartment, ...localStories.house].map(story => (
+                <li><a href={story.href}>En images : {story.title}</a></li>
               ))}
             </ul>
           </div>
@@ -383,18 +426,25 @@ const cityFaq = extra?.faq ?? [];
     </div>
   </section>
 
-  <QuoteForm
-    title={`Devis déménagement ${city.name}`}
-    subtitle={`Décrivez votre projet à ${city.name} · réponse selon disponibilités`}
-    prefilledCity={city.name}
-  />
+  <div id={localQuote ? 'quote' : undefined}>
+    <QuoteForm
+      title={`Devis déménagement ${city.name}`}
+      subtitle={localQuote ? 'Précisez les deux logements, les accès, les meubles et la date souhaitée.' : `Décrivez votre projet à ${city.name} · réponse selon disponibilités`}
+      prefilledCity={isBase ? undefined : city.name}
+      prefilledService={localQuote ? 'demenagement-local' : undefined}
+      routeExample={localMove ? [city.name, SITE.hq.city] : undefined}
+    >
+      <Fragment slot="routes">{localMove && <LocalRoutePicker town={city.name} lang="fr" />}</Fragment>
+    </QuoteForm>
+  </div>
 
   <CTA
     title={`Déménagement à ${city.name} ?`}
+    btnHref={localQuote ? quoteHref : undefined}
     subtitle="Indiquez les adresses, le volume, les accès et la date souhaitée pour une proposition personnalisée."
   />
 
-  <Footer />
+  <Footer quoteHref={localQuote ? quoteHref : undefined} />
 </BaseLayout>
 
 <style>

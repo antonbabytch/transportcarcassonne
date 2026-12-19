@@ -3,16 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import QuoteForm from './QuoteForm.astro';
+import LocalRoutePicker from './LocalRoutePicker.astro';
 import HeavyItemQuote from './HeavyItemQuote.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import InsuranceNotice from './InsuranceNotice.astro';
+import Calculator from './Calculator.astro';
 import { SITE } from '../data/site.config';
+import { CITIES } from '../data/cities';
 import type { EnglishPage } from '../data/englishPages';
 
 const { page } = Astro.props as { page: EnglishPage };
+const quoteTown = CITIES.find(city => 'localMove' in city && page.slug === `removals-${city.slug}`)?.name;
+const isCityGuide = page.slug === 'removals-carcassonne';
+const localQuoteHref = isCityGuide || quoteTown ? '#quote' : undefined;
+const isPriceGuide = page.slug === 'removal-prices-carcassonne';
 const pageUrl = new URL(`/en/${page.slug}/`, SITE.url).href;
 const defaultRelated = [
-  { href: '/en/removals-carcassonne/', title: 'Carcassonne removals', text: 'Local homes, flats and villas.' },
+  { href: '/en/removals-carcassonne/', title: 'Moving in Carcassonne', text: 'Parking and access by neighbourhood.' },
   { href: '/en/urgent-transport-carcassonne/', title: 'Urgent transport', text: 'Today or tomorrow, subject to availability.' },
   { href: '/en/furniture-delivery-carcassonne/', title: 'Furniture delivery', text: 'Shop, storage or private collection.' },
   { href: '/en/uk-france-removals-carcassonne/', title: 'UK–France removals', text: 'Route and post-Brexit planning.' },
@@ -32,13 +39,14 @@ const structuredData = {
       url: pageUrl,
       provider: { '@id': `${SITE.url}/#business` },
       areaServed: [
+        ...(quoteTown ? [{ '@type': 'City', name: quoteTown }] : []),
         { '@type': 'City', name: 'Carcassonne' },
         { '@type': 'AdministrativeArea', name: 'Aude' },
         { '@type': 'AdministrativeArea', name: 'Occitanie' },
       ],
       availableChannel: {
         '@type': 'ServiceChannel',
-        serviceUrl: `${SITE.url}/en/quote/`,
+        serviceUrl: quoteTown ? `${pageUrl}#quote` : `${SITE.url}/en/quote/`,
         servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone, availableLanguage: ['en', 'fr'] },
       },
     }] : []),
@@ -70,7 +78,7 @@ const structuredData = {
   ogImageAlt={page.imageAlt}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  <Header lang="en" />
+  <Header lang="en" quoteHref={localQuoteHref} />
 
   <nav class="en-breadcrumbs" aria-label="Breadcrumb">
     <div class="container">
@@ -109,19 +117,22 @@ const structuredData = {
     {['why-choose-us', 'piano-moving-carcassonne'].includes(page.slug) && <div class="container"><InsuranceNotice lang="en" /></div>}
     <nav class="en-onpage" aria-label="On this page">
       <div class="container">
-        <a href="#details">Service details</a>
+        <a href="#details">{isPriceGuide ? 'Prices by home' : isCityGuide ? 'Neighbourhoods' : 'Service details'}</a>
+        {isPriceGuide && <a href="#calc">Calculator</a>}
         <a href="#process">How it works</a>
         <a href="#faq">Questions</a>
         <a href="#quote">Get a quote</a>
       </div>
     </nav>
 
+    {isPriceGuide && <Calculator lang="en" />}
+
     <section class="en-content" id="details">
       <div class="container en-content__grid">
         <div class="en-content__intro reveal">
           <span class="en-eyebrow">Practical information</span>
-          <h2>Plan the real job, not a generic package</h2>
-          <p>The details below explain what should be checked before a date or price is treated as confirmed.</p>
+          <h2>{page.detailsTitle ?? 'Plan the real job, not a generic package'}</h2>
+          <p>{page.detailsIntro ?? 'The details below explain what should be checked before a date or price is treated as confirmed.'}</p>
         </div>
         <div class="en-sections">
           {page.sections.map((section, index) => (
@@ -132,6 +143,7 @@ const structuredData = {
               {section.bullets && (
                 <ul>{section.bullets.map(item => <li>{item}</li>)}</ul>
               )}
+              {section.link && <p><a href={section.link.href}><u>{section.link.label}</u></a></p>}
             </article>
           ))}
         </div>
@@ -193,21 +205,24 @@ const structuredData = {
       </div>
     </section>
 
-    {page.slug === 'removals-carcassonne' && <GoogleReviews lang="en" />}
+    {isCityGuide && <GoogleReviews lang="en" />}
 
     <div id="quote">
       <QuoteForm
         lang="en"
-        prefilledCity="Carcassonne"
+        prefilledCity={isCityGuide || isPriceGuide || page.slug === 'quote' ? undefined : quoteTown ?? SITE.hq.city}
+        routeExample={quoteTown ? [quoteTown, SITE.hq.city] : undefined}
         prefilledService={page.formService}
-        title="Tell us what needs to be moved"
+        title={quoteTown ? `Your free quote for ${quoteTown}` : 'Tell us what needs to be moved'}
         subtitle="Route, inventory, access and preferred date · English written enquiries welcome"
-      />
+      >
+        <Fragment slot="routes">{quoteTown && <LocalRoutePicker town={quoteTown} lang="en" />}</Fragment>
+      </QuoteForm>
     </div>
   </main>
   {page.slug === 'quote' && <HeavyItemQuote lang="en" />}
 
-  <Footer lang="en" />
+  <Footer lang="en" quoteHref={localQuoteHref} />
 </BaseLayout>
 
 <style>
@@ -238,7 +253,7 @@ const structuredData = {
   .en-onpage .container { display: flex; gap: 24px; overflow-x: auto; padding-top: 13px; padding-bottom: 13px; }
   .en-onpage a { white-space: nowrap; color: var(--text-muted); font-size: 12px; font-weight: 700; }
   .en-onpage a:hover { color: var(--accent-deep); }
-  .en-content { padding: 96px 0; }
+  .en-content { padding: 96px 0; scroll-margin-top: 100px; }
   .en-content__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; align-items: start; }
   .en-content__intro { position: sticky; top: 160px; }
   .en-content__intro h2, .en-heading h2, .en-trust h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; }
