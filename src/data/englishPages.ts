@@ -745,7 +745,6 @@ const commercialPages: EnglishPage[] = [
 
 const cityNotes: Record<string, string> = {
   trebes: 'Trèbes sits about 8 km east of Carcassonne. Central streets, Canal du Midi surroundings and the exact parking position should be checked before the move.',
-  castelnaudary: 'Castelnaudary is about 38 km west of Carcassonne along the A61 corridor. Collection timing and access in the older centre should be confirmed.',
   narbonne: 'Narbonne is roughly 60 km from Carcassonne and sits just outside the stated 50 km core area, but routes can still be assessed individually.',
   'lezignan-corbieres': 'Lézignan-Corbières is about 35 km east of Carcassonne. Village-centre access and onward rural roads into the Corbières should be described accurately.',
   bram: 'Bram is about 23 km west of Carcassonne. Property gates, village streets and the safe parking position are useful details for the quote.',
@@ -754,8 +753,8 @@ const cityNotes: Record<string, string> = {
   alzonne: 'Alzonne is about 15 km west of Carcassonne. Older properties and nearby rural homes may require measurements for gates, stairs or private access roads.',
 };
 
-// Limoux uses the same dedicated template in both languages.
-const cityPages: EnglishPage[] = CITIES.filter(city => city.slug !== 'carcassonne' && city.slug !== 'limoux').map(city => ({
+// Carcassonne, Limoux and Castelnaudary have dedicated pages.
+const cityPages: EnglishPage[] = CITIES.filter(city => !['carcassonne', 'limoux', 'castelnaudary'].includes(city.slug)).map(city => ({
   slug: `removals-${city.slug}`,
   title: `Removals in ${city.name} | English Enquiries`,
   description: `Local removals in ${city.name} near Carcassonne for homes, flats, villas, furniture and boxes. English enquiries and written quotes welcome.`,
