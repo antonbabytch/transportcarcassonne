@@ -2,8 +2,12 @@
 title: "Un Pianoplan rejoint notre équipement à Carcassonne"
 description: "Notre monte-escalier Pianoplan 600J Speedy Vertical est disponible : un nouvel équipement pour les pianos et objets lourds, après étude des accès."
 pubDate: 2026-11-26
-image: /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp
-imageAlt: "Pianoplan 600J Speedy Vertical acquis par Transport Carcassonne"
+image: /images/equipement/pianoplan-manutention-pianos-1024.webp
+imageWidth: 1024
+imageHeight: 530
+imageThumbnail: /images/equipement/pianoplan-manutention-pianos-512.webp
+imageAlt: "Un piano sur Pianoplan et un second sur un chariot dans un local"
+imageCaption: "Illustration : déplacement de pianos sur sol plat avec un Pianoplan et un chariot."
 tags: [Équipement, Actualités]
 ---
 
@@ -37,6 +41,6 @@ Ne prenez pas de mesure en vous exposant : un plan existant ou une photo nette p
 
 ## Notre travail en images
 
-Pour voir la manutention, le chargement et le transport sur le terrain, parcourez notre [galerie de travaux réalisés](/realisations/). Les visuels du Pianoplan sur cet article montrent l’appareil, pas un chantier.
+L’image en tête d’article illustre un exemple de manutention. Pour voir les interventions de notre équipe, parcourez notre [galerie de travaux réalisés](/realisations/).
 
-*Photo : annonce HNVI de l’appareil acquis, lot 198054. Il ne s’agit pas d’une photographie d’intervention. Référence technique : [brochure du fabricant CTE (PDF, anglais)](https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf).*
+*Référence technique : [brochure du fabricant CTE (PDF, anglais)](https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf).*

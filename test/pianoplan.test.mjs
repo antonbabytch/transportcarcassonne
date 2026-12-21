@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { safe, upright, stairs, handling, servicePhotos } from '../src/data/pianoplanPhotos.ts';
 
 test('Pianoplan has reciprocal language routes, honest load limits and quote links', async () => {
   const page = await readFile('src/components/PianoplanPage.astro', 'utf8');
@@ -11,27 +12,48 @@ test('Pianoplan has reciprocal language routes, honest load limits and quote lin
   assert.match(page, /600 kg est la charge maximale nominale/);
   assert.match(page, /L’escalier doit supporter la machine et sa charge/);
   assert.match(page, /service=objet-lourd&source=pianoplan/);
-  assert.match(page, /annonce HNVI/);
   assert.match(page, /Trois étapes pour une première étude utile/);
   assert.match(page, /Three steps for a useful first assessment/);
-  assert.match(page, /Les photos du Pianoplan montrent le matériel/);
-  assert.match(page, /The Pianoplan images show the equipment/);
+  assert.match(page, /Ces images illustrent des utilisations possibles/);
+  assert.match(page, /The images here illustrate how a Pianoplan can be used/);
   assert.match(article, /demande de devis.*service=objet-lourd&source=article-pianoplan/);
-  assert.match(article, /montrent l’appareil, pas un chantier/);
+  assert.match(article, /illustre un exemple de manutention/);
+  assert.ok(article.includes(`image: ${handling.image.src}`));
+  assert.ok(article.includes(`imageThumbnail: ${handling.image.srcset.split(' ')[0]}`));
+  for (const file of ['src/components/PianoplanService.astro', 'src/pages/blog/[...slug].astro']) {
+    assert.doesNotMatch(await readFile(file, 'utf8'), /HNVI|pianoplan-600j-|pianoplan-commandes-/i);
+  }
+  assert.doesNotMatch(page + article, /HNVI|pianoplan-600j-|pianoplan-commandes-/i);
 });
 
-test('equipment photographs are small, metadata-free and dimensioned correctly', async () => {
-  for (const [name, width, height] of [
-    ['pianoplan-600j-vertical-carcassonne-1024', 1024, 683],
-    ['pianoplan-600j-vertical-carcassonne-512', 512, 342],
-    ['pianoplan-commandes-chenilles-512', 512, 768],
+test('Pianoplan service photos have distinct views and bilingual descriptions', () => {
+  assert.equal(servicePhotos.safe.hero, safe);
+  for (const { hero, detail } of Object.values(servicePhotos)) {
+    assert.notEqual(hero.image.src, detail.image.src);
+    for (const lang of ['fr', 'en']) {
+      assert.ok(hero.caption[lang] && detail.caption[lang]);
+      assert.ok(hero.alt[lang] && detail.alt[lang]);
+    }
+  }
+});
+
+test('Pianoplan images preserve each supplied frame and stay below 100 KB without metadata', async () => {
+  for (const [{ image }, originalWidth, originalHeight] of [
+    [safe, 1558, 1009], [upright, 1346, 1168],
+    [stairs, 1432, 1098], [handling, 1744, 902],
   ]) {
-    const buffer = await readFile(`public/images/equipement/${name}.webp`);
-    const info = await sharp(buffer).metadata();
-    assert.equal(info.width, width);
-    assert.equal(info.height, height);
-    assert.equal(info.exif, undefined);
-    assert.equal(info.xmp, undefined);
-    assert.ok(buffer.length < 100000);
+    assert.ok(image.srcset.includes(`${image.src} ${image.width}w`));
+    assert.equal(image.height, Math.round(image.width * originalHeight / originalWidth));
+    for (const entry of image.srcset.split(', ')) {
+      const [path, descriptor] = entry.split(' ');
+      const buffer = await readFile(`public${path}`);
+      const info = await sharp(buffer).metadata();
+      assert.equal(info.format, 'webp');
+      assert.equal(`${info.width}w`, descriptor);
+      assert.equal(info.height, Math.round(info.width * originalHeight / originalWidth));
+      assert.equal(info.exif, undefined);
+      assert.equal(info.xmp, undefined);
+      assert.ok(buffer.length < 100000);
+    }
   }
 });

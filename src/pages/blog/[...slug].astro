@@ -94,7 +94,13 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('fr-FR', {
 
       <div class="container article-layout">
         <div class="article-body">
-          {post.data.image && <figure class="article-cover"><img src={post.data.image} alt={post.data.imageAlt ?? post.data.title} width="1024" height="683" decoding="async" />{postSlug === 'pianoplan-monte-escalier-carcassonne' && <figcaption>Notre appareil · Photo de l’annonce HNVI, lot 198054.</figcaption>}</figure>}
+          {post.data.image && (
+            <figure class="article-cover">
+              <img src={post.data.image} alt={post.data.imageAlt ?? post.data.title}
+                width={post.data.imageWidth} height={post.data.imageHeight} decoding="async" />
+              {post.data.imageCaption && <figcaption>{post.data.imageCaption}</figcaption>}
+            </figure>
+          )}
           <Content />
         </div>
         <aside class="article-aside" aria-label="Contact rapide">

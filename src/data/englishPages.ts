@@ -3,6 +3,7 @@ import { SITE } from './site.config';
 import { ADDITIONAL_ENGLISH_PAGES } from './additionalServices';
 import { getLocalMoveStories } from './realisations';
 import { housingPrices } from './removalPrices';
+import { upright } from './pianoplanPhotos';
 
 export interface EnglishPageSection {
   title: string;
@@ -270,8 +271,8 @@ const commercialPages: EnglishPage[] = [
     heading: 'Piano moving starts with an honest access assessment',
     intro: 'An upright piano, grand piano, safe or other heavy object cannot be priced safely from distance alone. Type, approximate weight, dimensions, steps, turns and carrying distance must be checked first.',
     frenchPath: '/services/transport-piano/',
-    image: '/images/transport-piano.webp',
-    imageAlt: 'Assessment for piano transport in Carcassonne',
+    image: upright.image.src,
+    imageAlt: upright.alt.en,
     serviceName: 'Piano and heavy-item transport in Carcassonne',
     formService: 'transport-piano',
     highlights: [{ value: 'Type', label: 'Identify the exact item' }, { value: 'Access', label: 'Measure every constraint' }, { value: 'Written', label: 'Resources confirmed first' }],

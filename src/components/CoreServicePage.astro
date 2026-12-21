@@ -14,6 +14,7 @@ import { CORE_SERVICES_EN } from '../data/coreServicesEnglish';
 import { MOVING_ROUTES } from '../data/movingRoutes';
 import { getLocalMoveStories } from '../data/realisations';
 import { CITIES } from '../data/cities';
+import { upright } from '../data/pianoplanPhotos';
 
 interface Props {
   service: (typeof SERVICES)[number];
@@ -220,7 +221,7 @@ const serviceContent: Record<string, ServiceContent> = {
       { q: 'Comment protéger un piano de grande valeur ?', a: 'Pour les pianos de grande valeur (Steinway, Bösendorfer, antiquités), nous vous conseillons de souscrire une assurance à valeur agréée auprès de votre assureur — précisez la valeur lors du devis, nous adaptons l\'emballage et la manutention en conséquence.' },
       { q: 'Combien coûte le transport d\'un piano sur longue distance ?', a: 'Le prix dépend du piano, du poids, des accès, des protections, des moyens humains et du trajet. Demandez une étude personnalisée ; aucun montant n’est garanti sur cette page.' },
     ],
-    image: '/images/transport-piano.webp',
+    image: upright.image.src,
   },
   'evacuation-dechets-metaux': {
     title: 'Évacuation de déchets et métaux à Carcassonne',
@@ -272,9 +273,9 @@ const pageDescription = content.metaDescription;
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  preloadImage={content?.image}
+  preloadImage={isPiano ? undefined : content?.image}
   ogImage={content?.image}
-  ogImageAlt={englishPage ? englishPage.imageAlt : isLocal ? content.title : `${content.title} à Carcassonne`}
+  ogImageAlt={isPiano ? upright.alt[lang] : englishPage ? englishPage.imageAlt : isLocal ? content.title : `${content.title} à Carcassonne`}
   lang={en ? 'en-GB' : 'fr-FR'}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
@@ -285,6 +286,7 @@ const pageDescription = content.metaDescription;
     'name': content?.title ?? service.name,
     'description': pageDescription,
     'url': `${SITE.url}${servicePath}`,
+    ...(isPiano ? { image: new URL(upright.image.src, SITE.url).href } : {}),
     'provider': { '@id': `${SITE.url}/#business` },
     'areaServed': [
       { '@type': 'City', 'name': SITE.hq.city },
@@ -337,9 +339,11 @@ const pageDescription = content.metaDescription;
         {content?.image?.startsWith('/')
           ? <img
               src={content.image}
-              alt={`${content?.title ?? service.name} — Transport Carcassonne`}
-              width="1376"
-              height="768"
+              srcset={isPiano ? upright.image.srcset : undefined}
+              sizes={isPiano ? '(max-width: 900px) 100vw, (max-width: 1160px) 50vw, 552px' : undefined}
+              alt={isPiano ? upright.alt[lang] : `${content?.title ?? service.name} — Transport Carcassonne`}
+              width={isPiano ? upright.image.width : 1376}
+              height={isPiano ? upright.image.height : 768}
               loading="eager"
               fetchpriority="high"
               decoding="async"

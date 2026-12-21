@@ -6,6 +6,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
 import { PIANOPLAN_PATHS } from '../data/i18n';
+import { servicePhotos } from '../data/pianoplanPhotos';
 import { handlingServices, type HandlingItem } from '../data/handlingServices';
 
 interface Props { lang: 'fr' | 'en'; item: HandlingItem; }
@@ -16,15 +17,15 @@ const related = (Object.keys(PIANOPLAN_PATHS) as HandlingItem[]).filter(key => k
 const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan&item=${item}`;
 const hub = en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/';
 const hubLabel = en ? 'Heavy items on stairs' : 'Objets lourds en escalier';
-const photo = '/images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp';
+const { hero, detail } = servicePhotos[item];
 const { title, description } = page;
 ---
 
-<BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={photo} ogImageAlt="Pianoplan 600J Speedy Vertical" preloadImage={photo}>
+<BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={hero.image.src} ogImageAlt={hero.alt[lang]}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Service', name: page.heading, description,
     url: new URL(Astro.url.pathname, SITE.url).href,
-    image: new URL(photo, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
+    image: new URL(hero.image.src, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
     areaServed: [
       { '@type': 'City', name: 'Carcassonne' },
       { '@type': 'AdministrativeArea', name: 'Aude' },
@@ -59,8 +60,8 @@ const { title, description } = page;
           <p class="capacity"><strong>600 kg</strong><span>{en ? 'Maximum rated load · subject to access assessment' : 'Charge maximale nominale · sous réserve de faisabilité'}</span></p>
         </div>
         <figure>
-          <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'Our Pianoplan 600J Speedy Vertical with its tracks and loading platform' : 'Notre monte-escalier Pianoplan 600J Speedy Vertical avec ses chenilles et son plateau de chargement'} fetchpriority="high" />
-          <figcaption>{en ? 'Our Pianoplan stair climber. Photo: HNVI.' : 'Notre monte-escalier Pianoplan. Photo : HNVI.'}</figcaption>
+          <img {...hero.image} sizes="(max-width: 850px) 100vw, (max-width: 1160px) 50vw, 556px" alt={hero.alt[lang]} fetchpriority="high" />
+          <figcaption>{hero.caption[lang]}</figcaption>
         </figure>
       </div>
     </section>
@@ -81,8 +82,8 @@ const { title, description } = page;
     <section class="section section--alt">
       <div class="container lift-detail">
         <figure>
-          <img src="/images/equipement/pianoplan-commandes-chenilles-512.webp" width="512" height="768" loading="lazy" decoding="async" alt={en ? 'Pianoplan rear view showing controls and tracks' : 'Vue arrière du Pianoplan : commandes et chenilles'} />
-          <figcaption>{en ? 'Rear view · Photo: HNVI.' : 'Vue arrière · Photo : HNVI.'}</figcaption>
+          <img {...detail.image} sizes="(max-width: 400px) 100vw, 360px" loading="lazy" decoding="async" alt={detail.alt[lang]} />
+          <figcaption>{detail.caption[lang]}</figcaption>
         </figure>
         <div>
           <span class="section-label">{en ? 'Access assessment' : 'Étude des accès'}</span>
