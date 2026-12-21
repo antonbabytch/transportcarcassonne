@@ -68,7 +68,15 @@ const faqSchema = {
     <section class="section">
       <div class="container route-overview">
         <div><span class="section-label">Profil du trajet</span><h2>Ce qu’il faut intégrer au planning</h2></div>
-        <div class="route-copy">{route.routeContext.map(paragraph => <p>{paragraph}</p>)}</div>
+        <div class="route-copy">
+          {route.routeContext.map(paragraph => <p>{paragraph}</p>)}
+          {route.slug === 'toulouse' && (
+            <p>
+              Un coffre-fort à descendre ou un piano à monter à Toulouse ? Même sans déménagement complet, notre équipe peut se déplacer depuis Carcassonne sur devis.
+              <a href="/monte-escalier-pianoplan-carcassonne/"><u>Voir comment nous étudions le passage d’un objet lourd dans l’escalier avec le Pianoplan</u></a>.
+            </p>
+          )}
+        </div>
       </div>
     </section>
 

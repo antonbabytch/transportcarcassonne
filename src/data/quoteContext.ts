@@ -19,6 +19,15 @@ export type QuoteBusinessContext = 'business';
 
 const quoteServiceParams = new Set<string>(QUOTE_SERVICE_PARAMS);
 
+export const HEAVY_ITEMS = [
+  { id: 'safe', fr: 'Coffre-fort ou armoire forte', en: 'Safe or security cabinet' },
+  { id: 'piano', fr: 'Piano droit ou à queue', en: 'Upright or grand piano' },
+  { id: 'stove', fr: 'Poêle ou insert', en: 'Stove or fireplace insert' },
+  { id: 'fridge', fr: 'Réfrigérateur ou congélateur', en: 'Fridge or freezer' },
+  { id: 'professional', fr: 'Matériel professionnel', en: 'Professional equipment' },
+  { id: 'other', fr: 'Autre objet lourd', en: 'Other heavy item' },
+] as const;
+
 function toSearchParams(search: string | URLSearchParams) {
   return typeof search === 'string'
     ? new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
@@ -88,6 +97,10 @@ export function getQuoteLanguageSwitchPath(pathname: string, search: string | UR
     if (source.get('logement') === 'bureau') safe.set('context', 'business');
   }
 
+  const item = source.get('item');
+  if (safe.get('service') === 'objet-lourd' && item && HEAVY_ITEMS.some(entry => entry.id === item)) {
+    safe.set('item', item);
+  }
   const query = safe.toString();
   return query ? `${destination}?${query}` : destination;
 }

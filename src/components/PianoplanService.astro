@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CTA from './CTA.astro';
+import { SITE } from '../data/site.config';
+import { PIANOPLAN_PATHS } from '../data/i18n';
+import { handlingServices, type HandlingItem } from '../data/handlingServices';
+
+interface Props { lang: 'fr' | 'en'; item: HandlingItem; }
+const { lang, item } = Astro.props;
+const en = lang === 'en';
+const page = handlingServices[item][lang];
+const related = (Object.keys(PIANOPLAN_PATHS) as HandlingItem[]).filter(key => key !== item);
+const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan&item=${item}`;
+const hub = en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/';
+const hubLabel = en ? 'Heavy items on stairs' : 'Objets lourds en escalier';
+const photo = '/images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp';
+const { title, description } = page;
+---
+
+<BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={photo} ogImageAlt="Pianoplan 600J Speedy Vertical" preloadImage={photo}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Service', name: page.heading, description,
+    url: new URL(Astro.url.pathname, SITE.url).href,
+    image: new URL(photo, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
+    areaServed: [
+      { '@type': 'City', name: 'Carcassonne' },
+      { '@type': 'AdministrativeArea', name: 'Aude' },
+      { '@type': 'City', name: 'Narbonne' },
+      { '@type': 'City', name: 'Toulouse' },
+    ],
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: new URL(quote, SITE.url).href },
+  })} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(([q, a]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  })} />
+  <Header lang={lang} quoteHref={quote} />
+  <Breadcrumbs lang={lang} items={[
+    { name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' },
+    { name: hubLabel, href: hub },
+    { name: page.label },
+  ]} />
+  <main>
+    <section class="lift-hero">
+      <div class="container lift-layout">
+        <div>
+          <span class="eyebrow">{en ? 'Carcassonne & the Aude · Pianoplan 600J' : 'Carcassonne et Aude · Pianoplan 600J'}</span>
+          <h1>{page.heading}</h1>
+          <p class="lift-intro">{page.lead}</p>
+          <p>{page.intro}</p>
+          <div class="lift-actions">
+            <a class="btn btn--primary" href={quote}>{page.quoteLabel}</a>
+            <a class="lift-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
+          </div>
+          <p class="capacity"><strong>600 kg</strong><span>{en ? 'Maximum rated load · subject to access assessment' : 'Charge maximale nominale · sous réserve de faisabilité'}</span></p>
+        </div>
+        <figure>
+          <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'Our Pianoplan 600J Speedy Vertical with its tracks and loading platform' : 'Notre monte-escalier Pianoplan 600J Speedy Vertical avec ses chenilles et son plateau de chargement'} fetchpriority="high" />
+          <figcaption>{en ? 'Our Pianoplan stair climber. Photo: HNVI.' : 'Notre monte-escalier Pianoplan. Photo : HNVI.'}</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <span class="section-label">{en ? 'On site or with transport' : 'Sur place ou avec transport'}</span>
+        <h2>{page.situationsTitle}</h2>
+        <p>{en
+          ? 'We can handle the stairs alone, up or down, or include transport between addresses. We cover the Aude, including Narbonne, and travel to Toulouse by arrangement. We quote for the trip from Carcassonne, even for work at a single address.'
+          : 'Nous pouvons assurer la montée ou la descente seule, ou inclure le transport entre deux adresses. Nous intervenons dans l’Aude, notamment à Narbonne, et jusqu’à Toulouse sur devis. Le déplacement depuis Carcassonne est pris en compte même pour une intervention sur place.'}</p>
+        <div class="lift-cards">
+          {page.situations.map(([heading, text]) => (
+            <article><h3>{heading}</h3><p>{text}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="section section--alt">
+      <div class="container lift-detail">
+        <figure>
+          <img src="/images/equipement/pianoplan-commandes-chenilles-512.webp" width="512" height="768" loading="lazy" decoding="async" alt={en ? 'Pianoplan rear view showing controls and tracks' : 'Vue arrière du Pianoplan : commandes et chenilles'} />
+          <figcaption>{en ? 'Rear view · Photo: HNVI.' : 'Vue arrière · Photo : HNVI.'}</figcaption>
+        </figure>
+        <div>
+          <span class="section-label">{en ? 'Access assessment' : 'Étude des accès'}</span>
+          <h2>{page.accessTitle}</h2>
+          <p>{en
+            ? 'The Pianoplan is rated for up to 600 kg. Whether we can use it depends on the item, turning space on the landings and the load the stairs can bear, including the machine itself.'
+            : 'Le Pianoplan a une capacité nominale de 600 kg. Son utilisation dépend de l’objet, de l’espace pour tourner sur les paliers et de la charge admissible de l’escalier, en tenant compte du poids de la machine.'}</p>
+          <ul>{page.checklist.map(point => <li>{point}</li>)}</ul>
+          <p class="lift-note">{page.limits}</p>
+          <a class="btn btn--primary" href={quote}>{page.quoteLabel}</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container lift-faq">
+        <span class="section-label">{page.label}</span>
+        <h2>{en ? 'Frequently asked questions' : 'Questions fréquentes'}</h2>
+        {page.faq.map(([question, answer]) => (
+          <details><summary>{question}</summary><p>{answer}</p></details>
+        ))}
+        <nav class="lift-related" aria-label={en ? 'Other stair handling services' : 'Autres prestations en escalier'}>
+          <a href={hub}>{hubLabel} · Pianoplan</a>
+          {related.map(key => <a href={PIANOPLAN_PATHS[key][lang]}>{handlingServices[key][lang].label}</a>)}
+        </nav>
+      </div>
+    </section>
+  </main>
+  <CTA title={en ? 'Tell us about your move' : 'Parlons de votre projet'} subtitle={page.nextStep} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quote} />
+  <Footer lang={lang} quoteHref={quote} />
+</BaseLayout>
+
+<style>
+  .lift-hero { background: var(--color-navy); color: white; padding: 64px 0; }
+  .lift-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { color: #e5b789; font-size: .9rem; letter-spacing: .06em; }
+  h1 { color: white; font-size: clamp(2.25rem, 4.7vw, 3.7rem); line-height: 1.08; margin: 20px 0; }
+  .lift-hero p { color: #e0e5e9; line-height: 1.7; }
+  .lift-intro { font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; }
+  .lift-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 28px 0; }
+  .lift-phone { color: white; font-weight: 700; }
+  a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
+  .capacity { display: flex; align-items: center; gap: 20px; border-top: 1px solid #ffffff30; padding-top: 22px; }
+  .capacity strong { color: #e5b789; font-size: 2.3rem; white-space: nowrap; }
+  .capacity span { font-size: .9rem; max-width: 230px; }
+  figure { margin: 0; min-width: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 16px; }
+  figcaption { font-size: .875rem; line-height: 1.5; padding-top: 12px; }
+  .lift-hero figcaption { color: #d6dfe7; }
+  h2 { margin: 12px 0 24px; max-width: 780px; }
+  .lift-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  .lift-cards article { border: 1px solid var(--color-border); border-radius: 16px; padding: 28px; }
+  .lift-cards h3 { margin-bottom: 14px; }
+  .lift-cards p, .lift-detail p, .lift-faq p { line-height: 1.75; }
+  .lift-detail { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 64px; align-items: center; }
+  .lift-detail ul { list-style: disc; padding-left: 24px; margin: 22px 0; }
+  .lift-detail li { line-height: 1.7; margin-bottom: 12px; }
+  .lift-note { border-left: 3px solid var(--color-accent); padding-left: 18px; margin-bottom: 20px; }
+  .lift-related a { color: var(--color-accent-deep); }
+  .lift-faq { max-width: 900px; }
+  details { border-bottom: 1px solid var(--color-border); padding: 20px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  details p { padding-top: 14px; }
+  .lift-related { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 36px; }
+  @media (max-width: 850px) {
+    .lift-layout, .lift-detail, .lift-cards { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lift-actions { gap: 14px; }
+    .lift-actions .btn, .lift-detail .btn { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
+    .lift-layout, .lift-cards, .lift-detail, .lift-related { overflow-wrap: anywhere; }
+    .capacity { flex-wrap: wrap; gap: 8px 16px; }
+    .capacity span { flex: 1 1 140px; }
+    .lift-hero { padding: 40px 0; }
+    .lift-detail figure { max-width: 360px; margin-inline: auto; }
+  }
+</style>

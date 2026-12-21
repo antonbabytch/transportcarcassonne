@@ -11,6 +11,7 @@ import { SITE } from '../../data/site.config';
     <div class="container thanks__card">
       <span>Request received</span>
       <h1>Thank you. Your message has been sent.</h1>
+      <p id="photos">You can now send photos of the item and access via <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href={`mailto:${SITE.email}?subject=Pianoplan%20photos`}>email</a>. Include your name and town. Leave out faces, codes, documents and the contents of any safe.</p>
       <p>Transport Carcassonne will review the route, inventory, access and preferred date. For a genuine same-day request, call directly so current availability can be checked.</p>
       <div><a class="btn btn--primary" href="/en/">Return to the English home page</a><a href={`tel:${SITE.phone}`}>Call +33 6 80 87 30 47</a></div>
     </div>
@@ -23,6 +24,9 @@ import { SITE } from '../../data/site.config';
   .thanks__card { max-width: 780px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(30px, 7vw, 72px); }
   .thanks__card > span { color: var(--accent-deep); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; }
   .thanks h1 { margin: 18px 0; }
+  #photos:not(:target), #photos:target + p { display: none; }
+  #photos { scroll-margin-top: 40vh; }
+  #photos a { text-decoration: underline; font-weight: 600; }
   .thanks p { color: var(--text-muted); line-height: 1.75; }
   .thanks__card > div { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 30px; }
   .thanks__card > div > a:last-child { color: var(--accent-deep); font-weight: 700; }

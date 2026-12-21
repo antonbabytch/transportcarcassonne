@@ -29,6 +29,14 @@ Services reconnus : `demenagement-local`, `demenagement-longue-distance`, `demen
 
 Le contexte `service=trajet-groupe` est également reconnu. Dans ce cas, `volume_max` est conservé séparément dans `volume_offer_max` : il représente la capacité annoncée du trajet et ne préremplit jamais le volume réel du client.
 
+## Devis pour un objet lourd (Pianoplan)
+
+`/devis/?service=objet-lourd` et `/en/quote/?service=objet-lourd` utilisent le contrat existant `devis-intelligent` sans créer de seconde notification. Le paramètre facultatif `item` accepte `safe`, `stove`, `fridge`, `piano`, `professional` ou `other`. Le sélecteur de langue conserve le type d’objet du lien, pas les données saisies.
+
+- `form_version=pianoplan-v1`, `request_context=objet-lourd`, `lead_source=pianoplan`. Le chemin `landing_page` sans paramètres indique la langue du reçu.
+- `type_trajet` précise l’intervention. Pour la manutention sur place, les deux communes sont identiques. Le poids, le modèle et les accès figurent en tête de `inventaire_details`, avant les éventuelles notes.
+- Les boutons WhatsApp et e-mail ouvrent un brouillon sans créer de demande Netlify. Les photos ne transitent pas par le formulaire. Après envoi, le fragment `#photos` affiche les moyens de compléter la demande.
+
 ## Mise en service Netlify
 
 1. Déployer une prévisualisation puis vérifier dans **Forms** que `devis-intelligent` est détecté.

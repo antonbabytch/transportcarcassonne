@@ -1,14 +1,21 @@
 ---
 import { SITE } from '../data/site.config';
+import { PIANOPLAN_PATHS } from '../data/i18n';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const isEnglish = lang === 'en';
 const isHome = ['/', '/en/', '/en'].includes(Astro.url.pathname);
+// The local express offer obscures the dedicated stair-handling quote on desktop.
+const isHeavyService = [
+  '/monte-escalier-pianoplan-carcassonne/', '/en/pianoplan-stair-climber-carcassonne/',
+  '/services/transport-piano/', '/en/piano-moving-carcassonne/',
+  ...Object.values(PIANOPLAN_PATHS).flatMap(({ fr, en }) => [fr, en]),
+].includes(Astro.url.pathname.replace(/\/?$/, '/'));
 const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-carcassonne|devis|en\/quote|merci|en\/thank-you|(?:demenagement|en\/removals)-(?:limoux|castelnaudary|lezignan-corbieres|trebes|pezens))\/?$/.test(Astro.url.pathname);
 ---
 
-{!hideOnThisPage && (
+{!hideOnThisPage && !isHeavyService && (
   <aside class="urgent-prompt" id="urgent-transport-prompt" data-home={isHome ? 'true' : undefined} aria-label={isEnglish ? 'Urgent transport in Carcassonne' : 'Transport express et urgent à Carcassonne'} hidden>
     <button class="urgent-prompt__close" type="button" aria-label={isEnglish ? 'Close urgent transport notice' : 'Fermer l’information urgente'}>×</button>
     <p class="urgent-prompt__kicker"><span aria-hidden="true"></span> {isEnglish ? 'Need it moved today or tomorrow?' : 'Besoin aujourd’hui ou demain ?'}</p>

@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
+import { PIANOPLAN_PATHS } from '../data/i18n';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
@@ -15,23 +16,25 @@ const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=piano
 const gallery = en ? '/en/our-work/' : '/realisations/';
 const title = en ? 'Moving heavy items on stairs in Carcassonne | Pianoplan' : 'Transport d’objets lourds en escalier à Carcassonne | Pianoplan';
 const description = en
-  ? 'Moving a safe, fridge, stove or heavy equipment in Carcassonne? We assess stairs and landings before quoting. Our Pianoplan stair climber is rated up to 600 kg.'
-  : 'Transport de coffre-fort, frigo américain, poêle ou matériel lourd à Carcassonne. Montée et descente par escalier sur étude. Pianoplan : charge maximale 600 kg.';
+  ? 'Need a safe, fridge, stove or piano moved up or down stairs? On-site handling or transport in Carcassonne, Narbonne and Toulouse, subject to an access check.'
+  : 'Un coffre-fort, un frigo ou un poêle à monter ou descendre par l’escalier ? Sur place ou avec transport à Carcassonne, Narbonne et Toulouse, sur devis.';
 const safeAnchor = en ? 'safe-removals' : 'transport-coffre-fort';
+const piano = en ? '/en/piano-moving-carcassonne/' : '/services/transport-piano/';
+const professional = PIANOPLAN_PATHS.professional[lang];
 const uses = en ? [
-  ['Moving a safe or security cabinet', 'Taking a safe out of a basement or moving a security cabinet to new offices? We assess empty, freestanding units. If yours is fixed to a wall or floor, tell us before booking. We do not open safes or remove fixings.'],
-  ['American-style fridges and large appliances', 'A wide fridge may fit through the front door but not turn on the landing. Tell us the model, its depth including the handles and the floor it needs to reach.'],
-  ['Wood-burning stoves and fireplace inserts', 'We can assess moving a freestanding cast-iron stove upstairs or bringing a heavy insert down. The appliance must be cold, disconnected and ready to move. The service does not include flue work or installation.'],
-  ['Upright and grand pianos', 'Tell us which kind of piano you have. An upright and a grand of similar weight need different handling and clearance on a turn.'],
-  ['Photocopiers and office equipment', 'Replacing a large copier on an upper floor? Give us the model and any transport instructions from the supplier so we can assess the move before delivery day.'],
-  ['Workshop machines and tool cabinets', 'For a drill press or a heavy tool cabinet, tell us its height, base dimensions and weight. We assess equipment that is disconnected and ready to move.'],
+  ['Moving a safe or security cabinet', 'Taking a safe out of a basement or moving a security cabinet to new offices? We assess empty, freestanding units. If yours is fixed to a wall or floor, tell us before booking. We do not open safes or remove fixings.', PIANOPLAN_PATHS.safe[lang]],
+  ['American-style fridges and large appliances', 'A wide fridge may fit through the front door but not turn on the landing. Tell us the model, its depth including the handles and the floor it needs to reach.', PIANOPLAN_PATHS.fridge[lang]],
+  ['Wood-burning stoves and fireplace inserts', 'We can assess moving a freestanding cast-iron stove upstairs or bringing a heavy insert down. The appliance must be cold, disconnected and ready to move. The service does not include flue work or installation.', PIANOPLAN_PATHS.stove[lang]],
+  ['Upright and grand pianos', 'Tell us which kind of piano you have. An upright and a grand of similar weight need different handling and clearance on a turn.', piano],
+  ['Photocopiers and office equipment', 'Replacing a large copier on an upper floor? Give us the model and any transport instructions from the supplier so we can assess the move before delivery day.', professional],
+  ['Workshop machines and tool cabinets', 'For a drill press or a heavy tool cabinet, tell us its height, base dimensions and weight. We assess equipment that is disconnected and ready to move.', professional],
 ] : [
-  ['Transport de coffre-fort ou d’armoire forte', 'Sortir un coffre-fort d’un sous-sol ou transférer une armoire forte vers de nouveaux bureaux ? Nous étudions le déplacement de matériel vide et non scellé. Si le coffre est fixé au mur ou au sol, signalez-le avant de réserver. Nous n’assurons ni l’ouverture ni le descellement.'],
-  ['Frigo américain et gros électroménager', 'Un réfrigérateur peut passer la porte d’entrée sans pouvoir tourner sur le palier. Indiquez-nous le modèle, sa profondeur avec les poignées et l’étage à desservir.'],
-  ['Poêle à bois et insert de cheminée', 'Nous étudions la montée d’un poêle en fonte ou la descente d’un insert lourd. L’appareil doit être froid, débranché, désolidarisé du conduit et prêt à transporter. La prestation ne comprend ni dépose du conduit ni installation.'],
-  ['Piano droit ou piano à queue', 'Précisez le type de piano. À poids comparable, un droit et un quart-de-queue ne se manipulent pas de la même façon et n’ont pas besoin du même espace pour tourner.'],
-  ['Photocopieur et matériel de bureau', 'Vous remplacez un gros photocopieur à l’étage ? Donnez-nous le modèle et les consignes de transport du fournisseur pour que nous puissions étudier la manutention avant la livraison.'],
-  ['Machine d’atelier et armoire à outils', 'Pour une perceuse à colonne ou une armoire à outils lourde, précisez la hauteur, les dimensions au sol et le poids. Nous étudions le transport de matériel débranché et prêt à déplacer.'],
+  ['Transport de coffre-fort ou d’armoire forte', 'Sortir un coffre-fort d’un sous-sol ou transférer une armoire forte vers de nouveaux bureaux ? Nous étudions le déplacement de matériel vide et non scellé. Si le coffre est fixé au mur ou au sol, signalez-le avant de réserver. Nous n’assurons ni l’ouverture ni le descellement.', PIANOPLAN_PATHS.safe[lang]],
+  ['Frigo américain et gros électroménager', 'Un réfrigérateur peut passer la porte d’entrée sans pouvoir tourner sur le palier. Indiquez-nous le modèle, sa profondeur avec les poignées et l’étage à desservir.', PIANOPLAN_PATHS.fridge[lang]],
+  ['Poêle à bois et insert de cheminée', 'Nous étudions la montée d’un poêle en fonte ou la descente d’un insert lourd. L’appareil doit être froid, débranché, désolidarisé du conduit et prêt à transporter. La prestation ne comprend ni dépose du conduit ni installation.', PIANOPLAN_PATHS.stove[lang]],
+  ['Piano droit ou piano à queue', 'Précisez le type de piano. À poids comparable, un droit et un quart-de-queue ne se manipulent pas de la même façon et n’ont pas besoin du même espace pour tourner.', piano],
+  ['Photocopieur et matériel de bureau', 'Vous remplacez un gros photocopieur à l’étage ? Donnez-nous le modèle et les consignes de transport du fournisseur pour que nous puissions étudier la manutention avant la livraison.', professional],
+  ['Machine d’atelier et armoire à outils', 'Pour une perceuse à colonne ou une armoire à outils lourde, précisez la hauteur, les dimensions au sol et le poids. Nous étudions le transport de matériel débranché et prêt à déplacer.', professional],
 ];
 const faqs = en ? [
   ['What if I don’t know how much my safe weighs?', 'Give us its make, model if known and outside dimensions. We can start the assessment without an exact figure, but need to confirm the weight before agreeing to move it. Please do not send a combination, key photo or details of the contents.'],
@@ -40,7 +43,8 @@ const faqs = en ? [
   ['Can you reach the first or second floor?', 'Possibly, but only on a suitable staircase after an access assessment. Floor count alone does not determine feasibility: steps, slope, landings, turns and structural load capacity must also be checked.'],
   ['Does 600 kg mean every item can be moved?', 'No. 600 kg is the machine’s maximum rated load, not a guarantee for every object or staircase. The load, attachments, balance and route must comply with the operating instructions. The stairs must support both the machine and the load.'],
   ['Is this an external furniture lift?', 'No. The Pianoplan travels on tracks along a suitable staircase. It is not a facade lift through a window or balcony. A different access solution requires a separate assessment.'],
-  ['How much does the service cost?', 'We prepare a personalised quote based on the item, access at both addresses, floors, journey and team required. No fixed stair-climbing surcharge is assumed.'],
+  ['Can you take over from a supplier at the kerb?', 'We can assess the route from the drop-off point to the room, including stairs. Before booking the delivery, send us the town, the supplier’s proposed time slot and the dimensions of the packaged item so we can check access and availability.'],
+  ['How much does the service cost in Narbonne or Toulouse?', 'Our team travels from Carcassonne. The quote takes account of travel, the item, the floors and the team needed. If the item is already on site, tell us: we can quote just for moving it within the building.'],
 ] : [
   ['Peut-on faire appel à vous pour un seul objet lourd ?', 'Oui. Vous pouvez demander un devis pour une seule pièce, à récupérer à une autre adresse ou à déplacer entre deux étages du même bâtiment. Précisez où elle se trouve et où vous souhaitez la déposer.'],
   ['Comment demander un devis si je ne connais pas le poids du coffre-fort ?', 'Indiquez sa marque, sa référence si vous la connaissez et ses dimensions extérieures. Cela suffit pour un premier échange ; le poids devra être confirmé avant de valider la manutention. Ne transmettez ni combinaison, ni photo de clé, ni détail sur le contenu.'],
@@ -48,16 +52,17 @@ const faqs = en ? [
   ['Pouvez-vous monter au premier ou au deuxième étage ?', 'C’est parfois possible, mais uniquement sur un escalier compatible après étude des accès. Le nombre d’étages ne suffit pas : marches, pente, paliers, virages et résistance de l’escalier doivent aussi être vérifiés.'],
   ['600 kg signifie-t-il que tous les objets peuvent passer ?', 'Non. 600 kg est la charge maximale nominale de la machine, pas une garantie pour tout objet ou tout escalier. La charge, les accessoires, l’équilibre et le trajet doivent respecter la notice. L’escalier doit supporter la machine et sa charge.'],
   ['Est-ce un monte-meuble extérieur ?', 'Non. Le Pianoplan se déplace sur chenilles dans un escalier compatible. Ce n’est pas un élévateur de façade passant par une fenêtre ou un balcon. Une autre solution d’accès nécessite une étude distincte.'],
-  ['Quel est le tarif de cette prestation ?', 'Le devis est personnalisé selon l’objet, les accès aux deux adresses, les étages, le trajet et l’équipe nécessaire. Aucun supplément forfaitaire de montée d’escalier n’est présumé.'],
+  ['Le livreur s’arrête au pied de l’immeuble. Pouvez-vous prendre le relais ?', 'Nous pouvons étudier le passage depuis le point de livraison jusqu’à la pièce souhaitée, escalier compris. Avant de réserver la livraison, indiquez-nous la commune, le créneau proposé et les dimensions de l’objet emballé pour que nous vérifiions les accès et nos disponibilités.'],
+  ['Quel tarif pour une intervention à Narbonne ou à Toulouse ?', 'Notre équipe part de Carcassonne. Le devis tient compte du déplacement, de l’objet, des étages et du nombre de personnes nécessaires. Si l’objet est déjà sur place, précisez-le : nous pouvons chiffrer la manutention seule dans le bâtiment.'],
 ];
 const preQuoteSteps = en ? [
   ['Describe the item', 'Give the type, model if known, estimated or documented weight, and the length, width and height. Mention any removable parts; there is no need to dismantle anything for a quote.'],
-  ['Measure the route', 'For both addresses, note the floor and the narrowest usable doorway and stair width, landing dimensions, turns, headroom, carrying distance and parking point.'],
-  ['Request a quote', 'Give the town and the floors involved. For a move between buildings, include both towns. You can attach photos of the item and stairs in WhatsApp or your email app before sending.'],
+  ['Measure the route', 'At each site, note the narrowest doorway and stair width, landing dimensions, turns and headroom. Tell us where we can park and how far it is from the entrance.'],
+  ['Request a quote', 'Tell us the town and floors involved. For transport, include both towns. If useful, send photos of the item and stairs separately via WhatsApp or email after your request.'],
 ] : [
   ['Décrire l’objet', 'Indiquez sa nature, son modèle si vous le connaissez, son poids estimé ou documenté, ainsi que sa longueur, sa largeur et sa hauteur. Signalez les parties amovibles sans rien démonter pour le devis.'],
-  ['Mesurer le cheminement', 'Pour les deux adresses, notez l’étage, la largeur utile la plus étroite des portes et de l’escalier, les dimensions des paliers, les virages, la hauteur libre, la distance de portage et le point de stationnement.'],
-  ['Demander un devis', 'Indiquez la commune et les étages concernés. Pour un trajet entre deux bâtiments, précisez les deux communes. Vous pouvez joindre des photos de l’objet et de l’escalier dans WhatsApp ou votre messagerie avant l’envoi.'],
+  ['Mesurer le cheminement', 'Sur chaque site, relevez la largeur au passage le plus étroit des portes et de l’escalier, les dimensions des paliers, les virages et la hauteur libre. Précisez où stationner et à quelle distance de l’entrée.'],
+  ['Demander un devis', 'Indiquez la commune et les étages concernés. Pour un transport, précisez les deux communes. Après votre demande, vous pouvez envoyer séparément des photos de l’objet et de l’escalier par WhatsApp ou par e-mail.'],
 ];
 ---
 
@@ -66,14 +71,20 @@ const preQuoteSteps = en ? [
     '@context': 'https://schema.org', '@type': 'Service', name: title, description,
     url: new URL(Astro.url.pathname, SITE.url).href,
     image: new URL(photo, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
-    areaServed: [{ '@type': 'City', name: 'Carcassonne' }, { '@type': 'AdministrativeArea', name: 'Aude' }],
+    areaServed: [
+      { '@type': 'City', name: 'Carcassonne' },
+      { '@type': 'AdministrativeArea', name: 'Aude' },
+      { '@type': 'City', name: 'Narbonne' },
+      { '@type': 'City', name: 'Toulouse' },
+    ],
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: new URL(quote, SITE.url).href },
   })} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({
       '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
     })),
   })} />
-  <Header lang={lang} />
+  <Header lang={lang} quoteHref={quote} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: en ? 'Heavy items on stairs' : 'Objets lourds en escalier' }]} />
   <main>
     <section class="lift-hero">
@@ -82,7 +93,7 @@ const preQuoteSteps = en ? [
           <span class="eyebrow">{en ? 'Carcassonne & the Aude · Pianoplan 600J' : 'Carcassonne et Aude · Pianoplan 600J'}</span>
           <h1>{en ? 'Moving heavy items up and down stairs in Carcassonne' : 'Transport d’objets lourds en escalier à Carcassonne'}</h1>
           <p class="lift-intro">{en ? 'A fridge to take up to the second floor? A cast-iron stove to bring downstairs?' : 'Un frigo américain à monter au deuxième étage ? Un poêle en fonte à redescendre ?'}</p>
-          <p>{en ? 'You don’t need to be moving house. Our team has its own tracked stair climber, the Pianoplan 600J Speedy Vertical. Tell us what needs moving and where: we’ll check whether the item can clear the doors, stairs and landings before we quote.' : 'Pas besoin de déménager tout le logement. Notre équipe dispose de son propre monte-escalier sur chenilles, le Pianoplan 600J Speedy Vertical. Dites-nous quel objet déplacer et entre quels lieux : nous étudions les portes, l’escalier et les paliers avant de vous proposer un devis.'}</p>
+          <p>{en ? 'Our team can move a single item between floors or collect it from another address. Based in Carcassonne, we also travel to Narbonne and Toulouse by arrangement. We check the stairs and landings before quoting and confirming whether we can use our Pianoplan tracked stair climber.' : 'Notre équipe se déplace pour un seul objet, sur place ou avec transport entre deux adresses. Au départ de Carcassonne, nous intervenons aussi à Narbonne et à Toulouse sur devis. Nous vérifions l’escalier et les paliers avant de confirmer l’utilisation de notre monte-escalier sur chenilles Pianoplan.'}</p>
           <div class="lift-actions"><a class="btn btn--primary" href={quote}>{en ? 'Get a heavy item quote' : 'Devis pour un objet lourd'}</a><a class="lift-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></div>
           <p class="capacity"><strong>600 kg</strong><span>{en ? 'Maximum rated load · subject to access assessment' : 'Charge maximale nominale · sous réserve de faisabilité'}</span></p>
         </div>
@@ -96,7 +107,14 @@ const preQuoteSteps = en ? [
       <div class="container">
         <span class="section-label">{en ? 'Pianos, furniture & equipment' : 'Pianos, mobilier & matériel'}</span>
         <h2>{en ? 'What do you need to move?' : 'Quel objet devez-vous déplacer ?'}</h2>
-        <div class="lift-cards">{uses.map(([heading, text], i) => <article id={i === 0 ? safeAnchor : undefined}><h3>{heading}</h3><p>{text}</p></article>)}</div>
+        <div class="lift-cards">
+          {uses.map(([heading, text, href]) => (
+            <article id={href === PIANOPLAN_PATHS.safe[lang] ? safeAnchor : undefined}>
+              <h3><a href={href}>{heading}</a></h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
     <section class="section section--alt">
@@ -137,14 +155,14 @@ const preQuoteSteps = en ? [
         {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
         <nav class="lift-related" aria-label={en ? 'Related information' : 'Pour aller plus loin'}>
           <a href="/blog/monter-objet-lourd-sans-ascenseur-carcassonne/" hreflang="fr">{en ? 'Getting a heavy item upstairs without a lift (French guide)' : 'Livraison au pied de l’immeuble : préparer la montée sans ascenseur'}</a>
-          <a href={en ? '/en/piano-moving-carcassonne/' : '/services/transport-piano/'}>{en ? 'Piano moving service' : 'Transport de piano'}</a>
+          <a href={professional}>{en ? 'For installers, retailers and movers: on-site handling support' : 'Installateurs, magasins et déménageurs : renfort de manutention sur site'}</a>
           <a href="/blog/pianoplan-monte-escalier-carcassonne/" hreflang="fr">{en ? 'Read our equipment news (French)' : 'L’arrivée du Pianoplan dans notre équipement'}</a>
         </nav>
       </div>
     </section>
   </main>
   <CTA title={en ? 'A piano or heavy item to move?' : 'Un piano ou un objet lourd à déplacer ?'} subtitle={en ? 'Let’s check the item and access together before confirming the move.' : 'Vérifions ensemble l’objet et les accès avant de confirmer l’intervention.'} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quote} />
-  <Footer lang={lang} />
+  <Footer lang={lang} quoteHref={quote} />
 </BaseLayout>
 
 <style>
