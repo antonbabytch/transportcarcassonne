@@ -103,6 +103,6 @@ Préparez au minimum :
 4. la date souhaitée et votre flexibilité ;
 5. les prestations que vous voulez réellement déléguer.
 
-Vous pouvez ensuite [transmettre votre projet](/devis/?source=article-prix&service=demenagement-local&depart=Carcassonne) pour obtenir un devis adapté. Signalez toute modification de volume ou d’accès avant l’intervention afin que le document reste cohérent avec le périmètre réel.
+Vous pouvez ensuite [transmettre votre projet](/devis/?source=article-prix&service=demenagement-local&depart=Carcassonne) à [notre équipe de déménageurs à Carcassonne](/) pour obtenir un devis adapté. Si le volume ou les accès changent, prévenez-nous avant le déménagement pour que nous puissions ajuster le devis.
 
 > Tarifs de départ relevés sur la grille du site le 19 juillet 2026. Ils peuvent être modifiés. Consultez toujours la page tarifs et le devis daté qui vous est remis.

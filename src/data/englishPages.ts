@@ -542,7 +542,11 @@ const commercialPages: EnglishPage[] = [
     highlights: [{ value: 'Access', label: 'Measure before booking' }, { value: 'Parking', label: 'Check local restrictions' }, { value: 'Inventory', label: 'Quote from real volume' }],
     sections: [
       { title: 'Understand the type of property', paragraphs: ['A flat inside the Bastide, a property near the Cité, a modern estate and a remote stone house require different vehicle and carrying plans. Ask the agent or seller for practical access information before completion.'], bullets: ['Road and gate width', 'Stairs, lifts and internal turns', 'Safe parking or permit needs', 'Distance from vehicle to the door', 'Keys and authorised delivery contact'] },
-      { title: 'Use a measured inventory', paragraphs: ['Room count alone is not enough. List furniture, boxes, appliances, garden equipment and fragile items, and use dimensions for large pieces.'] },
+      {
+        title: 'Use a measured inventory',
+        paragraphs: ['Room count alone is not enough. List furniture, boxes, appliances, garden equipment and fragile items, and use dimensions for large pieces.'],
+        link: { href: '/en/', label: 'Explore our removal services in Carcassonne' },
+      },
       { title: 'Allow for legal and timing dependencies', paragraphs: ['Property completion, customs on non-EU routes and local parking arrangements may sit outside the mover’s control. Identify responsibilities and keep a fallback plan.'] },
     ],
     steps: [
@@ -871,7 +875,7 @@ function residentialPage({ slug, name, localMove, distance }: ResidentialTown): 
     related: [
       { href: '/en/local-removals-carcassonne/#appartement', title: 'Flat moves', text: 'Plan for lifts, stairs and shared access.' },
       { href: '/en/local-removals-carcassonne/#maison', title: 'House moves', text: 'Include the garage, garden and outbuildings.' },
-      { href: '/en/removals-carcassonne/', title: 'Moving in Carcassonne', text: 'Check parking and access by neighbourhood.' },
+      { href: '/en/removals-carcassonne/', title: 'Access in Carcassonne', text: 'Check parking and access by neighbourhood.' },
     ],
   };
 }

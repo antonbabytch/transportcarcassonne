@@ -35,8 +35,8 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
         <h1>{en ? 'Moving advice, equipment and company news' : 'Conseils, équipement et vie de l’entreprise'}</h1>
         <p class="blog-hero-sub">
           {en
-            ? 'Practical moving tips, equipment updates and photos of our work in Carcassonne and the Aude.'
-            : 'Nos conseils pratiques pour déménager, les nouveautés de notre matériel et des images de notre travail à Carcassonne et dans l’Aude.'}
+            ? <>Practical advice from <a href="/en/"><u>our Carcassonne removals team</u></a>, with photos of our equipment and moves across the Aude.</>
+            : <>Les conseils de <a href="/"><u>nos déménageurs à Carcassonne</u></a>, notre matériel et les photos de nos interventions dans l’Aude.</>}
         </p>
         <div class="blog-links">
           <a href={en ? '/en/our-work/' : '/realisations/'}>{en ? 'Our work in photos' : 'Nos réalisations en photos'}</a>

@@ -109,4 +109,4 @@ Les photos valent mieux qu’une description : elles montrent ce qu’on oublie 
 
 Vous pouvez ensuite [décrire votre projet](/devis/?source=article-portage&service=demenagement-local&depart=Carcassonne) en précisant les contraintes relevées. Signalez tout changement d’adresse, de volume ou d’accès avant l’intervention : le devis reste cohérent tant que le périmètre décrit correspond à la réalité.
 
-À Carcassonne, les contraintes varient fortement selon le quartier. La page [Déménager à Carcassonne](/demenagement-carcassonne/) détaille les accès de la Cité, de la Bastide Saint-Louis et des quartiers résidentiels.
+À Carcassonne, les contraintes varient fortement selon le quartier. Consultez notre [guide des accès et du stationnement à Carcassonne](/demenagement-carcassonne/) pour la Cité, la Bastide Saint-Louis et les quartiers résidentiels.

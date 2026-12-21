@@ -316,7 +316,10 @@ const cityFaq = extra?.faq ?? [];
       <aside class="city-sidebar">
         <div class="city-cta-block">
           <h3>Devis pour {city.name}</h3>
-          <p>Décrivez votre projet ; la demande est étudiée selon les disponibilités.</p>
+          <p>{isBase || nearby.some(c => c.slug === 'carcassonne')
+            ? 'Décrivez votre projet ; la demande est étudiée selon les disponibilités.'
+            : <>Indiquez vos dates à <a href="/"><u>nos déménageurs à Carcassonne</u></a> pour vérifier les disponibilités.</>}
+          </p>
           <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:10px">
             Demander un devis
           </a>
@@ -356,7 +359,7 @@ const cityFaq = extra?.faq ?? [];
           <div class="ce-routes">
             {isBase ? <>
               <h3>Préparer le déménagement de votre logement</h3>
-              <p>Une fois les accès repérés, choisissez les prestations à prévoir selon votre logement.</p>
+              <p>Une fois les accès repérés, découvrez les prestations de <a href="/"><u>nos déménageurs à Carcassonne</u></a> selon votre logement.</p>
               <ul>
                 <li><a href="/services/demenagement-local/#appartement"><u>Déménager mon appartement</u></a></li>
                 <li><a href="/services/demenagement-local/#maison"><u>Déménager ma maison</u></a></li>
@@ -405,7 +408,7 @@ const cityFaq = extra?.faq ?? [];
           <h3>Communes voisines</h3>
           <div class="ce-nearby-row">
             {nearby.map(c => (
-              <a href={`/demenagement-${c.slug}/`}>Déménagement {c.name}</a>
+              <a href={c.slug === 'carcassonne' ? '/' : `/demenagement-${c.slug}/`}>Déménagement {c.name}</a>
             ))}
           </div>
         </div>

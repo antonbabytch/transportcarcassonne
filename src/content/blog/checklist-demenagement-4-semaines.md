@@ -9,7 +9,7 @@ tags: ["Checklist", "Cartons", "Démarches"]
 
 Un déménagement bien préparé coûte moins cher, prend moins de temps et limite les risques de casse. Le plus efficace est de répartir les décisions sur quatre semaines : volume et accès d'abord, cartons et démarches ensuite, puis une vérification finale.
 
-Voici un planning pratique, adapté à un déménagement à Carcassonne comme à un départ longue distance.
+Voici un planning pratique, adapté à un [déménagement à Carcassonne](/) comme à un départ longue distance.
 
 ## 4 semaines avant : cadrer le projet
 

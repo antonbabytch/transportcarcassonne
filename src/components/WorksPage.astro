@@ -10,8 +10,10 @@ import { SITE } from '../data/site.config';
 interface Props { lang?: 'fr' | 'en' }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
-const title = en ? 'Removals & transport in Carcassonne: our work in photos' : 'Déménagement et transport à Carcassonne : nos photos';
-const description = en ? 'Discover Transport Carcassonne through real photographs of our work: moving boxes, furniture transport, loading and pallet handling. Request a quote.' : 'Découvrez le travail de Transport Carcassonne en photos : déménagement, transport de meubles, chargement de cartons et manutention. Demandez votre devis.';
+const title = en ? 'Our moves in photos | Transport Carcassonne' : 'Nos déménagements en photos | Transport Carcassonne';
+const description = en
+  ? 'See photos of three moves in the Aude: a fifth-floor flat in Carcassonne, a house move from Moussoulens and an upright piano from Ginoles.'
+  : 'En photos : un appartement au 5ᵉ sans ascenseur à Carcassonne, une maison à Moussoulens et le transport d’un piano droit depuis Ginoles.';
 const path = en ? '/en/our-work/' : '/realisations/';
 ---
 <BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={workImage('camion-hayon')} ogImageAlt={WORK_PHOTOS[0][lang]}>
@@ -26,9 +28,12 @@ const path = en ? '/en/our-work/' : '/realisations/';
       <div class="container intro-layout">
         <div>
           <nav aria-label={en ? 'Breadcrumb' : 'Fil d’Ariane'}><a href={en ? '/en/' : '/'}>{en ? 'Home' : 'Accueil'}</a><span aria-hidden="true"> / </span>{en ? 'Our work' : 'Réalisations'}</nav>
-          <span class="section-label">{en ? 'Removals & transport in Carcassonne' : 'Déménagement & transport à Carcassonne'}</span>
-          <h1>{en ? 'Real work.' : 'Des gestes concrets.'}<br/><em>{en ? 'Real photographs.' : 'Des images réelles.'}</em></h1>
-          <p>{en ? 'Behind every move are furniture to handle, belongings to load and access to organise. Take a closer look at our work on the ground.' : 'Derrière chaque transport, il y a des meubles à manipuler, un chargement à organiser et des accès à prendre en compte. Entrez dans les coulisses de nos interventions.'}</p>
+          <span class="section-label">{en ? 'On the job · Aude' : 'Sur le terrain · Aude'}</span>
+          <h1>{en ? 'Our moves' : 'Nos déménagements'} <br/><em>{en ? 'in photos.' : 'en photos.'}</em></h1>
+          <p>{en
+            ? <>See how <a href="/en/"><u>our Carcassonne removals team</u></a> carried boxes to a fifth-floor flat and protected an upright piano for transport.</>
+            : <>Monter des cartons au 5ᵉ sans ascenseur, protéger un piano droit… Découvrez le travail de <a href="/"><u>nos déménageurs à Carcassonne</u></a> et dans l’Aude.</>}
+          </p>
           <a class="btn btn--primary" href="#photos">{en ? 'Browse the photos' : 'Parcourir les photos'}</a>
         </div>
         <figure class="intro-photo"><img src={workImage('camion-hayon')} alt={WORK_PHOTOS[0][lang]} width="1080" height="1440" fetchpriority="high" /><figcaption>{en ? 'Loading & furniture transport' : 'Chargement & transport de mobilier'}</figcaption></figure>
