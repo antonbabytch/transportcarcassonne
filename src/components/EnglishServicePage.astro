@@ -13,13 +13,14 @@ import { CITIES } from '../data/cities';
 import type { EnglishPage } from '../data/englishPages';
 
 const { page } = Astro.props as { page: EnglishPage };
-const quoteTown = CITIES.find(city => 'localMove' in city && page.slug === `removals-${city.slug}`)?.name;
+const town = CITIES.find(city => page.slug === `removals-${city.slug}`);
+const quoteTown = town && 'localMove' in town ? town.name : undefined;
 const isCityGuide = page.slug === 'removals-carcassonne';
 const localQuoteHref = isCityGuide || quoteTown ? '#quote' : undefined;
 const isPriceGuide = page.slug === 'removal-prices-carcassonne';
 const pageUrl = new URL(`/en/${page.slug}/`, SITE.url).href;
 const defaultRelated = [
-  { href: '/en/removals-carcassonne/', title: 'Moving in Carcassonne', text: 'Parking and access by neighbourhood.' },
+  { href: '/en/removals-carcassonne/', title: 'Access in Carcassonne', text: 'Parking and access by neighbourhood.' },
   { href: '/en/urgent-transport-carcassonne/', title: 'Urgent transport', text: 'Today or tomorrow, subject to availability.' },
   { href: '/en/furniture-delivery-carcassonne/', title: 'Furniture delivery', text: 'Shop, storage or private collection.' },
   { href: '/en/uk-france-removals-carcassonne/', title: 'UK–France removals', text: 'Route and post-Brexit planning.' },
@@ -132,7 +133,12 @@ const structuredData = {
         <div class="en-content__intro reveal">
           <span class="en-eyebrow">Practical information</span>
           <h2>{page.detailsTitle ?? 'Plan the real job, not a generic package'}</h2>
-          <p>{page.detailsIntro ?? 'The details below explain what should be checked before a date or price is treated as confirmed.'}</p>
+          <p>{!town
+            ? page.detailsIntro ?? 'The details below explain what should be checked before a date or price is treated as confirmed.'
+            : page.detailsIntro
+              ? <>{page.detailsIntro} Share these details with <a href="/en/"><u>our removals team in Carcassonne</u></a> when you ask for a quote.</>
+              : <>Tell <a href="/en/"><u>our Carcassonne removals team</u></a> what you’re moving and how close the van can park at each address.</>}
+          </p>
         </div>
         <div class="en-sections">
           {page.sections.map((section, index) => (

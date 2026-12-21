@@ -100,7 +100,7 @@ Deux projets de 18 m³ peuvent demander des temps très différents. Ajoutez à 
 - besoin d’une autorisation de voirie ;
 - objets qui exigent une manutention particulière.
 
-À Carcassonne, la Bastide Saint-Louis et la Cité demandent parfois une préparation spécifique. Consultez le [guide de stationnement à Carcassonne](/blog/autorisation-stationnement-demenagement-carcassonne/) et la page [déménagement à Carcassonne](/demenagement-carcassonne/).
+Pour votre [déménagement à Carcassonne](/), pensez aussi aux accès dans la Bastide Saint-Louis et la Cité. Consultez notre [guide de stationnement à Carcassonne](/blog/autorisation-stationnement-demenagement-carcassonne/).
 
 ## Exemple de fiche d’inventaire
 

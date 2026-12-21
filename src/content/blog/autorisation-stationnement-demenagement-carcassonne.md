@@ -56,7 +56,7 @@ Pour un projet dans la Cité :
 - prévoyez une solution de portage si l'accès direct n'est pas autorisé ;
 - vérifiez les modalités auprès du service Occupation du Domaine Public Non Commercial de la mairie.
 
-Notre page [Déménager à Carcassonne](/demenagement-carcassonne/) détaille aussi les contraintes courantes de la Cité, de la Bastide et des quartiers résidentiels.
+Notre [guide des accès par quartier à Carcassonne](/demenagement-carcassonne/) détaille aussi les contraintes courantes de la Cité, de la Bastide et des quartiers résidentiels.
 
 ## Qui doit effectuer la demande ?
 

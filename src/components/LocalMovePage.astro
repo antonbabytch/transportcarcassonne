@@ -142,7 +142,10 @@ const homes = [
           <span class="section-label">{en ? 'Moving costs' : 'Budget'}</span>
           <h2>{copy.budgetTitle}</h2>
           <p>{copy.budgetText}</p>
-          <p>{en ? 'Your written quote confirms the price for your belongings, access and chosen services.' : 'Le devis écrit précise le prix selon vos meubles, les accès et les prestations retenues.'}</p>
+          <p>{en
+            ? <><a class="link" href={home}>Our team in Carcassonne</a> confirms the price in writing based on your inventory, access and chosen services.</>
+            : <><a class="link" href={home}>Notre équipe de Carcassonne</a> établit un devis écrit selon vos meubles, les accès et les prestations choisies.</>}
+          </p>
           <a class="link" href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}>{en ? 'Compare flat and house prices' : 'Comparer les tarifs par logement'} →</a>
           <a class="btn btn--primary" href="#quote">{en ? 'Request my quote' : 'Obtenir mon devis gratuit'} →</a>
         </div>

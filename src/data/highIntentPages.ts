@@ -138,7 +138,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     related: [
       { label: 'Checklist sur 4 semaines', href: '/blog/checklist-demenagement-4-semaines/', text: 'Un planning progressif jusqu’au jour J.' },
       { label: 'Emballage et cartons', href: '/emballage-cartons-carcassonne/', text: 'Choisir les contenants et protéger les objets.' },
-      { label: 'Déménagement à Carcassonne', href: '/demenagement-carcassonne/', text: 'Accès, quartiers et contraintes locales.' },
+      { label: 'Accès à Carcassonne', href: '/demenagement-carcassonne/', text: 'Où garer le camion et comment préparer le passage par quartier.' },
     ],
   },
   emballage: {
