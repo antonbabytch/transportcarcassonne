@@ -6,11 +6,11 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
 import { PIANOPLAN_PATHS } from '../data/i18n';
+import { stairs as hero, safe as detail } from '../data/pianoplanPhotos';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
-const photo = '/images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp';
 const documentation = 'https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf';
 const quote = `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan`;
 const gallery = en ? '/en/our-work/' : '/realisations/';
@@ -66,11 +66,11 @@ const preQuoteSteps = en ? [
 ];
 ---
 
-<BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={photo} ogImageAlt="Pianoplan 600J Speedy Vertical" preloadImage={photo}>
+<BaseLayout title={title} description={description} lang={en ? 'en-GB' : 'fr-FR'} ogImage={hero.image.src} ogImageAlt={hero.alt[lang]}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Service', name: title, description,
     url: new URL(Astro.url.pathname, SITE.url).href,
-    image: new URL(photo, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
+    image: new URL(hero.image.src, SITE.url).href, provider: { '@id': `${SITE.url}/#business` },
     areaServed: [
       { '@type': 'City', name: 'Carcassonne' },
       { '@type': 'AdministrativeArea', name: 'Aude' },
@@ -98,8 +98,8 @@ const preQuoteSteps = en ? [
           <p class="capacity"><strong>600 kg</strong><span>{en ? 'Maximum rated load · subject to access assessment' : 'Charge maximale nominale · sous réserve de faisabilité'}</span></p>
         </div>
         <figure>
-          <img src={photo} srcset="/images/equipement/pianoplan-600j-vertical-carcassonne-512.webp 512w, /images/equipement/pianoplan-600j-vertical-carcassonne-1024.webp 1024w" sizes="(max-width: 850px) 100vw, 50vw" width="1024" height="683" alt={en ? 'Our Pianoplan 600J Speedy Vertical with its tracks and loading platform' : 'Notre monte-escalier Pianoplan 600J Speedy Vertical avec ses chenilles et son plateau de chargement'} fetchpriority="high" />
-          <figcaption>{en ? 'Our Pianoplan stair climber. Photo: HNVI.' : 'Notre monte-escalier Pianoplan. Photo : HNVI.'}</figcaption>
+          <img {...hero.image} sizes="(max-width: 850px) 100vw, (max-width: 1160px) 50vw, 556px" alt={hero.alt[lang]} fetchpriority="high" />
+          <figcaption>{hero.caption[lang]}</figcaption>
         </figure>
       </div>
     </section>
@@ -119,7 +119,10 @@ const preQuoteSteps = en ? [
     </section>
     <section class="section section--alt">
       <div class="container lift-detail">
-        <figure><img src="/images/equipement/pianoplan-commandes-chenilles-512.webp" width="512" height="768" loading="lazy" decoding="async" alt={en ? 'Pianoplan rear view showing controls and tracks' : 'Vue arrière du Pianoplan : commandes et chenilles'} /><figcaption>{en ? 'Rear view · Photo: HNVI listing.' : 'Vue arrière · Photo : annonce HNVI.'}</figcaption></figure>
+        <figure>
+          <img {...detail.image} sizes="(max-width: 400px) 100vw, 360px" loading="lazy" decoding="async" alt={detail.alt[lang]} />
+          <figcaption>{detail.caption[lang]}</figcaption>
+        </figure>
         <div>
           <span class="section-label">Pianoplan 600J Speedy Vertical</span>
           <h2>{en ? 'The staircase is part of the plan.' : 'L’escalier fait partie de la préparation.'}</h2>
@@ -146,7 +149,7 @@ const preQuoteSteps = en ? [
           <a class="btn btn--primary" href={quote}>{en ? 'Send the project details' : 'Transmettre les informations du projet'}</a>
           <a href={gallery}>{en ? 'View the real-work photo gallery' : 'Voir la galerie photo des interventions réelles'}</a>
         </div>
-        <p class="lift-note">{en ? 'The Pianoplan images show the equipment. The gallery shows our other moving and transport work.' : 'Les photos du Pianoplan montrent le matériel. La galerie présente nos autres interventions de déménagement et de transport.'}</p>
+        <p class="lift-note">{en ? 'The images here illustrate how a Pianoplan can be used. Our gallery shows moves completed by our team.' : 'Ces images illustrent des utilisations possibles du Pianoplan. Retrouvez les interventions de notre équipe dans la galerie.'}</p>
       </div>
     </section>
     <section class="section section--alt">

@@ -1,12 +1,12 @@
 # Pianoplan content and image provenance
 
-Updated 2026-11-26. Owner confirmed the purchased machine is on site and ready for work.
+Updated 2026-12-22. Owner confirmed the purchased machine is on site and ready for work.
 
 - Exact purchase: HNVI lot 198054, Pianoplan 600J Speedy Vertical, year 2011, rated load 600 kg.
 - User-supplied source: https://www.hnvi.nl/gesloten/rupstraploper-pianoplan-type-600j-speedy-verticale-bouwjaar-2011-max-draaglast-600-kg/198054
 - Technical source: https://www.ctelift.com/wp-content/uploads/2015/11/PIANOPLAN_2018-07_EN.pdf
-- Photos: `0014-…jpg` (side/platform) and `0014a-…jpg` (rear/controls), downloaded from the listing's public asset links at the owner's request. HNVI source is credited on the page. No manufacturer photo licence is claimed. These are equipment photos, not proof of a completed customer job.
-- Processing: rotation from metadata, downsize without enlargement, WebP quality 82, metadata stripped. No generative retouching, no changes to machine condition. Source files retained in ignored outputs, not deployed.
+- The auction photos are no longer used on the pages. The four replacement images supplied by the owner illustrate handling a safe and pianos; they do not document a specific job, location or the exact unit purchased. Do not present them as customer references.
+- To rebuild from the four original PNGs, run `node scripts/prepare-pianoplan-images.mjs <source-directory>`. The site uses two WebP sizes per frame, resized proportionally without cropping or enlargement, with metadata stripped. Keep source files outside the public directory.
 - Do not extrapolate dimensions or operating limits from later models to the 2011 machine. The machine's nameplate and operating manual govern operation.
 - Do not promise passage on every staircase, full insurance coverage, guaranteed SEO ranking or autonomous operation.
 
