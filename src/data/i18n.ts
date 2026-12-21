@@ -3,7 +3,15 @@ import { getPublishedRealisations, workStoryPath } from './realisations.ts';
 import { getQuoteLanguageSwitchPath } from './quoteContext.ts';
 export { QUOTE_SERVICE_PARAMS, getEnglishQuotePrefill, resolveQuotePrefill } from './quoteContext.ts';
 
+export const PIANOPLAN_PATHS = {
+  safe: { fr: '/transport-coffre-fort-carcassonne/', en: '/en/safe-moving-carcassonne/' },
+  stove: { fr: '/transport-poele-bois-insert/', en: '/en/stove-fireplace-insert-moving/' },
+  fridge: { fr: '/monter-frigo-americain-escalier/', en: '/en/american-fridge-stairs/' },
+  professional: { fr: '/manutention-materiel-professionnel/', en: '/en/heavy-equipment-handling/' },
+} as const;
+
 const ROUTES = [
+  ...Object.values(PIANOPLAN_PATHS).map(({ fr, en }) => [fr, en] as const),
   ...getPublishedRealisations().flatMap(item => item.english ? [[workStoryPath(item.slug, 'fr'), workStoryPath(item.english.slug, 'en')] as const] : []),
   ...ADDITIONAL_SERVICES.map(service => [`/${service.slug}/`, `/en/${service.englishSlug}/`] as const),
   ['/', '/en/'],

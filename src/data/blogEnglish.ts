@@ -2,6 +2,7 @@ interface ArticleSummary {
   title: string;
   description: string;
   category: string;
+  quote?: { href: string; label: string };
 }
 
 // Card translations only; the linked articles are in French.
@@ -10,6 +11,7 @@ export const BLOG_EN: Record<string, ArticleSummary> = {
     title: 'Moving a heavy item upstairs without a lift in Carcassonne',
     description: 'If the shop leaves your fridge at the entrance, check the handover point, doors and landings before booking a single-item move.',
     category: 'Heavy items',
+    quote: { href: '/en/quote/?service=objet-lourd&source=pianoplan&item=fridge', label: 'Get a quote for moving a fridge upstairs' },
   },
   'autorisation-stationnement-demenagement-carcassonne': {
     title: 'Parking permits in Carcassonne: how and when to apply',
@@ -43,8 +45,9 @@ export const BLOG_EN: Record<string, ArticleSummary> = {
   },
   'pianoplan-monte-escalier-carcassonne': {
     title: 'A Pianoplan joins our equipment in Carcassonne',
-    description: 'Our Pianoplan 600J Speedy Vertical stair climber is available for pianos and heavy items, subject to access assessment.',
+    description: 'Our Pianoplan 600J Speedy Vertical can carry up to 600 kg. We check the item, stairs and landings before confirming a job.',
     category: 'Equipment',
+    quote: { href: '/en/quote/?service=objet-lourd&source=pianoplan', label: 'Get a quote for a heavy item' },
   },
   'prix-demenagement-carcassonne-scenarios': {
     title: 'Moving prices in Carcassonne: four examples explained',

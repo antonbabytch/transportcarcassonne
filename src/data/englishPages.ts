@@ -915,6 +915,12 @@ const cityPages: EnglishPage[] = CITIES.filter(city => !['carcassonne', 'limoux'
     {
       title: `Routes between ${city.name} and Carcassonne`,
       paragraphs: [`Local routes can include a complete household, a partial move, several pieces of furniture or a shop collection. For work outside the core area, the actual mileage and schedule are assessed before confirmation.`],
+      ...(city.slug === 'narbonne' ? {
+        link: {
+          href: '/en/pianoplan-stair-climber-carcassonne/',
+          label: 'Moving a heavy item up or down stairs in Narbonne, with or without transport',
+        },
+      } : {}),
     },
     {
       title: 'A clear written scope before booking',

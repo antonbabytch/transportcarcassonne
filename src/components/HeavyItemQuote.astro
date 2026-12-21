@@ -1,82 +1,139 @@
 ---
 import { SITE } from '../data/site.config';
+import { HEAVY_ITEMS } from '../data/quoteContext';
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
 const en = lang === 'en';
+const quote = en ? '/en/quote/' : '/devis/';
+const fields = {
+  'form-name': 'devis-intelligent', form_version: 'pianoplan-v1', lead_status: 'nouveau',
+  lead_source: 'pianoplan', request_context: 'objet-lourd', landing_page: quote,
+  wizard_completed: 'oui', objet_lourd: 'oui', objet_piano: '', type_trajet: '',
+  inventaire_details: '', flexibilite_date: '', arrivee_ville: '',
+};
 ---
 <template id="heavy-quote">
   <section class="single-item">
     <div class="container">
-      <span class="section-label">{en ? 'Free quote · One item' : 'Devis gratuit · Un seul objet'}</span>
-      <div class="item-title" data-heading={en ? 'What do you need moved?' : 'Quel objet faut-il déplacer ?'}></div>
-      <p>{en ? 'Up or down stairs, even within the same building. We’ll check access before confirming a price.' : 'Montée ou descente, même dans le même bâtiment. Nous vérifions les accès avant de confirmer le prix.'}</p>
-      <form id="item-draft" data-phone={SITE.phoneWhatsapp} data-email={SITE.email}>
-        <label>{en ? 'Item' : 'Objet'}
-          <input required maxlength="100" placeholder={en ? 'American fridge, safe, stove…' : 'Frigo américain, coffre-fort, poêle…'} />
+      <span class="section-label">{en ? 'Free quote · Heavy items' : 'Devis gratuit · Objets lourds'}</span>
+      <div class="item-title" data-heading={en ? 'What do you need moved?' : 'Quel objet déplacer ?'}></div>
+      <p>{en ? 'We can work on site or arrange transport. We’ll check the weight and access before confirming a price.' : 'Sur place ou avec transport. Nous vérifions le poids et les accès avant de confirmer le prix.'}</p>
+      <form id="heavy-form" name="devis-intelligent" method="POST" action={en ? '/en/thank-you/#photos' : '/merci/#photos'} data-phone={SITE.phoneWhatsapp} data-email={SITE.email}>
+        {Object.entries(fields).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+        <label hidden>Ne pas remplir <input name="bot-field" autocomplete="off" tabindex="-1" /></label>
+        <div class="row">
+          <label>{en ? 'Item' : 'Objet'} *
+            <select id="heavy-item" required>
+              <option value="">{en ? 'Choose an item' : 'Choisir un objet'}</option>
+              {HEAVY_ITEMS.map(item => <option value={item.id}>{item[lang]}</option>)}
+            </select>
+          </label>
+          <label>{en ? 'Service needed' : 'Intervention souhaitée'} *
+            <select id="heavy-service" required>
+              <option value="">{en ? 'Choose a service' : 'Choisir une intervention'}</option>
+              <option value="up">{en ? 'Carry upstairs' : 'Montée par l’escalier'}</option>
+              <option value="down">{en ? 'Carry downstairs' : 'Descente par l’escalier'}</option>
+              <option value="onsite">{en ? 'Move on site' : 'Déplacement sur place'}</option>
+              <option value="transport">{en ? 'With transport' : 'Avec transport'}</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>{en ? 'Town of collection or work' : 'Commune de départ ou sur place'} *
+            <input name="depart_ville" required maxlength="80" placeholder="Carcassonne" />
+          </label>
+          <label hidden id="destination">{en ? 'Delivery town' : 'Commune d’arrivée'} *
+            <input id="heavy-destination" maxlength="80" placeholder="Narbonne" disabled />
+          </label>
+          <label>{en ? 'Floors and access' : 'Étages et accès'} *
+            <input id="heavy-access" required maxlength="120" placeholder={en ? 'Ground to 2nd floor, no lift' : 'Du RDC au 2e, sans ascenseur'} />
+          </label>
+        </div>
+        <div class="row">
+          <label>{en ? 'Approx. weight (kg)' : 'Poids estimé (kg)'}
+            <input id="heavy-weight" type="number" inputmode="decimal" min="1" max="600" step="any" placeholder={en ? 'If known, up to 600 kg' : 'Si connu, jusqu’à 600 kg'} />
+          </label>
+          <label>{en ? 'Item, model or dimensions' : 'Objet, modèle ou dimensions'}<span id="model-required" hidden> *</span>
+            <input id="heavy-model" maxlength="100" placeholder={en ? 'e.g. 90 × 75 × 180 cm' : 'Ex. 90 × 75 × 180 cm'} />
+          </label>
+        </div>
+        <div class="row">
+          <label>{en ? 'Preferred date' : 'Date souhaitée'}
+            <input name="date_souhaitee" type="date" />
+            <small>{en ? 'Leave blank if flexible.' : 'Laissez vide si la date est flexible.'}</small>
+          </label>
+          <label>{en ? 'Notes (optional)' : 'Précisions (facultatif)'}
+            <textarea id="heavy-notes" maxlength="350" rows="2" placeholder={en ? 'Tight turns, company, timing…' : 'Virage serré, entreprise, horaire…'}></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <label>{en ? 'Full name' : 'Nom et prénom'} *
+            <input name="nom" required maxlength="100" autocomplete="name" />
+          </label>
+          <label>{en ? 'Phone' : 'Téléphone'} *
+            <input name="telephone" type="tel" required minlength="6" maxlength="30" autocomplete="tel" />
+          </label>
+        </div>
+        <label>{en ? 'Email address' : 'Adresse e-mail'} *
+          <input name="email" type="email" required maxlength="150" autocomplete="email" />
         </label>
-        <label>{en ? 'Town or route' : 'Commune ou trajet'}
-          <input required maxlength="100" placeholder="Carcassonne" />
+        <label class="consent">
+          <input name="consentement_confidentialite" type="checkbox" required value="oui" />
+          <span>{en ? 'I agree to my details being used to respond to this request.' : 'J’accepte que mes données soient utilisées pour répondre à cette demande.'} *
+            <a href="/politique-confidentialite/" hreflang="fr" target="_blank" rel="noopener">{en ? 'Privacy policy (FR)' : 'Confidentialité'}</a> · <a href="https://www.bloctel.gouv.fr/" target="_blank" rel="noopener noreferrer">Bloctel</a>
+          </span>
         </label>
-        <label>{en ? 'From where to where?' : 'De quel étage à quel étage ?'}
-          <input required maxlength="120" placeholder={en ? 'Ground floor to 2nd floor' : 'Du rez-de-chaussée au 2e étage'} />
-        </label>
-        <p>{en ? 'Choose where to open your draft. You can attach photos of the item and stairs before sending. Avoid faces, codes and documents.' : 'Ouvrez votre brouillon puis, si vous le souhaitez, joignez des photos de l’objet et de l’escalier avant l’envoi. Évitez les visages, codes et documents.'}</p>
+        <button type="submit" class="btn btn--primary" disabled>{en ? 'Send my quote request' : 'Envoyer ma demande de devis'}</button>
+        <p>{en ? 'Optional photos: send them separately via WhatsApp or email after submitting. Leave out faces, codes, documents and the contents of any safe.' : 'Photos facultatives : envoyez-les séparément par WhatsApp ou e-mail après la demande. Évitez les visages, codes, documents et le contenu d’un coffre.'}</p>
         <div class="draft-actions">
-          <button type="submit" class="btn btn--primary" value="whatsapp">{en ? 'Open WhatsApp' : 'Ouvrir WhatsApp'}</button>
-          <button type="submit" class="btn btn--outline" value="email">{en ? 'Open email' : 'Ouvrir mon e-mail'}</button>
+          <button type="button" class="btn btn--outline" value="whatsapp">{en ? 'Use WhatsApp instead' : 'Préférer WhatsApp'}</button>
+          <button type="button" class="btn btn--outline" value="email">{en ? 'Use email instead' : 'Préférer l’e-mail'}</button>
         </div>
       </form>
       <p><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a> · {en ? SITE.hoursEn : SITE.hours}</p>
-      <a href={en ? '/en/quote/' : '/devis/'}>{en ? 'Planning a full move? Use our standard form' : 'Un déménagement complet ? Accéder au formulaire classique'}</a>
+      <a href={quote}>{en ? 'Planning a full move? Use our standard form' : 'Un déménagement complet ? Accéder au formulaire classique'}</a>
     </div>
   </section>
 </template>
 <script is:inline>
-  // Activate before the standard quote scripts run. No project details in
-  // form posts, page URLs, analytics or saved wizard drafts.
+  // Swap before the moving wizard starts. Never load or save its draft here.
   if (new URLSearchParams(location.search).get('service') === 'objet-lourd') {
     const template = document.getElementById('heavy-quote');
-    const main = document.querySelector('main');
-    const form = template.content.querySelector('form');
-    const en = document.documentElement.lang.startsWith('en');
-    const subject = en ? 'Heavy item quote' : 'Devis pour un objet lourd';
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const inputs = Array.from(form.querySelectorAll('input'));
-      const empty = inputs.find(input => !input.value.trim());
-      if (empty) {
-        empty.value = '';
-        empty.reportValidity();
-        return;
-      }
-      const [item, town, floors] = inputs.map(input => input.value.trim());
-      const message = en
-        ? `Hello, could I get a quote for moving one item?\nItem: ${item}\nTown or route: ${town}\nFrom / to: ${floors}`
-        : `Bonjour, je souhaite un devis pour déplacer un seul objet.\nObjet : ${item}\nCommune ou trajet : ${town}\nÉtages : ${floors}`;
-      const body = encodeURIComponent(message);
-      if (event.submitter?.value === 'email') {
-        location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
-      } else {
-        window.open('https://wa.me/' + form.dataset.phone + '?text=' + body, '_blank', 'noopener,noreferrer');
-      }
-    });
     const title = template.content.querySelector('.item-title');
     const heading = document.createElement('h1');
     heading.textContent = title.dataset.heading;
     title.append(heading);
-    main.replaceChildren(template.content);
-    document.title = subject + ' | Transport Carcassonne';
+    document.querySelector('main').replaceChildren(template.content);
+    const en = document.documentElement.lang.startsWith('en');
+    document.title = (en ? 'Heavy item quote' : 'Devis pour un objet lourd') + ' | Transport Carcassonne';
   }
+</script>
+<script>
+  import { initHeavyQuote } from '../scripts/heavy-quote';
+  const form = document.querySelector<HTMLFormElement>('#heavy-form');
+  if (form) initHeavyQuote(form);
 </script>
 <style>
   .single-item { padding: clamp(24px, 5vw, 64px) 0 120px; }
-  .single-item .container { max-width: 680px; }
+  .single-item .container { max-width: 760px; }
   .item-title { margin: 8px 0 12px; }
-  p { color: var(--text-muted); line-height: 1.5; font-size: .94rem; }
-  form { margin: 22px 0; display: grid; gap: 14px; }
+  .item-title :global(h1) { font-size: clamp(2.35rem, 5vw, 3.75rem); line-height: 1.06; }
+  p, small, .consent { color: var(--text-muted); line-height: 1.5; font-size: .92rem; }
+  form { margin: 22px 0; display: grid; gap: 16px; scroll-margin-top: 100px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .row:has(#destination:not([hidden])) label:last-child { grid-column: 1 / -1; }
   label { font-weight: 600; font-size: .93rem; min-width: 0; }
-  input { display: block; margin-top: 4px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; width: 100%; color: var(--text); font: 400 1rem var(--font-sans); }
+  input:not([type="checkbox"]), select, textarea { display: block; min-width: 0; margin-top: 5px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; width: 100%; color: var(--text); font: 400 1rem var(--font-sans); }
+  input[type="date"] { min-height: 46px; }
+  textarea { resize: vertical; }
+  small { font-size: .82rem; font-weight: 400; }
+  .consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
+  .consent input { flex: 0 0 18px; height: 18px; margin-top: 2px; }
   .draft-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { flex: 1 1 155px; justify-content: center; padding: 13px 10px; font-size: .9rem; white-space: normal; }
+  .btn { flex: 1 1 155px; justify-content: center; padding: 13px 10px; font-size: .95rem; white-space: normal; }
   a { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin: 6px 0; }
+  @media (max-width: 620px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    form { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

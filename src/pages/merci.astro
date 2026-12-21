@@ -22,6 +22,7 @@ const description = 'Votre demande de devis a bien été reçue. Elle sera étud
         </p>
 
         <div class="merci-contact">
+          <p id="photos">Pour compléter votre demande, envoyez si vous le souhaitez des photos de l’objet et de l’accès par WhatsApp ou <a href={`mailto:${SITE.email}?subject=Photos%20Pianoplan`}>par e-mail</a>. Rappelez votre nom et votre commune. Évitez les visages, codes, documents et le contenu du coffre.</p>
           <p>Vous souhaitez compléter votre demande ?</p>
           <div class="merci-contact-btns">
             <a href={`tel:${SITE.phone}`} class="btn btn--primary">
@@ -58,7 +59,7 @@ const description = 'Votre demande de devis a bien été reçue. Elle sera étud
 
 <script>
   try {
-    sessionStorage.removeItem('transport-carcassonne-devis-v1');
+    if (location.hash !== '#photos') sessionStorage.removeItem('transport-carcassonne-devis-v1');
   } catch {
     // Le stockage de session peut être indisponible en navigation privée.
   }
@@ -95,6 +96,9 @@ const description = 'Votre demande de devis a bien été reçue. Elle sera étud
     margin-bottom: 32px;
   }
   .merci-contact p { font-size: .9rem; color: var(--color-text-light); margin-bottom: 16px; }
+  #photos:not(:target), #photos:target + p { display: none; }
+  #photos { scroll-margin-top: 40vh; }
+  #photos a { text-decoration: underline; font-weight: 600; }
   .merci-contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
   .merci-next { text-align: left; margin-bottom: 32px; }

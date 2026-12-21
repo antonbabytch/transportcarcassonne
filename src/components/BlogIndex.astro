@@ -64,7 +64,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
                   <span lang={cardLang}>{translated?.category ?? post.data.tags[0] ?? 'Conseils'}</span>
                 </div>
                 <h2 lang={cardLang}><a href={href} hreflang="fr">{cardTitle}</a></h2>
-                <p lang={cardLang}>{translated?.description ?? post.data.description}</p>
+                <p lang={cardLang}>
+                  {translated?.description ?? post.data.description}
+                  {translated?.quote && <><br /><a class="article-card__link" href={translated.quote.href}>{translated.quote.label}</a></>}
+                </p>
                 <a class="article-card__link" href={href} hreflang="fr" aria-label={en ? `Read ${cardTitle} (in French)` : `Lire : ${cardTitle}`}>
                   {en ? 'Read article (in French)' : 'Lire l’article'}
                 </a>

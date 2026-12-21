@@ -25,7 +25,7 @@ Pour une première étude, relevez uniquement ce que vous pouvez mesurer sans ri
 2. **Le passage le plus étroit** : largeur entre le mur et la rampe, puis largeur des portes ouvertes, y compris celle de la cuisine.
 3. **Le virage** : largeur et profondeur du palier, quart de tour ou demi-tour, présence d’un plafond bas.
 
-Une mesure vous manque ? Indiquez laquelle. Inutile de déplacer l’objet pour essayer de le faire passer.
+Une mesure vous manque ? Indiquez laquelle. Inutile de déplacer l’objet pour essayer de le faire passer. Consultez les points à vérifier pour [monter un frigo américain par l’escalier](/monter-frigo-americain-escalier/).
 
 ## Quand utilisons-nous le Pianoplan ?
 
@@ -33,7 +33,7 @@ Notre [monte-escalier sur chenilles Pianoplan](/monte-escalier-pianoplan-carcass
 
 **600 kg est la capacité maximale de la machine.** Il faut aussi pouvoir manœuvrer sur les paliers et vérifier que l’escalier supporte le poids de la machine et de la charge. Si un doute subsiste, nous vous indiquons ce qu’il reste à vérifier avant de confirmer l’intervention.
 
-Pour [sortir un coffre-fort de la cave](/monte-escalier-pianoplan-carcassonne/#transport-coffre-fort), précisez s’il est vide et non scellé, sans communiquer de code ni de détail sur son contenu. Pour un poêle en fonte, indiquez s’il est déjà déconnecté du conduit. Pour un [piano](/services/transport-piano/), précisez s’il s’agit d’un piano droit ou à queue.
+Pour [sortir un coffre-fort de la cave](/transport-coffre-fort-carcassonne/), précisez s’il est vide et non scellé, sans communiquer de code ni de détail sur son contenu. Pour un [poêle en fonte ou un insert](/transport-poele-bois-insert/), indiquez s’il est déjà déconnecté du conduit. Pour un [piano](/services/transport-piano/), précisez s’il s’agit d’un piano droit ou à queue.
 
 ## Quel prix pour une montée au deuxième étage ?
 
@@ -43,4 +43,4 @@ Voici un exemple de message à adapter :
 
 > Bonjour, je cherche à faire monter un frigo américain au deuxième étage sans ascenseur à Carcassonne. Le magasin le dépose devant l’immeuble vendredi matin. Il y a trois marches avant le hall et un demi-tour entre les étages. J’ai la référence du frigo mais pas encore les dimensions du colis. Pouvez-vous étudier la montée jusque dans la cuisine ?
 
-Vous pouvez [demander un devis pour un objet lourd](/devis/?service=objet-lourd&source=article-escalier) avec la commune, l’objet et les étages concernés. Les photos sont facultatives : joignez-les dans WhatsApp ou votre messagerie avant d’envoyer votre demande.
+Pour cet exemple, [demandez un devis pour la montée du frigo](/devis/?service=objet-lourd&source=pianoplan&item=fridge) en précisant la commune et l’étage. Les photos sont facultatives : après la demande, vous pouvez nous les envoyer séparément par WhatsApp ou par e-mail.
