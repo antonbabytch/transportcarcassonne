@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { UPPER_FLOOR_GUIDE, PIANOPLAN_PATHS, getLanguageSwitchPath } from '../src/data/i18n.ts';
 import { safe, upright, stairs, handling, servicePhotos } from '../src/data/pianoplanPhotos.ts';
 
 test('Pianoplan has reciprocal language routes, honest load limits and quote links', async () => {
@@ -20,10 +21,29 @@ test('Pianoplan has reciprocal language routes, honest load limits and quote lin
   assert.match(article, /illustre un exemple de manutention/);
   assert.ok(article.includes(`image: ${handling.image.src}`));
   assert.ok(article.includes(`imageThumbnail: ${handling.image.srcset.split(' ')[0]}`));
-  for (const file of ['src/components/PianoplanService.astro', 'src/pages/blog/[...slug].astro']) {
+  for (const file of ['src/components/PianoplanService.astro', 'src/components/BlogArticle.astro']) {
     assert.doesNotMatch(await readFile(file, 'utf8'), /HNVI|pianoplan-600j-|pianoplan-commandes-/i);
   }
   assert.doesNotMatch(page + article, /HNVI|pianoplan-600j-|pianoplan-commandes-/i);
+});
+
+test('upper-floor guides switch languages and keep service and quote links localised', async () => {
+  const { fr, en } = UPPER_FLOOR_GUIDE;
+  assert.equal(getLanguageSwitchPath(fr), en);
+  assert.equal(getLanguageSwitchPath(en), fr);
+  for (const [lang, collection, quote, piano] of [
+    ['fr', 'blog', '/devis/', '/services/transport-piano/'],
+    ['en', 'blog-en', '/en/quote/', '/en/piano-moving-carcassonne/'],
+  ]) {
+    const slug = UPPER_FLOOR_GUIDE[lang].split('/').at(-2);
+    const article = await readFile(`src/content/${collection}/${slug}.md`, 'utf8');
+    const links = [...article.matchAll(/\]\((\/[^)]+)\)/g)].map(match => match[1]);
+    for (const href of [piano, ...['safe', 'stove', 'fridge'].map(id => PIANOPLAN_PATHS[id][lang]),
+      `${quote}?service=objet-lourd&source=pianoplan`]) {
+      assert.ok(links.includes(href), `Missing ${href} in ${slug}`);
+    }
+    assert.ok(links.every(link => link.startsWith('/en/') === (lang === 'en')));
+  }
 });
 
 test('Pianoplan service photos have distinct views and bilingual descriptions', () => {

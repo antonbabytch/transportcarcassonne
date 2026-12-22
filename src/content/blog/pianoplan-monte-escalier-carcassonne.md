@@ -2,6 +2,7 @@
 title: "Un Pianoplan rejoint notre équipement à Carcassonne"
 description: "Notre monte-escalier Pianoplan 600J Speedy Vertical est disponible : un nouvel équipement pour les pianos et objets lourds, après étude des accès."
 pubDate: 2026-11-26
+updatedDate: 2026-12-22
 image: /images/equipement/pianoplan-manutention-pianos-1024.webp
 imageWidth: 1024
 imageHeight: 530
@@ -23,7 +24,7 @@ Il ne s’agit pas d’un monte-meuble extérieur : la machine suit l’escalier
 
 La documentation CTE annonce une **charge maximale nominale de 600 kg** pour la version Vertical. Ce chiffre n’est pas une promesse de passage dans tous les escaliers. La configuration de la charge et les conditions d’utilisation de la machine doivent être respectées. Le bâtiment doit aussi supporter le poids cumulé de l’appareil et du chargement.
 
-Pour le premier ou le deuxième étage, à la montée comme à la descente, nous vérifions les marches, les paliers, la pente, les passages et la résistance de l’escalier. Si le trajet n’est pas compatible, une autre organisation doit être étudiée.
+Quel que soit l’étage, nous vérifions les marches, les paliers, la pente, les passages et la résistance de l’escalier, à la montée comme à la descente. Vous habitez en hauteur ? Voici [comment préparer une demande pour le 5e étage sans ascenseur](/blog/monter-objet-lourd-5e-etage-sans-ascenseur/).
 
 ## Pianos, pianos à queue et objets lourds
 

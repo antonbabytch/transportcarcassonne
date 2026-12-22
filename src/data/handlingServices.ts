@@ -143,8 +143,8 @@ export const handlingServices: Record<HandlingItem, Record<'fr' | 'en', ServiceC
       description: 'Votre frigo américain ne rentre pas dans l’ascenseur ? Étude des portes, virages et paliers à Carcassonne, avec ou sans transport depuis le magasin.',
       label: 'Frigos américains',
       heading: 'Monter un frigo américain par l’escalier',
-      lead: 'La livraison s’arrête au pied de l’immeuble ?',
-      intro: 'Depuis Carcassonne, nous étudions le passage du réfrigérateur jusqu’à la cuisine. Si le magasin vous livre déjà, vous pouvez demander uniquement la montée à l’étage.',
+      lead: 'Vous venez d’acheter un frigo américain. Comment le ramener et le monter chez vous ?',
+      intro: 'Nous pouvons le retirer en magasin ou chez un particulier et le livrer jusqu’à votre cuisine après vérification des accès. Si le livreur s’arrête en bas, vous pouvez nous confier la montée seule.',
       quoteLabel: 'Devis pour un frigo',
       situationsTitle: 'À quel moment faut-il intervenir ?',
       situations: [
@@ -160,6 +160,7 @@ export const handlingServices: Record<HandlingItem, Record<'fr' | 'en', ServiceC
       ],
       limits: 'Un appareil déjà en service doit être vidé et débranché, arrivée d’eau déconnectée. La manutention ne comprend ni le raccordement ni la mise en service.',
       faq: [
+        ['Pouvez-vous récupérer mon achat au magasin ?', 'Oui, sur rendez-vous. Indiquez la commune du magasin, le créneau de retrait, les dimensions du colis et l’étage de votre cuisine. Vérifiez avec le vendeur ce qu’il demande pour un retrait par un tiers.'],
         ['Dois-je retirer les portes du frigo ?', 'Non, pas pour demander un devis. Envoyez la fiche du modèle. Si un démontage paraît nécessaire, il faudra le valider avec le vendeur ou un technicien avant l’intervention.'],
         ['Pouvez-vous intervenir si l’ascenseur est trop petit ?', 'Nous pouvons étudier un passage par l’escalier. La largeur seule ne suffit pas : la place dans les virages et la hauteur disponible comptent aussi.'],
         ['Faut-il prévoir un camion si le frigo est déjà sur place ?', 'Non. Précisez simplement où se trouve l’appareil et la pièce à atteindre. Le devis peut porter uniquement sur cette manutention.'],
@@ -171,8 +172,8 @@ export const handlingServices: Record<HandlingItem, Record<'fr' | 'en', ServiceC
       description: 'American fridge too large for the lift? We assess doors, turns and landings in Carcassonne, with stair handling alone or collection from the shop.',
       label: 'American fridge freezers',
       heading: 'Moving an American fridge upstairs',
-      lead: 'Does the delivery stop at the entrance to your building?',
-      intro: 'Our Carcassonne team checks the route to your kitchen. If the shop is delivering your fridge freezer, you can ask us just to take it upstairs.',
+      lead: 'Bought an American-style fridge freezer? How do you get it home and up the stairs?',
+      intro: 'We can collect it from a shop or private seller and deliver it to your kitchen after checking access. If the driver stops at the entrance, you can book just the move upstairs.',
       quoteLabel: 'Get a fridge quote',
       situationsTitle: 'When do you need a hand?',
       situations: [
@@ -189,6 +190,7 @@ export const handlingServices: Record<HandlingItem, Record<'fr' | 'en', ServiceC
       limits: 'An appliance already in use must be empty and unplugged, with any water supply disconnected. Plumbing and setting up the appliance are not included.',
       faq: [
         ['Do I need to remove the fridge doors?', 'Not for a quote. Send the model specifications first. If removing doors looks necessary, check with the retailer or a technician before the move.'],
+        ['Can you collect my fridge from the shop?', 'Yes, by arrangement. Tell us the shop location, collection slot, packed dimensions and which floor your kitchen is on. Check what the shop requires for someone else to collect your order.'],
         ['Can you help if the fridge won’t fit in the lift?', 'We can assess the stairs as an alternative. As well as width, we need to check turning space and headroom.'],
         ['Do I need to book a van if the fridge is already here?', 'No. Let us know where the appliance is and which room it needs to reach. We can quote for that move alone.'],
       ],

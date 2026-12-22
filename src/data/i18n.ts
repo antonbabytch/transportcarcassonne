@@ -10,7 +10,13 @@ export const PIANOPLAN_PATHS = {
   professional: { fr: '/manutention-materiel-professionnel/', en: '/en/heavy-equipment-handling/' },
 } as const;
 
+export const UPPER_FLOOR_GUIDE = {
+  fr: '/blog/monter-objet-lourd-5e-etage-sans-ascenseur/',
+  en: '/en/blog/moving-heavy-item-fifth-floor-no-lift/',
+} as const;
+
 const ROUTES = [
+  [UPPER_FLOOR_GUIDE.fr, UPPER_FLOOR_GUIDE.en],
   ...Object.values(PIANOPLAN_PATHS).map(({ fr, en }) => [fr, en] as const),
   ...getPublishedRealisations().flatMap(item => item.english ? [[workStoryPath(item.slug, 'fr'), workStoryPath(item.english.slug, 'en')] as const] : []),
   ...ADDITIONAL_SERVICES.map(service => [`/${service.slug}/`, `/en/${service.englishSlug}/`] as const),

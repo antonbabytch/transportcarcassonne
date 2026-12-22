@@ -5,7 +5,7 @@ import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
-import { PIANOPLAN_PATHS } from '../data/i18n';
+import { PIANOPLAN_PATHS, UPPER_FLOOR_GUIDE } from '../data/i18n';
 import { servicePhotos } from '../data/pianoplanPhotos';
 import { handlingServices, type HandlingItem } from '../data/handlingServices';
 
@@ -49,7 +49,7 @@ const { title, description } = page;
     <section class="lift-hero">
       <div class="container lift-layout">
         <div>
-          <span class="eyebrow">{en ? 'Carcassonne & the Aude · Pianoplan 600J' : 'Carcassonne et Aude · Pianoplan 600J'}</span>
+          <span class="eyebrow">{en ? 'Carcassonne & the Aude · With or without transport' : 'Carcassonne et Aude · Sur place ou avec transport'}</span>
           <h1>{page.heading}</h1>
           <p class="lift-intro">{page.lead}</p>
           <p>{page.intro}</p>
@@ -105,7 +105,8 @@ const { title, description } = page;
           <details><summary>{question}</summary><p>{answer}</p></details>
         ))}
         <nav class="lift-related" aria-label={en ? 'Other stair handling services' : 'Autres prestations en escalier'}>
-          <a href={hub}>{hubLabel} · Pianoplan</a>
+          <a href={hub}>{hubLabel}</a>
+          <a href={UPPER_FLOOR_GUIDE[lang]}>{en ? 'Getting a heavy item to the fifth floor without a lift' : 'Monter un objet lourd au 5e étage sans ascenseur'}</a>
           {related.map(key => <a href={PIANOPLAN_PATHS[key][lang]}>{handlingServices[key][lang].label}</a>)}
         </nav>
       </div>
