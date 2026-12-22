@@ -15,9 +15,9 @@ import type { EnglishPage } from '../data/englishPages';
 
 const { page } = Astro.props as { page: EnglishPage };
 const town = CITIES.find(city => page.slug === `removals-${city.slug}`);
-const quoteTown = town && 'localMove' in town ? town.name : undefined;
 const isCityGuide = page.slug === 'removals-carcassonne';
-const localQuoteHref = isCityGuide || quoteTown ? '#quote' : undefined;
+const quoteTown = isCityGuide ? undefined : town?.name;
+const localQuoteHref = town ? '#quote' : undefined;
 const isPriceGuide = page.slug === 'removal-prices-carcassonne';
 const pageUrl = new URL(`/en/${page.slug}/`, SITE.url).href;
 const defaultRelated = [
@@ -224,7 +224,7 @@ const structuredData = {
         title={quoteTown ? `Your free quote for ${quoteTown}` : 'Tell us what needs to be moved'}
         subtitle="Route, inventory, access and preferred date · English written enquiries welcome"
       >
-        <Fragment slot="routes">{quoteTown && <LocalRoutePicker town={quoteTown} lang="en" />}</Fragment>
+        <Fragment slot="routes">{town && 'localMove' in town && <LocalRoutePicker town={town.name} lang="en" />}</Fragment>
       </QuoteForm>
     </div>
   </main>

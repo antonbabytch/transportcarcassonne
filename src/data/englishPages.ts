@@ -901,7 +901,6 @@ const cityPages: EnglishPage[] = CITIES.filter(city => !['carcassonne', 'limoux'
   image: '/images/demenagement-ville.webp',
   imageAlt: `Local removal service in ${city.name} near Carcassonne`,
   serviceName: `Removal service in ${city.name}`,
-  formService: 'demenagement-local',
   highlights: [
     { value: `${city.distance} km`, label: 'Approx. from Carcassonne' },
     { value: 'English', label: 'Written enquiries welcome' },
