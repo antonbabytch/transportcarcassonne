@@ -6,6 +6,7 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import QuoteForm from './QuoteForm.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import type { SERVICES } from '../data/services';
 import { SITE } from '../data/site.config';
 import { INSURANCE_FAQS } from '../data/insurance';
@@ -410,9 +411,10 @@ const pageDescription = content.metaDescription;
             </ul>
           </section>
         )}
-        {en && service.slug === 'demenagement-longue-distance' && (
+        {en && service.slug === 'demenagement-longue-distance' && <>
+          <p class="svc-para"><PianoplanCityLinks city="Toulouse" lang="en" /></p>
           <p class="svc-para">Crossing the Channel? Our <a href="/en/uk-france-removals-carcassonne/"><u>guide to moving between the UK and Carcassonne</u></a> covers collection, delivery and the paperwork to check before you book.</p>
-        )}
+        </>}
         {['transport-piano', 'transport-meubles'].includes(service.slug) && <p class="svc-para"><a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'} class="btn btn--outline">{en ? 'Moving a heavy item on stairs: our Pianoplan service' : 'Un objet lourd à monter à l’étage ? Notre service avec Pianoplan'}</a></p>}
         {service.slug === 'transport-piano' && <p class="svc-para"><a href={en ? '/en/our-work/upright-piano-move-ginoles/' : '/realisations/transport-piano-ginoles/'}>{en ? 'See how we moved a white upright piano from Ginoles' : 'En images : le transport d’un piano droit blanc au départ de Ginoles'}</a></p>}
 

@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import type { MovingRoute } from '../data/movingRoutes';
 import { MOVING_ROUTES } from '../data/movingRoutes';
 import { SITE } from '../data/site.config';
@@ -59,7 +60,7 @@ const faqSchema = {
         </div>
         <p class="route-disclaimer">Repères non contractuels : l’itinéraire et les temps dépendent des adresses, de la circulation, des pauses et des conditions du jour.</p>
         <div class="route-actions">
-          <a href={quoteHref} class="btn btn--primary btn--lg">Demander un devis pour ce trajet</a>
+          <a href={quoteHref} class="btn btn--primary btn--lg">{route.slug === 'toulouse' ? 'Demander un devis' : 'Demander un devis pour ce trajet'}</a>
           <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
         </div>
       </div>
@@ -72,8 +73,8 @@ const faqSchema = {
           {route.routeContext.map(paragraph => <p>{paragraph}</p>)}
           {route.slug === 'toulouse' && (
             <p>
-              Un coffre-fort à descendre ou un piano à monter à Toulouse ? Même sans déménagement complet, notre équipe peut se déplacer depuis Carcassonne sur devis.
-              <a href="/monte-escalier-pianoplan-carcassonne/"><u>Voir comment nous étudions le passage d’un objet lourd dans l’escalier avec le Pianoplan</u></a>.
+              <PianoplanCityLinks city="Toulouse" lang="fr" />{' '}
+              Pour un piano ou un autre objet lourd, <a href="/monte-escalier-pianoplan-carcassonne/"><u>voici comment nous évaluons le passage du Pianoplan</u></a>.
             </p>
           )}
         </div>
