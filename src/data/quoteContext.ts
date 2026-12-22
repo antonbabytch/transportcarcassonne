@@ -21,9 +21,9 @@ const quoteServiceParams = new Set<string>(QUOTE_SERVICE_PARAMS);
 
 export const HEAVY_ITEMS = [
   { id: 'safe', fr: 'Coffre-fort ou armoire forte', en: 'Safe or security cabinet' },
-  { id: 'piano', fr: 'Piano droit ou à queue', en: 'Upright or grand piano' },
+  { id: 'piano', fr: 'Piano droit, à queue ou numérique', en: 'Upright, grand or digital piano' },
   { id: 'stove', fr: 'Poêle ou insert', en: 'Stove or fireplace insert' },
-  { id: 'fridge', fr: 'Réfrigérateur ou congélateur', en: 'Fridge or freezer' },
+  { id: 'fridge', fr: 'Frigo, frigo US, congélateur', en: 'Fridge (incl. US) or freezer' },
   { id: 'professional', fr: 'Matériel professionnel', en: 'Professional equipment' },
   { id: 'other', fr: 'Autre objet lourd', en: 'Other heavy item' },
 ] as const;

@@ -46,9 +46,12 @@ const fields = {
             <input id="heavy-destination" maxlength="80" placeholder="Narbonne" disabled />
           </label>
           <label>{en ? 'Floors and access' : 'Étages et accès'} *
-            <input id="heavy-access" required maxlength="120" placeholder={en ? 'Ground to 2nd floor, no lift' : 'Du RDC au 2e, sans ascenseur'} />
+            <input id="heavy-access" required maxlength="120" aria-describedby="heavy-access-hint" placeholder={en ? 'Ground to 5th floor, no lift' : 'Du RDC au 5e, sans ascenseur'} />
           </label>
         </div>
+        <small id="heavy-access-hint">{en
+          ? 'If possible, add the number of steps and the width at the narrowest point. Estimates are fine. Mention any tight turns or small landings.'
+          : 'Si possible, précisez le nombre de marches et la largeur au point le plus étroit. Une estimation suffit. Signalez les virages serrés ou les petits paliers.'}</small>
         <div class="row">
           <label>{en ? 'Approx. weight (kg)' : 'Poids estimé (kg)'}
             <input id="heavy-weight" type="number" inputmode="decimal" min="1" max="600" step="any" placeholder={en ? 'If known, up to 600 kg' : 'Si connu, jusqu’à 600 kg'} />

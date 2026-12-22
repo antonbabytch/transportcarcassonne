@@ -7,6 +7,7 @@ import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { SITE } from '../data/site.config';
 import { BLOG_EN } from '../data/blogEnglish';
+import { getLanguageAlternates } from '../data/i18n';
 
 interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
@@ -19,6 +20,8 @@ const description = en
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const postSlug = (id: string) => id.replace(/\.(md|mdx)$/, '');
+const englishPosts = new Map((en ? await getCollection('blog-en', ({ data }) => !data.draft) : [])
+  .map(post => [`/en/blog/${postSlug(post.id)}/`, post]));
 const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris',
 }).format(date);
@@ -40,7 +43,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
         </p>
         <div class="blog-links">
           <a href={en ? '/en/our-work/' : '/realisations/'}>{en ? 'Our work in photos' : 'Nos réalisations en photos'}</a>
-          <a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'}>{en ? 'Our Pianoplan stair climber' : 'Notre équipement Pianoplan'}</a>
+          <a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'}>{en ? 'Moving heavy items on stairs' : 'Monter un objet lourd par l’escalier'}</a>
           {en && <a href="/en/moving-to-carcassonne/">Moving to Carcassonne guide</a>}
         </div>
       </div>
@@ -49,12 +52,17 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
     <section class="section">
       <div class="container">
         <div class="article-grid">
-          {posts.map((post, index) => {
-            const slug = postSlug(post.id);
-            const href = `/blog/${slug}/`;
-            const translated = en ? BLOG_EN[slug] : undefined;
+          {posts.map((original, index) => {
+            const slug = postSlug(original.id);
+            const frenchPath = `/blog/${slug}/`;
+            const englishPath = en ? getLanguageAlternates(frenchPath)?.english : undefined;
+            const english = englishPath && englishPosts.get(englishPath);
+            const post = english || original;
+            const href = english ? englishPath : frenchPath;
+            const translated = en && !english ? BLOG_EN[slug] : undefined;
             const cardTitle = translated?.title ?? post.data.title;
-            const cardLang = en && !translated ? 'fr' : undefined;
+            const cardLang = en && !english && !translated ? 'fr' : undefined;
+            const readLabel = en ? (english ? 'Read article' : 'Read article (in French)') : 'Lire l’article';
             return (
               <article class:list={['article-card', index === 0 && 'article-card--featured']}>
                 {post.data.image && (
@@ -68,13 +76,13 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
                   <span>·</span>
                   <span lang={cardLang}>{translated?.category ?? post.data.tags[0] ?? 'Conseils'}</span>
                 </div>
-                <h2 lang={cardLang}><a href={href} hreflang="fr">{cardTitle}</a></h2>
+                <h2 lang={cardLang}><a href={href} hreflang={english ? 'en' : 'fr'}>{cardTitle}</a></h2>
                 <p lang={cardLang}>
                   {translated?.description ?? post.data.description}
                   {translated?.quote && <><br /><a class="article-card__link" href={translated.quote.href}>{translated.quote.label}</a></>}
                 </p>
-                <a class="article-card__link" href={href} hreflang="fr" aria-label={en ? `Read ${cardTitle} (in French)` : `Lire : ${cardTitle}`}>
-                  {en ? 'Read article (in French)' : 'Lire l’article'}
+                <a class="article-card__link" href={href} hreflang={english ? 'en' : 'fr'} aria-label={`${readLabel} : ${cardTitle}`}>
+                  {readLabel}
                 </a>
               </article>
             );

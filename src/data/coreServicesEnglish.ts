@@ -107,8 +107,8 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
     title: 'Piano and heavy-item transport in Carcassonne',
     summary: 'Pianos, safes and artworks',
     body: [
-      'An upright piano to take upstairs or a grand piano to collect from another address? Our team can assess a single instrument, even if it is only moving between floors in the same building.',
-      'Our Pianoplan 600J Speedy Vertical helps with suitable piano and heavy-item moves up or down stairs. Its 600 kg rating is a maximum. Stair dimensions, landings and load capacity all need to be checked first.',
+      'Your piano won’t fit in the lift? We can move a single instrument between floors or collect it from another address. We assess all types, from digital and upright pianos to baby grands and full concert grands.',
+      'We check turns and landings all the way to the room you choose, as well as the load the stairs can support. Where suitable, we use a tracked stair climber with a maximum rated load of 600 kg.',
       'The quote confirms the team, handling equipment and protection required. We consider both the instrument and vulnerable flooring, doorways and walls.',
       'Tell us the model, weight and dimensions of your piano. Photos of doorways, turns and landings help us check clearance. Partial dismantling or an external lift may require a separate assessment.',
       'We can also assess a safe, sculpture, sports equipment or bulky artwork. For each item, we check its weight, access and any handling requirements.',

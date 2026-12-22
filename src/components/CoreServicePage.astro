@@ -7,6 +7,7 @@ import QuoteForm from './QuoteForm.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import PianoplanCityLinks from './PianoplanCityLinks.astro';
+import { UPPER_FLOOR_GUIDE } from '../data/i18n';
 import type { SERVICES } from '../data/services';
 import { SITE } from '../data/site.config';
 import { INSURANCE_FAQS } from '../data/insurance';
@@ -194,8 +195,8 @@ const serviceContent: Record<string, ServiceContent> = {
     metaTitle: 'Transport piano & objets lourds Carcassonne | dès 350 €',
     metaDescription: `Projet de transport de piano ou d'objet lourd à Carcassonne. Faisabilité, moyens de levage, protections et prix confirmés après étude et devis. ${SITE.phoneDisplay}`,
     body: [
-      `Un piano droit à monter dans le salon ou un piano à queue à transporter à une autre adresse ? Notre équipe étudie le déplacement d’un seul instrument, même entre deux étages du même bâtiment.`,
-      `Nous disposons d’un Pianoplan 600J Speedy Vertical, un monte-escalier sur chenilles d’une charge maximale nominale de 600 kg. Il assiste la montée et la descente des pianos et objets lourds lorsque le poids, les dimensions et la configuration de l’escalier le permettent.`,
+      'Votre piano ne rentre pas dans l’ascenseur ? Nous pouvons déplacer un seul instrument entre deux étages ou le transporter à une autre adresse. Nous étudions tous les types de pianos : droit, numérique, quart-de-queue, demi-queue ou piano à queue de concert.',
+      'Nous vérifions les virages, les paliers et la résistance de l’escalier jusqu’à la pièce de votre choix. Si le parcours le permet, nous utilisons un monte-escalier sur chenilles d’une charge maximale nominale de 600 kg.',
       `Les compétences, le nombre d’intervenants, les moyens de levage et les protections nécessaires doivent être confirmés sur le devis avant toute manutention.`,
       `Pour le devis, précisez le modèle, le poids et les dimensions du piano. Des photos des portes, des virages et des paliers nous aident à vérifier le passage. Si un démontage partiel ou un monte-meuble extérieur est nécessaire, nous en étudions la faisabilité séparément.`,
       `Une demande peut aussi concerner un coffre-fort, une sculpture, un équipement de sport ou un objet d’art volumineux. Chaque objet exige une étude de poids, d’accès et de responsabilité.`,
@@ -415,7 +416,8 @@ const pageDescription = content.metaDescription;
           <p class="svc-para"><PianoplanCityLinks city="Toulouse" lang="en" /></p>
           <p class="svc-para">Crossing the Channel? Our <a href="/en/uk-france-removals-carcassonne/"><u>guide to moving between the UK and Carcassonne</u></a> covers collection, delivery and the paperwork to check before you book.</p>
         </>}
-        {['transport-piano', 'transport-meubles'].includes(service.slug) && <p class="svc-para"><a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'} class="btn btn--outline">{en ? 'Moving a heavy item on stairs: our Pianoplan service' : 'Un objet lourd à monter à l’étage ? Notre service avec Pianoplan'}</a></p>}
+        {['transport-piano', 'transport-meubles'].includes(service.slug) && <p class="svc-para"><a href={en ? '/en/pianoplan-stair-climber-carcassonne/' : '/monte-escalier-pianoplan-carcassonne/'} class="btn btn--outline">{en ? 'Moving heavy items on stairs' : 'Monter un objet lourd par l’escalier'}</a></p>}
+        {isPiano && <p class="svc-para"><a href={UPPER_FLOOR_GUIDE[lang]}>{en ? 'A piano on the fifth floor without a lift: what to check' : 'Un piano au 5e étage sans ascenseur : les points à vérifier'}</a></p>}
         {service.slug === 'transport-piano' && <p class="svc-para"><a href={en ? '/en/our-work/upright-piano-move-ginoles/' : '/realisations/transport-piano-ginoles/'}>{en ? 'See how we moved a white upright piano from Ginoles' : 'En images : le transport d’un piano droit blanc au départ de Ginoles'}</a></p>}
 
         <!-- Scope to be confirmed in the written quote -->
