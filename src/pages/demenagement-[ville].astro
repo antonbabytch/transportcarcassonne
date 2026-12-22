@@ -7,6 +7,7 @@ import LocalRoutePicker from '../components/LocalRoutePicker.astro';
 import CTA from '../components/CTA.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PianoplanCityLinks from '../components/PianoplanCityLinks.astro';
 import { CITIES } from '../data/cities';
 import { SERVICES } from '../data/services';
 import { housingPrices } from '../data/removalPrices';
@@ -49,9 +50,9 @@ const cityContent: Record<string, { description?: string; intro: string; specifi
     specifics: 'Vous quittez un pavillon à Trèbes ? Pensez aux vélos du garage, à la table de jardin et aux outils de la remise. Précisez si le garage ouvre sur la rue ou s’il faut traverser la maison avec les meubles.',
   },
   narbonne: {
-    intro: `Narbonne se situe à environ 60 km de Carcassonne, au-delà du rayon de 50 km affiché comme zone principale. Toute demande vers ou depuis Narbonne doit donc faire l’objet d’une vérification de faisabilité.`,
-    specifics: `Le prix éventuel dépend du volume, du trajet et des accès, notamment dans les copropriétés et les secteurs où le stationnement est contraint.`,
-    note: 'Zone et disponibilité à confirmer. Le devis personnalisé précise le trajet et ses éventuels frais.',
+    intro: 'Pour un appartement près des Halles, indiquez où le camion peut stationner et la distance jusqu’à l’entrée de l’immeuble.',
+    specifics: 'Si vous déménagez une maison, pensez aussi aux meubles du garage et aux cartons de la cave.',
+    note: 'Nous vérifions les accès et les disponibilités avant de confirmer l’intervention.',
   },
   'lezignan-corbieres': {
     description: 'Déménagement à Lézignan-Corbières : maison vigneronne, cave ou appartement en centre-ville. Préparez les accès et demandez un devis gratuit pour Carcassonne.',
@@ -300,6 +301,7 @@ const cityFaq = extra?.faq ?? [];
         <h2>{isBase ? 'Du camion à la porte : que faut-il mesurer ?' : `Votre déménageur à ${city.name}`}</h2>
         <p class="city-para">{content.intro}</p>
         <p class="city-para">{content.specifics}</p>
+        {city.slug === 'narbonne' && <p class="city-para"><PianoplanCityLinks city="Narbonne" lang="fr" /></p>}
 
         {content.note && (
           <div class="city-notice">

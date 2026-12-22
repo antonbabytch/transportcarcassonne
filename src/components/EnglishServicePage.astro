@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import QuoteForm from './QuoteForm.astro';
 import LocalRoutePicker from './LocalRoutePicker.astro';
+import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import HeavyItemQuote from './HeavyItemQuote.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import InsuranceNotice from './InsuranceNotice.astro';
@@ -139,6 +140,7 @@ const structuredData = {
               ? <>{page.detailsIntro} Share these details with <a href="/en/"><u>our removals team in Carcassonne</u></a> when you ask for a quote.</>
               : <>Tell <a href="/en/"><u>our Carcassonne removals team</u></a> what you’re moving and how close the van can park at each address.</>}
           </p>
+          {town?.slug === 'narbonne' && <p><PianoplanCityLinks city="Narbonne" lang="en" /></p>}
         </div>
         <div class="en-sections">
           {page.sections.map((section, index) => (

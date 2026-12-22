@@ -1,0 +1,41 @@
+---
+import { PIANOPLAN_PATHS } from '../data/i18n';
+
+interface Props {
+  city: 'Narbonne' | 'Toulouse';
+  lang: 'fr' | 'en';
+}
+
+const { city, lang } = Astro.props;
+const { safe, fridge, stove } = PIANOPLAN_PATHS;
+---
+
+{city === 'Narbonne' ? (lang === 'fr' ? (
+  <>
+    Un <a href={safe.fr}><u>coffre-fort à sortir de la cave</u></a> à Narbonne ?
+    Mesurez la distance entre la porte et la première marche pour vérifier si le coffre peut pivoter.
+    Nous nous déplaçons depuis Carcassonne sur devis, même pour
+    monter un <a href={fridge.fr}><u>frigo américain</u></a> ou descendre un <a href={stove.fr}><u>poêle à bois ou un insert</u></a>.
+  </>
+) : (
+  <>
+    Need to <a href={safe.en}><u>move a safe out of a cellar</u></a> in Narbonne?
+    Measure the gap between the door and the first step so we can check the turn.
+    We also travel from Carcassonne to take an <a href={fridge.en}><u>American-style fridge</u></a> upstairs
+    or bring a <a href={stove.en}><u>stove or fireplace insert</u></a> downstairs. We quote for single items too.
+  </>
+)) : lang === 'fr' ? (
+  <>
+    Votre <a href={fridge.fr}><u>frigo américain</u></a> est livré au pied de l’immeuble à Toulouse ?
+    Nous pouvons chiffrer la montée seule après vérification de l’escalier et des paliers.
+    Pour un <a href={safe.fr}><u>coffre-fort</u></a>, un <a href={stove.fr}><u>poêle ou un insert de cheminée</u></a>,
+    indiquez aussi le poids et les dimensions. Le devis inclut le déplacement depuis Carcassonne.
+  </>
+) : (
+  <>
+    Is your <a href={fridge.en}><u>American-style fridge</u></a> being delivered to the building entrance in Toulouse?
+    We can quote for taking it upstairs once we’ve checked the stairs and landings.
+    For a <a href={safe.en}><u>safe</u></a> or a <a href={stove.en}><u>stove or fireplace insert</u></a>,
+    please include the weight and dimensions. The quote includes travel from Carcassonne.
+  </>
+)}
