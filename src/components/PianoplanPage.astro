@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import GoogleReviews from './GoogleReviews.astro';
 import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
 import { PIANOPLAN_PATHS, UPPER_FLOOR_GUIDE } from '../data/i18n';
@@ -129,6 +130,7 @@ const preQuoteSteps = en ? [
             </article>
           ))}
         </div>
+        <GoogleReviews id="avis-clients" lang={lang} placement="heavy-items" />
       </div>
     </section>
     <section class="section section--alt">

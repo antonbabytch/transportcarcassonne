@@ -64,7 +64,10 @@ interface ReviewText {
   continuation?: string;
 }
 
+export type ReviewPlacement = 'piano' | 'heavy-items' | 'apartment';
+
 export interface GoogleReview extends ReviewDetails {
+  placements?: ReviewPlacement[];
   originalLang: 'fr' | 'en';
   fr: ReviewText;
   en: ReviewText;
@@ -77,6 +80,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     month: '2026-12',
     originalLang: 'en',
+    placements: ['piano', 'heavy-items'],
     fr: {
       quote: "Andreiy et son équipe ont travaillé sans relâche pour ce déménagement particulièrement difficile. Ils ont dû composer avec des travaux routiers devant chez moi et un accès très limité. Ils ont travaillé sans relâche pour charger le tout, y compris le transport d'un poêle à granulés très lourd et d'un piano à queue.",
       continuation: "Ils possèdent un tracteur impressionnant, capable de déplacer des montagnes, et ils ont manipulé l'instrument sans problème. Leur tarif était très raisonnable. Pas bon marché, certes, mais tout à fait correct. Je n'aurais jamais pu m'en sortir sans eux. Ils ont ensuite dû tout transporter jusqu'à une maison de type villa où la plupart des meubles se trouvaient au premier étage, y compris le piano ! Grâce à leur ingéniosité, ils ont réussi à faire traverser le jardin détrempé au piano et à l'installer dans le salon sans l'abîmer, ni le piano ni quoi que ce soit d'autre ! J'espère ne plus jamais avoir à déménager.",
@@ -91,6 +95,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     month: '2026-11',
     originalLang: 'fr',
+    placements: ['apartment'],
     fr: {
       quote: "Nous sommes très satisfaits de Transport Carcassonne Déménagement ! Toute l'équipe a été vraiment sympathique, souriante et professionnelle. Un déménagement réalisé rapidement et efficacement, avec une équipe dynamique qui n'a pas hésité à monter les meubles et les cartons aux étages.",
       continuation: 'Toujours de bonne humeur et avec beaucoup de gentillesse. Un grand merci à tous pour votre travail et votre efficacité ! Nous recommandons sans hésitation !',

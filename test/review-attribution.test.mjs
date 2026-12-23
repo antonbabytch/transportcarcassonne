@@ -25,3 +25,19 @@ test('selected transport reviews remain separate from the partner testimonial', 
   assert.match(component, /<details class="gr__full-review">/);
   assert.doesNotMatch(component, /<script[^>]*application\/ld\+json/);
 });
+
+test('service pages select the relevant review in both languages without the partner panel', async () => {
+  const [config, reviews, core, stairs] = await Promise.all([
+    'data/reviews.config.ts', 'components/GoogleReviews.astro',
+    'components/CoreServicePage.astro', 'components/PianoplanPage.astro',
+  ].map(path => readFile(new URL('../src/' + path, import.meta.url), 'utf8')));
+
+  assert.match(config, /author: 'Andy B\.'[^}]*placements: \['piano', 'heavy-items'\]/);
+  assert.match(config, /author: 'Valerie I\.'[^}]*placements: \['apartment'\]/);
+  assert.match(reviews, /review\.placements\?\.includes\(placement\)/);
+  assert.match(reviews, /!placement && <aside class="gr__partner"/);
+  assert.match(core, /isPiano && <GoogleReviews [^>]*lang=\{lang\} placement="piano"/);
+  const flat = core.slice(core.indexOf('id="appartement"'), core.indexOf('id="maison"'));
+  assert.match(flat, /<GoogleReviews [^>]*lang=\{lang\} placement="apartment"/);
+  assert.match(stairs, /<GoogleReviews [^>]*lang=\{lang\} placement="heavy-items"/);
+});

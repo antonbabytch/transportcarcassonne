@@ -10,7 +10,7 @@ import {
   PARTNER_REVIEW,
   GOOGLE_RATING,
   GOOGLE_PROFILE_URL,
-  hasGoogleReviews,
+  type ReviewPlacement,
   hasGoogleRating,
   hasGoogleProfileUrl,
 } from '../data/reviews.config';
@@ -19,6 +19,7 @@ interface Props {
   id?: string;
   title?: string;
   subtitle?: string;
+  placement?: ReviewPlacement;
   lang?: 'fr' | 'en';
 }
 
@@ -26,8 +27,12 @@ const {
   id,
   title,
   subtitle,
+  placement,
   lang = 'fr',
 } = Astro.props;
+const reviews = placement
+  ? GOOGLE_REVIEWS.filter(review => review.placements?.includes(placement))
+  : GOOGLE_REVIEWS;
 const isEnglish = lang === 'en';
 const sectionTitle = title ?? (isEnglish ? 'What customers say' : 'Ce que disent nos clients');
 const sectionSubtitle = subtitle ?? (isEnglish ? 'Selected Google reviews about Transport Carcassonne.' : 'Une sélection d’avis Google sur Transport Carcassonne.');
@@ -41,10 +46,14 @@ const formatMonth = (m: string) => monthFormat.format(new Date(`${m}-01T00:00:00
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
 
-{hasGoogleReviews && (
-  <section id={id} class="section section--alt gr">
-    <div class="container">
-      <div class="section-header">
+{reviews.length > 0 && (
+  <section
+    id={id}
+    class={placement ? 'gr gr--service' : 'section section--alt gr'}
+    aria-label={placement ? (isEnglish ? 'Customer review on Google' : 'Avis client sur Google') : undefined}
+  >
+    <div class={placement ? undefined : 'container'}>
+      {!placement && <div class="section-header">
         <span class="section-label">{isEnglish ? 'Customer reviews' : 'Avis clients'}</span>
         <h2 class="section-title">{sectionTitle}</h2>
         <p class="gr__sub">{sectionSubtitle}</p>
@@ -54,10 +63,10 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
             <strong data-google-rating-label data-google-rating-suffix={isEnglish ? 'Google reviews' : 'Google'} data-google-rating-lang={isEnglish ? 'en' : 'fr'}>{ratingLabel}</strong>
           </p>
         )}
-      </div>
+      </div>}
 
       <ul class="gr__grid">
-        {GOOGLE_REVIEWS.map((review) => (
+        {reviews.map((review) => (
           <li class="gr__card">
             <p class="gr__card-head">
               <span class="gr__card-stars" role="img" aria-label={isEnglish ? `${review.rating} stars out of 5` : `${review.rating} étoiles sur 5`}>
@@ -90,12 +99,14 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
       {hasGoogleProfileUrl && (
         <p class="gr__source">
           <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-source="avis-google">
-            {isEnglish ? 'All Transport Carcassonne reviews on Google' : 'Tous les avis Transport Carcassonne sur Google'} →
+            {placement
+              ? (isEnglish ? 'All Google reviews' : 'Tous les avis Google')
+              : (isEnglish ? 'All Transport Carcassonne reviews on Google' : 'Tous les avis Transport Carcassonne sur Google')} →
           </a>
         </p>
       )}
 
-      <aside class="gr__partner" aria-labelledby="partner-review-title">
+      {!placement && <aside class="gr__partner" aria-labelledby="partner-review-title">
         <div class="gr__partner-intro">
           <span class="gr__partner-label">{isEnglish ? 'Partner business' : 'Activité partenaire'}</span>
           <h3 id="partner-review-title">Débarras Carcassonne</h3>
@@ -120,13 +131,17 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
             <span class="gr__service">{isEnglish ? 'Review about Débarras Carcassonne' : 'Avis concernant Débarras Carcassonne'}</span>
           </footer>
         </article>
-      </aside>
+      </aside>}
     </div>
   </section>
 )}
 
 <style>
   .gr[id] { scroll-margin-top: 100px; }
+  .gr--service { max-width: 780px; margin: 24px auto; }
+  .gr--service:last-child { margin-bottom: 0; }
+  .gr--service .gr__grid { margin: 0; }
+  .gr--service .gr__source { margin-top: 12px; }
   .gr__sub { color: var(--color-text-light); font-size: .95rem; margin-top: 6px; }
   .gr .section-label { color: var(--color-accent-dark); }
   .gr__rating { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: .95rem; }
