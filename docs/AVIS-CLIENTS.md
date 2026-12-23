@@ -31,12 +31,12 @@ aucun nom, texte d'avis ou autre donnée client.
 
 ## Afficher le texte d'un nouvel avis sur le site
 
-### Sélection du 3 octobre 2026
+### Sélection de décembre 2026
 
-Les captures Google fournies par le propriétaire servent de source à la sélection
-Faïzou D. et Maryse. Septembre 2026 est le mois de visite, pas une date de publication
-inventée. Le texte de Maryse est tronqué dans la capture : la coupe est signalée par
-« […] ». Les noms sont abrégés suivant la règle éditoriale du site.
+Les avis d’Andy B. (visite en décembre, original anglais) et de Valerie I.
+(visite en novembre, original français) proviennent des captures du propriétaire
+et de la fiche Google Maps. Chaque carte indique quand elle présente la traduction
+Google. Le texte intégral est accessible en dépliant la carte.
 
 Louis C. remercie explicitement Débarras Carcassonne. Sur confirmation du
 propriétaire, son avis figure dans `PARTNER_REVIEW`, dans un bloc partenaire
@@ -55,15 +55,19 @@ que quelques avis. Une entrée ajoutée au fichier suffit.
 
 ```ts
 {
-  quote: "Texte exact de l'avis, ponctuation d'origine comprise",
   author: 'Prénom I.',
   rating: 5,
   month: '2026-09',
+  originalLang: 'fr',
+  fr: { quote: "Texte exact de l'avis, ponctuation d'origine comprise" },
+  en: { quote: "Traduction anglaise affichée par Google" },
 }
 ```
 
-3. `quote` : le texte tel qu'il est publié. Une coupe se signale par « […] ».
-   Ne pas corriger l'orthographe ni la ponctuation du client.
+3. Renseigner `originalLang` et recopier l’original ainsi que la traduction Google
+   dans les langues correspondantes, sans corriger l’orthographe ni la ponctuation.
+   Pour un texte long, répartir les phrases entre `quote` et `continuation`.
+   La carte repliée signale automatiquement la suite par « […] ».
 4. `author` : prénom suivi de l'initiale du nom. Jamais le nom complet.
 5. `month` : le mois affiché par Google, au format `YYYY-MM`. Google ne donne
    pas le jour, donc le site n'affiche que le mois et l'année.
