@@ -6,6 +6,7 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import QuoteForm from './QuoteForm.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import GoogleReviews from './GoogleReviews.astro';
 import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import { UPPER_FLOOR_GUIDE } from '../data/i18n';
 import type { SERVICES } from '../data/services';
@@ -370,6 +371,7 @@ const pageDescription = content.metaDescription;
           <p class="svc-para">{en ? 'Tell us which floor you are on at each address, whether your largest piece of furniture fits in the lift and where the van can stop. No volume estimate? A list of furniture and boxes is enough to get started.' : 'Du studio au T4, indiquez l’étage à chaque adresse, si votre plus grand meuble passe dans l’ascenseur et où le camion peut stationner. Vous ne connaissez pas le volume ? Une liste des meubles et des cartons suffit pour commencer.'} <a href={quoteHref}><u>{en ? 'Get a quote for my flat move' : 'Demander un devis pour mon appartement'}</u></a>.</p>
           <p class="svc-para">{en ? 'Compare studios, one-bedroom (T2) and two-bedroom flats (T3) in our ' : 'Pour un premier budget, comparez les lignes studio, T2 et T3 de notre '}<a href={priceGuide}><u>{en ? 'local moving price guide' : 'grille des tarifs locaux'}</u></a>.</p>
           {localStories.apartment.map(story => <p class="svc-para">{en ? 'A flat move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
+          <GoogleReviews id="avis-clients" lang={lang} placement="apartment" />
           <h2 id="maison">{en ? 'Moving house in Carcassonne and the Aude' : 'Déménagement de maison à Carcassonne et dans l’Aude'}</h2>
           <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteHref : quoteService + '&logement=maison' + quoteAnchor}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
           <p class="svc-para"><a href={priceGuide}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The price depends on what you take with you, not just the floor area.' : 'À surface égale, le budget varie selon ce que vous emportez.'}</p>
@@ -381,6 +383,7 @@ const pageDescription = content.metaDescription;
             <> For British routes, see <a href="/en/uk-france-removals-carcassonne/" style="text-decoration:underline">UK–France removals</a> or <a href="/en/moving-from-london-to-carcassonne/" style="text-decoration:underline">moving from London to Carcassonne</a>.</>
           )}</p>
         ))}
+        {isPiano && <GoogleReviews id="avis-clients" lang={lang} placement="piano" />}
         {isLocal && <>
           <p class="svc-para">
             {en ? 'Where can the van park? Check ' : 'Où garer le camion ? Consultez notre '}
