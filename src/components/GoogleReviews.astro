@@ -30,7 +30,7 @@ const {
 } = Astro.props;
 const isEnglish = lang === 'en';
 const sectionTitle = title ?? (isEnglish ? 'What customers say' : 'Ce que disent nos clients');
-const sectionSubtitle = subtitle ?? (isEnglish ? 'Selected Google reviews about Transport Carcassonne, in the original French. Omissions are marked […].' : 'Une sélection d’avis Google sur Transport Carcassonne. Textes d’origine conservés ; les coupes sont signalées par […].');
+const sectionSubtitle = subtitle ?? (isEnglish ? 'Selected Google reviews about Transport Carcassonne.' : 'Une sélection d’avis Google sur Transport Carcassonne.');
 
 const ratingLabel = hasGoogleRating
   ? `${GOOGLE_RATING.average.toLocaleString(isEnglish ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1 })}/5 · ${GOOGLE_RATING.count} ${isEnglish ? 'Google reviews' : 'avis Google'}`
@@ -63,9 +63,20 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
               <span class="gr__card-stars" role="img" aria-label={isEnglish ? `${review.rating} stars out of 5` : `${review.rating} étoiles sur 5`}>
                 <span aria-hidden="true">{stars(review.rating)}</span>
               </span>
-              <span class="gr__via">via Google</span>
+              <span class="gr__via">{review.originalLang === lang ? 'via Google' : (isEnglish ? 'Translated by Google' : 'Traduit par Google')}</span>
             </p>
-            <blockquote class="gr__quote" lang={isEnglish ? 'fr' : undefined}>{review.quote}</blockquote>
+            <blockquote class="gr__quote">
+              <p>{review[lang].quote}</p>
+              {review[lang].continuation && (
+                <details class="gr__full-review">
+                  <summary>
+                    <span class="gr__read-more">{isEnglish ? 'Read the full review' : 'Lire l’avis complet'}</span>
+                    <span class="gr__read-less">{isEnglish ? 'Show less' : 'Réduire'}</span>
+                  </summary>
+                  <p>{review[lang].continuation}</p>
+                </details>
+              )}
+            </blockquote>
             <footer class="gr__meta">
               <span class="gr__author">{review.author}</span>
               <span class="gr__sep" aria-hidden="true">·</span>
@@ -127,9 +138,11 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
   .gr__card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
   .gr__card-stars { color: var(--color-accent); letter-spacing: .1em; font-size: .95rem; }
   .gr__via { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-light); }
-  .gr__quote { margin: 0; font-size: .96rem; line-height: 1.7; color: var(--color-text); white-space: pre-line; }
-  .gr__quote::before { content: '«\00a0'; }
-  .gr__quote::after { content: '\00a0»'; }
+  .gr__quote { margin: 0; font-size: .96rem; line-height: 1.7; color: var(--color-text); }
+  .gr__quote p { margin: 0; white-space: pre-line; }
+  .gr__grid .gr__quote > p::before { content: '«\00a0'; }
+  .gr__grid .gr__quote > p:last-child::after, .gr__grid .gr__full-review p::after { content: '\00a0»'; }
+  .gr__grid .gr__quote:has(details:not([open])) > p::after { content: ' […]\00a0»'; }
   .gr__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; font-size: .84rem; color: var(--color-text-light); }
   .gr__author { font-weight: 700; color: var(--color-navy); }
   .gr__service { flex-basis: 100%; }
@@ -145,9 +158,6 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
   .gr__partner-intro p { font-size: .92rem; line-height: 1.65; color: var(--color-text-light); }
   .gr__partner-intro .gr__partner-disclaimer { font-size: .8rem; margin-top: 12px; }
   .gr__partner-card { border-left: 3px solid var(--color-accent); }
-  .gr__quote--partner { white-space: normal; }
-  .gr__quote--partner::before, .gr__quote--partner::after { content: none; }
-  .gr__quote--partner p { margin: 0; white-space: pre-line; }
   .gr__full-review { margin-top: 12px; }
   .gr__full-review summary { cursor: pointer; font-size: .84rem; font-weight: 600; color: var(--color-navy); }
   .gr__full-review summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }

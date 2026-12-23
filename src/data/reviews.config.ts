@@ -47,9 +47,7 @@ export const GOOGLE_RATING = {
 
 export const hasGoogleRating = GOOGLE_RATING.count > 0 && GOOGLE_RATING.average > 0;
 
-export interface GoogleReview {
-  /** Texte fidèle de l'avis publié. Coupes signalées par « […] ». */
-  quote: string;
+interface ReviewDetails {
   /** Prénom ou initiales, selon ce qui est affiché publiquement sur Google. */
   author: string;
   /** Note laissée par le client, de 1 à 5. */
@@ -60,27 +58,53 @@ export interface GoogleReview {
   service?: string;
 }
 
-// Sélection fournie par le propriétaire le 3 octobre 2026 (captures Google).
-// Le mois correspond à la visite affichée. La fin tronquée est signalée par […].
+interface ReviewText {
+  quote: string;
+  /** Suite intégrale, accessible en dépliant la carte. */
+  continuation?: string;
+}
+
+export interface GoogleReview extends ReviewDetails {
+  originalLang: 'fr' | 'en';
+  fr: ReviewText;
+  en: ReviewText;
+}
+
+// Captures du propriétaire et fiche Google Maps : original et traduction Google.
 export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
-    quote:
-      'Transport Carcassonne, ils étaient excellents, polis et bien aimables vu comment ils nous ont aidé à mettre en place les meubles quand bien même qu’ils étaient pas obligés. Merci encore.\nJe vous les conseille à 100%',
-    author: 'Faïzou D.',
+    author: 'Andy B.',
     rating: 5,
-    month: '2026-09',
+    month: '2026-12',
+    originalLang: 'en',
+    fr: {
+      quote: "Andreiy et son équipe ont travaillé sans relâche pour ce déménagement particulièrement difficile. Ils ont dû composer avec des travaux routiers devant chez moi et un accès très limité. Ils ont travaillé sans relâche pour charger le tout, y compris le transport d'un poêle à granulés très lourd et d'un piano à queue.",
+      continuation: "Ils possèdent un tracteur impressionnant, capable de déplacer des montagnes, et ils ont manipulé l'instrument sans problème. Leur tarif était très raisonnable. Pas bon marché, certes, mais tout à fait correct. Je n'aurais jamais pu m'en sortir sans eux. Ils ont ensuite dû tout transporter jusqu'à une maison de type villa où la plupart des meubles se trouvaient au premier étage, y compris le piano ! Grâce à leur ingéniosité, ils ont réussi à faire traverser le jardin détrempé au piano et à l'installer dans le salon sans l'abîmer, ni le piano ni quoi que ce soit d'autre ! J'espère ne plus jamais avoir à déménager.",
+    },
+    en: {
+      quote: 'Andreiy and his team worked really hard on a very difficult move. They had to contend with roadworks outside my house and very limited access. They worked without a break to get loaded including moving a very heavy pellet burner and a baby grand piano.',
+      continuation: 'They have an amazing tractor machine that can move a mountain I would think and handled the instrument without a problem. They were a very reasonable price. Not inexpensive but not unreasonable. I could never have done it without them. They then had to bring everything to a villa type house where most things were on the first floor including the piano!! Through ingenuity they got the piano over a wet garden and into the salon without any damage to it or anything else!! I hope I never have to move again.',
+    },
   },
   {
-    quote: "Super contente de l'intervention. Ils n'ont pas pu venir hier..mon prévenu. Sont venus aujourd'hui.à l'heure prévue intervention rapide..descente d'un sèchelinge à condensation du.1er étage et repris..je recommande […]",
-    author: 'Maryse',
+    author: 'Valerie I.',
     rating: 5,
-    month: '2026-09',
+    month: '2026-11',
+    originalLang: 'fr',
+    fr: {
+      quote: "Nous sommes très satisfaits de Transport Carcassonne Déménagement ! Toute l'équipe a été vraiment sympathique, souriante et professionnelle. Un déménagement réalisé rapidement et efficacement, avec une équipe dynamique qui n'a pas hésité à monter les meubles et les cartons aux étages.",
+      continuation: 'Toujours de bonne humeur et avec beaucoup de gentillesse. Un grand merci à tous pour votre travail et votre efficacité ! Nous recommandons sans hésitation !',
+    },
+    en: {
+      quote: "We are extremely satisfied with Transport Carcassonne Moving! The entire team was incredibly friendly, cheerful, and professional. The move was completed quickly and efficiently, with a dynamic team who didn't hesitate to carry the furniture and boxes upstairs.",
+      continuation: 'They were always in good spirits and very kind. A huge thank you to everyone for your hard work and efficiency! We highly recommend them!',
+    },
   },
 ];
 
 // Avis de l'activité partenaire : jamais intégré à GOOGLE_REVIEWS ni à sa note.
 // Attribution Débarras Carcassonne confirmée par le propriétaire.
-export const PARTNER_REVIEW: GoogleReview & { continuation: string } = {
+export const PARTNER_REVIEW: ReviewDetails & { quote: string; continuation: string } = {
   author: 'Louis C.',
   rating: 5,
   month: '2026-09',
