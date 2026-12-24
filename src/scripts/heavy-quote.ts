@@ -1,4 +1,4 @@
-import { HEAVY_ITEMS } from '../data/quoteContext.ts';
+import { getHeavyQuoteTown, HEAVY_ITEMS } from '../data/quoteContext.ts';
 
 const services = {
   up: 'Montée par l’escalier', down: 'Descente par l’escalier',
@@ -38,8 +38,12 @@ export function initHeavyQuote(form: HTMLFormElement) {
   const access = form.querySelector<HTMLInputElement>('#heavy-access')!;
   const notes = form.querySelector<HTMLTextAreaElement>('#heavy-notes')!;
   const en = document.documentElement.lang.startsWith('en');
-  const pref = new URLSearchParams(location.search).get('item');
+  const params = new URLSearchParams(location.search);
+  const pref = params.get('item');
   if (pref && HEAVY_ITEMS.some(entry => entry.id === pref)) item.value = pref;
+  const town = getHeavyQuoteTown(params);
+  const departure = field('depart_ville');
+  if (town && !departure.value) departure.value = town.name;
   const date = field('date_souhaitee');
   date.min = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date());
 

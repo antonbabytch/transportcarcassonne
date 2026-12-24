@@ -1,0 +1,12 @@
+---
+interface Props {
+  town: 'limoux' | 'castelnaudary' | 'lezignan-corbieres';
+  lang: 'fr' | 'en';
+}
+
+const { town, lang } = Astro.props;
+const path = lang === 'en' ? '/en/quote/' : '/devis/';
+const query = new URLSearchParams({ service: 'objet-lourd', source: 'pianoplan', town });
+---
+<br />
+<a href={`${path}?${query}`}><u>{lang === 'en' ? 'Quote for one heavy item' : 'Devis pour un objet lourd'} →</u></a>

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PIANOPLAN_PATHS, getLanguageSwitchPath } from '../src/data/i18n.ts';
-import { HEAVY_ITEMS } from '../src/data/quoteContext.ts';
+import { getHeavyQuoteTown, HEAVY_ITEMS } from '../src/data/quoteContext.ts';
 import { heavyFields } from '../src/scripts/heavy-quote.ts';
 
 const sample = {
@@ -23,6 +23,28 @@ test('Pianoplan specialties have reciprocal FR/EN routes and valid item presets'
   }
   assert.equal(getLanguageSwitchPath('/devis/', '?service=objet-lourd&item=private'), '/en/quote/?service=objet-lourd');
   assert.equal(getLanguageSwitchPath('/devis/', '?item=safe'), '/en/quote/');
+});
+
+test('only approved heavy-item town slugs survive FR/EN switches, with or without an item', () => {
+  for (const [slug, name] of [
+    ['limoux', 'Limoux'], ['castelnaudary', 'Castelnaudary'], ['lezignan-corbieres', 'Lézignan-Corbières'],
+  ]) {
+    for (const item of ['', '&item=safe']) {
+      const query = '?service=objet-lourd&source=pianoplan&town=' + slug + item + '&depart_ville=private&email=private';
+      const safe = '?service=objet-lourd' + item + '&town=' + slug;
+      assert.equal(getHeavyQuoteTown(new URLSearchParams(query))?.name, name);
+      assert.equal(getLanguageSwitchPath('/devis/', query), '/en/quote/' + safe);
+      assert.equal(getLanguageSwitchPath('/en/quote/', safe), '/devis/' + safe);
+      assert.equal(getHeavyQuoteTown(new URLSearchParams(safe))?.name, name);
+    }
+  }
+  for (const query of [
+    'town=limoux', 'service=demenagement-local&town=limoux', 'service=objet-lourd&town=narbonne',
+    'service=objet-lourd&town=private%40example.com', 'service=objet-lourd&town=limoux&town=private',
+  ]) {
+    assert.equal(getHeavyQuoteTown(new URLSearchParams(query)), null);
+    assert.doesNotMatch(getLanguageSwitchPath('/en/quote/', query), /town=/);
+  }
 });
 
 test('on-site requests ignore any previous delivery town and support unknown weights', () => {

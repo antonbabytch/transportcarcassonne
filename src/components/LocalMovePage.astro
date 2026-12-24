@@ -10,6 +10,7 @@ import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import QuoteForm from './QuoteForm.astro';
 import LocalRoutePicker from './LocalRoutePicker.astro';
+import LocalHeavyQuoteLink from './LocalHeavyQuoteLink.astro';
 import { SITE } from '../data/site.config';
 import { CITIES } from '../data/cities';
 import { SERVICES } from '../data/services';
@@ -60,6 +61,7 @@ const homes = [
     id: 'appartement',
     title: copy.flatTitle,
     text: copy.flatText,
+    guide: copy.flatGuide,
     example: en ? 'Carcassonne: around 200 boxes up five floors without a lift' : 'Carcassonne : environ 200 cartons au 5ᵉ sans ascenseur',
     story: stories.find(s => s.slug === (en ? 'carcassonne-fifth-floor-flat-move' : 'demenagement-appartement-carcassonne-sans-ascenseur')),
   },
@@ -67,6 +69,7 @@ const homes = [
     id: 'maison',
     title: copy.houseTitle,
     text: copy.houseText,
+    guide: copy.houseGuide,
     example: en ? 'Moussoulens to Grazailles: a whole house and a heavy games machine' : 'Moussoulens → Grazailles : une maison entière et un appareil de jeu à descendre',
     story: stories.find(s => s.slug === (en ? 'house-move-moussoulens-grazailles' : 'demenagement-maison-moussoulens-grazailles')),
   },
@@ -96,7 +99,7 @@ const homes = [
         <div>
           <span class="section-label">{en ? 'Local removals' : 'Déménageur local'} · {copy.postcode} · Aude</span>
           <h1>{heading}</h1>
-          <p>{copy.intro}</p>
+          <p>{copy.intro}<LocalHeavyQuoteLink town={citySlug} lang={lang} /></p>
           <div class="actions">
             <a class="btn btn--primary btn--lg" href="#quote">{en ? `Free quote for ${city.name}` : `Devis gratuit pour ${city.name}`} →</a>
             <a class="phone" href={`tel:${SITE.phone}`} data-source={`${citySlug}-hero`}>{en ? 'Call +33 6 80 87 30 47' : 'Appeler le ' + SITE.phoneDisplay}</a>
@@ -111,10 +114,10 @@ const homes = [
       <span class="section-label">{en ? 'Planning your move' : 'Préparer votre déménagement'}</span>
       <h2>{en ? 'What do we need to know about your home?' : 'Appartement ou maison : que faut-il prévoir ?'}</h2>
       <div class="grid-2 homes">
-        {homes.map(({ id, title, text, story, example }) => (
+        {homes.map(({ id, title, text, guide, story, example }) => (
           <article id={id}>
             <h3>{title}</h3>
-            <p>{text}</p>
+            <p>{text} <a class="link" href={guide.href}>{guide.label} →</a></p>
             {story && (
               <a class="example" href={workStoryPath(story.slug, lang)}>
                 {story.images[0] && <img src={story.images[0].smallSrc ?? story.images[0].src}
