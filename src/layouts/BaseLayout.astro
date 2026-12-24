@@ -285,6 +285,35 @@ const schemaOrg = {
         });
         document.querySelectorAll('form, .calc, .volume-tool, .packing-layout, .checklist-tool, .site-footer')
           .forEach(element => observer.observe(element));
+
+        // A prompt can also obscure ordinary copy. Watch only the actual footprint
+        // of each shortcut so a card in the opposite column doesn't hide it.
+        const copy = document.querySelectorAll(
+          ':is(main, section, article) :is(h1, h2, h3, h4, p, a, button, summary, li, dt, dd, figcaption, table, .price-table, .section-label, .case-price, .gar-num)'
+        );
+        document.querySelectorAll<HTMLElement>('.urgent-prompt, .contact-fab').forEach(shortcut => {
+          let guard: IntersectionObserver | undefined;
+          function measure() {
+            guard?.disconnect();
+            const box = shortcut.getBoundingClientRect();
+            if (!box.width || !box.height) return;
+            const root = document.documentElement;
+            const margins = [-box.top, box.right - root.clientWidth, box.bottom - root.clientHeight, -box.left];
+            const covered = new Set<Element>();
+            shortcut.classList.add('covers-copy');
+            guard = new IntersectionObserver(entries => {
+              for (const { target, isIntersecting } of entries) {
+                if (isIntersecting) covered.add(target);
+                else covered.delete(target);
+              }
+              shortcut.classList.toggle('covers-copy', covered.size > 0);
+            }, { rootMargin: margins.map(n => Math.ceil(n + 5) + 'px').join(' ') });
+            copy.forEach(element => guard?.observe(element));
+          }
+          // Also handles the delayed prompt appearing and changes to its line wraps.
+          new ResizeObserver(measure).observe(shortcut);
+          window.addEventListener('resize', measure);
+        });
       }
     </script>
 
@@ -501,8 +530,13 @@ const schemaOrg = {
 
   html { scroll-behavior: smooth; }
   #quote { scroll-margin-top: 100px; }
+  :is(.urgent-prompt, .contact-fab):not([open], :focus-within) {
+    transition: visibility 0s .2s;
+  }
+  :is(.urgent-prompt, .contact-fab).covers-copy:not([open], :focus-within),
   .controls-in-view :is(.urgent-prompt, .contact-fab):not([open], :focus-within) {
     visibility: hidden;
+    transition-delay: 0s;
   }
   @media (max-width: 1180px) {
     body:has(.mobile-menu.is-open) :is(.contact-fab, .urgent-prompt, .cc-banner) {
