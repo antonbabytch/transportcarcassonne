@@ -272,6 +272,22 @@ const schemaOrg = {
 
     <ContactButton lang={isEnglish ? 'en' : 'fr'} />
 
+    <script>
+      // Keep floating shortcuts off form fields, calculators and the footer's own actions.
+      if ('IntersectionObserver' in window) {
+        const visibleControls = new Set<Element>();
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) visibleControls.add(target);
+            else visibleControls.delete(target);
+          }
+          document.body.classList.toggle('controls-in-view', visibleControls.size > 0);
+        });
+        document.querySelectorAll('form, .calc, .volume-tool, .packing-layout, .checklist-tool, .site-footer')
+          .forEach(element => observer.observe(element));
+      }
+    </script>
+
     <!-- Conversion tracking events -->
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
@@ -452,6 +468,9 @@ const schemaOrg = {
     --text-on-dark-muted: #9CA3AC;
     --accent: #A8703F;
     --accent-deep: #6B4422;
+    --accent-ink: #905728;
+    --accent-on-dark: #D09A67;
+    --accent-fill: #B77D48;
     --accent-soft: rgba(168, 112, 63, 0.08);
     --line: #E5E1D8;
     --line-strong: #15191C;
@@ -463,6 +482,7 @@ const schemaOrg = {
     --color-navy-light: #2a3338;
     --color-accent: var(--accent);
     --color-accent-dark: var(--accent-deep);
+    --color-accent-deep: var(--accent-deep);
     --color-bg: var(--bg);
     --color-bg-alt: var(--bg-soft);
     --color-text: var(--text);
@@ -481,9 +501,18 @@ const schemaOrg = {
 
   html { scroll-behavior: smooth; }
   #quote { scroll-margin-top: 100px; }
+  .controls-in-view :is(.urgent-prompt, .contact-fab):not([open], :focus-within) {
+    visibility: hidden;
+  }
+  @media (max-width: 1180px) {
+    body:has(.mobile-menu.is-open) :is(.contact-fab, .urgent-prompt, .cc-banner) {
+      visibility: hidden;
+    }
+  }
 
   body {
     font-family: var(--font-sans);
+    overflow-wrap: anywhere;
     background: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
@@ -519,13 +548,17 @@ const schemaOrg = {
     border: none;
     transition: all .2s ease;
     text-decoration: none;
-    white-space: nowrap;
+    max-width: 100%;
+    text-align: center;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.45;
   }
   .btn--primary {
-    background: var(--color-accent);
+    background: var(--accent-fill);
     color: #15100A;
   }
-  .btn--primary:hover { background: var(--color-accent-dark); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn--primary:hover { background: var(--color-accent-dark); color: var(--text-on-dark); transform: translateY(-1px); box-shadow: var(--shadow); }
   .btn--outline {
     background: transparent;
     color: var(--color-navy);
@@ -550,11 +583,15 @@ const schemaOrg = {
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    /* A small copper label needs to follow the foreground of its section. */
+    color: var(--accent-ink);
+    color: color-mix(in srgb, var(--accent) 68%, currentColor);
     margin-bottom: 12px;
   }
   .section-title { margin-bottom: 16px; }
   .section-subtitle { font-size: 1.1rem; color: var(--color-text-light); max-width: 600px; }
+  .section-header > .section-subtitle { margin-inline: auto; }
+  .section-subtitle + .section-subtitle { margin-top: 12px; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }

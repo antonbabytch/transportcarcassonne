@@ -330,7 +330,7 @@ const tarifFaqs = [
     font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .tarif-cta {
     font-size: .85rem;
@@ -339,7 +339,7 @@ const tarifFaqs = [
     text-decoration: none;
     text-align: right;
   }
-  .tarif-cta:hover { color: var(--color-accent); }
+  .tarif-cta:hover { color: var(--accent-ink); }
 
   .tarif-intl {
     padding: 28px;
@@ -353,7 +353,7 @@ const tarifFaqs = [
     font-family: var(--font-display);
     font-size: 2rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .tarif-intl__range { font-size: .85rem; color: var(--color-text-light); }
   .tarif-intl__note { font-size: .9rem; color: var(--color-text); line-height: 1.6; max-width: 560px; }
@@ -395,7 +395,7 @@ const tarifFaqs = [
     position: relative;
     line-height: 1.5;
   }
-  .tarif-notes li::before { content: '→'; position: absolute; left: 0; color: var(--color-accent); }
+  .tarif-notes li::before { content: '→'; position: absolute; left: 0; color: var(--accent-ink); }
 
   /* Inclus / Non inclus */
   .inclus-grid {
@@ -414,7 +414,7 @@ const tarifFaqs = [
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .08em;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     margin-bottom: 16px;
   }
   .inclus-col--no .inclus-col__title { color: var(--color-text-light); }
@@ -466,7 +466,7 @@ const tarifFaqs = [
   .tarif-faq__q::after {
     content: '+';
     font-size: 1.2rem;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     flex-shrink: 0;
   }
   details[open] .tarif-faq__q::after { content: '−'; }
@@ -478,11 +478,13 @@ const tarifFaqs = [
   }
 
   @media (max-width: 700px) {
+    .tarif-block__header { padding: 20px 16px; gap: 12px; align-items: flex-start; }
     .tarif-table__head { display: none; }
     .tarif-table__row {
       grid-template-columns: 1fr 1fr;
       grid-template-rows: auto auto;
     }
+    .tarif-name { grid-column: 1 / -1; }
     .tarif-note { grid-column: 1; }
     .tarif-price { grid-column: 2; text-align: right; }
     .tarif-cta { grid-column: 1 / -1; text-align: left; }
