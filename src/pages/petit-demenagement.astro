@@ -109,7 +109,7 @@ const faqs = [
       </p>
       <div class="petit-hero-cta">
         <a href="/devis/?service=petit-demenagement&source=petit-demenagement" class="btn btn--primary btn--lg">Devis gratuit →</a>
-        <a href={`tel:${SITE.phone}`} class="btn btn--outline btn--lg">📞 {SITE.phoneDisplay}</a>
+        <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
       </div>
     </div>
   </section>
@@ -232,7 +232,7 @@ const faqs = [
     margin: 14px 0 20px;
     font-size: clamp(2.2rem, 5.5vw, 3.5rem);
   }
-  .petit-hero .highlight { color: var(--color-accent); }
+  .petit-hero .highlight { color: var(--accent-on-dark); }
   .petit-hero-sub {
     color: rgba(255,255,255,.78);
     font-size: 1.1rem;
@@ -240,7 +240,7 @@ const faqs = [
     max-width: 620px;
     margin: 0 auto 32px;
   }
-  .petit-hero-sub strong { color: var(--color-accent); }
+  .petit-hero-sub strong { color: var(--accent-on-dark); }
   .petit-hero-cta {
     display: flex;
     gap: 14px;
@@ -272,7 +272,7 @@ const faqs = [
     font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     margin-bottom: 12px;
   }
   .case-desc { color: var(--color-text-light); line-height: 1.6; }
@@ -315,7 +315,7 @@ const faqs = [
     font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .price-disclaimer {
     max-width: 820px;
@@ -376,7 +376,7 @@ const faqs = [
   .faq-q::after {
     content: '+';
     font-size: 1.2rem;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     flex-shrink: 0;
   }
   details[open] .faq-q::after { content: '−'; }

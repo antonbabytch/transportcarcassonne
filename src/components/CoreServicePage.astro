@@ -561,7 +561,7 @@ const pageDescription = content.metaDescription;
   .svc-para .btn--outline { max-width: 100%; white-space: normal; text-align: center; }
   .svc-lists {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 24px;
     margin-top: 40px;
   }

@@ -43,8 +43,8 @@ const BG = '#F2F4E9';
 </section>
 
 <style>
-  .dhero { position: relative; min-height: 600px; height: 92svh; max-height: 860px; background: var(--vbg); overflow: hidden; }
-  .dhero-inner { position: relative; height: 100%; }
+  .dhero { position: relative; min-height: clamp(600px, 92svh, 860px); background: var(--vbg); overflow: hidden; }
+  .dhero-inner { position: relative; min-height: inherit; }
 
   .dvan {
     position: absolute; top: 0; right: -2vw; height: 100%;
@@ -53,13 +53,13 @@ const BG = '#F2F4E9';
     mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 100%);
   }
 
-  .dhero-overlay { position: absolute; inset: 0; display: flex; align-items: center; z-index: 2; }
+  .dhero-overlay { position: relative; min-height: inherit; padding-block: 36px; display: flex; align-items: center; z-index: 2; }
   .dhero-overlay .container { width: 100%; }
   .dhero-text { max-width: 540px; }
 
   .dh-eyebrow { display: flex; align-items: center; gap: 13px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 24px; }
   .dh-eyebrow span { width: 32px; height: 1px; background: var(--accent-deep); }
-  .dh-title { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--text); font-size: clamp(46px, 6vw, 92px); line-height: .98; letter-spacing: -.02em; margin-bottom: 22px; }
+  .dh-title { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--text); font-size: clamp(46px, min(6vw, 10svh), 92px); line-height: 1.12; margin-bottom: 22px; }
   .dh-title em { font-style: italic; color: var(--accent); }
   .dh-sub { font-size: 18px; color: var(--text-muted); max-width: 430px; margin-bottom: 32px; }
   .dh-prices { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-deep); font-size: 14px; font-weight: 700; margin: -12px 0 26px; text-decoration: underline; text-underline-offset: 4px; }
@@ -67,11 +67,11 @@ const BG = '#F2F4E9';
   .dh-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
   @media (max-width: 920px) {
-    .dhero { height: auto; max-height: none; min-height: 0; }
+    .dhero { min-height: 0; }
     .dhero-inner { display: flex; flex-direction: column; padding-top: 10vh; }
     .dvan { position: relative; right: 0; width: 100%; height: 56vw; max-height: 56vh;
       -webkit-mask-image: none; mask-image: none; }
-    .dhero-overlay { position: relative; inset: auto; padding: 8px 0 6vh; }
+    .dhero-overlay { padding: 8px 0 6vh; }
     .dhero-text { max-width: 100%; }
   }
 </style>

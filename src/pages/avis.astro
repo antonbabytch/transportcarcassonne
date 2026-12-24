@@ -96,7 +96,7 @@ const emailHref = `mailto:${SITE.email}?subject=${encodeURIComponent('Mon retour
   .review-guide > p { color: var(--color-text-light); line-height: 1.7; }
   .review-guide ul { display: grid; gap: 10px; margin: 22px 0; }
   .review-guide li { color: var(--color-text); padding-left: 22px; position: relative; }
-  .review-guide li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent); font-weight: 800; }
+  .review-guide li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-ink); font-weight: 800; }
   .review-guide__privacy { border-top: 1px solid var(--color-border); padding-top: 18px; font-size: .84rem; }
   .review-principles { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: 32px; }
   .review-principles h2 { font-size: 1.35rem; margin-bottom: 20px; }
@@ -108,8 +108,8 @@ const emailHref = `mailto:${SITE.email}?subject=${encodeURIComponent('Mon retour
   .issue-box > div:first-child { max-width: 700px; }
   .issue-box h2 { margin: 9px 0 12px; }
   .issue-box p { color: var(--color-text-light); line-height: 1.7; }
-  .issue-actions { display: flex; flex-direction: column; gap: 13px; align-items: center; flex: 0 0 auto; }
-  .text-link { color: var(--color-accent); font-size: .86rem; font-weight: 700; }
+  .issue-actions { max-width: 100%; display: flex; flex-direction: column; gap: 13px; align-items: center; flex: 0 0 auto; }
+  .text-link { color: var(--accent-ink); font-size: .86rem; font-weight: 700; }
 
   @media (max-width: 800px) {
     .review-layout { grid-template-columns: 1fr; }
@@ -117,6 +117,7 @@ const emailHref = `mailto:${SITE.email}?subject=${encodeURIComponent('Mon retour
     .issue-actions { align-items: flex-start; }
   }
   @media (max-width: 560px) {
+    .issue-actions .btn { padding-inline: 10px; font-size: .9rem; }
     .review-hero { padding: 62px 0; }
     .review-guide, .review-principles { padding: 26px 21px; }
   }

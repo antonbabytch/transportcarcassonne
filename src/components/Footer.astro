@@ -88,7 +88,7 @@ const groups = [
 <style>
   .site-footer { color:var(--text-on-dark); background:var(--bg-dark); border-top:1px solid #383e40; }
   .footer-invite { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:clamp(2rem,4vw,3.8rem) 0; border-bottom:1px solid #394042; }
-  .footer-invite h2 { font:400 clamp(2.1rem,3.4vw,3.25rem)/1.04 var(--font-display); color:inherit; margin:0; }
+  .footer-invite h2 { font:400 clamp(2.1rem,3.4vw,3.25rem)/1.15 var(--font-display); color:inherit; margin:0; }
   .footer-invite em { color:#e4b689; }
   .actions { display:flex; flex-wrap:wrap; gap:.55rem; }
   a { color:inherit; text-decoration:none; }
@@ -97,7 +97,7 @@ const groups = [
   .action:hover { background:#2b3133; color:white; }
   .action.primary:hover { background:#edc298; color:#201913; }
   .action svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
-  .footer-grid { display:grid; grid-template-columns:1.2fr .85fr 1fr 1fr; gap:clamp(1.2rem,3.5vw,4rem); padding:2.6rem 0; }
+  .footer-grid { display:grid; grid-template-columns:1.2fr .85fr 1fr minmax(15rem,1fr); gap:clamp(1.2rem,3.5vw,4rem); padding:2.6rem 0; }
   .footer-grid > * { min-width:0; }
   .wordmark { display:inline-flex; gap:.7rem; align-items:center; line-height:1.2; }
   .wordmark img { width:46px; height:46px; }
@@ -119,6 +119,7 @@ const groups = [
   @media(max-width:700px) {
     .footer-invite { display:grid; grid-template-columns:minmax(0,1fr); gap:1.35rem; padding:2rem 0 1.4rem; }
     .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .action { padding-inline:.5rem; gap:.35rem; }
     .primary { grid-column:1/-1; }
     .footer-grid { grid-template-columns:minmax(0,1fr); gap:0; padding:1.3rem 0 0; }
     .contact { grid-row:1; padding-bottom:1.3rem; }
