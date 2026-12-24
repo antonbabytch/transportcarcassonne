@@ -1,3 +1,5 @@
+import { localizeNavLink, PIANOPLAN_PATHS } from './i18n';
+
 interface MoveContext {
   en: boolean;
   distance: number;
@@ -11,8 +13,10 @@ interface LocalMoveCopy {
   intro: string;
   flatTitle: string;
   flatText: string;
+  flatGuide: { href: string; label: string };
   houseTitle: string;
   houseText: string;
+  houseGuide: { href: string; label: string };
   parking: string;
   parkingUrl?: string;
   permit: string;
@@ -28,19 +32,21 @@ function limoux({ en, distance, price }: MoveContext): LocalMoveCopy {
     postcode: '11300',
     title: en ? 'Removals in Limoux | House & flat moves, free quotes' : 'Déménagement à Limoux (11300) | Appartement, maison et devis',
     description: en
-      ? 'Moving house or flat in Limoux, or between Limoux and Carcassonne? Check parking, stairs and costs, then request a free written quote in English.'
-      : 'Déménageur à Limoux (11300) pour votre appartement ou maison. Trajets Limoux–Carcassonne, accès en centre-ville, tarifs et devis gratuit par écrit.',
+      ? 'House and flat removals in Limoux and to or from Carcassonne. Moving a piano upstairs without a lift? Get a free written quote in English.'
+      : 'Déménageur à Limoux (11300) : appartement, maison, piano à monter sans ascenseur. Trajets vers ou depuis Carcassonne et devis gratuit par écrit.',
     intro: en
-      ? `Moving to a flat in the centre or a house with a garden? Our team is based in Carcassonne, about ${distance} km away. We handle moves within Limoux and between the two towns in either direction.`
-      : `Un appartement en centre-ville ou une maison avec jardin ? Notre équipe, basée à Carcassonne à environ ${distance} km de Limoux, vous accompagne pour un changement de quartier ou un déménagement entre les deux villes.`,
+      ? `Moving from a town-centre flat to a house with a garden? Our team is based in Carcassonne, about ${distance} km away. We cover moves within Limoux and between the two towns in either direction.`
+      : `Vous quittez un appartement du centre pour une maison avec jardin ? Notre équipe de Carcassonne, à environ ${distance} km, assure les déménagements dans Limoux ainsi que les trajets aller et retour entre les deux villes.`,
     flatTitle: en ? 'Moving flat in the town centre' : 'Déménager un appartement en centre-ville',
     flatText: en
-      ? 'Will your sofa fit round the turn in the stairs? Tell us the floor at each end, whether there’s a lift and how far the entrance is from the nearest parking space.'
-      : 'Votre canapé passe-t-il dans le tournant de l’escalier ? Indiquez l’étage à chaque adresse, la présence d’un ascenseur et la distance entre le camion et l’entrée.',
+      ? 'Moving near Place de la République? Tell us which floor you’re on and where the van can stop. For a piano, a photo of the tightest turn helps us check the route from the street to your flat.'
+      : 'Près de la place de la République, indiquez l’étage et où le camion peut s’arrêter. Pour un piano, une photo du virage le plus serré nous aide à vérifier le passage jusqu’à votre appartement.',
+    flatGuide: localizeNavLink('/services/transport-piano/', 'Préparer le transport d’un piano', 'Plan a piano move', en ? 'en' : 'fr'),
     houseTitle: en ? 'Moving house in Limoux' : 'Déménager une maison à Limoux',
     houseText: en
-      ? 'Look beyond the main rooms. Include tools in the garage, garden furniture and anything in the cellar. Can the van pass through the gate or will we need to carry everything down the drive?'
-      : 'Pensez aussi aux outils du garage, au salon de jardin et au contenu de la cave. Le camion peut-il franchir le portail ou faudra-t-il porter les meubles jusqu’au bout de l’allée ?',
+      ? 'Include garden furniture, tools and the contents of the cellar. Is there a separate way out to the garden? For a heavy safe, that route may avoid the indoor stairs.'
+      : 'Ajoutez à votre inventaire le salon de jardin, les outils et le contenu de la cave. Une porte donne sur le jardin ? Pour sortir un coffre-fort, cet accès peut éviter l’escalier intérieur.',
+    houseGuide: localizeNavLink(PIANOPLAN_PATHS.safe.fr, 'Prévoir la sortie d’un coffre-fort', 'Plan a safe move from a cellar', en ? 'en' : 'fr'),
     parking: en
       ? 'Moving near Place de la République on a Friday? The market takes place in the square and surrounding streets. Check where the van can stop before agreeing a time.'
       : 'Vous déménagez près de la place de la République un vendredi ? Le marché se tient sur la place et dans le centre. Vérifiez où le camion pourra s’arrêter avant de fixer le créneau.',
@@ -54,10 +60,12 @@ function limoux({ en, distance, price }: MoveContext): LocalMoveCopy {
       ? `Our local guide starts at ${price} for a studio. This isn’t a flat rate for the route. Two identical flats can cost different amounts to move if one has a lift and the other is three floors up a narrow staircase.`
       : `Notre grille locale commence à ${price} pour un studio. Ce n’est pas un forfait pour ce trajet. À volume égal, un troisième étage sans ascenseur demande plus de temps qu’un rez-de-chaussée accessible au camion.`,
     faq: en ? [
+      { q: 'Can you take just a piano upstairs in Limoux without a lift?', a: 'Yes, you can ask for the stair move alone. Tell us whether it’s an upright or a grand, its dimensions, the number of steps and the size of the landings. Our stair climber is rated for up to 600 kg, but we need to check each turn before confirming the job.' },
       { q: 'Can you move me from Carcassonne to Limoux as well?', a: 'Yes. We cover both directions and moves within Limoux. Tell us when you get the keys so we can check the loading and delivery times before confirming a date.' },
       { q: 'Can I get a quote without knowing the volume?', a: 'Yes. List the main pieces of furniture and roughly how many boxes you have. If a wardrobe needs taking apart or the stairs are tight, mention that too.' },
       { q: 'What if I only need a few pieces of furniture moved?', a: 'Select “Furniture transport or delivery” in the form. Include the dimensions of each item, the floors and where we can park at both addresses.' },
     ] : [
+      { q: 'Pouvez-vous monter un piano sans ascenseur à Limoux, sans autre meuble à déplacer ?', a: 'Oui, vous pouvez demander uniquement la montée. Précisez le type de piano (droit ou à queue), ses dimensions, le nombre de marches et la taille des paliers. Notre monte-escalier peut porter jusqu’à 600 kg, mais nous vérifions chaque virage avant de confirmer le passage.' },
       { q: 'Faites-vous aussi le trajet Carcassonne–Limoux ?', a: 'Oui, nous intervenons dans les deux sens et pour les déménagements dans Limoux. Précisez l’heure de remise des clés pour que nous puissions vérifier les horaires de chargement et de livraison avant de confirmer la date.' },
       { q: 'Puis-je demander un devis sans connaître le volume en m³ ?', a: 'Oui. Listez les meubles principaux et donnez un nombre approximatif de cartons. Précisez si une armoire doit être démontée ou si le passage dans l’escalier est étroit.' },
       { q: 'Et si je n’ai que quelques meubles à transporter ?', a: 'Sélectionnez « Transport de meubles » dans le formulaire. Indiquez les dimensions de chaque meuble, les étages et les possibilités de stationnement aux deux adresses.' },
@@ -70,19 +78,21 @@ function castelnaudary({ en, distance, price }: MoveContext): LocalMoveCopy {
     postcode: '11400',
     title: en ? 'Removals in Castelnaudary | Free house & flat moving quotes' : 'Déménageur à Castelnaudary (11400) | Devis gratuit',
     description: en
-      ? 'Moving house or flat in Castelnaudary or between Castelnaudary and Carcassonne? Check parking, access and costs. Get a free written quote in English.'
-      : 'Déménagement à Castelnaudary (11400) : appartement, maison ou trajet vers Carcassonne. Stationnement, accès et tarifs. Demandez votre devis gratuit en ligne.',
+      ? 'Moving house or flat in Castelnaudary or to Carcassonne? Get a free quote in English for your move or for taking an American-style fridge upstairs.'
+      : 'Déménagement à Castelnaudary (11400) : maison, appartement ou trajet vers Carcassonne. Devis gratuit aussi pour monter un frigo américain à l’étage.',
     intro: en
       ? `A flat by the Grand Bassin or a house in the Lauragais? Our team is based in Carcassonne, about ${distance} km away. We handle moves within Castelnaudary and between the two towns in either direction.`
       : `Un appartement près du Grand Bassin ou une maison dans le Lauragais ? Notre équipe, basée à Carcassonne à environ ${distance} km, assure les déménagements à Castelnaudary et les trajets entre les deux villes dans les deux sens.`,
     flatTitle: en ? 'A flat in the historic centre' : 'Un appartement dans le centre historique',
     flatText: en
-      ? 'Is your front door on the street or across a courtyard? Tell us how far the van will be from the door and which floor you’re on. If there’s no lift, will your sofa fit round the bends in the stairs?'
-      : 'L’entrée donne-t-elle sur la rue ou au fond d’une cour ? Précisez l’étage et la distance entre le camion et la porte. Sans ascenseur, votre canapé passe-t-il dans les virages de l’escalier ?',
+      ? 'Is there a courtyard between the street and your flat? Tell us the distance and floor. If a shop only delivers to the kerb, we can quote for taking your fridge from there to the kitchen.'
+      : 'L’entrée est au fond d’une cour ? Indiquez la distance depuis la rue et l’étage. Si le magasin livre sur le trottoir, nous pouvons chiffrer le passage du réfrigérateur jusqu’à la cuisine.',
+    flatGuide: localizeNavLink(PIANOPLAN_PATHS.fridge.fr, 'Monter un frigo américain à l’étage', 'Taking an American-style fridge upstairs', en ? 'en' : 'fr'),
     houseTitle: en ? 'A house in the Lauragais' : 'Une maison dans le Lauragais',
     houseText: en
-      ? 'A workbench in the garage or a freezer in an outbuilding can change the size of van you need. Include these items in your list and tell us whether we can drive up to each door.'
-      : 'Un établi dans le garage ou un congélateur dans la remise peut changer le choix du camion. Ajoutez-les à votre liste et précisez si le véhicule peut s’approcher de chaque entrée.',
+      ? 'Include the workbench in the garage and the freezer in the outbuilding. Moving a cast-iron stove as well? Let us know its weight, whether it’s already disconnected and how close the van can get.'
+      : 'Comptez aussi l’établi du garage et le congélateur de la remise. Vous emportez un poêle en fonte ? Indiquez son poids, s’il est déjà déconnecté du conduit et jusqu’où le camion peut avancer.',
+    houseGuide: localizeNavLink(PIANOPLAN_PATHS.stove.fr, 'Préparer le transport d’un poêle ou d’un insert', 'Moving a stove or fireplace insert', en ? 'en' : 'fr'),
     parking: en
       ? 'Moving on a Monday? During the weekly market, parking is prohibited on Place de la République and Cours de la République from 5 am to 4 pm. Plan a different loading point or time.'
       : 'Vous déménagez un lundi ? Les jours de marché, le stationnement est interdit de 5 h à 16 h sur la place et le cours de la République. Prévoyez un autre point de chargement ou un autre créneau.',
@@ -99,12 +109,12 @@ function castelnaudary({ en, distance, price }: MoveContext): LocalMoveCopy {
     faq: en ? [
       { q: 'Can you move me from Carcassonne to Castelnaudary?', a: 'Yes. Choose “Carcassonne → Castelnaudary” in the quote form. If you’re collecting the keys on moving day, tell us the earliest time you can get in.' },
       { q: 'What if I’m just changing streets in Castelnaudary?', a: 'Choose “Within Castelnaudary”. Even for a short move, we need to know about stairs, lifts and parking at both homes. A furniture list and an approximate box count are enough to get started.' },
-      { q: 'Can you collect just a sofa or a fridge?', a: 'Choose “Furniture transport or delivery” for a sofa or “Moving a heavy item” for a heavy fridge. Include the dimensions, weight if known and any tight turns on the stairs.' },
+      { q: 'My American-style fridge won’t fit in the lift. Can you take it upstairs in Castelnaudary?', a: 'Before delivery, tell us the model or dimensions and the clear width between the handrail and the wall. You can send photos of the turns separately by WhatsApp or email. Once we’ve checked the route to your kitchen, we can quote for taking it upstairs alone or include collection from the shop.' },
       { q: 'Can I get a quote for a move to Toulouse or Castres?', a: 'Yes. Enter the two towns yourself instead of choosing a preset route. Add your preferred date, furniture list and access details for both addresses so we can price the journey.' },
     ] : [
       { q: 'Déménagez-vous aussi de Carcassonne à Castelnaudary ?', a: 'Oui. Choisissez « Carcassonne → Castelnaudary » dans le formulaire. Si vous récupérez les clés le jour du déménagement, précisez à partir de quelle heure vous pourrez entrer.' },
       { q: 'Et si je change simplement de rue à Castelnaudary ?', a: 'Choisissez « Dans Castelnaudary ». Même sur un trajet court, indiquez les étages, les ascenseurs et le stationnement aux deux adresses. Une liste des meubles et un nombre approximatif de cartons suffisent pour commencer.' },
-      { q: 'Pouvez-vous transporter seulement un canapé ou un réfrigérateur ?', a: 'Choisissez « Transport de meubles » pour un canapé ou « Transport d’un objet lourd » pour un réfrigérateur lourd. Indiquez les dimensions, le poids si vous le connaissez et les éventuels virages dans l’escalier.' },
+      { q: 'Mon frigo américain ne rentre pas dans l’ascenseur à Castelnaudary. Que faire ?', a: 'Avant la livraison, indiquez le modèle ou les dimensions et la largeur libre entre la rampe et le mur. Vous pouvez envoyer les photos des virages séparément par WhatsApp ou par e-mail. Après vérification du passage jusqu’à la cuisine, nous chiffrons la montée seule ou le retrait en magasin avec livraison à l’étage.' },
       { q: 'Comment obtenir un devis pour Toulouse ou Castres ?', a: 'Saisissez directement les deux villes dans le formulaire sans choisir de trajet prédéfini. Ajoutez la date souhaitée, les meubles à transporter et les accès aux deux adresses pour que nous puissions chiffrer le déplacement.' },
     ],
   };

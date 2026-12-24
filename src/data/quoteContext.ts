@@ -1,3 +1,4 @@
+import { CITIES } from './cities.ts';
 import { housingPrices } from './removalPrices.ts';
 
 export const QUOTE_SERVICE_PARAMS = [
@@ -27,6 +28,14 @@ export const HEAVY_ITEMS = [
   { id: 'professional', fr: 'Matériel professionnel', en: 'Professional equipment' },
   { id: 'other', fr: 'Autre objet lourd', en: 'Other heavy item' },
 ] as const;
+
+// Only public landing-page slugs may travel between languages, never a typed address.
+export function getHeavyQuoteTown(params: URLSearchParams) {
+  if (params.get('service') !== 'objet-lourd') return null;
+  const towns = params.getAll('town');
+  if (towns.length !== 1 || !['limoux', 'castelnaudary', 'lezignan-corbieres'].includes(towns[0])) return null;
+  return CITIES.find(city => city.slug === towns[0]) ?? null;
+}
 
 function toSearchParams(search: string | URLSearchParams) {
   return typeof search === 'string'
@@ -101,6 +110,8 @@ export function getQuoteLanguageSwitchPath(pathname: string, search: string | UR
   if (safe.get('service') === 'objet-lourd' && item && HEAVY_ITEMS.some(entry => entry.id === item)) {
     safe.set('item', item);
   }
+  const town = getHeavyQuoteTown(source);
+  if (town) safe.set('town', town.slug);
   const query = safe.toString();
   return query ? `${destination}?${query}` : destination;
 }

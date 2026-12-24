@@ -2,7 +2,7 @@
 import { PIANOPLAN_PATHS } from '../data/i18n';
 
 interface Props {
-  city: 'Narbonne' | 'Toulouse';
+  city: 'Narbonne' | 'Toulouse' | 'Lézignan-Corbières';
   lang: 'fr' | 'en';
 }
 
@@ -10,7 +10,23 @@ const { city, lang } = Astro.props;
 const { safe, fridge, stove } = PIANOPLAN_PATHS;
 ---
 
-{city === 'Narbonne' ? (lang === 'fr' ? (
+{city === 'Lézignan-Corbières' && (lang === 'fr' ? (
+  <>
+    Un <a href={safe.fr}><u>coffre-fort à remonter de la cave</u></a> ou un
+    <a href={stove.fr}><u>poêle en fonte</u></a> à descendre de l’étage ?
+    À Lézignan, nous pouvons intervenir sur place, même sans transport en camion.
+    Indiquez le poids, les dimensions et la place disponible pour tourner au pied de l’escalier.
+  </>
+) : (
+  <>
+    Need to <a href={safe.en}><u>bring a safe up from the cellar</u></a> or take a
+    <a href={stove.en}><u>cast-iron stove</u></a> downstairs?
+    We can move an item within your property in Lézignan even if you don’t need a van.
+    Tell us its weight and dimensions and how much room there is to turn at the foot of the stairs.
+  </>
+))}
+
+{city === 'Narbonne' && (lang === 'fr' ? (
   <>
     Un <a href={safe.fr}><u>coffre-fort à sortir de la cave</u></a> à Narbonne ?
     Mesurez la distance entre la porte et la première marche pour vérifier si le coffre peut pivoter.
@@ -24,7 +40,9 @@ const { safe, fridge, stove } = PIANOPLAN_PATHS;
     We also travel from Carcassonne to take an <a href={fridge.en}><u>American-style fridge</u></a> upstairs
     or bring a <a href={stove.en}><u>stove or fireplace insert</u></a> downstairs. We quote for single items too.
   </>
-)) : lang === 'fr' ? (
+))}
+
+{city === 'Toulouse' && (lang === 'fr' ? (
   <>
     Votre <a href={fridge.fr}><u>frigo américain</u></a> est livré au pied de l’immeuble à Toulouse ?
     Nous pouvons chiffrer la montée seule après vérification de l’escalier et des paliers.
@@ -38,4 +56,4 @@ const { safe, fridge, stove } = PIANOPLAN_PATHS;
     For a <a href={safe.en}><u>safe</u></a> or a <a href={stove.en}><u>stove or fireplace insert</u></a>,
     please include the weight and dimensions. The quote includes travel from Carcassonne.
   </>
-)}
+))}

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import LocalRoutePicker from '../components/LocalRoutePicker.astro';
+import LocalHeavyQuoteLink from '../components/LocalHeavyQuoteLink.astro';
 import CTA from '../components/CTA.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -55,9 +56,9 @@ const cityContent: Record<string, { description?: string; intro: string; specifi
     note: 'Nous vérifions les accès et les disponibilités avant de confirmer l’intervention.',
   },
   'lezignan-corbieres': {
-    description: 'Déménagement à Lézignan-Corbières : maison vigneronne, cave ou appartement en centre-ville. Préparez les accès et demandez un devis gratuit pour Carcassonne.',
-    intro: 'Dans une maison vigneronne, le contenu de la cave et de la remise peut représenter une bonne partie du chargement. Comptez à part les caisses et les meubles de chaque dépendance. Un accès direct sur la rue évite parfois de tout remonter par l’escalier intérieur.',
-    specifics: 'Pour un appartement en centre-ville, relevez l’étage, la taille de l’ascenseur et la largeur du palier. Si votre armoire ne passe pas montée, dites-nous si vous souhaitez inclure son démontage dans le devis.',
+    description: 'Déménagement à Lézignan-Corbières ou entre Lézignan et Carcassonne : appartement sans ascenseur, maison avec cave ou objet lourd. Devis gratuit.',
+    intro: 'Votre canapé passe-t-il dans l’escalier de votre appartement en centre-ville ? Indiquez l’étage, les dimensions du canapé, la largeur de l’escalier et la profondeur du palier. Si l’immeuble a un ascenseur, mesurez aussi la porte et la cabine.',
+    specifics: 'Pour déménager toute une maison vigneronne, ajoutez à la liste des pièces le contenu de la cave et de la remise. Précisez si la remise ouvre sur une autre rue : on peut parfois charger les meubles directement, sans traverser la maison.',
   },
   bram: {
     intro: `Bram, commune audoise de 3 500 habitants à 23 km à l'ouest de Carcassonne sur la plaine lauragaise, est un village typique du Lauragais avec son plan circulaire médiéval unique.`,
@@ -115,10 +116,11 @@ const cityExtra: Record<string, Extra> = {
   },
   'lezignan-corbieres': {
     quartiers: ['Centre-ville', 'Cours de la République', 'Rue Gambetta', 'Place Émile Cabrié'],
-    acces: 'Près de la rue Gambetta ou de la place Émile Cabrié, pensez au marché du mercredi matin. Avant de fixer le chargement, vérifiez avec la police municipale où le camion pourra stationner et si une autorisation est nécessaire.',
+    acces: 'Le mercredi matin, le marché se tient autour de la mairie. Si vous déménagez dans ce secteur, demandez à la police municipale où le camion peut stationner et si une autorisation est nécessaire. Si le camion doit rester dans une rue voisine, indiquez la distance à pied jusqu’à votre porte.',
     routes: [{ to: 'Narbonne', price: 'dès 350 €' }, { to: 'Béziers', price: 'dès 500 €' }],
     faq: [
-      { q: 'Comment inclure une cave ou une remise dans le devis ?', a: 'Listez leur contenu séparément, en précisant le nombre de marches, la largeur de la porte et l’accès depuis la rue. Signalez les objets lourds comme un établi ou un congélateur.' },
+      { q: 'Quel prix prévoir pour un déménagement dans Lézignan-Corbières ?', a: 'Le prix du trajet vers Carcassonne n’est pas un forfait pour déménager dans Lézignan. Même à deux rues de distance, le chargement prend plus de temps s’il faut descendre trois étages à pied ou traverser une grande cour. Le devis tient compte du volume et des accès aux deux adresses.' },
+      { q: 'Pouvez-vous sortir un congélateur coffre de la cave sans déménager le reste ?', a: 'Vous pouvez demander un devis pour ce seul appareil. Indiquez ses dimensions, son poids approximatif, le nombre de marches et la largeur de la porte de cave. S’il faut tourner dans l’escalier, une photo du palier nous aide à vérifier le passage avant de confirmer.' },
       { q: 'Faites-vous le trajet Carcassonne → Lézignan-Corbières ?', a: 'Oui, dans les deux sens. Sélectionnez votre trajet dans le formulaire et indiquez à partir de quelle heure vous pourrez récupérer les clés à l’arrivée.' },
       { q: 'Comment demander un devis si je ne connais pas le volume ?', a: 'Donnez une estimation du nombre de cartons et listez les gros meubles pièce par pièce. Précisez ce qui reste dans la maison pour ne pas le compter dans le chargement.' },
     ],
@@ -167,7 +169,7 @@ const cityHeroSub: Record<string, string> = {
   carcassonne: 'Où garer le camion ? Le canapé passera-t-il dans l’escalier ? De la Bastide aux maisons de Grazailles, voici les points à vérifier au départ et à l’arrivée.',
   trebes: 'Un appartement au bord du canal du Midi ou une maison avec jardin ? Notre équipe basée à Carcassonne organise votre déménagement dans Trèbes et entre les deux villes, dans les deux sens.',
   narbonne: "Narbonne se situe à 60 km, au-delà du rayon de 50 km affiché comme zone principale : chaque demande passe d'abord par une vérification de faisabilité.",
-  'lezignan-corbieres': 'D’une maison vigneronne avec dépendances à un appartement en centre-ville, nous déménageons votre mobilier dans Lézignan-Corbières, vers Carcassonne ou au départ de Carcassonne.',
+  'lezignan-corbieres': 'Appartement ou maison : notre équipe de Carcassonne vous accompagne à Lézignan et dans les environs.',
   bram: "La circulade médiévale de Bram, à 23 km à l'ouest de Carcassonne, impose de repérer le point de chargement avant le jour du déménagement.",
   capendu: "Entre Carcassonne et Narbonne, à 18 km de notre base, Capendu compte de nombreux mas et maisons isolées dont les chemins d'accès se vérifient en amont.",
   pezens: 'Vous quittez un appartement à Carcassonne pour une maison à Pezens ? Nous organisons le trajet dans les deux sens, ainsi que les déménagements dans le village. Le devis tient compte des accès aux deux logements.',
@@ -209,7 +211,7 @@ const cityGuides: Record<string, Guide> = {
     ],
   },
   'lezignan-corbieres': {
-    lead: "Caves, dépendances et objets fragiles pèsent lourd dans un déménagement lézignanais : mieux vaut les inventorier tôt.",
+    lead: 'Comptez les cartons pièce par pièce, puis ajoutez ceux de la cave et de la remise. Notez à part les objets fragiles à protéger.',
     links: [VOLUME, FRAGILE, CARTONS],
   },
   bram: {
@@ -282,7 +284,7 @@ const cityFaq = extra?.faq ?? [];
           📍 {isBase ? 'Guide pratique' : `${city.distance} km de Carcassonne`}
         </div>
         <h1>{pageHeading}</h1>
-        <p class="city-hero-sub">{heroSub}</p>
+        <p class="city-hero-sub">{heroSub}{city.slug === 'lezignan-corbieres' && <LocalHeavyQuoteLink town={city.slug} lang="fr" />}</p>
         <div class="city-hero-ctas">
           <a href={quoteHref} class="btn btn--primary btn--lg">Devis gratuit →</a>
           <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
@@ -302,6 +304,7 @@ const cityFaq = extra?.faq ?? [];
         <p class="city-para">{content.intro}</p>
         <p class="city-para">{content.specifics}</p>
         {city.slug === 'narbonne' && <p class="city-para"><PianoplanCityLinks city="Narbonne" lang="fr" /></p>}
+        {city.slug === 'lezignan-corbieres' && <p class="city-para"><PianoplanCityLinks city="Lézignan-Corbières" lang="fr" /></p>}
 
         {content.note && (
           <div class="city-notice">

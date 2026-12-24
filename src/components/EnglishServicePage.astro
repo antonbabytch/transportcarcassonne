@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import QuoteForm from './QuoteForm.astro';
 import LocalRoutePicker from './LocalRoutePicker.astro';
+import LocalHeavyQuoteLink from './LocalHeavyQuoteLink.astro';
 import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import HeavyItemQuote from './HeavyItemQuote.astro';
 import GoogleReviews from './GoogleReviews.astro';
@@ -94,7 +95,7 @@ const structuredData = {
         <div class="en-hero__copy hero-stagger">
           <span class="en-eyebrow">{page.eyebrow}</span>
           <h1>{page.heading}</h1>
-          <p>{page.intro}</p>
+          <p>{page.intro}{town?.slug === 'lezignan-corbieres' && <LocalHeavyQuoteLink town={town.slug} lang="en" />}</p>
           <div class="en-hero__actions">
             <a class="btn btn--primary btn--lg" href={page.slug === 'office-removals-carcassonne' ? '/en/quote/?context=business&service=demenagement-local&source=office-removals#quote' : '#quote'}>{page.slug === 'office-removals-carcassonne' ? 'Get an office move quote' : 'Request a free quote'}</a>
             <a class="en-phone" href={`tel:${SITE.phone}`} data-source="english-hero">Call +33 6 80 87 30 47</a>
@@ -141,6 +142,7 @@ const structuredData = {
               : <>Tell <a href="/en/"><u>our Carcassonne removals team</u></a> what you’re moving and how close the van can park at each address.</>}
           </p>
           {town?.slug === 'narbonne' && <p><PianoplanCityLinks city="Narbonne" lang="en" /></p>}
+          {town?.slug === 'lezignan-corbieres' && <p><PianoplanCityLinks city="Lézignan-Corbières" lang="en" /></p>}
         </div>
         <div class="en-sections">
           {page.sections.map((section, index) => (
