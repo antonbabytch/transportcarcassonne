@@ -16,7 +16,7 @@ test('both home URLs use the same localized hero, layouts and quote form', async
     assert.match(html, element);
   }
   const home = await source('src/components/HomePage.astro');
-  for (const component of ['DeliveryHero', 'HomeMoveSpotlight', 'GoogleReviews', 'ComboOffer', 'QuoteForm']) {
+  for (const component of ['DeliveryHero', 'GoogleReviews', 'ComboOffer', 'QuoteForm']) {
     assert.match(home, new RegExp(`<${component} lang=\\{lang\\}`));
   }
   const hero = await source('src/components/DeliveryHero.astro');
@@ -24,7 +24,8 @@ test('both home URLs use the same localized hero, layouts and quote form', async
   assert.match(hero, /delivery-mobile\.mp4.*delivery\.mp4/);
   assert.match(hero, /prefers-reduced-motion: reduce/);
   assert.match(hero, /href="#services"/);
-  assert.match(home, /id="services"/);
+  const afterServices = home.split('id="services"')[1]?.split('</section>')[1] ?? '';
+  assert.match(afterServices, /^\s*<WorkGallery preview lang=\{lang\} \/>\s*<GoogleReviews\b/);
   assert.match(home, /id="zones"/);
   assert.match(home, /href=\{city\[lang\]\}/);
   assert.match(home, /serviceDirectory\(lang\)/);
