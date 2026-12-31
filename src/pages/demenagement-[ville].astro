@@ -9,6 +9,8 @@ import ServiceCard from '../components/ServiceCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PianoplanCityLinks from '../components/PianoplanCityLinks.astro';
 import { CITIES, relatedCities } from '../data/cities';
+import CityPhoto from '../components/CityPhoto.astro';
+import { cityPhoto } from '../data/cityPhoto';
 import { SERVICES } from '../data/services';
 import { SITE } from '../data/site.config';
 import { getLocalMoveStories } from '../data/realisations';
@@ -20,6 +22,7 @@ export function getStaticPaths() {
 }
 
 const { city } = Astro.props;
+const photo = cityPhoto(city.slug, 'fr');
 const localMove = 'localMove' in city ? city.localMove : undefined;
 
 const isBase = city.distance === 0;
@@ -228,9 +231,8 @@ const cityFaq = extra?.faq ?? [];
 <BaseLayout
   title={title}
   description={description}
-  preloadImage="/images/demenagement-ville.webp"
-  ogImage="/images/demenagement-ville.webp"
-  ogImageAlt={`Déménagement à ${city.name} avec Transport Carcassonne`}
+  ogImage={photo.src}
+  ogImageAlt={photo.alt}
 >
   {!isBase && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -273,7 +275,7 @@ const cityFaq = extra?.faq ?? [];
         </div>
       </div>
       <div class="city-hero-media">
-        <img src="/images/demenagement-ville.webp" alt={`Déménagement à ${city.name} — Transport Carcassonne`} width="1200" height="896" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px" />
+        <CityPhoto photo={photo} lang="fr" />
       </div>
     </div>
   </section>
@@ -467,7 +469,7 @@ const cityFaq = extra?.faq ?? [];
   .city-hero-content h1 { color: white; margin-bottom: 16px; }
   .city-hero-sub { color: rgba(255,255,255,.8); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px; }
   .city-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .city-hero-media { border-radius: var(--radius-lg); overflow: hidden; }
+  .city-hero-media { min-width: 0; }
 
   .city-layout {
     display: grid;
@@ -531,7 +533,8 @@ const cityFaq = extra?.faq ?? [];
   .city-trust-item { font-size: .88rem; color: var(--color-text); font-weight: 500; }
 
   @media (max-width: 900px) {
-    .city-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .city-hero { padding: 28px 0 44px; }
+    .city-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .city-hero-media { order: -1; }
     .city-layout { grid-template-columns: 1fr; }
     .city-sidebar { position: static; }

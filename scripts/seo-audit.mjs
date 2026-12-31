@@ -122,6 +122,20 @@ for (const file of htmlFiles) {
     }
   }
   if (town && !form) errors.push(`${route}: formulaire de ville absent`);
+  if (town) {
+    const base = `/images/villes/${town.slug}`;
+    const figures = [...html.matchAll(/<figure\b[^>]*class="town-view"[^>]*>([\s\S]*?)<\/figure>/gi)];
+    const picture = figures[0]?.[1] ?? '';
+    if (figures.length !== 1 || !picture.includes(`src="${base}.webp"`) ||
+        !picture.includes(`${base}-720.webp 720w`) || !/\salt="[^"]+"/.test(picture) ||
+        !picture.includes('commons.wikimedia.org/') || !picture.includes('creativecommons.org/')) {
+      errors.push(`${route}: vérifier la vue de la ville, le crédit et la licence`);
+    }
+    if (!html.includes(`property="og:image" content="${origin}${base}.webp"`) ||
+        !['.webp', '-720.webp'].every(suffix => existsSync(join(root, base + suffix)))) {
+      errors.push(`${route}: photo locale ou aperçu de partage manquant`);
+    }
+  }
   if (form) {
     const select = form.match(/<select\b[^>]*\bname="type_demenagement"[^>]*>[\s\S]*?<\/select>/i)?.[0] ?? '';
     const options = [...select.matchAll(/<option\b[^>]*\bvalue="([^"]*)"[^>]*>/gi)];

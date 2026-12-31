@@ -1,11 +1,12 @@
 import { localizeNavLink, PIANOPLAN_PATHS } from './i18n';
+import { regionalMoves } from './regionalMoves';
 
-interface MoveContext {
+export interface MoveContext {
   en: boolean;
   distance: number;
 }
 
-interface LocalMoveCopy {
+export interface LocalMoveCopy {
   postcode: string;
   title: string;
   description: string;
@@ -119,4 +120,4 @@ function castelnaudary({ en, distance }: MoveContext): LocalMoveCopy {
   };
 }
 
-export const localMovePages = { limoux, castelnaudary };
+export const localMovePages = { limoux, castelnaudary, ...regionalMoves };

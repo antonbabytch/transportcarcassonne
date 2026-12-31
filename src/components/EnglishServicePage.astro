@@ -15,6 +15,7 @@ import StoragePhoto from './StoragePhoto.astro';
 import { storagePhoto } from '../data/storagePhotos';
 import { SITE } from '../data/site.config';
 import { CITIES, relatedCities } from '../data/cities';
+import CityPhoto from './CityPhoto.astro';
 import type { EnglishPage } from '../data/englishPages';
 
 const { page } = Astro.props as { page: EnglishPage };
@@ -96,7 +97,7 @@ const structuredData = {
   </nav>
 
   <main>
-    <section class="en-hero">
+    <section class:list={['en-hero', { 'town-hero': page.townView }]}>
       <div class="container en-hero__grid">
         <div class="en-hero__copy hero-stagger">
           <span class="en-eyebrow">{page.eyebrow}</span>
@@ -108,10 +109,12 @@ const structuredData = {
           </div>
           <p class="en-language-note"><a data-language-switch href={page.frenchPath} hreflang="fr" lang="fr">Voir cette information en français</a></p>
         </div>
-        <figure class:list={['en-hero__media reveal', { 'storage-media': vehicles }]}>
-          {vehicles ? <StoragePhoto photo={vehicles} hero /> : <img src={page.image} alt={page.imageAlt} width="680" height="480" fetchpriority="high" />}
-          <figcaption>Carcassonne-based · English written enquiries welcome</figcaption>
-        </figure>
+        {page.townView ? <CityPhoto photo={page.townView} lang="en" /> : (
+          <figure class:list={['en-hero__media reveal', { 'storage-media': vehicles }]}>
+            {vehicles ? <StoragePhoto photo={vehicles} hero /> : <img src={page.image} alt={page.imageAlt} width="680" height="480" fetchpriority="high" />}
+            <figcaption>Carcassonne-based · English written enquiries welcome</figcaption>
+          </figure>
+        )}
       </div>
     </section>
 
@@ -324,6 +327,9 @@ const structuredData = {
     .en-onpage { top: 69px; }
   }
   @media (max-width: 960px) {
+    .en-hero.town-hero { padding: 28px 0 44px; }
+    .town-hero .en-hero__grid { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+    .town-hero :global(.town-view) { order: -1; }
     .en-hero__grid, .en-content__grid, .en-trust__grid { grid-template-columns: 1fr; gap: 42px; }
     .en-content__intro { position: static; }
     .en-process__grid { grid-template-columns: 1fr 1fr; }
