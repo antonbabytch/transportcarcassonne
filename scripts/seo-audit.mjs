@@ -3,6 +3,7 @@ import { extname, join, relative, resolve, sep } from 'node:path';
 import { getLanguageAlternates } from '../src/data/i18n.ts';
 import { HEAVY_ITEMS, QUOTE_SERVICE_PARAMS, getHeavyQuoteTown } from '../src/data/quoteContext.ts';
 import { CITIES } from '../src/data/cities.ts';
+import cityPhotos from '../src/data/villePhotos.json' with { type: 'json' };
 
 const origin = 'https://transportcarcassonne.fr';
 const fragments = [];
@@ -124,15 +125,27 @@ for (const file of htmlFiles) {
   if (town && !form) errors.push(`${route}: formulaire de ville absent`);
   if (town) {
     const base = `/images/villes/${town.slug}`;
+    const photo = cityPhotos[town.slug];
+    const revision = photo.version ? `?v=${photo.version}` : '';
+    const src = `${base}.webp${revision}`;
+    const smallWidth = photo.smallWidth ?? 720;
+    const smallSrc = `${base}-${smallWidth}.webp`;
     const figures = [...html.matchAll(/<figure\b[^>]*class="town-view"[^>]*>([\s\S]*?)<\/figure>/gi)];
     const picture = figures[0]?.[1] ?? '';
-    if (figures.length !== 1 || !picture.includes(`src="${base}.webp"`) ||
-        !picture.includes(`${base}-720.webp 720w`) || !/\salt="[^"]+"/.test(picture) ||
-        !picture.includes('commons.wikimedia.org/') || !picture.includes('creativecommons.org/')) {
+    const creditOk = photo.credit === null
+      ? !picture.includes('<figcaption')
+      : photo.credit
+        ? picture.includes(photo.credit) && !picture.includes('creativecommons.org/') && !picture.includes('commons.wikimedia.org/')
+        : picture.includes(photo.source) && picture.includes(photo.licenseUrl) && picture.includes(photo.license);
+    if (figures.length !== 1 || !picture.includes(`src="${src}"`) ||
+        !Number.isInteger(smallWidth) || smallWidth <= 0 || smallWidth >= photo.width ||
+        !picture.includes(`srcset="${smallSrc}${revision} ${smallWidth}w, ${src} ${photo.width}w"`) ||
+        !/\salt="[^"]+"/.test(picture) || !creditOk) {
       errors.push(`${route}: vérifier la vue de la ville, le crédit et la licence`);
     }
-    if (!html.includes(`property="og:image" content="${origin}${base}.webp"`) ||
-        !['.webp', '-720.webp'].every(suffix => existsSync(join(root, base + suffix)))) {
+    if (!html.includes(`property="og:image" content="${origin}${src}"`) ||
+        !html.includes(`name="twitter:image" content="${origin}${src}"`) ||
+        ![`${base}.webp`, smallSrc].every(path => existsSync(join(root, path)))) {
       errors.push(`${route}: photo locale ou aperçu de partage manquant`);
     }
   }
