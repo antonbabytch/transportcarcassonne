@@ -102,6 +102,25 @@ for (const file of htmlFiles) {
   // hard-code a town, preselect a service or drop an option in one language.
   const town = CITIES.find(city => route === city.fr || route === city.en);
   const form = html.match(/<form\b[^>]*\bname="devis-transport"[^>]*>[\s\S]*?<\/form>/i)?.[0];
+  // One final invitation at most. A quote form is already the final action.
+  const invitations = html.match(/<(?:div|section)\b[^>]*\bclass="(?:footer-invite|cta-section)"/gi) ?? [];
+  const hasFinalAction = form || ['/devis/', '/contact/', '/en/contact/', '/merci/', '/en/thank-you/', '/paiement-securise/', '/paiement-confirme/'].includes(route);
+  if (invitations.length !== (hasFinalAction ? 0 : 1)) {
+    errors.push(`${route}: vérifier le bloc de contact final (${invitations.length} invitation(s))`);
+  }
+  if (invitations.length) {
+    const invite = html.match(/<div\b[^>]*class="footer-invite"[^>]*>([\s\S]*?)<div\b[^>]*class="footer-grid"/i)?.[1] ?? '';
+    const actions = [...invite.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)].map(m => m[1].replace(/&amp;/g, '&'));
+    const quotePath = route.startsWith('/en/') ? '/en/quote/' : '/devis/';
+    if (actions.length !== 3 || !actions[0].startsWith(quotePath) ||
+        !actions[1].startsWith('tel:') || !actions[2].startsWith('https://wa.me/')) {
+      errors.push(`${route}: vérifier les liens de devis, de téléphone et de WhatsApp`);
+    }
+    const heroQuote = html.match(/<div\b[^>]*class="intent-hero__actions"[^>]*>\s*<a\b[^>]*\shref="([^"]+)"/i)?.[1];
+    if (heroQuote && actions[0] !== heroQuote.replace(/&amp;/g, '&')) {
+      errors.push(`${route}: le devis final doit conserver le contexte du premier bouton`);
+    }
+  }
   if (town && !form) errors.push(`${route}: formulaire de ville absent`);
   if (form) {
     const select = form.match(/<select\b[^>]*\bname="type_demenagement"[^>]*>[\s\S]*?<\/select>/i)?.[0] ?? '';

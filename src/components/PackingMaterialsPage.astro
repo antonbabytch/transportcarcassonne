@@ -1,7 +1,6 @@
 ---
 import MovingToolLayout from '../layouts/MovingToolLayout.astro';
 import PackingMaterialsCalculator from './PackingMaterialsCalculator.astro';
-import CTA from './CTA.astro';
 
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
@@ -10,6 +9,11 @@ const quoteHref = en ? '/en/quote/?source=calculateur-cartons' : '/devis/?source
 ---
 
 <MovingToolLayout lang={lang} quoteHref={quoteHref}
+  invite={{
+    title: en ? 'Need help packing or moving?' : 'Besoin d’aide pour l’emballage ou le transport ?',
+    subtitle: en ? 'Include your box counts and tell us what you’d like us to handle.' : 'Transmettez votre projet et vos contraintes pour recevoir un devis personnalisé.',
+    label: en ? 'Continue to my quote' : 'Continuer vers le devis',
+  }}
   title={en ? 'Moving box calculator and packing supplies' : 'Calculateur de cartons de déménagement'}
   description={en ? 'Estimate how many small, large and book boxes, rolls of tape and metres of bubble wrap you’ll need for your move, based on your home and household size.' : 'Estimez le nombre de petits et grands cartons, cartons à livres, rouleaux d’adhésif et papier bulle selon votre logement et le nombre d’occupants.'}
   breadcrumb={en ? 'Moving box calculator' : 'Calculateur de cartons'}
@@ -50,12 +54,6 @@ const quoteHref = en ? '/en/quote/?source=calculateur-cartons' : '/devis/?source
         <p>{en ? 'Two homes of the same size can hold very different amounts. Use this list as a starting point. Check each room and any extra storage space before ordering supplies.' : 'Deux logements de même taille peuvent contenir des quantités très différentes. Cette estimation ne constitue ni un inventaire, ni une offre de vente, ni un engagement sur le matériel finalement nécessaire. Avant de préparer ou commander vos fournitures, contrôlez chaque pièce et les espaces annexes.'}</p>
       </div>
     </section>
-    <CTA
-      title={en ? 'Need help packing or moving?' : 'Besoin d’aide pour l’emballage ou le transport ?'}
-      subtitle={en ? 'Include your box counts and tell us what you’d like us to handle.' : 'Transmettez votre projet et vos contraintes pour recevoir un devis personnalisé.'}
-      btnLabel={en ? 'Continue to my quote →' : 'Continuer vers le devis →'}
-      btnHref={quoteHref}
-    />
   </Fragment>
 </MovingToolLayout>
 

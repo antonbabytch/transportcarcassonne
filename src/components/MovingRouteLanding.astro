@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import PianoplanCityLinks from './PianoplanCityLinks.astro';
 import type { MovingRoute } from '../data/movingRoutes';
@@ -153,8 +152,10 @@ const faqSchema = {
     </section>
   </main>
 
-  <CTA title={`Vous préparez un départ vers ${route.destination} ?`} subtitle="Envoyez les deux adresses, le volume, les étages et la date souhaitée pour établir un devis correspondant au projet réel." btnHref={quoteHref} />
-  <Footer />
+  <Footer quoteHref={quoteHref} invite={{
+    title: `Vous préparez un départ vers ${route.destination} ?`,
+    subtitle: "Envoyez les deux adresses, le volume, les étages et la date souhaitée pour établir un devis correspondant au projet réel.",
+  }} />
 </BaseLayout>
 
 <style>

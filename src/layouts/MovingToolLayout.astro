@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Footer, { type FooterInvite } from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -13,9 +13,10 @@ interface Props {
   heading: string;
   intro: string;
   quoteHref: string;
+  invite?: FooterInvite;
 }
 
-const { lang, title, description, breadcrumb, label, heading, intro, quoteHref } = Astro.props;
+const { lang, title, description, breadcrumb, label, heading, intro, quoteHref, invite } = Astro.props;
 const en = lang === 'en';
 const tools = en ? 'Moving tools' : 'Outils';
 const items = [
@@ -40,7 +41,7 @@ const items = [
     <section class="section section--alt"><div class="container"><slot /></div></section>
     <slot name="guide" />
   </main>
-  <Footer lang={lang} quoteHref={quoteHref} />
+  <Footer lang={lang} quoteHref={quoteHref} invite={invite} />
 </BaseLayout>
 
 <style>

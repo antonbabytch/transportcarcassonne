@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import CTA from '../components/CTA.astro';
 import { GROUPED_TRIPS } from '../data/groupedTrips';
 
 const now = new Date();
@@ -79,15 +78,13 @@ const description = 'Consultez les places disponibles sur nos trajets groupés d
         </ol>
       </div>
     </section>
-
-    <CTA
-      title="Votre date est flexible ?"
-      subtitle="Décrivez votre trajet : nous vérifierons les possibilités de groupage ou de retour."
-      btnLabel="Proposer mon trajet →"
-      btnHref="/devis/?service=trajet-groupe&source=trajets-groupes"
-    />
   </main>
-  <Footer />
+
+  <Footer quoteHref="/devis/?service=trajet-groupe&source=trajets-groupes" invite={{
+    title: "Votre date est flexible ?",
+    subtitle: "Décrivez votre trajet : nous vérifierons les possibilités de groupage ou de retour.",
+    label: "Proposer mon trajet",
+  }} />
 </BaseLayout>
 
 <style>

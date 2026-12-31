@@ -36,12 +36,13 @@ const description = 'Votre retour de paiement Stripe a bien été reçu par Tran
         <div class="result-actions">
           <a href="/" class="btn btn--primary">Retour à l’accueil</a>
           <a href={`tel:${SITE.phone}`} class="btn btn--outline">Une question ? {SITE.phoneDisplay}</a>
+          <a href={`https://wa.me/${SITE.phoneWhatsapp}`} class="btn btn--outline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </section>
     </div>
   </main>
 
-  <Footer />
+  <Footer invite={false} />
 </BaseLayout>
 
 <script>

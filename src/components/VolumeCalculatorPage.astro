@@ -1,7 +1,6 @@
 ---
 import MovingToolLayout from '../layouts/MovingToolLayout.astro';
 import VolumeCalculator from './VolumeCalculator.astro';
-import CTA from './CTA.astro';
 
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
@@ -10,6 +9,11 @@ const quoteHref = en ? '/en/quote/?source=calculateur-volume-visuel' : '/devis/?
 ---
 
 <MovingToolLayout lang={lang} quoteHref={quoteHref}
+  invite={{
+    title: en ? 'Finished your inventory?' : 'Votre inventaire est prêt ?',
+    subtitle: en ? 'Use your estimated volume and add details about access at both addresses.' : 'Transmettez le volume estimé et complétez les accès pour recevoir un devis personnalisé.',
+    label: en ? 'Continue to my quote' : 'Continuer vers le devis',
+  }}
   title={en ? 'Moving volume calculator in cubic metres (m³)' : 'Calculateur de volume déménagement en m³'}
   description={en ? 'Estimate your moving volume in cubic metres. Add furniture, appliances and boxes room by room, check the van size and use your inventory in a quote request.' : 'Estimez le volume de votre déménagement pièce par pièce. Inventaire meubles et cartons, recommandation de véhicule et transmission vers votre devis.'}
   breadcrumb={en ? 'Volume calculator' : 'Calculateur de volume'}
@@ -36,12 +40,6 @@ const quoteHref = en ? '/en/quote/?source=calculateur-volume-visuel' : '/devis/?
         </div>
       </div>
     </section>
-    <CTA
-      title={en ? 'Finished your inventory?' : 'Votre inventaire est prêt ?'}
-      subtitle={en ? 'Use your estimated volume and add details about access at both addresses.' : 'Transmettez le volume estimé et complétez les accès pour recevoir un devis personnalisé.'}
-      btnLabel={en ? 'Continue to my quote →' : 'Continuer vers le devis →'}
-      btnHref={quoteHref}
-    />
   </Fragment>
 </MovingToolLayout>
 

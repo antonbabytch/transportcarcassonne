@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CTA from '../components/CTA.astro';
 import { SITE } from '../data/site.config';
 
 const title = 'Comment se déroule un déménagement | Carcassonne';
@@ -143,12 +142,10 @@ Si vous avez retenu le remontage des meubles, son périmètre doit être indiqu�
     </div>
   </section>
 
-  <CTA
-    title="Prêt à commencer ?"
-    subtitle="Décrivez votre projet en ligne ; votre demande sera étudiée selon les disponibilités."
-  />
-
-  <Footer />
+  <Footer quoteHref="/devis/?source=cta" invite={{
+    title: "Prêt à commencer ?",
+    subtitle: "Décrivez votre projet en ligne ; votre demande sera étudiée selon les disponibilités.",
+  }} />
 </BaseLayout>
 
 <style>

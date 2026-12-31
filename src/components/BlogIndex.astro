@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { SITE } from '../data/site.config';
 import { BLOG_EN } from '../data/blogEnglish';
@@ -92,13 +91,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
     </section>
   </main>
 
-  <CTA
-    title={en ? 'Planning a move in the Aude?' : "Un projet de déménagement dans l'Aude ?"}
-    subtitle={en ? 'Tell us about your route, load and access for a personalised reply.' : 'Décrivez-nous votre trajet, votre volume et les accès pour recevoir une réponse personnalisée.'}
-    btnLabel={en ? 'Request a free quote' : undefined}
-    btnHref={en ? '/en/quote/?source=cta' : undefined}
-  />
-  <Footer lang={lang} />
+  <Footer lang={lang} quoteHref={en ? '/en/quote/?source=cta' : '/devis/?source=cta'} invite={{
+    title: en ? 'Planning a move in the Aude?' : "Un projet de déménagement dans l'Aude ?",
+    subtitle: en ? 'Tell us about your route, load and access for a personalised reply.' : 'Décrivez-nous votre trajet, votre volume et les accès pour recevoir une réponse personnalisée.',
+  }} />
 </BaseLayout>
 
 <style>

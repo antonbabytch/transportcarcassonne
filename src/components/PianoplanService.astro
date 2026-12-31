@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
-import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
 import { PIANOPLAN_PATHS, UPPER_FLOOR_GUIDE } from '../data/i18n';
 import { servicePhotos } from '../data/pianoplanPhotos';
@@ -117,8 +116,10 @@ const { title, description } = page;
       </div>
     </section>
   </main>
-  <CTA title={en ? 'Tell us about your move' : 'Parlons de votre projet'} subtitle={page.nextStep} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quote} />
-  <Footer lang={lang} quoteHref={quote} />
+  <Footer lang={lang} quoteHref={quote} invite={{
+    title: en ? 'Tell us about your move' : 'Parlons de votre projet',
+    subtitle: page.nextStep,
+  }} />
 </BaseLayout>
 
 <style>

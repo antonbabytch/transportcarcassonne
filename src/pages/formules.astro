@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TrustStrip from '../components/TrustStrip.astro';
-import CTA from '../components/CTA.astro';
 
 const title = 'Formules de déménagement à Carcassonne | Transport Carcassonne';
 const description = 'Comparez trois niveaux d’accompagnement pour votre déménagement : Essentielle, Confort et Clé en main. Contenu et prix confirmés sur devis.';
@@ -169,11 +168,12 @@ const faqSchema = {
         <p class="tariffs-link">Vous préparez votre budget ? <a href="/tarifs/">Découvrez comment nous établissons le prix</a>.</p>
       </div>
     </section>
-
-    <CTA title="Définissons la bonne formule" subtitle="Décrivez votre projet : le devis précisera ce qui est inclus et ce qui reste à votre charge." />
   </main>
 
-  <Footer />
+  <Footer quoteHref="/devis/?source=cta" invite={{
+    title: "Définissons la bonne formule",
+    subtitle: "Décrivez votre projet : le devis précisera ce qui est inclus et ce qui reste à votre charge.",
+  }} />
 </BaseLayout>
 
 <style>

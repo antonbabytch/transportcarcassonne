@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import InsuranceNotice from '../components/InsuranceNotice.astro';
-import CTA from '../components/CTA.astro';
 import { SITE } from '../data/site.config';
 
 const title = 'Nos garanties de transparence | Transport Carcassonne';
@@ -145,28 +144,18 @@ const contractChecks = [
             <li>Recours éventuel à un partenaire ou sous-traitant</li>
           </ul>
           <p>Ces éléments ne doivent pas être déduits d’un slogan : demandez leur confirmation écrite avant d’accepter le devis.</p>
+          <div class="proof-card__links">
+            <a href={`mailto:${SITE.email}?subject=Question%20avant%20devis`}>Demander un justificatif ou une précision par e-mail</a>
+          </div>
         </article>
       </div>
     </section>
-
-    <section class="section section--navy verification-section">
-      <div class="container verification-inner">
-        <div>
-          <span class="section-label">Une question avant de décider ?</span>
-          <h2>Demandez le justificatif ou la précision qui vous manque</h2>
-          <p>Une demande légitime sur le devis, les documents, l’assurance ou l’organisation mérite une réponse claire.</p>
-        </div>
-        <div class="verification-actions">
-          <a href={`mailto:${SITE.email}?subject=Question%20avant%20devis`} class="btn btn--white">Écrire par email</a>
-          <a href={`tel:${SITE.phone}`} class="verification-phone">{SITE.phoneDisplay}</a>
-        </div>
-      </div>
-    </section>
-
-    <CTA title="Un projet à cadrer clairement ?" subtitle="Présentez-nous le trajet, le volume et les accès. Le détail confirmé figurera dans votre devis." />
   </main>
 
-  <Footer />
+  <Footer quoteHref="/devis/?source=cta" invite={{
+    title: "Un projet à cadrer clairement ?",
+    subtitle: "Présentez-nous le trajet, le volume et les accès. Le détail confirmé figurera dans votre devis.",
+  }} />
 </BaseLayout>
 
 <style>
@@ -213,18 +202,10 @@ const contractChecks = [
   .proof-card > p { color: var(--color-text-light); font-size: .86rem; line-height: 1.65; }
   .proof-card__links { display: flex; gap: 16px; flex-wrap: wrap; }
   .proof-card__links a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; font-size: .86rem; font-weight: 700; }
-  .verification-section { border-bottom: 1px solid var(--line-dark); }
-  .verification-inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-  .verification-inner h2 { max-width: 700px; margin: 10px 0; }
-  .verification-inner p { color: rgba(255,255,255,.7); }
-  .verification-actions { display: flex; flex-direction: column; align-items: center; gap: 13px; flex: 0 0 auto; }
-  .verification-phone { color: white; font-weight: 700; }
 
   @media (max-width: 900px) {
     .guarantees-hero__grid, .contract-layout { grid-template-columns: 1fr; gap: 36px; }
     .contract-intro { position: static; }
-    .verification-inner { align-items: flex-start; flex-direction: column; }
-    .verification-actions { align-items: flex-start; }
   }
   @media (max-width: 680px) {
     .commitments-grid, .proof-grid { grid-template-columns: 1fr; }

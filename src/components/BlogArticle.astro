@@ -3,7 +3,6 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { SITE } from '../data/site.config';
 import { UPPER_FLOOR_GUIDE } from '../data/i18n';
@@ -121,15 +120,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
     </article>
   </main>
 
-  <CTA
-    title={heavyItem ? (en ? 'Need a heavy item moved?' : 'Un objet lourd à déplacer ?') : (en ? 'Planning a move?' : 'Vous préparez votre déménagement ?')}
-    subtitle={heavyItem
-      ? (en ? 'Tell us where the item is, where it needs to go and the narrowest point on the way.' : 'Décrivez le point de départ, la pièce d’arrivée et le passage le plus étroit.')
-      : (en ? 'Tell us about the route, load and access.' : 'Parlons de votre trajet, de votre volume et de vos accès.')}
-    btnLabel={en ? 'Get a free quote →' : undefined}
-    btnHref={quoteHref}
-  />
-  <Footer lang={lang} quoteHref={heavyItem ? quoteHref : undefined} />
+  <Footer lang={lang} quoteHref={quoteHref} invite={{
+    title: heavyItem ? (en ? 'Need a heavy item moved?' : 'Un objet lourd à déplacer ?') : (en ? 'Planning a move?' : 'Vous préparez votre déménagement ?'),
+    subtitle: heavyItem ? (en ? 'Tell us where the item is, where it needs to go and the narrowest point on the way.' : 'Décrivez le point de départ, la pièce d’arrivée et le passage le plus étroit.') : (en ? 'Tell us about the route, load and access.' : 'Parlons de votre trajet, de votre volume et de vos accès.'),
+  }} />
 </BaseLayout>
 
 <style>
@@ -169,6 +163,6 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
   .article-phone { display: block; text-align: center; color: var(--color-navy); font-weight: 700; margin-top: 14px; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 900px) {
     .article-layout { grid-template-columns: 1fr; gap: 36px; }
-    .article-aside { position: static; }
+    .article-aside { display: none; }
   }
 </style>
