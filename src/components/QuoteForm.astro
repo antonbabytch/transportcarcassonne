@@ -3,6 +3,7 @@ import InsuranceNotice from './InsuranceNotice.astro';
 import SpecialItemsNotice from './SpecialItemsNotice.astro';
 import { SITE } from '../data/site.config';
 import { QUOTE_SERVICES } from '../data/quoteContext';
+import { getLanguageSwitchPath } from '../data/i18n';
 interface Props {
   title?: string;
   subtitle?: string;
@@ -24,6 +25,8 @@ const {
 } = Astro.props;
 const isEnglish = lang === 'en';
 const allowQueryPrefill = isEnglish && /^\/en\/quote\/?$/.test(Astro.url.pathname);
+const projectPage = isEnglish ? getLanguageSwitchPath(Astro.url.pathname) ?? Astro.url.pathname : Astro.url.pathname;
+const isOffice = isEnglish && /^\/en\/office-removals-carcassonne\/?$/.test(Astro.url.pathname);
 const isBespokeLogistics = prefilledService === 'mission-logistique';
 const formTitle = title ?? (isEnglish ? 'Request your free quote' : 'Demandez votre devis gratuit');
 const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, access and preferred date.' : 'Décrivez votre trajet, les biens à transporter, les accès et la date souhaitée.');
@@ -37,7 +40,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       <p class="section-subtitle">{formSubtitle}</p>
     </div>
 
-    {showInsuranceNotice && <InsuranceNotice lang={lang} />}
+    {showInsuranceNotice && !allowQueryPrefill && <InsuranceNotice lang={lang} />}
     <form
       class="qf reveal"
       name="devis-transport"
@@ -46,7 +49,9 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       data-netlify="true"
       netlify-honeypot="bot-field"
       data-query-prefill={allowQueryPrefill ? 'english-quote' : undefined}
+      data-project-page={!allowQueryPrefill ? projectPage : undefined}
       data-static-service={prefilledService || undefined}
+      data-office={isOffice || undefined}
     >
       <input type="hidden" name="form-name" value="devis-transport" />
       <input type="hidden" name="language" value={isEnglish ? 'en' : 'fr'} />
@@ -148,7 +153,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
         </div>
       </div>
 
-      <div class="qf__row">
+      <div class="qf__row" data-schedule>
         <div class="qf__field">
           <label class="qf__label" for="qf-date">{isEnglish ? 'Preferred date' : 'Date souhaitée'}</label>
           <input
@@ -159,6 +164,13 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
             autocomplete="off"
           />
         </div>
+        {allowQueryPrefill && (
+          <div class="qf__field" data-deadline hidden>
+            <label class="qf__label" for="qf-deadline">Deadline, if known</label>
+            <input id="qf-deadline" class="qf__input" type="text" name="urgent_deadline"
+              placeholder="e.g. today by 5 pm" maxlength="120" disabled />
+          </div>
+        )}
       </div>
 
       <div class="qf__row">
@@ -214,8 +226,10 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
 </section>
 
 <script>
-  import { getPriceSelection, resolveQuotePrefill } from '../data/quoteContext';
+  import { getPriceSelection, resolveQuotePrefill, setUrgentMessage, urgentQuote } from '../data/quoteContext';
   import { englishToolDetails, prepareQuoteForm, quoteTools, showProject } from '../scripts/quote-project';
+  import { combineDetails, linkProject, projectScope, readProject, restoreValues, saveProject, shortProject } from '../scripts/quote-draft';
+  import { englishWizardDetails } from '../scripts/quote-summary-en';
 
   document.querySelectorAll<HTMLFormElement>('form.qf').forEach((form) => {
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
@@ -225,26 +239,97 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     const summary = form.querySelector<HTMLElement>('[data-project-summary]');
     const list = form.querySelector<HTMLElement>('[data-project-preview]');
     prepareQuoteForm(form, en ? 'en' : 'fr');
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const dedicated = form.dataset.queryPrefill === 'english-quote';
+    const saveShort = form.dataset.projectPage ? shortProject(form, form.dataset.projectPage) : null;
+    const draft = dedicated ? readProject(url) : null;
+    const urgent = dedicated && (urgentQuote(params) || (draft?.fields.request_context === 'transport-urgent-local'
+      ? urgentQuote(new URLSearchParams({ urgent: '1', source: draft.fields.lead_source })) : null));
+    const office = !urgent && (form.hasAttribute('data-office') ||
+      (form.dataset.queryPrefill === 'english-quote' && params.get('context') === 'business'));
 
-    if (form.dataset.queryPrefill === 'english-quote') {
-      const params = new URLSearchParams(window.location.search);
+    if (urgent || office) {
+      const section = form.closest('.qf-section')!;
+      section.querySelector('.section-title')!.textContent = urgent ? 'Urgent transport request' : 'Your office move';
+      section.querySelector('.section-subtitle')!.textContent = urgent
+        ? 'Tell us where and when. We’ll confirm whether a driver is available before you book.'
+        : 'Tell us which workstations to move, when access is possible and when you need to be back at work.';
+      const option = Array.from(select.options).find(item => item.value === (urgent ? 'transport-meubles' : 'demenagement-local'));
+      if (option) option.text = urgent ? 'Urgent local transport' : 'Local office move';
+    }
+
+    if (urgent) {
+      if (urgent.source === 'landing-urgent') field('page_source').value = '/en/urgent-transport-carcassonne/';
+      if (urgent.source === 'landing-objet-oublie') field('page_source').value = '/objet-oublie-transport-urgent-carcassonne/';
+      form.querySelector('[data-schedule]')!.classList.add('qf__row--2');
+      form.querySelector<HTMLElement>('[data-deadline]')!.hidden = false;
+      field('urgent_deadline').disabled = false;
+      details.placeholder = 'What needs moving? Include stairs, parking and any collection times.';
+      form.addEventListener('formdata', event => setUrgentMessage(event.formData));
+    } else if (office) {
+      form.addEventListener('formdata', ({ formData }) => {
+        formData.set('message', ['Office move', formData.get('message')].filter(Boolean).join('\n'));
+      });
+    }
+
+    let projectLines: string[] = [];
+    if (dedicated) {
       const prefill = resolveQuotePrefill(form.dataset.staticService || '', params, true);
       const selection = getPriceSelection(params);
-      const service = prefill.service ?? selection?.service;
+      const service = prefill.service ?? selection?.service ?? (urgent ? 'transport-meubles' : null);
       if (service && Array.from(select.options).some(option => option.value === service)) {
         select.value = service;
         select.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      const lines = [
-        prefill.context === 'business' && 'Office move',
-        selection && selection.service === service && `Property: ${selection.housing.en}`,
-        englishToolDetails(quoteTools(params)),
-      ].filter(Boolean);
-      if (lines.length && !details.value) details.value = lines.join('\n') + '\n';
+      // Keep the text a customer types separate from generated details.
+      // Shared controls use the wizard's names in the tab-local project.
+      const saved = draft?.fields;
+      if (saved) {
+        restoreValues([field('depart_ville'), field('arrivee_ville'), field('urgent_deadline')], saved);
+        details.value = saved.inventaire_details || '';
+        field('date').value = saved.date_souhaitee || '';
+        if (saved.type_demenagement && Array.from(select.options).some(option => option.value === saved.type_demenagement)) {
+          select.value = saved.type_demenagement;
+        }
+      }
+      const tools = quoteTools(params);
+      const recalculated = draft?.next === 'volume' && params.get('source') === 'calculateur-volume-visuel';
+      const inventory = recalculated ? tools.inventory : tools.inventory || draft?.inventory || '';
+      const boxes = Object.fromEntries(Object.entries(saved || {}).filter(([key]) => key.startsWith('cartons_')));
+      const volume = recalculated ? tools.volume : saved?.volume_m3 ?? tools.volume;
+      const cartons = { ...boxes, ...tools.cartons };
+      projectLines = [
+        ...englishWizardDetails(saved ?? {}),
+        selection && selection.service === service && !saved?.logement_depart ? 'Property: ' + selection.housing.en : '',
+        englishToolDetails({ volume, inventory, cartons }),
+      ];
+      form.addEventListener('formdata', ({ formData }) => {
+        if (projectLines.some(Boolean)) formData.set('message', combineDetails(String(formData.get('message') ?? ''), ...projectLines));
+      });
+      const save = (next?: string) => saveProject({
+        scope: projectScope(url), next, step: draft?.step ?? 0, inventory,
+        fields: {
+          ...saved, ...cartons,
+          type_demenagement: select.value, depart_ville: field('depart_ville').value,
+          arrivee_ville: field('arrivee_ville').value, date_souhaitee: field('date').value,
+          inventaire_details: details.value, volume_m3: volume,
+          ...(urgent && { urgent_deadline: field('urgent_deadline').value, request_context: 'transport-urgent-local',
+            lead_source: urgent.source || saved?.lead_source || 'site-web' }),
+        },
+      });
+      linkProject(form, save);
+      const record = (event: Event) => {
+        if (event.target instanceof HTMLElement && !event.target.matches('[name="nom"], [name="telephone"], [name="email"], [name="bot-field"]')) save();
+      };
+      form.addEventListener('input', record);
+      form.addEventListener('change', record);
+      if (draft) save();
     }
 
     const updateSummary = () => {
-      field('request_context').value = select.value === 'mission-logistique' ? 'mission-logistique-longue-distance' : '';
+      field('request_context').value = urgent ? 'transport-urgent-local'
+        : select.value === 'mission-logistique' ? 'mission-logistique-longue-distance' : office ? 'demenagement-entreprise' : '';
       if (!summary || !list) return;
       const from = field('depart_ville').value.trim();
       const to = field('arrivee_ville').value.trim();
@@ -254,7 +339,9 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
         `${from || (en ? 'Collection town' : 'Ville de départ')} → ${to || (en ? 'Delivery town' : 'Ville d’arrivée')}`,
         date ? (en ? 'Preferred date: ' : 'Date souhaitée : ') + new Date(date + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'fr-FR')
           : en ? 'Date to be confirmed' : 'Date à préciser',
-        details.value.trim() || (en ? 'Inventory and access to be confirmed' : 'Biens et accès à préciser'),
+        urgent && field('urgent_deadline').value.trim() ? 'Deadline: ' + field('urgent_deadline').value.trim() : '',
+        ...projectLines,
+        details.value.trim() || (projectLines.some(Boolean) ? '' : en ? 'Inventory and access to be confirmed' : 'Biens et accès à préciser'),
       ]);
       summary.hidden = false;
     };
@@ -262,7 +349,10 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     form.addEventListener('change', updateSummary);
     // LocalRoutePicker sets both values in its own button click handler.
     form.addEventListener('click', event => {
-      if (event.target instanceof Element && event.target.closest('button[data-from]')) updateSummary();
+      if (event.target instanceof Element && event.target.closest('button[data-from]')) {
+        saveShort?.();
+        updateSummary();
+      }
     });
     updateSummary();
   });
@@ -291,6 +381,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
   }
 
   .qf__honeypot { display: none; }
+  .qf__field[hidden] { display: none; }
 
   .qf__row {
     margin-bottom: 20px;

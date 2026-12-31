@@ -20,6 +20,7 @@ interface Props {
   title?: string;
   subtitle?: string;
   placement?: ReviewPlacement;
+  preview?: boolean;
   lang?: 'fr' | 'en';
 }
 
@@ -28,6 +29,7 @@ const {
   title,
   subtitle,
   placement,
+  preview = false,
   lang = 'fr',
 } = Astro.props;
 const reviews = placement
@@ -49,7 +51,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 {reviews.length > 0 && (
   <section
     id={id}
-    class={placement ? 'gr gr--service' : 'section section--alt gr'}
+    class:list={[placement ? 'gr gr--service' : 'section section--alt gr', { 'gr--preview': preview }]}
     aria-label={placement ? (isEnglish ? 'Customer review on Google' : 'Avis client sur Google') : undefined}
   >
     <div class={placement ? undefined : 'container'}>
@@ -180,6 +182,9 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
   .gr__read-less, .gr__full-review[open] .gr__read-more { display: none; }
   .gr__full-review[open] .gr__read-less { display: inline; }
   @media (max-width: 760px) { .gr__partner { grid-template-columns: 1fr; gap: 18px; } }
+  @media (max-width: 768px) {
+    .gr--preview .gr__grid > li:not(:first-child) { display: none; }
+  }
 
   @media (max-width: 640px) {
     .gr__card { padding: 20px; }

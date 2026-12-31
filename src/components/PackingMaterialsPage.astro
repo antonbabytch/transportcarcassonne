@@ -5,7 +5,7 @@ import PackingMaterialsCalculator from './PackingMaterialsCalculator.astro';
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const quoteHref = en ? '/en/quote/?source=calculateur-cartons' : '/devis/?source=calculateur-cartons';
+const quoteHref = en ? '/en/quote/?source=calculateur-cartons#quote' : '/devis/?source=calculateur-cartons#devis-wizard-title';
 ---
 
 <MovingToolLayout lang={lang} quoteHref={quoteHref}

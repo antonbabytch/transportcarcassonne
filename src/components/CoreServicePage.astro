@@ -18,6 +18,7 @@ import { MOVING_ROUTES } from '../data/movingRoutes';
 import { getLocalMoveStories } from '../data/realisations';
 import { CITIES } from '../data/cities';
 import { upright } from '../data/pianoplanPhotos';
+import { servicePhoto } from '../data/servicePhotos';
 
 interface Props {
   service: (typeof SERVICES)[number];
@@ -33,7 +34,7 @@ const isPiano = service.slug === 'transport-piano';
 const quoteService = isPiano
   ? `${quote}?service=objet-lourd&source=pianoplan&item=piano`
   : `${quote}?service=${service.slug}&source=service`;
-const quoteAnchor = isLocal ? (en ? '#quote' : '#devis-wizard-title') : '';
+const quoteAnchor = isPiano ? '' : (en ? '#quote' : '#devis-wizard-title');
 const useShortForm = service.slug === 'evacuation-dechets-metaux' || service.slug === 'transport-meubles';
 const quoteHref = useShortForm ? '#quote' : quoteService + quoteAnchor;
 const servicePath = en ? `/en/${englishPage.slug}/` : `/services/${service.slug}/`;
@@ -271,12 +272,12 @@ const faqs = isPiano
   : content.faqs;
 const pageTitle = content.metaTitle;
 const pageDescription = content.metaDescription;
+const heroPhoto = isPiano ? upright.image : content?.image?.startsWith('/') ? await servicePhoto(content.image) : null;
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  preloadImage={isPiano ? undefined : content?.image}
   ogImage={content?.image}
   ogImageAlt={isPiano ? upright.alt[lang] : englishPage ? englishPage.imageAlt : isLocal ? content.title : `${content.title} à Carcassonne`}
   lang={en ? 'en-GB' : 'fr-FR'}
@@ -336,14 +337,11 @@ const pageDescription = content.metaDescription;
         </div>
       </div>
       <div class="svc-hero-media">
-        {content?.image?.startsWith('/')
+        {heroPhoto
           ? <img
-              src={content.image}
-              srcset={isPiano ? upright.image.srcset : undefined}
-              sizes={isPiano ? '(max-width: 900px) 100vw, (max-width: 1160px) 50vw, 552px' : undefined}
+              {...heroPhoto}
+              sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1160px) 46vw, 524px"
               alt={isPiano ? upright.alt[lang] : `${content?.title ?? service.name} — Transport Carcassonne`}
-              width={isPiano ? upright.image.width : 1376}
-              height={isPiano ? upright.image.height : 768}
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -411,6 +409,12 @@ const pageDescription = content.metaDescription;
               ))}
             </ul>
           </section>
+        )}
+        {service.slug === 'demenagement-longue-distance' && (
+          <p class="svc-para">{en
+            ? <>Need someone to collect keys, pick up a few boxes and deliver them to a relative? See how we plan <a href="/en/long-distance-logistics-assistance/"><u>a collection with several stops</u></a>.</>
+            : <>Il faut récupérer des clés, retirer des cartons puis les livrer à un proche ? Découvrez comment organiser <a href="/mission-logistique-longue-distance/"><u>un enlèvement en plusieurs étapes</u></a>.</>}
+          </p>
         )}
         {en && service.slug === 'demenagement-longue-distance' && <>
           <p class="svc-para"><PianoplanCityLinks city="Toulouse" lang="en" /></p>

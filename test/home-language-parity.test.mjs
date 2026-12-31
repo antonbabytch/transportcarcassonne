@@ -24,6 +24,10 @@ test('both home URLs use the same localized hero, layouts and quote form', async
   assert.match(hero, /delivery-mobile\.mp4.*delivery\.mp4/);
   assert.match(hero, /prefers-reduced-motion: reduce/);
   assert.match(hero, /href="#services"/);
+  assert.doesNotMatch(hero, /tel:|phoneDisplay/);
+  assert.match(hero, /service-hero&service=demenagement-local#quote/);
+  assert.match(hero, /service-hero&service=demenagement-local#devis-wizard-title/);
+  assert.match(home, /<GoogleReviews [^>]+ preview \/>/);
   const afterServices = home.split('id="services"')[1]?.split('</section>')[1] ?? '';
   assert.match(afterServices, /^\s*<WorkGallery preview lang=\{lang\} \/>\s*<GoogleReviews\b/);
   assert.match(home, /id="zones"/);

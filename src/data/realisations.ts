@@ -19,6 +19,12 @@ export interface RealisationImage {
   caption?: string;
 }
 
+export function storyPhoto(image: RealisationImage) {
+  const { src, width, height, alt, smallSrc } = image;
+  const srcset = smallSrc ? `${smallSrc} 480w, ${src} ${width}w` : undefined;
+  return { src, srcset, width, height, alt };
+}
+
 export interface RealisationReview {
   /** Extrait fidèle, jamais réécrit pour en modifier le sens. */
   quote: string;

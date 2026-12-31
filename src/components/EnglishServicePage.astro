@@ -13,6 +13,7 @@ import MovePlanning from './MovePlanning.astro';
 import StorageMoveExample from './StorageMoveExample.astro';
 import StoragePhoto from './StoragePhoto.astro';
 import { storagePhoto } from '../data/storagePhotos';
+import { servicePhoto } from '../data/servicePhotos';
 import { SITE } from '../data/site.config';
 import { CITIES, relatedCities } from '../data/cities';
 import CityPhoto from './CityPhoto.astro';
@@ -20,6 +21,8 @@ import type { EnglishPage } from '../data/englishPages';
 
 const { page } = Astro.props as { page: EnglishPage };
 const vehicles = page.slug === 'storage-unit-transport-carcassonne' ? await storagePhoto('vehicles', 'en') : undefined;
+const heroPhoto = page.townView || vehicles ? undefined : await servicePhoto(page.image);
+const portrait = heroPhoto && heroPhoto.height > heroPhoto.width;
 const town = CITIES.find(city => city.en === `/en/${page.slug}/`);
 const isCityGuide = page.slug === 'removals-carcassonne';
 const quoteTown = isCityGuide ? undefined : town?.name;
@@ -110,8 +113,10 @@ const structuredData = {
           <p class="en-language-note"><a data-language-switch href={page.frenchPath} hreflang="fr" lang="fr">Voir cette information en français</a></p>
         </div>
         {page.townView ? <CityPhoto photo={page.townView} lang="en" /> : (
-          <figure class:list={['en-hero__media reveal', { 'storage-media': vehicles }]}>
-            {vehicles ? <StoragePhoto photo={vehicles} hero /> : <img src={page.image} alt={page.imageAlt} width="680" height="480" fetchpriority="high" />}
+          <figure class:list={['en-hero__media reveal', { 'storage-media': vehicles || portrait }]}>
+            {vehicles ? <StoragePhoto photo={vehicles} hero /> : <img {...heroPhoto} alt={page.imageAlt}
+              sizes={portrait ? '(max-width: 420px) 90vw, 380px' : '(max-width: 960px) calc(100vw - 32px), (max-width: 1160px) 43vw, 482px'}
+              fetchpriority="high" decoding="async" />}
             <figcaption>Carcassonne-based · English written enquiries welcome</figcaption>
           </figure>
         )}
@@ -238,7 +243,7 @@ const structuredData = {
         title={quoteTown ? `Your free quote for ${quoteTown}` : 'Tell us what needs to be moved'}
         subtitle="Route, inventory, access and preferred date · English written enquiries welcome"
       >
-        <Fragment slot="routes">{town && 'localMove' in town && <LocalRoutePicker town={town.name} lang="en" />}</Fragment>
+        <Fragment slot="routes">{town && ('localMove' in town || town.slug === 'narbonne') && <LocalRoutePicker town={town.name} lang="en" />}</Fragment>
       </QuoteForm>
     </div>
   </main>
@@ -266,7 +271,8 @@ const structuredData = {
   .en-language-note a { text-decoration: underline; text-underline-offset: 3px; }
   .en-hero__media { position: relative; margin: 0; }
   .en-hero__media.storage-media figcaption { position: static; text-align: center; margin-top: 8px; padding: 0; }
-  .en-hero__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-dark); }
+  .en-hero__media img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line-dark); }
+  .en-hero__media.storage-media > img { max-width: 380px; margin-inline: auto; }
   .en-hero__media figcaption { position: absolute; left: 16px; bottom: 16px; background: rgba(21,25,28,.9); padding: 9px 12px; border-radius: 5px; font-size: 11px; color: var(--text-on-dark-muted); }
   .en-facts { background: var(--bg-card); border-bottom: 1px solid var(--line); }
   .en-facts__grid { display: grid; grid-template-columns: repeat(3, 1fr); }

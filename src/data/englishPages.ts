@@ -324,20 +324,22 @@ const commercialPages: EnglishPage[] = [
     description: 'Moving an office, shop or practice in Carcassonne? Plan the inventory, access at both sites and reopening date. Request a free written quote.',
     eyebrow: 'Business removals · Carcassonne',
     heading: 'Office removals in Carcassonne',
-    intro: 'Moving your team to new premises? We move desks, chairs and archive boxes. Tell us both addresses, how many workstations you have and when you need to reopen. We will prepare a written quote and agree which rooms to deliver to first.',
+    intro: 'How long can your team be offline while you change premises? We plan the move around the desks, equipment and records you need first, whether you’re reopening a small practice, a shop or a whole office.',
     frenchPath: '/demenagement-entreprise-carcassonne/',
     image: '/images/demenagement-ville.webp',
     imageAlt: 'Office removal service in Carcassonne',
     serviceName: 'Office removals in Carcassonne',
     formService: 'demenagement-local',
     highlights: [{ value: 'Inventory', label: 'Equipment and furniture' }, { value: 'Access', label: 'Checked at both sites' }, { value: 'Quote', label: 'Scope agreed in writing' }],
+    detailsTitle: 'Which workstations need to be ready first?',
+    detailsIntro: 'Work back from your first appointment at the new premises. Allow time for your team to reconnect equipment and test it before customers arrive.',
     sections: [
-      { title: 'List what needs moving', paragraphs: ['Count desks, chairs, cabinets and boxes by work area. Flag anything heavy or oversized and any furniture that needs dismantling. Label items by their destination room.'], bullets: ['Named contact at each address', 'Loading times and parking', 'Lift dimensions and stairs', 'Distance from the vehicle to the entrance', 'Priority desks or equipment for reopening'] },
-      { title: 'Plan around your reopening date', paragraphs: ['If reception needs to open first, mark its desk, chairs and boxes on the inventory. We can plan to deliver those before the archives. A move in stages or outside opening hours depends on availability and building access.'] },
-      { title: 'Agree who prepares what', paragraphs: ['Your IT team or provider handles backups, disconnection and reconnection. Let us know which equipment needs transport and whether you need packing or furniture dismantling. Agreed work is listed in the written quote.'] },
+      { title: 'Keep a working area together', paragraphs: ['If reception needs to open first, label the desk, chair and essential boxes “Reception – ground floor – priority 1”. Put the same label on the destination door so the team can unload that group before the archives.'] },
+      { title: 'Plan for desks that stay in use', paragraphs: ['Tell us when the last computer can be disconnected and the latest time it needs to reach the new site. We can then assess whether one collection will work or two trips would suit your schedule better.'] },
+      { title: 'Prepare files and equipment', paragraphs: ['Label archive boxes by number and destination room. Leave client names off the labels and keep documents out of photos. Agree who will pack monitors and dismantle furniture before accepting the quote.'] },
     ],
     steps: [
-      { title: 'Set the priorities', text: 'Share both addresses, possible dates and which teams or areas need to be up and running first.' },
+      { title: 'Set the time window', text: 'Give us both addresses, the last working hour at the old site and the maximum time you can be closed.' },
       { title: 'List the furniture and boxes', text: 'Count the items by area and flag anything that is heavy, oversized or needs dismantling.' },
       { title: 'Check access at both sites', text: 'Identify floors, lifts, loading times and parking. An access check may be useful for awkward sites.' },
       { title: 'Confirm the quote and sequence', text: 'Agree the scope, points of contact and order of delivery before the move.' },
@@ -350,7 +352,7 @@ const commercialPages: EnglishPage[] = [
     ],
     related: [
       { href: '/en/removal-prices-carcassonne/', title: 'How pricing works', text: 'How access, timing and the inventory affect your quote.' },
-      { href: '/en/pianoplan-stair-climber-carcassonne/#safe-removals', title: 'Moving an office safe', text: 'We can assess a single security cabinet, even if it is only moving between floors in the same office.' },
+      { href: '/en/safe-moving-carcassonne/', title: 'Moving an office safe', text: 'We can assess a single security cabinet, even if it is only moving between floors in the same office.' },
       { href: '/en/packing-service-carcassonne/', title: 'Packing options', text: 'Plan supplies, labelling and who packs what.' },
       { href: '/en/our-work/', title: 'See our work', text: 'Photos from our moving and transport jobs.' },
     ],
@@ -389,7 +391,7 @@ const commercialPages: EnglishPage[] = [
     intro: 'Packing can range from supplying materials to preparing fragile items or a wider household scope. The quote should identify the items, materials and work included so nothing is left to assumption.',
     frenchPath: '/emballage-cartons-carcassonne/',
     image: '/images/equipe.webp',
-    imageAlt: 'Packing boxes for a removal in Carcassonne',
+    imageAlt: 'Three members of the removals team beside a truck',
     serviceName: 'Removal packing service in Carcassonne',
     highlights: [{ value: 'Boxes', label: 'Quantity assessed' }, { value: 'Fragile', label: 'Items identified' }, { value: 'Scope', label: 'Written before work' }],
     sections: [
@@ -572,7 +574,7 @@ const commercialPages: EnglishPage[] = [
     description: 'What does a move in Carcassonne cost? Learn how access, distance, labour and packing affect your price. Send an inventory or photos for a free written quote.',
     eyebrow: 'Moving costs · Carcassonne and the Aude',
     heading: 'How much does a move in Carcassonne cost?',
-    intro: 'Two flats of the same size can take very different amounts of time to clear. We check the furniture, the route and access at both addresses before giving you a free written quote.',
+    intro: 'The same sofa takes longer to move down three flights of stairs and along the street than by lift to a van outside the door. We check your inventory, route and access at both ends, then give you a free written quote.',
     frenchPath: '/tarifs/',
     image: '/images/transport.webp',
     imageAlt: 'Removal price planning in Carcassonne',
@@ -583,7 +585,7 @@ const commercialPages: EnglishPage[] = [
     sections: [
       {
         title: 'Moving flat: stairs and lifts',
-        paragraphs: ['A lift might take your boxes but not your sofa. Tell us the floor, the size of the lift and whether there are tight turns on the stairs.'],
+        paragraphs: ['Measure the lift entrance as well as the cabin. For items that must go by the stairs, note the floor and the width of the tightest turn on the landing.'],
         link: { href: '/en/flat-removals-carcassonne/', label: 'Plan a flat move' },
       },
       {
@@ -607,7 +609,7 @@ const commercialPages: EnglishPage[] = [
       { q: 'How much is a move from Limoux to Carcassonne?', a: 'The route alone is not enough to give a price. Send a list of furniture and boxes, the floors and the distance from each entrance to the parking space.' },
       { q: 'How much does a 40 m³ house move cost?', a: '40 m³ measures the load, not the floor area. Tell us whether it includes the garage, cellar and garden furniture. We also check parking, the route and any dismantling before quoting.' },
       { q: 'What about longer moves within France or abroad?', a: 'Driving time, tolls, stops, delivery windows and any international formalities are considered alongside loading and unloading.' },
-      { q: 'Are packing and dismantling included?', a: 'Only when specifically listed. Ask for each optional task to appear in the quote.' },
+      { q: 'How can I compare two removal quotes?', a: 'Check that both cover the same inventory, access and date. For a wardrobe, for instance, does each price include taking it apart, carrying it upstairs and reassembling it in the right room?' },
       { q: 'When will I know the price?', a: 'We review the details you send. If necessary, we ask for photos, measurements or a visit before sending your free written quote.' },
     ],
     related: [
@@ -692,11 +694,11 @@ const commercialPages: EnglishPage[] = [
   },
   {
     slug: 'long-distance-logistics-assistance',
-    title: 'Bespoke Long-Distance Logistics | Carcassonne',
-    description: 'Bespoke long-distance logistics from Carcassonne for belongings, luggage, keys, vehicle coordination and practical multi-stop missions in France.',
-    eyebrow: 'Complex situation · France-wide · Assessed individually',
-    heading: 'A practical long-distance mission built around the real situation',
-    intro: 'Some requests are not standard removals. You may need personal belongings collected, luggage transferred, keys handed over, a garage or relative contacted and several practical steps coordinated between Carcassonne and another French city. Each task is assessed and confirmed in writing before departure.',
+    title: 'Belongings Collection and Delivery | Carcassonne',
+    description: 'Left luggage or boxes in Carcassonne? Ask about authorised collection, key handover and delivery to another town in France. Written quotes for multi-stop trips.',
+    eyebrow: 'Long-distance logistics · Carcassonne and mainland France',
+    heading: 'Collecting your belongings when you can’t be there',
+    intro: 'Already left Carcassonne without your bags? We can assess collection from a relative, a garage or another agreed location and delivery to a different town in France. We confirm who can release the items and who will receive them before we set off.',
     frenchPath: '/mission-logistique-longue-distance/',
     image: '/images/demenagement-longue-distance.webp',
     imageAlt: 'Long-distance logistics mission from Carcassonne across France',
@@ -709,9 +711,9 @@ const commercialPages: EnglishPage[] = [
     ],
     sections: [
       {
-        title: 'One file with several practical tasks',
-        paragraphs: ['The mission may combine authorised collection of clothes or boxes, luggage transport, key handover, a meeting with a garage, photographs of a vehicle or delivery to a relative. Each task needs its own contact, authorisation and proof of completion.'],
-        bullets: ['Personal belongings and luggage', 'Keys and non-sensitive physical documents', 'Garage, insurer or authorised local contact', 'Several collection and delivery points', 'Photographs or signed handover when agreed'],
+        title: 'Who can let us in?',
+        paragraphs: ['Suppose your sister holds the keys but you will receive the boxes. Tell us where to collect the keys, which boxes to take, who needs the keys back and when you can accept delivery.'],
+        bullets: ['Permission to enter and collect', 'A list of the items to take', 'Time windows at each stop', 'A signature or photo at handover if agreed'],
       },
       {
         title: 'Passenger travel remains a separate regulated service',
@@ -879,8 +881,56 @@ function residentialPage({ slug, name, localMove, distance }: ResidentialTown): 
   };
 }
 
-const cityNotes: Record<Extract<typeof CITIES[number], { page: 'standard' }>['slug'], string> = {
-  narbonne: 'Narbonne is roughly 60 km from Carcassonne and sits just outside the stated 50 km core area, but routes can still be assessed individually.',
+function narbonnePage(city: Extract<typeof CITIES[number], { slug: 'narbonne' }>): EnglishPage {
+  return {
+    slug: 'removals-narbonne',
+    title: 'Removals to and from Narbonne | Free Written Quote',
+    description: 'Moving to Narbonne or leaving for Carcassonne? Ask in English for a free quote for furniture, a flat or a house. We check access and key handover times.',
+    eyebrow: 'Narbonne · Home removals',
+    heading: 'Removals to and from Narbonne',
+    intro: `We move furniture and entire households to and from Narbonne. Our team travels from Carcassonne, about ${city.distance} km away. As this is beyond our usual ${SITE.serviceRadius} km area, we check the route and availability before confirming a date.`,
+    frenchPath: city.fr,
+    ...townImage(city.slug),
+    serviceName: 'Removals in Narbonne',
+    highlights: [
+      { value: 'Both ways', label: 'Narbonne and Carcassonne' },
+      { value: 'English', label: 'Written enquiries welcome' },
+      { value: 'Free quote', label: 'Agreed work and price in writing' },
+    ],
+    detailsTitle: 'What time can you get the keys?',
+    detailsIntro: 'If you’re handing back one set of keys and collecting another on the same day, tell us when you have to leave and when we can start unloading.',
+    sections: [
+      {
+        title: 'A flat near Les Halles',
+        paragraphs: ['Which street leads to the entrance you actually use? If the van has to stop on the quay or around the corner, estimate the walk to the building and count any steps before the lift.'],
+        link: { href: '/en/flat-removals-carcassonne/', label: 'Check the lift and staircase' },
+      },
+      {
+        title: 'From Narbonne to Carcassonne',
+        paragraphs: ['A booked lift or a narrow street at your new home can affect when we need to load in Narbonne. Let us know about any time limits at the delivery address.'],
+        link: { href: '/en/removals-carcassonne/', label: 'Parking by neighbourhood in Carcassonne' },
+      },
+      {
+        title: 'Moving out of a house',
+        paragraphs: ['List garden furniture, tools and anything stored in the garage separately. If the van can reach a side gate, we may be able to load some items without carrying them through the house.'],
+        link: { href: '/en/moving-volume-calculator/', label: 'Build your room-by-room inventory' },
+      },
+    ],
+    steps: standardSteps,
+    faqs: [
+      { q: 'Does the quote allow for travel from Carcassonne?', a: 'Yes. We take the journey from our base into account as well as loading, delivery and the route between your two addresses.' },
+      { q: 'What if both addresses are in Narbonne?', a: 'Enter Narbonne for collection and delivery. Describe each entrance separately, for example “collect from a second-floor flat without a lift, deliver through a ground-floor garage”.' },
+      { q: 'Can I book a move for just a sofa and a wardrobe?', a: 'You can request a quote for those two items. Include their dimensions, whether the wardrobe comes apart and who will reassemble it.' },
+    ],
+    related: [
+      { href: '/en/removal-prices-carcassonne/#details', title: 'Moving costs', text: 'See how the walk from the van and the work inside the property affect the price.' },
+      { href: '/en/pianoplan-stair-climber-carcassonne/', title: 'Heavy items on stairs', text: 'Check a tricky landing, even if the item is staying in the same building.' },
+      { href: '/en/packing-service-carcassonne/', title: 'Packing help', text: 'Choose which rooms to pack yourself and what to leave to the team.' },
+    ],
+  };
+}
+
+const cityNotes: Record<Exclude<Extract<typeof CITIES[number], { page: 'standard' }>['slug'], 'narbonne'>, string> = {
   bram: 'Bram is about 23 km west of Carcassonne. Property gates, village streets and the safe parking position are useful details for the quote.',
   capendu: 'Capendu is about 18 km east of Carcassonne. Narrow village access and rural delivery points should be checked before choosing the vehicle.',
   alzonne: 'Alzonne is about 15 km west of Carcassonne. Older properties and nearby rural homes may require measurements for gates, stairs or private access roads.',
@@ -888,7 +938,7 @@ const cityNotes: Record<Extract<typeof CITIES[number], { page: 'standard' }>['sl
 
 // The Carcassonne guide and the LocalMovePage routes have their own content.
 const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && city.page !== 'dedicated')
-  .map(city => 'localMove' in city ? residentialPage(city) : ({
+  .map(city => 'localMove' in city ? residentialPage(city) : city.slug === 'narbonne' ? narbonnePage(city) : ({
   slug: `removals-${city.slug}`,
   title: `Removals in ${city.name} | English Enquiries`,
   description: `Local removals in ${city.name} near Carcassonne for homes, flats, villas, furniture and boxes. English enquiries and written quotes welcome.`,
@@ -906,18 +956,12 @@ const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && 
   sections: [
     {
       title: `Planning a move in ${city.name}`,
-      paragraphs: [cityNotes[city.slug], `Send the exact collection and delivery points rather than the town name alone. A village-centre house, an upper-floor flat and a rural property near ${city.name} require different handling and parking plans.`],
+      paragraphs: [`Send the exact collection and delivery points rather than the town name alone. A village-centre house, an upper-floor flat and a rural property near ${city.name} require different handling and parking plans.`],
       bullets: ['Complete furniture and box inventory', 'Floors, lifts, stairs and door widths', 'Gate, driveway and parking information', 'Preferred date or date range', 'Any packing, dismantling or heavy-item request'],
     },
     {
       title: `Routes between ${city.name} and Carcassonne`,
       paragraphs: [`Local routes can include a complete household, a partial move, several pieces of furniture or a shop collection. For work outside the core area, the actual mileage and schedule are assessed before confirmation.`],
-      ...(city.slug === 'narbonne' ? {
-        link: {
-          href: '/en/pianoplan-stair-climber-carcassonne/',
-          label: 'Moving a heavy item up or down stairs in Narbonne, with or without transport',
-        },
-      } : {}),
     },
     {
       title: 'A clear written scope before booking',

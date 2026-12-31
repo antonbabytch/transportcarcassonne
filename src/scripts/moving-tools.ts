@@ -28,6 +28,23 @@ export function packingList(base: number, occupants: number, factor: number) {
 
 interface InventoryLine { name: string; otherName?: string; qty: number; volume: number; }
 
+// Restore every valid custom line. The calculator has no limit on how many
+// different objects a customer can add; only dimensions and quantities are bounded.
+export function restoreCustomItems(raw: unknown) {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap(item => {
+    if (!item || typeof item.id !== 'string' || !item.id.startsWith('custom-') ||
+        typeof item.name !== 'string') return [];
+    const volume = Number(item.volume);
+    const qty = Number(item.qty);
+    if (!Number.isFinite(volume) || volume <= 0 || !Number.isFinite(qty) || qty <= 0) return [];
+    return [{
+      id: item.id, name: item.name, volume: Math.max(.01, Math.min(1000, volume)),
+      qty: Math.max(1, Math.min(99, Math.round(qty))), icon: '📐', category: 'autres', custom: true,
+    }];
+  });
+}
+
 export function inventorySummary(
   selection: InventoryLine[],
   getStorage: () => Pick<Storage, 'setItem' | 'removeItem'> = () => window.sessionStorage,
@@ -44,9 +61,11 @@ export function inventorySummary(
   try {
     const storage = getStorage();
     if (selection.length) {
+      // The marker means the *entire* list is available. If this write exceeds
+      // the storage quota, the calculator warns the customer instead.
       const display = (target: 'fr' | 'en') => selection
         .map(item => `${item.qty} × ${target === lang ? item.name : item.otherName ?? item.name}`)
-        .join(', ').slice(0, 1200);
+        .join(', ');
       storage.setItem(key, JSON.stringify({ total, fr: display('fr'), en: display('en') }));
       fields.inventaire = 1;
     } else {

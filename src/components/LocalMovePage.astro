@@ -13,7 +13,7 @@ import LocalRoutePicker from './LocalRoutePicker.astro';
 import LocalHeavyQuoteLink from './LocalHeavyQuoteLink.astro';
 import { SITE } from '../data/site.config';
 import { CITIES, relatedCities } from '../data/cities';
-import { getWorkStories, workStoryPath } from '../data/realisations';
+import { getWorkStories, storyPhoto, workStoryPath } from '../data/realisations';
 import { localMovePages } from '../data/localMovePages';
 
 interface Props {
@@ -83,7 +83,7 @@ const homes = [
   })} />
   <Header lang={lang} quoteHref="#quote" />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: home }, { name: heading }]} />
-  <main class:list={{ 'full-frames': isCastelnaudary }}>
+  <main>
     <section class="section section--navy hero">
       <div class="container split">
         <div>
@@ -109,8 +109,8 @@ const homes = [
             <p>{text} <a class="link" href={guide.href}>{guide.label} →</a></p>
             {story && (
               <a class="example" href={workStoryPath(story.slug, lang)}>
-                {story.images[0] && <img src={story.images[0].smallSrc ?? story.images[0].src}
-                  alt={story.images[0].alt} width={story.images[0].width} height={story.images[0].height} loading="lazy" decoding="async" />}
+                {story.images[0] && <img {...storyPhoto(story.images[0])}
+                  sizes="(max-width: 600px) 72px, 92px" loading="lazy" decoding="async" />}
                 <span><small>{en ? 'Our work in the Aude · Photos' : 'Nos réalisations dans l’Aude · Photos'}</small>{example} →</span>
               </a>
             )}
@@ -170,38 +170,10 @@ const homes = [
   <Footer lang={lang} invite={false} />
 </BaseLayout>
 
-<script>
-  // Keep the floating contact menu clear of links and form controls on narrow screens.
-  const contact = document.querySelector<HTMLDetailsElement>('.contact-fab');
-  if (contact && 'IntersectionObserver' in window) {
-    const mobile = window.matchMedia('(width < 1024px)');
-    const controls = document.querySelectorAll('main a, main summary, main form, .full-frames img, .site-footer');
-    let observer: IntersectionObserver | undefined;
-    const watchContactArea = () => {
-      observer?.disconnect();
-      contact.classList.remove('over-action');
-      if (!mobile.matches) return;
-      const covered = new Set<Element>();
-      const rect = contact.getBoundingClientRect();
-      observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) covered.add(entry.target);
-          else covered.delete(entry.target);
-        }
-        contact.classList.toggle('over-action', covered.size > 0);
-      }, { rootMargin: `${8 - rect.top}px 0px ${rect.bottom + 8 - innerHeight}px ${8 - rect.left}px` });
-      controls.forEach(control => observer!.observe(control));
-    };
-    watchContactArea();
-    window.addEventListener('resize', watchContactArea);
-  }
-</script>
-
 <style>
   .split { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:56px; align-items:center; }
   .hero { padding:72px 0; background:radial-gradient(ellipse at 70% 40%, rgba(234,125,58,.12), transparent 60%), var(--bg-dark); }
   .hero h1 { color:var(--text-on-dark); }
-  :global(.contact-fab.over-action:not([open]):not(:focus-within)) { visibility:hidden; }
   .hero .section-label { color:#d09a67; }
   .hero p { margin:16px 0 28px; color:rgba(255,255,255,.82); font-size:1.05rem; }
   .actions { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
@@ -213,7 +185,7 @@ const homes = [
   article { display:flex; flex-direction:column; }
   article p, .planning p, details p { margin:14px 0 20px; color:var(--text-muted); line-height:1.7; }
   .example { display:flex; gap:20px; align-items:center; padding-top:20px; border-top:1px solid var(--line); margin-top:auto; font-size:.94rem; font-weight:600; }
-  .example img { width:92px; height:108px; object-fit:cover; border-radius:var(--radius); flex:none; }
+  .example img { width:92px; height:auto; border-radius:var(--radius); flex:none; }
   .example small { display:block; font-size:.78rem; margin-bottom:6px; color:var(--accent-deep); }
   .example:hover span, .link { text-decoration:underline; text-underline-offset:3px; }
   .link { color:var(--accent-deep); font-weight:600; }
@@ -222,7 +194,6 @@ const homes = [
   .faq figure { margin:0; scroll-margin-top:100px; }
   .faq img { width:100%; height:auto; border-radius:var(--radius-lg); }
   .faq:not(.split) { max-width:860px; }
-  .full-frames .example img { height:auto; aspect-ratio:auto; object-fit:contain; }
   .faq figcaption { margin-top:12px; color:var(--text-muted); font-size:.94rem; line-height:1.55; }
   .faq h2 { margin-bottom:24px; text-wrap:balance; }
   details { margin-bottom:12px; padding:16px 20px; }
@@ -243,7 +214,7 @@ const homes = [
     .actions .btn { width:100%; }
     article, .budget { padding:20px; }
     .example { gap:14px; }
-    .example img { width:72px; height:94px; }
+    .example img { width:72px; }
     .actions { justify-content:center; }
     .btn, #quote :global(.qf__submit) { padding:14px 16px; }
   }

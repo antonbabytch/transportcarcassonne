@@ -9,7 +9,9 @@ interface Props { lang?: 'fr' | 'en'; quoteHref?: string; }
 const { lang = 'fr', quoteHref } = Astro.props;
 const isEnglish = lang === 'en';
 const home = isEnglish ? '/en/' : '/';
-const quote = isEnglish ? '/en/quote/' : '/devis/';
+const quoteLink = (source: string) => quoteHref ?? (isEnglish
+  ? `/en/quote/?source=${source}#quote`
+  : `/devis/?source=${source}#devis-wizard-title`);
 const languageSwitch = getLanguageSwitchPath(Astro.url.pathname);
 
 const navLink = (href: string, fr: string, en: string) => localizeNavLink(href, fr, en, lang);
@@ -98,7 +100,7 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
       ))}
       <a class="contact-link" href={contact.href}>{contact.label}</a>
       <div class="mobile-cta">
-        <a href={quoteHref ?? `${quote}?source=menu-mobile`} class="btn btn-primary btn-large">
+        <a href={quoteLink('menu-mobile')} class="btn btn-primary btn-large">
           {isEnglish ? 'Free quote' : 'Devis gratuit'}
         </a>
         <a href={`tel:${SITE.phone}`} class="btn btn-outline-light btn-large">{SITE.phoneDisplay}</a>
@@ -106,9 +108,9 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
     </div>
 
     <div class="nav-cta">
-      <ContactButton lang={lang} variant="header" />
+      <ContactButton lang={lang} />
       {languageSwitch && <a class="lang-switch" data-language-switch href={languageSwitch} hreflang={isEnglish ? 'fr' : 'en'} lang={isEnglish ? 'fr' : 'en'} aria-label={isEnglish ? 'Version française' : 'English version'}>{isEnglish ? 'FR' : 'EN'}</a>}
-      <a href={quoteHref ?? `${quote}?source=navigation`} class="btn btn-primary">{isEnglish ? 'Free quote' : 'Devis gratuit'}</a>
+      <a href={quoteLink('navigation')} class="btn btn-primary">{isEnglish ? 'Free quote' : 'Devis gratuit'}</a>
     </div>
 
     <button
@@ -433,6 +435,16 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
       padding-right: max(16px, env(safe-area-inset-right));
     }
   }
+
+  @media (max-width: 420px) {
+    .nav-inner {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    .nav-inner, .nav-cta, .logo { gap: 6px; }
+    .logo-mark { width: 32px; height: 32px; }
+    .logo-text strong { font-size: 13px; }
+  }
 </style>
 
 <script>
@@ -443,7 +455,13 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
   if (/^\/(?:devis|en\/quote)\/?$/.test(window.location.pathname)) {
     const quoteLanguageSwitch = getQuoteLanguageSwitchPath(window.location.pathname, window.location.search);
     document.querySelectorAll<HTMLAnchorElement>('a[data-language-switch]').forEach((link) => {
-      if (quoteLanguageSwitch) link.href = quoteLanguageSwitch;
+      if (!quoteLanguageSwitch) return;
+      link.href = quoteLanguageSwitch;
+      // Stay at the form after a calculator handoff or a language change.
+      // Heavy-item requests use their own replacement form instead.
+      if (!link.hash && new URL(link.href).searchParams.get('service') !== 'objet-lourd') {
+        link.hash = link.pathname === '/devis/' ? '#devis-wizard-title' : '#quote';
+      }
     });
   }
 
@@ -461,20 +479,28 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
   if (burgerBtn && mobileMenu) {
     const mobile = window.matchMedia('(max-width: 1240px)');
     const nav = mobileMenu.closest('nav')!;
+    const contactMenu = nav.querySelector<HTMLDetailsElement>('[data-contact-menu]');
     const setMenu = (open: boolean) => {
       mobileMenu.classList.toggle('is-open', open);
       burgerBtn.classList.toggle('is-active', open);
       burgerBtn.setAttribute('aria-expanded', String(open));
       burgerBtn.setAttribute('aria-label', (open ? burgerBtn.dataset.closeLabel : burgerBtn.dataset.openLabel)!);
       if (open) {
+        if (contactMenu) contactMenu.open = false;
         mobileMenu.scrollTop = 0;
         mobileMenu.querySelector('a')?.focus({ preventScroll: true });
       } else {
         mobileMenu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(group => { group.open = false; });
       }
     };
+    contactMenu?.addEventListener('toggle', () => {
+      if (contactMenu.open && mobileMenu.classList.contains('is-open')) setMenu(false);
+    });
     burgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
-    mobile.addEventListener('change', () => setMenu(false));
+    mobile.addEventListener('change', () => {
+      if (contactMenu) contactMenu.open = false;
+      setMenu(false);
+    });
     mobileMenu.addEventListener('click', event => {
       if (event.target instanceof Element && event.target.closest('a')) setMenu(false);
     });

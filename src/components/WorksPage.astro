@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import WorkGallery from './WorkGallery.astro';
-import { getWorkStories, workStoryPath } from '../data/realisations';
+import { getWorkStories, storyPhoto, workStoryPath } from '../data/realisations';
 import { WORK_PHOTOS, workImage } from '../data/workGallery';
 import { SITE } from '../data/site.config';
 interface Props { lang?: 'fr' | 'en' }
@@ -35,12 +35,17 @@ const path = en ? '/en/our-work/' : '/realisations/';
           </p>
           <a class="btn btn--primary" href="#photos">{en ? 'Browse the photos' : 'Parcourir les photos'}</a>
         </div>
-        <figure class="intro-photo"><img src={workImage('camion-hayon')} alt={WORK_PHOTOS[0][lang]} width="1080" height="1440" fetchpriority="high" /><figcaption>{en ? 'Loading & furniture transport' : 'Chargement & transport de mobilier'}</figcaption></figure>
+        <figure class="intro-photo">
+          <img src={workImage('camion-hayon')} alt={WORK_PHOTOS[0][lang]} width="1080" height="1440" fetchpriority="high"
+            srcset={`${workImage('camion-hayon', true)} 540w, ${workImage('camion-hayon')} 1080w`}
+            sizes="(max-width: 422px) calc(100vw - 32px), 390px" />
+          <figcaption>{en ? 'Loading & furniture transport' : 'Chargement & transport de mobilier'}</figcaption>
+        </figure>
       </div>
     </section>
     {getWorkStories(lang).filter(story => story.featured).map(story => (
       <section class="container story-card">
-        {story.images[0] && <img src={story.images[0].smallSrc ?? story.images[0].src} alt={story.images[0].alt} width="480" height="640" loading="lazy" />}
+        {story.images[0] && <img {...storyPhoto(story.images[0])} sizes="250px" loading="lazy" />}
         <div>
           <span class="section-label">{en ? 'From the field' : 'Sur le terrain'} · {story.origin}</span>
           <h2>{story.title}</h2><p>{story.description}</p>
@@ -51,7 +56,7 @@ const path = en ? '/en/our-work/' : '/realisations/';
     <div id="photos"><WorkGallery lang={lang} /></div>
   </main>
 
-  <Footer lang={lang} quoteHref={en ? '/en/quote/?source=our-work' : '/devis/?source=realisations'} invite={{
+  <Footer lang={lang} quoteHref={en ? '/en/quote/?source=our-work#quote' : '/devis/?source=realisations#devis-wizard-title'} invite={{
     title: en ? 'A similar project in mind?' : 'Un projet similaire en tête ?',
     subtitle: en ? 'Tell us what needs moving and the access at each end. We will prepare a quote for your project.' : 'Décrivez les biens à transporter et les accès. Nous étudierons ensemble les moyens adaptés à votre projet.',
   }} />
@@ -64,14 +69,14 @@ const path = en ? '/en/our-work/' : '/realisations/';
   h1 { color: white; font-size: clamp(2.6rem, 4.7vw, 4.6rem); line-height: 1.12; margin: 20px 0; }
   h1 em { color: #d6ab87; font-weight: 400; }
   .intro-layout p { color: #d8d8d8; line-height: 1.8; max-width: 590px; margin-bottom: 28px; font-size: 1.0625rem; }
-  .intro-photo { position: relative; margin: 0; border-radius: 16px; overflow: hidden; }
-  .intro-photo img { display: block; width: 100%; height: 510px; object-fit: cover; }
+  .intro-photo { position: relative; width: min(390px, 100%); margin: 0 auto; border-radius: 16px; overflow: hidden; }
+  .intro-photo img { display: block; width: 100%; height: auto; }
   .intro-photo figcaption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, #000d); padding: 42px 24px 22px; font-size: .9375rem; }
   #photos { scroll-margin-top: 90px; }
   .story-card { display: grid; grid-template-columns: minmax(150px, 250px) minmax(0, 620px); gap: clamp(24px, 5vw, 64px); align-items: center; padding-block: 48px; }
   .story-card img { width: 100%; height: auto; border-radius: var(--radius-lg); }
   .story-card h2 { margin: 12px 0; }
   .story-card p { margin-bottom: 18px; }
-  @media (max-width: 560px) { .story-card { grid-template-columns: 1fr; } .story-card img { max-height: 340px; object-fit: cover; object-position: center 70%; } }
-  @media (max-width: 800px) { .intro-layout { grid-template-columns: 1fr; gap: 32px; } .intro-photo img { height: auto; max-height: 520px; object-fit: contain; background: #111; } nav { margin-bottom: 28px; } .works-intro { padding: 32px 0 40px; } }
+  @media (max-width: 560px) { .story-card { grid-template-columns: 1fr; } .story-card img { width: auto; max-width: 250px; max-height: 340px; margin-inline: auto; } }
+  @media (max-width: 800px) { .intro-layout { grid-template-columns: 1fr; gap: 32px; } nav { margin-bottom: 28px; } .works-intro { padding: 32px 0 40px; } }
 </style>

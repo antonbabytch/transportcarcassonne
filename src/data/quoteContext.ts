@@ -54,6 +54,31 @@ function normaliseQuotePath(pathname: string) {
   return clean ? `/${clean}/` : '/';
 }
 
+// Keep the existing transport-meubles submission value. Urgency identifies
+// the request, not the contents of the van. Never forward a free-form source.
+export function urgentQuote(params: URLSearchParams) {
+  if (params.get('urgent') !== '1' || params.getAll('urgent').length !== 1) return null;
+  const source = params.get('source');
+  return {
+    source: source === 'landing-urgent' || source === 'landing-objet-oublie' ? source : null,
+    local: params.get('distance') === 'local',
+  };
+}
+
+// Enrich the submitted form, never the editable draft. A retry or a language
+// switch must not paste a second generated line into the customer's notes.
+export function setUrgentMessage(data: FormData) {
+  if (!data.has('urgent_deadline')) return;
+  const deadline = String(data.get('urgent_deadline') ?? '').trim();
+  const message = String(data.get('message') ?? '');
+  data.delete('urgent_deadline');
+  data.set('request_context', 'transport-urgent-local');
+  data.set('message', [
+    deadline ? `Urgent transport · Deadline: ${deadline}` : 'Urgent transport',
+    message,
+  ].filter(Boolean).join('\n'));
+}
+
 export function getEnglishQuotePrefill(search: string | URLSearchParams = '') {
   const params = toSearchParams(search);
   const requestedService = params.get('service');
@@ -130,6 +155,13 @@ export function getQuoteLanguageSwitchPath(pathname: string, search: string | UR
   }
   const town = getHeavyQuoteTown(source);
   if (town) safe.set('town', town.slug);
+  const urgent = urgentQuote(source);
+  if (urgent && safe.get('service') !== 'objet-lourd') {
+    safe.set('urgent', '1');
+    if (urgent.source && !safe.has('source')) safe.set('source', urgent.source);
+    if (urgent.local) safe.set('distance', 'local');
+    return `${destination}?${safe}${english ? '#devis-wizard-title' : '#quote'}`;
+  }
   const query = safe.toString();
   return query ? `${destination}?${query}` : destination;
 }

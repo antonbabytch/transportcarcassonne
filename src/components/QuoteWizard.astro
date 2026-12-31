@@ -121,7 +121,7 @@ const {
                 <input type="text" name="arrivee_code_postal_pays" placeholder="31000, France" autocomplete="section-arrivee postal-code" />
               </label>
               <label class="field">
-                <span>Date souhaitée *</span>
+                <span data-date-label>Date souhaitée *</span>
                 <input type="date" name="date_souhaitee" required />
               </label>
               <label class="field">
@@ -131,8 +131,12 @@ const {
                   <option value="date-fixe">Date fixe</option>
                   <option value="plus-moins-3-jours">± 3 jours</option>
                   <option value="plus-moins-1-semaine">± 1 semaine</option>
-                  <option value="tres-flexible">Très flexible</option>
+                  <option value="tres-flexible">Très flexible · date à confirmer</option>
                 </select>
+              </label>
+              <label class="field" data-urgent-deadline hidden>
+                <span>Transport urgent · heure limite (facultatif)</span>
+                <input type="text" name="urgent_deadline" maxlength="120" placeholder="Ex. aujourd’hui avant 17 h" disabled />
               </label>
             </div>
             <p class="wizard__notice" data-date-notice hidden>
@@ -285,8 +289,9 @@ const {
             <div class="wizard__calculator-link">
               <span aria-hidden="true">📦</span>
               <div><strong>Besoin d’aide pour le volume ?</strong><small>Faites l’inventaire pièce par pièce et reportez le résultat dans votre demande.</small></div>
-              <a href="/calculateur-volume-demenagement/?source=devis-volume">Ouvrir le calculateur →</a>
+              <a href="/calculateur-volume-demenagement/?source=devis-volume" data-open-volume>Ouvrir le calculateur →</a>
             </div>
+            <p class="wizard__notice" data-inventory hidden></p>
 
             <div class="wizard__grid wizard__grid--2">
               <label class="field">
@@ -337,7 +342,7 @@ const {
             </div>
 
             <label class="field">
-              <span>Liste ou précision utile</span>
+              <span>Votre liste ou vos précisions complémentaires</span>
               <textarea name="inventaire_details" rows="4" placeholder="Ex. canapé 3 places, lit 160 cm, armoire, 25 cartons…"></textarea>
             </label>
 
@@ -550,7 +555,7 @@ const {
   .project-card :global(li) { color: rgba(255,255,255,.9); font-size: .85rem; line-height: 1.45; }
   .wizard__draft-note { margin: 20px 0 0; color: rgba(255,255,255,.75); font-size: .72rem; line-height: 1.5; }
   .wizard__conditional { margin-top: 14px; }
-  .wizard__conditional[hidden] { display: none; }
+  .wizard__conditional[hidden], .field[hidden] { display: none; }
   .wizard__summary { margin: 18px 0 24px; padding: 18px; border-radius: var(--radius); background: var(--color-bg-alt); }
   .wizard:not(.is-enhanced) :is(.wizard__summary, .wizard__aside, .wizard__progress) { display: none; }
   .wizard:not(.is-enhanced) .wizard__layout { display: block; }
@@ -590,6 +595,7 @@ const {
 
 <script>
   import { prepareQuoteForm, quoteRoute, quoteTools, quoteVolume, showProject } from '../scripts/quote-project';
+  import { combineDetails, linkProject, projectScope, projectValues, readProject, restoreValues, saveProject } from '../scripts/quote-draft';
 
   const form = document.querySelector<HTMLFormElement>('#devis-intelligent');
 
@@ -603,13 +609,15 @@ const {
     const dateNotice = form.querySelector<HTMLElement>('[data-date-notice]');
     const videoSlot = form.querySelector<HTMLElement>('[data-video-slot]');
     const stepNames = ['Trajet', 'Accès', 'Volume', 'Visite', 'Contact'];
-    const storageKey = 'transport-carcassonne-devis-v1';
-    const params = new URLSearchParams(window.location.search);
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const draft = readProject(url);
+    const scope = projectScope(url);
     const service = params.get('service') || '';
     let currentStep = 0;
     let started = false;
 
-    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | RadioNodeList | null;
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | RadioNodeList | null;
     const value = (name: string) => {
       const item = field(name);
       return item ? String(item.value || '') : '';
@@ -649,47 +657,22 @@ const {
       if (source) setValue('lead_source', source.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 100) || 'site-web');
     };
 
-    // Include only the project steps. Never save or restore the contact
-    // step, consent, attribution, computed fields or the honeypot.
+    // Never persist contact details, consent, tracking parameters or the honeypot.
     const projectControls = steps.slice(0, -1).flatMap(step => Array.from(
       step.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')
     ));
-    let draftService = service;
-    const restoreDraft = () => {
-      try {
-        const raw = sessionStorage.getItem(storageKey);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
-        const returningWithVolume = !service && params.get('source') === 'calculateur-volume-visuel';
-        if (!draft.fields || (!returningWithVolume && draft.service !== service)) return;
-        draftService = draft.service;
-        projectControls.forEach(control => {
-          const saved = draft.fields[control.name];
-          if (typeof saved !== 'string') return;
-          if (control instanceof HTMLInputElement && ['radio', 'checkbox'].includes(control.type)) {
-            control.checked = saved === control.value;
-          } else {
-            control.value = saved;
-          }
-        });
-      } catch {
-        // A disabled or unreadable session must not block form completion.
-      }
-    };
-
-    const saveDraft = () => {
-      try {
-        const fields: Record<string, string> = {};
-        projectControls.forEach(control => {
-          if (control.disabled || !control.name) return;
-          if (control instanceof HTMLInputElement && ['radio', 'checkbox'].includes(control.type) && !control.checked) return;
-          fields[control.name] = control.value;
-        });
-        sessionStorage.setItem(storageKey, JSON.stringify({ service: draftService, fields }));
-      } catch {
-        // Storage can be unavailable in privacy mode; the form still works normally.
-      }
-    };
+    for (const name of ['request_context', 'lead_source', 'formule_prefill', 'distance_prefill',
+      'volume_offer_max', 'cartons_total', 'cartons_petits', 'cartons_grands', 'cartons_livres',
+      'contact_prefere', 'creneau_rappel']) {
+      const item = field(name);
+      if (item instanceof HTMLInputElement || item instanceof HTMLSelectElement) projectControls.push(item);
+    }
+    const selectedService = draft?.fields.type_demenagement ?? service;
+    let inventory = draft?.inventory ?? '';
+    const saveDraft = (next?: string) => saveProject({
+      scope, next, step: currentStep, inventory,
+      fields: { ...projectValues(projectControls), type_demenagement: selectedService },
+    });
 
     const setRadio = (name: string, nextValue: string) => {
       const target = form.querySelector<HTMLInputElement>(`input[name="${CSS.escape(name)}"][value="${CSS.escape(nextValue)}"]`);
@@ -697,9 +680,9 @@ const {
     };
 
     const applyQueryPrefill = () => {
-      const { volume, inventory, cartons } = quoteTools(params, undefined, 'fr');
+      const { volume, inventory: items, cartons } = quoteTools(params, undefined, 'fr');
       if (volume) setValue('volume_m3', volume);
-      if (inventory) setValue('inventaire_details', inventory);
+      if (items) inventory = items;
       for (const [name, count] of Object.entries(cartons)) setValue(name, count);
 
       const route = quoteRoute(params);
@@ -727,13 +710,13 @@ const {
       const formule = params.get('formule');
       if (formule && ['essentielle', 'confort', 'clé-en-main'].includes(formule)) setValue('formule_prefill', formule);
 
-      if (draftService && [
+      if (selectedService && [
         'livraison-leboncoin-carcassonne', 'transport-box-stockage-carcassonne', 'transport-etudiant-carcassonne',
         'transport-meubles', 'transport-piano', 'petit-demenagement', 'trajet-groupe', 'evacuation-dechets-metaux',
-      ].includes(draftService)) setValue('request_context', draftService);
-      if (draftService === 'mission-logistique') setValue('request_context', 'mission-logistique-longue-distance');
+      ].includes(selectedService)) setValue('request_context', selectedService);
+      if (selectedService === 'mission-logistique') setValue('request_context', 'mission-logistique-longue-distance');
       if (params.get('urgent') === '1') setValue('request_context', 'transport-urgent-local');
-      if (service === 'transport-piano') {
+      if (selectedService === 'transport-piano') {
         const piano = field('objet_piano') as HTMLInputElement;
         piano.checked = true;
         const notice = form.querySelector<HTMLDetailsElement>('[data-special-items]');
@@ -748,6 +731,10 @@ const {
     };
 
     const updateDateNotice = () => {
+      if (dateInput) {
+        dateInput.required = value('flexibilite_date') !== 'tres-flexible';
+        form.querySelector('[data-date-label]')!.textContent = dateInput.required ? 'Date souhaitée *' : 'Date souhaitée (facultatif)';
+      }
       if (!dateInput || !dateNotice || !dateInput.value) {
         if (dateNotice) dateNotice.hidden = true;
         return;
@@ -775,6 +762,10 @@ const {
       ].filter(Boolean).join(', ') || 'accès à préciser';
     };
 
+    const deadline = field('urgent_deadline') as HTMLInputElement;
+    const urgency = () => deadline.disabled ? '' : ['Transport urgent', deadline.value.trim()].filter(Boolean).join(' · Heure limite : ');
+    const calculatorList = () => inventory ? 'Inventaire du calculateur : ' + inventory : '';
+
     const updateProject = () => {
       updateDateNotice();
       const visit = value('visite_video');
@@ -794,7 +785,7 @@ const {
       const overview = [
         route.join(' → '),
         routeLabels[value('type_trajet')] || 'Type de trajet à préciser',
-        date ? [`Date souhaitée : ${new Date(date + 'T12:00:00').toLocaleDateString('fr-FR')}`, selected('flexibilite_date')].filter(Boolean).join(' · ') : 'Date à préciser',
+        date ? [`Date souhaitée : ${new Date(date + 'T12:00:00').toLocaleDateString('fr-FR')}`, selected('flexibilite_date')].filter(Boolean).join(' · ') : selected('flexibilite_date') || 'Date à préciser',
         volume ? `Volume indiqué : ${volume.replace('.', ',')} m³` : 'Volume à vérifier',
         `Départ : ${access('depart')}`,
         `Arrivée : ${access('arrivee')}`,
@@ -814,16 +805,16 @@ const {
         showProject(list, currentStep >= 3 ? overview.slice(0, 4) : overview);
       });
       const visitLabels: Record<string, string> = { oui: 'Oui', 'peut-etre': 'Si nécessaire', non: 'Non' };
-      const lines = [
-        ...overview,
+      const summary = [
+        ...overview.slice(3),
         selected('nombre_cartons') && `Cartons indiqués : ${selected('nombre_cartons')}`,
         value('nombre_meubles_volumineux') && `Meubles volumineux : ${value('nombre_meubles_volumineux')}`,
         value('nombre_electromenager') && `Gros électroménager : ${value('nombre_electromenager')}`,
-        value('inventaire_details').trim() && `Inventaire : ${value('inventaire_details').trim()}`,
         value('formule_prefill') && `Formule demandée : ${value('formule_prefill')}`,
         visit && `Visite vidéo : ${visitLabels[visit]}`,
         visit === 'oui' && value('creneau_visite_video') ? `Créneau : ${value('creneau_visite_video')}` : '',
-      ];
+      ].filter(Boolean);
+      const lines = [...overview.slice(0, 3), urgency(), ...summary, calculatorList(), value('inventaire_details').trim()];
       form.querySelectorAll<HTMLElement>('[data-summary]').forEach(list => showProject(list, lines));
     };
 
@@ -857,6 +848,7 @@ const {
       if (progressText) progressText.textContent = `Étape ${currentStep + 1} sur ${steps.length} · ${stepNames[currentStep]}`;
       if (errorBox) errorBox.hidden = true;
       updateProject();
+      if (shouldFocus) saveDraft();
       track('devis_step_view', { step_number: currentStep + 1, step_name: stepNames[currentStep] });
       if (shouldFocus) {
         steps[currentStep].querySelector<HTMLElement>('legend')?.focus?.();
@@ -865,13 +857,31 @@ const {
     };
 
     hydrateAttribution();
-    restoreDraft();
     applyQueryPrefill();
-    showStep(0, false);
+    if (draft) {
+      restoreValues(projectControls, draft.fields);
+      if (draft.next === 'volume' && params.get('source') === 'calculateur-volume-visuel') {
+        const tools = quoteTools(params, undefined, 'fr');
+        if (tools.volume || draft.inventory) setValue('volume_m3', tools.volume);
+        inventory = tools.inventory;
+      }
+    }
+    const urgent = value('request_context') === 'transport-urgent-local';
+    deadline.disabled = !urgent;
+    form.querySelector<HTMLElement>('[data-urgent-deadline]')!.hidden = !urgent;
+    const list = form.querySelector<HTMLElement>('[data-inventory]')!;
+    list.hidden = !inventory;
+    list.textContent = calculatorList();
+    showStep(draft?.step ?? 0, false);
+    if (draft) saveDraft();
+    linkProject(form, saveDraft);
+    form.addEventListener('formdata', ({ formData }) => {
+      formData.delete('urgent_deadline');
+      formData.set('inventaire_details', combineDetails(urgency(), value('inventaire_details'), calculatorList()));
+    });
 
     const updateDraft = () => {
       start();
-      if (currentStep === steps.length - 1) return;
       updateProject();
       saveDraft();
     };
