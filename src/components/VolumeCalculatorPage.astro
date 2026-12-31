@@ -5,7 +5,7 @@ import VolumeCalculator from './VolumeCalculator.astro';
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const quoteHref = en ? '/en/quote/?source=calculateur-volume-visuel' : '/devis/?source=calculateur-volume-visuel';
+const quoteHref = en ? '/en/quote/?source=calculateur-volume-visuel#quote' : '/devis/?source=calculateur-volume-visuel#devis-wizard-title';
 ---
 
 <MovingToolLayout lang={lang} quoteHref={quoteHref}

@@ -16,7 +16,7 @@ interface Props {
   heroPhoto?: Awaited<ReturnType<typeof storagePhoto>>;
   estimate?: { href: string; label: string };
 }
-const { page, lang = 'fr', quoteAnchor = '', estimate, heroPhoto } = Astro.props;
+const { page, lang = 'fr', quoteAnchor = lang === 'en' ? '#quote' : '#devis-wizard-title', estimate, heroPhoto } = Astro.props;
 const en = lang === 'en';
 const canonical = `${SITE.url}/${en ? 'en/' : ''}${page.slug}/`;
 const quoteHref = page.embedQuoteForm ? '#quote' : `${en ? '/en/quote/' : '/devis/'}?${new URLSearchParams(page.quote).toString()}${quoteAnchor}`;
@@ -45,7 +45,7 @@ const serviceSchema = {
   ogImage={heroPhoto?.src} ogImageAlt={heroPhoto?.alt}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <Header lang={lang} quoteHref={page.embedQuoteForm || quoteAnchor ? quoteHref : undefined} />
+  <Header lang={lang} quoteHref={quoteHref} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: page.title }]} />
 
   <main>
@@ -56,7 +56,7 @@ const serviceSchema = {
           <h1>{page.title}</h1>
           <p>{page.intro}</p>
           <div class="intent-hero__actions">
-            <a class="btn btn--primary btn--lg" href={page.embedQuoteForm ? '#quote' : quoteHref}>{page.primaryCta ?? (en ? 'Describe your project' : 'Décrire mon projet')}</a>
+            <a class="btn btn--primary btn--lg" href={quoteHref}>{page.primaryCta ?? (en ? 'Describe your project' : 'Décrire mon projet')}</a>
             <a class="intent-phone" href={`tel:${SITE.phone}`} data-source={`landing-${page.slug}`}>{page.phoneCta ?? SITE.phoneDisplay}</a>
           </div>
           {estimate && <p class="intent-estimate"><a href={estimate.href}><u>{estimate.label}</u></a></p>}

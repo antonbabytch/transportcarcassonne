@@ -59,6 +59,7 @@ export function enhanceLeadForms() {
       await postLead(data);
       // Analytics/storage failures must never turn an accepted lead into a retry.
       try {
+        form.dispatchEvent(new Event('lead-accepted'));
         trackAcceptedLead(form.name, english ? 'en' : 'fr', localStorage.getItem('cc-consent'), window.gtag,
           new URLSearchParams(window.location.search).get('qa') === '1');
       } catch { /* Analytics is optional; delivery has already succeeded. */ }

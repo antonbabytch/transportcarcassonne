@@ -34,7 +34,6 @@ const BG = '#F2F4E9';
           </a>
           <div class="dh-actions">
             <a href={en ? '/en/quote/?source=service-hero&service=demenagement-local#quote' : '/devis/?source=service-hero&service=demenagement-local#devis-wizard-title'} class="btn btn--primary btn--lg">{en ? 'Get a free quote →' : 'Devis gratuit →'}</a>
-            <a href={`tel:${SITE.phone}`} class="btn btn--outline btn--lg">{SITE.phoneDisplay}</a>
           </div>
         </div>
       </div>
@@ -64,7 +63,6 @@ const BG = '#F2F4E9';
   .dh-sub { font-size: 18px; color: var(--text-muted); max-width: 430px; margin-bottom: 32px; }
   .dh-services { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-deep); font-size: 14px; font-weight: 700; margin: -12px 0 26px; text-decoration: underline; text-underline-offset: 4px; }
   .dh-services span { width: 8px; height: 8px; border-radius: 50%; background: #39a964; box-shadow: 0 0 0 5px rgba(57, 169, 100, .12); }
-  .dh-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
   @media (max-width: 920px) {
     .dhero { min-height: 0; }
@@ -73,15 +71,14 @@ const BG = '#F2F4E9';
       -webkit-mask-image: none; mask-image: none; }
     .dhero-overlay { padding: 8px 0 6vh; }
     .dhero-text { max-width: 100%; }
+    .dh-actions .btn { width: 100%; }
   }
   @media (max-width: 600px) {
     .dh-eyebrow { margin-bottom: 14px; letter-spacing: .14em; }
     .dh-title { font-size: clamp(38px, 11vw, 46px); margin-bottom: 14px; }
     .dh-sub { font-size: 16px; margin-bottom: 0; }
     .dh-services { margin: 4px 0 10px; min-height: 44px; }
-    .dh-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
     .dh-actions .btn { padding: 12px 10px; font-size: 14px; min-height: 48px; }
-    .dh-actions a[href^="tel:"] { white-space: nowrap; }
   }
 </style>
 

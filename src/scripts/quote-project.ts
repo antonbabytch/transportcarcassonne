@@ -17,10 +17,10 @@ export function quoteTools(
       if (raw.startsWith('{')) {
         const saved = JSON.parse(raw);
         if (saved.total === Number(volume) && typeof saved[lang] === 'string') {
-          inventory = saved[lang].slice(0, 1800);
+          inventory = saved[lang];
         }
       } else {
-        inventory = raw.slice(0, 1800); // Plain text from an already open tab.
+        inventory = raw; // Plain text from an already open tab.
       }
     } catch {
       // A browser blocking session storage can still transfer the volume.

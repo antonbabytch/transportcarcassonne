@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, resolve, sep } from 'node:path';
+import sharp from 'sharp';
 import { getLanguageAlternates } from '../src/data/i18n.ts';
 import { HEAVY_ITEMS, QUOTE_SERVICE_PARAMS, getHeavyQuoteTown } from '../src/data/quoteContext.ts';
 import { CITIES } from '../src/data/cities.ts';
@@ -61,6 +62,16 @@ const errors = [];
 const warnings = [];
 const pages = [];
 const inbound = new Map();
+const imageFiles = new Map();
+let photos = 0;
+const dimensions = async src => {
+  const file = pageForHref(src);
+  if (!file || !existsSync(file)) return null;
+  if (!imageFiles.has(file)) {
+    imageFiles.set(file, sharp(file).metadata().catch(() => null));
+  }
+  return imageFiles.get(file);
+};
 
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
@@ -170,6 +181,28 @@ for (const file of htmlFiles) {
 
   for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\salt=(?:"[^"]*"|'[^']*')/i.test(match[0])) errors.push(`${route}: image sans attribut alt`);
+    // The full-screen viewer has no source until opened. Logos are vector assets.
+    const { src, srcset, sizes, width, height } = Object.fromEntries(
+      [...match[0].matchAll(/\s(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value])
+    );
+    if (!src || !/\.(?:webp|jpe?g|avif|png)(?:\?|$)/i.test(src)) continue;
+    photos++;
+    const original = await dimensions(src);
+    if (!original || original.width !== Number(width) || original.height !== Number(height)) {
+      errors.push(`${route}: fichier absent ou dimensions incorrectes pour ${src}`);
+      continue;
+    }
+    const options = srcset?.split(',') ?? [];
+    if (!sizes || options.length < 2) errors.push(`${route}: variantes adaptatives manquantes pour ${src}`);
+    for (const option of options) {
+      const [path, descriptor] = option.trim().split(/\s+/);
+      const candidate = await dimensions(path);
+      // Allow one pixel of rounding when resizing an image proportionally.
+      if (!candidate || descriptor !== `${candidate.width}w` ||
+          Math.abs(candidate.height - candidate.width * original.height / original.width) > 1) {
+        errors.push(`${route}: variante absente ou dimensions incorrectes pour ${option.trim()}`);
+      }
+    }
   }
   for (const match of schemas) {
     try { JSON.parse(match[1]); }
@@ -212,6 +245,7 @@ for (const page of pages.filter(page => !page.noindex && page.route !== '/')) {
 }
 
 console.log(`Audit SEO statique : ${pages.length} pages HTML`);
+console.log(`Images adaptatives : ${photos} emplacements, ${imageFiles.size} fichiers`);
 for (const warning of warnings) console.warn(`WARN  ${warning}`);
 for (const error of errors) console.error(`ERROR ${error}`);
 console.log(`Résultat : ${errors.length} erreur(s), ${warnings.length} avertissement(s)`);

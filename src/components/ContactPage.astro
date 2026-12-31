@@ -8,7 +8,7 @@ interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
 const questionSectionId = 'question';
-const quoteHref = en ? '/en/quote/?source=contact' : '/devis/?source=contact';
+const quoteHref = en ? '/en/quote/?source=contact#quote' : '/devis/?source=contact#devis-wizard-title';
 const helpHref = en ? '/en/help/' : '/aide/';
 const title = en ? 'Contact | Transport Carcassonne — Questions and Quotes' : 'Contact | Transport Carcassonne — Questions et devis';
 const description = en

@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site.config';
 import { workImage } from '../data/workGallery';
+import { servicePhoto } from '../data/servicePhotos';
+const [smallVan, largeVan] = await Promise.all([servicePhoto('/images/fourgon-12m3.webp'), servicePhoto('/images/fourgon-20m3.webp')]);
 
 const title = 'À propos | Transport Carcassonne — Déménageur dans l’Aude';
 const description = `Découvrez Transport Carcassonne, son organisation et les informations à vérifier avant une prestation de déménagement ou de transport. SIRET ${SITE.siret}.`;
@@ -33,7 +35,7 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
         <h2 style="margin-top:40px">Capacités de véhicule à étudier</h2>
         <div class="fleet-grid">
           <div class="fleet-item">
-            <img src="/images/fourgon-12m3.webp" alt="Exemple de véhicule pour un petit volume" width="1200" height="675" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px" />
+            <img {...smallVan} sizes="(max-width: 900px) 94vw, 340px" alt="Exemple de véhicule pour un petit volume" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px" />
             <div class="fleet-info">
               <h3>Petit volume</h3>
               <p>Une capacité compacte peut convenir à certains studios, petits logements ou accès contraints.</p>
@@ -45,7 +47,7 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
             </div>
           </div>
           <div class="fleet-item">
-            <img src="/images/fourgon-20m3.webp" alt="Exemple de véhicule pour un volume plus important" width="1200" height="675" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px" />
+            <img {...largeVan} sizes="(max-width: 900px) 94vw, 340px" alt="Exemple de véhicule pour un volume plus important" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px" />
             <div class="fleet-info">
               <h3>Volume plus important</h3>
               <p>Les logements plus grands ou trajets longs peuvent nécessiter une capacité et une organisation différentes.</p>
@@ -64,13 +66,13 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
           <img
             src={workImage('transport-carcassonne-cartons-escalier')}
             srcset={`${workImage('transport-carcassonne-cartons-escalier', true)} 540w, ${workImage('transport-carcassonne-cartons-escalier')} 1080w`}
-            sizes="(max-width: 700px) 96vw, 680px"
+            sizes="(max-width: 420px) 90vw, 380px"
             alt="Cartons regroupés près de l’escalier pour le chargement"
             width="1080"
             height="1440"
             loading="lazy"
             decoding="async"
-            style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;display:block"
+            style="width:100%;height:auto;max-width:380px;margin-inline:auto;display:block"
           />
           <figcaption>
             Photo réelle publiée dans notre galerie : des cartons regroupés près d’un escalier,

@@ -6,7 +6,7 @@ import { localizeNavLink } from '../data/i18n';
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const quoteHref = en ? '/en/quote/?source=checklist-interactive' : '/devis/?source=checklist-interactive';
+const quoteHref = en ? '/en/quote/?source=checklist-interactive#quote' : '/devis/?source=checklist-interactive#devis-wizard-title';
 const guide = localizeNavLink('/blog/checklist-demenagement-4-semaines/', 'Lire le guide complet', 'Read the full guide', lang);
 ---
 

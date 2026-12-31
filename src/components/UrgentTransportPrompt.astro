@@ -22,8 +22,8 @@ const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-
     <strong>{isEnglish ? 'Local transport in Carcassonne' : 'Transport local à Carcassonne'}</strong>
     <p>{isEnglish ? 'A sofa, a shop purchase or a small move? Call us and we will check the next available slot.' : 'Un meuble, un achat magasin ou un petit déménagement ? Appelez : nous vérifions le créneau en direct.'}</p>
     <div class="urgent-prompt__actions">
-      <a href={`tel:${SITE.phone}`} data-source="urgent-prompt">{isEnglish ? 'Call' : 'Appeler'}<span class="desktop-label"> · {SITE.phoneDisplay}</span></a>
-      <a href={isEnglish ? '/en/urgent-transport-carcassonne/' : '/transport-urgent-carcassonne/'}><span class="desktop-label">{isEnglish ? 'Details' : 'Détails'}</span><span class="mobile-label">{isEnglish ? 'Urgent move?' : 'Urgence ?'}</span> →</a>
+      <a href={`tel:${SITE.phone}`} data-source="urgent-prompt">{isEnglish ? 'Call' : 'Appeler'} · {SITE.phoneDisplay}</a>
+      <a href={isEnglish ? '/en/urgent-transport-carcassonne/' : '/transport-urgent-carcassonne/'}>{isEnglish ? 'Details' : 'Détails'} →</a>
     </div>
   </aside>
 )}
@@ -65,26 +65,7 @@ const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-
   .urgent-prompt__actions a:first-child { background: var(--accent); color: #15100a; border-radius: 6px; padding: 10px 13px; font-weight: 800; }
   .urgent-prompt__actions a:last-child { color: var(--accent-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-  .mobile-label { display: none; }
-  @media (width < 1024px) {
-    .urgent-prompt {
-      left: max(10px, env(safe-area-inset-left));
-      right: calc(68px + max(20px, env(safe-area-inset-right)));
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      width: auto;
-      max-width: 300px;
-      padding: 3px 44px 3px 4px;
-      font-size: .8rem;
-    }
-    .urgent-prompt > p, .urgent-prompt > strong, .desktop-label { display: none; }
-    .mobile-label { display: inline; }
-    .urgent-prompt__actions { margin: 0; gap: 4px; justify-content: space-evenly; }
-    .urgent-prompt__actions a { display: flex; align-items: center; min-height: 44px; gap: 3px; }
-    .urgent-prompt__actions a:first-child { padding: 6px 10px; }
-    .urgent-prompt__close { top: 50%; transform: translateY(-50%); right: 0; width: 44px; height: 44px; }
-    .urgent-prompt.near-action, :global(body:has(form :focus)) .urgent-prompt { visibility: hidden; }
-  }
-  @media (max-height: 440px) {
+  @media (width < 1024px), (max-height: 440px) {
     .urgent-prompt { display: none; }
   }
 </style>
@@ -95,7 +76,12 @@ const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-
     if (!prompt) return;
     try { if (sessionStorage.getItem('tc-urgent-prompt-dismissed') === '1') return; } catch (e) {}
 
+    var desktop = window.matchMedia('(min-width: 1024px)');
     var showWhenClear = function () {
+      if (!desktop.matches) {
+        desktop.addEventListener('change', showWhenClear, { once: true });
+        return;
+      }
       var cookie = document.getElementById('cc-banner');
       if (cookie && !cookie.hasAttribute('hidden')) {
         window.setTimeout(showWhenClear, 750);

@@ -1,4 +1,5 @@
 import { getHeavyQuoteTown, HEAVY_ITEMS } from '../data/quoteContext.ts';
+import { shortProject } from './quote-draft.ts';
 
 const services = {
   up: 'Montée par l’escalier', down: 'Descente par l’escalier',
@@ -45,6 +46,9 @@ export function initHeavyQuote(form: HTMLFormElement) {
   const departure = field('depart_ville');
   if (town && !departure.value) departure.value = town.name;
   const date = field('date_souhaitee');
+  shortProject(form, 'heavy:' + [town?.slug, item.value].join(':'), [
+    item, service, departure, destination, model, weight, access, date, notes,
+  ]);
   date.min = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date());
 
   function update() {

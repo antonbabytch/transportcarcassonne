@@ -15,7 +15,7 @@ const quoteHref = `/devis/?${new URLSearchParams({
   service: 'demenagement-longue-distance',
   depart: 'Carcassonne',
   arrivee: route.destination,
-}).toString()}`;
+}).toString()}#devis-wizard-title`;
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -43,7 +43,7 @@ const faqSchema = {
 <BaseLayout title={route.metaTitle} description={route.metaDescription} canonical={canonical}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <Header />
+  <Header quoteHref={quoteHref} />
   <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Longue distance', href: '/services/demenagement-longue-distance/' }, { name: `Carcassonne–${route.destination}` }]} />
 
   <main>

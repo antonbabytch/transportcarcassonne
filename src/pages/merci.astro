@@ -57,14 +57,6 @@ const description = 'Votre demande de devis a bien été reçue. Elle sera étud
   <Footer invite={false} />
 </BaseLayout>
 
-<script>
-  try {
-    if (location.hash !== '#photos') sessionStorage.removeItem('transport-carcassonne-devis-v1');
-  } catch {
-    // Le stockage de session peut être indisponible en navigation privée.
-  }
-</script>
-
 <style>
   .merci-section {
     min-height: 70vh;

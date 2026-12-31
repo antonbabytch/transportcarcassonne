@@ -166,7 +166,8 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
       <p class="vehicle-advice" data-vehicle-advice>{en ? 'Add your furniture for an idea of vehicle size.' : 'Ajoutez vos meubles pour obtenir un premier repère.'}</p>
       <div class="summary-stats"><div><strong data-total-items>0</strong><span>{en ? 'items' : 'unités'}</span></div><div><strong data-total-lines>0</strong><span>{en ? 'item types' : 'types d’objet'}</span></div></div>
       <a class="btn btn--primary summary-cta" data-volume-devis-link href={quoteHref}>{en ? 'Use this inventory for my quote →' : 'Utiliser cet inventaire pour mon devis →'}</a>
-      <p class="summary-note" data-transfer-note hidden>{en ? 'Your browser couldn’t save the list. Only the volume will carry over. Please copy the item details into your request.' : 'Votre navigateur n’a pas pu enregistrer la liste. Seul le volume sera transmis. Pensez à recopier les objets dans votre demande.'}</p>
+      <p class="summary-note" role="status" data-storage-note hidden>{en ? 'Your changes may not be saved in this browser. Keep a copy of your inventory before leaving this page.' : 'Vos modifications risquent de ne pas être enregistrées dans ce navigateur. Gardez une copie de votre inventaire avant de quitter cette page.'}</p>
+      <p class="summary-note" role="status" data-transfer-note hidden>{en ? 'Only the volume will carry over. Please copy the item details into your request.' : 'Seul le volume sera transmis. Pensez à recopier les objets dans votre demande.'}</p>
       <p class="summary-note">{en ? 'This is a guide only. We’ll check the volume, dismantling and access before confirming your quote.' : 'Estimation indicative, non contractuelle. Le volume, le démontage et les accès seront vérifiés avant le devis définitif.'}</p>
     </aside>
   </div>
@@ -256,13 +257,15 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
   .summary-stats span { color: var(--text-muted); font-size: .66rem; }
   .summary-cta { margin: 18px 20px 10px; white-space: normal; text-align: center; justify-content: center; }
   .summary-note { padding: 0 20px 20px; color: var(--text-muted); font-size: .66rem; line-height: 1.5; }
+  .summary-note[role="status"] { font-size: .875rem; color: var(--text); }
   @media (max-width: 980px) { .calculator-shell { grid-template-columns: 1fr; } .volume-summary { position: static; } .selected-list { max-height: 240px; } }
   @media (max-width: 720px) { .volume-intro { align-items: start; flex-direction: column; gap: 14px; } .volume-intro__step { display: none; } .inventory-panel { padding: 16px; } .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .custom-object__form { grid-template-columns: 1fr 1fr; } .custom-object__form .custom-name { grid-column: 1 / -1; } }
   @media (max-width: 430px) { .item-grid { grid-template-columns: 1fr; } .item-card { grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; } .item-card__visual { grid-row: 1 / 3; align-self: stretch; min-height: 108px; } .item-card__body { min-height: 0; padding: 12px 10px 2px; } .qty-control { margin: 6px 8px 9px; } .custom-object__form { grid-template-columns: 1fr; } .custom-object__form .custom-name { grid-column: auto; } }
 </style>
 
 <script>
-  import { inventorySummary, quoteLinks } from '../scripts/moving-tools';
+  import { inventorySummary, quoteLinks, restoreCustomItems } from '../scripts/moving-tools';
+  import { resumeCalculation } from '../scripts/quote-draft';
 
   interface Item {
     id: string;
@@ -296,7 +299,14 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
   const loadScale = root.querySelector<HTMLElement>('[data-load-scale]')!;
   const devisLink = root.querySelector<HTMLAnchorElement>('[data-volume-devis-link]')!;
   const transferNote = root.querySelector<HTMLElement>('[data-transfer-note]')!;
+  const storageNote = root.querySelector<HTMLElement>('[data-storage-note]')!;
   const updateLinks = quoteLinks(devisLink);
+  if (new URLSearchParams(location.search).get('source') === 'devis-volume') {
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link?.href === devisLink.href) resumeCalculation();
+    });
+  }
   const customForm = root.querySelector<HTMLFormElement>('[data-custom-form]')!;
   let activeCategory = tabs[0].dataset.categoryTab;
   let customItems: Item[] = [];
@@ -386,8 +396,10 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
     });
     updateLinks(fields);
     if (save) {
-      try { localStorage.setItem(storageKey, JSON.stringify({ quantities, customItems })); }
-      catch { /* The calculator still works without local storage. */ }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ quantities, customItems }));
+        storageNote.hidden = true;
+      } catch { storageNote.hidden = false; }
     }
   }
 
@@ -413,15 +425,8 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
       const quantities = saved?.quantities ?? JSON.parse(localStorage.getItem(legacyKey) || '{}');
       inputs.forEach(input => { input.value = String(quantities[input.id] ?? 0); });
-      if (Array.isArray(saved?.customItems)) {
-        customItems = saved.customItems.filter((item: Item) => item &&
-          typeof item.id === 'string' && item.id.startsWith('custom-') &&
-          typeof item.name === 'string' && Number(item.volume) > 0 && Number(item.qty) > 0,
-        ).slice(0, 30).map((item: Item) => ({
-          ...item, volume: clamp(item.volume, .01, 1000), qty: Math.round(clamp(item.qty, 1, 99)), custom: true,
-        }));
-      }
-    } catch { /* Start with an empty inventory if storage is unavailable. */ }
+      customItems = restoreCustomItems(saved?.customItems);
+    } catch { storageNote.hidden = false; }
   }
 
   root.addEventListener('click', event => {
@@ -448,8 +453,11 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
     } else if (button.hasAttribute('data-reset-volume')) {
       inputs.forEach(input => { input.value = '0'; });
       customItems = [];
-      try { localStorage.removeItem(storageKey); localStorage.removeItem(legacyKey); }
-      catch { /* Reset the visible list even if storage is unavailable. */ }
+      try {
+        localStorage.removeItem(storageKey);
+        localStorage.removeItem(legacyKey);
+        storageNote.hidden = true;
+      } catch { storageNote.hidden = false; }
       compute(false);
     }
   });

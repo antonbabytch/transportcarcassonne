@@ -5,7 +5,7 @@ import { localizeNavLink } from '../data/i18n';
 interface Props { lang: 'fr' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const quoteHref = en ? '/en/quote/?source=outils' : '/devis/?source=outils';
+const quoteHref = en ? '/en/quote/?source=outils#quote' : '/devis/?source=outils#devis-wizard-title';
 const tools = [
   {
     title: en ? 'Moving volume calculator' : 'Calculateur de volume',

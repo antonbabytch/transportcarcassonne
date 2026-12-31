@@ -2,7 +2,6 @@
 import { SITE } from '../data/site.config';
 import { SERVICES } from '../data/services';
 import UrgentTransportPrompt from '../components/UrgentTransportPrompt.astro';
-import ContactButton from '../components/ContactButton.astro';
 import { getLanguageAlternates } from '../data/i18n';
 
 interface Props {
@@ -269,11 +268,10 @@ const schemaOrg = {
 
     <UrgentTransportPrompt lang={isEnglish ? 'en' : 'fr'} />
 
-    <ContactButton lang={isEnglish ? 'en' : 'fr'} />
-
     <script>
-      // Keep floating shortcuts off form fields, calculators and the footer's own actions.
-      if ('IntersectionObserver' in window) {
+      // Keep the desktop prompt off form fields, calculators and the footer's own actions.
+      const prompt = document.querySelector<HTMLElement>('.urgent-prompt');
+      if (prompt && 'IntersectionObserver' in window) {
         const visibleControls = new Set<Element>();
         const observer = new IntersectionObserver(entries => {
           for (const { target, isIntersecting } of entries) {
@@ -285,12 +283,11 @@ const schemaOrg = {
         document.querySelectorAll('form, .calc, .volume-tool, .packing-layout, .checklist-tool, .site-footer')
           .forEach(element => observer.observe(element));
 
-        // A prompt can also obscure ordinary copy. Watch only the actual footprint
-        // of each shortcut so a card in the opposite column doesn't hide it.
+        // Watch only the prompt's footprint so unrelated copy doesn't hide it.
         const copy = document.querySelectorAll(
           ':is(main, section, article) :is(h1, h2, h3, h4, p, a, button, summary, li, dt, dd, figcaption, table, .price-table, .section-label, .case-price, .gar-num)'
         );
-        document.querySelectorAll<HTMLElement>('.urgent-prompt, .contact-fab').forEach(shortcut => {
+        function guardCopy(shortcut: HTMLElement) {
           let guard: IntersectionObserver | undefined;
           function measure() {
             guard?.disconnect();
@@ -312,7 +309,8 @@ const schemaOrg = {
           // Also handles the delayed prompt appearing and changes to its line wraps.
           new ResizeObserver(measure).observe(shortcut);
           window.addEventListener('resize', measure);
-        });
+        }
+        guardCopy(prompt);
       }
     </script>
 
@@ -529,16 +527,16 @@ const schemaOrg = {
 
   html { scroll-behavior: smooth; }
   #quote { scroll-margin-top: 100px; }
-  :is(.urgent-prompt, .contact-fab):not([open], :focus-within) {
+  .urgent-prompt:not(:focus-within) {
     transition: visibility 0s .2s;
   }
-  :is(.urgent-prompt, .contact-fab).covers-copy:not([open], :focus-within),
-  .controls-in-view :is(.urgent-prompt, .contact-fab):not([open], :focus-within) {
+  .urgent-prompt.covers-copy:not(:focus-within),
+  .controls-in-view .urgent-prompt:not(:focus-within) {
     visibility: hidden;
     transition-delay: 0s;
   }
   @media (max-width: 1240px) {
-    body:has(.mobile-menu.is-open) :is(.contact-fab, .urgent-prompt, .cc-banner) {
+    body:has(.mobile-menu.is-open) :is(.urgent-prompt, .cc-banner) {
       visibility: hidden;
     }
   }

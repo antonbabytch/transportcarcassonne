@@ -32,7 +32,7 @@ const heavyItem = articlePath === UPPER_FLOOR_GUIDE[lang] ||
 const quotePath = en ? '/en/quote/' : '/devis/';
 const quoteHref = heavyItem ? `${quotePath}?service=objet-lourd&source=pianoplan` : `${quotePath}?${new URLSearchParams({
   source: articleSources[postSlug] ?? 'article-blog',
-}).toString()}`;
+}).toString()}${en ? '#quote' : '#devis-wizard-title'}`;
 const whatsappText = en
   ? 'Hello, I need a quote for a heavy item. Town: … / Item: … / Floor: …'
   : 'Bonjour, je souhaite un devis pour déplacer un objet lourd. Commune : … / Objet : … / Étage : …';
@@ -99,6 +99,8 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
           {post.data.image && (
             <figure class="article-cover">
               <img src={post.data.image} alt={post.data.imageAlt ?? post.data.title}
+                srcset={post.data.imageThumbnail ? `${post.data.imageThumbnail} 512w, ${post.data.image} ${post.data.imageWidth}w` : undefined}
+                sizes="(max-width: 900px) calc(100vw - 32px), 760px"
                 width={post.data.imageWidth} height={post.data.imageHeight} decoding="async" />
               {post.data.imageCaption && <figcaption>{post.data.imageCaption}</figcaption>}
             </figure>

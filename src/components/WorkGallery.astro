@@ -27,8 +27,10 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
         <a class="photo-link" href={preview ? galleryPath : workImage(photo.id)}
           data-photo={!preview ? photo.id : undefined} data-caption={photo[lang]}
           aria-label={preview ? `${en ? 'Explore our work' : 'Voir nos réalisations'} : ${photo[lang]}` : `${en ? 'Enlarge' : 'Agrandir'} : ${photo[lang]}`}>
-          <img src={workImage(photo.id, true)} srcset={`${workImage(photo.id, true)} 540w, ${workImage(photo.id)} ${photo.width ?? 1080}w`}
-            sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 45vw, 30vw"
+          <img src={workImage(photo.id)} srcset={`${workImage(photo.id, true)} 540w, ${workImage(photo.id)} ${photo.width ?? 1080}w`}
+            sizes={preview
+              ? '(max-width: 768px) min(540px, 94vw), (max-width: 900px) 45vw, min(355px, 30vw)'
+              : '(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 45vw, min(355px, 30vw)'}
             alt={photo[lang]} width={photo.width ?? 1080} height={photo.height ?? 1440} loading="lazy" decoding="async" />
           <span class="photo-open" aria-hidden="true">{preview ? (en ? 'Explore our work' : 'Voir nos réalisations') : (en ? 'View photo' : 'Voir la photo')} <span>＋</span></span>
         </a>
@@ -72,8 +74,8 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
       image!.src = link.href;
       image!.alt = link.dataset.caption || '';
       const thumbnail = link.querySelector('img');
-      image!.width = thumbnail?.width || 1080;
-      image!.height = thumbnail?.height || 1440;
+      image!.width = Number(thumbnail?.getAttribute('width')) || 1080;
+      image!.height = Number(thumbnail?.getAttribute('height')) || 1440;
       caption!.textContent = image!.alt;
       counter!.textContent = `${index + 1} / ${activeLinks.length}`;
     }
@@ -121,9 +123,9 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
   .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .photo-grid figure { margin: 0; min-width: 0; }
   .photo-grid figure[hidden] { display: none; }
-  .photo-link { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--color-navy); aspect-ratio: 3/4; }
-  .photo-link img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-  .photo-link:hover img { transform: scale(1.025); }
+  .photo-link { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--color-navy); }
+  .photo-link img { width: 100%; height: auto; display: block; }
+  .photo-link:hover .photo-open { border-color: var(--color-accent); }
   .photo-open { position: absolute; bottom: 14px; right: 14px; left: 14px; display: flex; justify-content: space-between; align-items: center; padding: 11px 15px; border: 1px solid #ffffff42; border-radius: 8px; background: #15191ce6; color: white; font-size: .875rem; }
   .photo-open span { font-size: 1.25rem; }
   figcaption { font-size: 1rem; line-height: 1.5; padding-top: 14px; }
@@ -137,6 +139,9 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
   .viewer-figure figcaption { text-align: center; color: #eee; }
   .work-gallery :is(a, button):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
   @media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery-heading { align-items: start; flex-direction: column; } }
+  @media (max-width: 768px) {
+    .work-gallery--preview .photo-grid { grid-template-columns: minmax(0, 540px); justify-content: center; }
+    .work-gallery--preview .photo-grid > figure:not(:first-child) { display: none; }
+  }
   @media (max-width: 600px) { .work-gallery { padding: 46px 0; } .photo-grid { grid-template-columns: 1fr; gap: 28px; } .gallery-filters { gap: 8px; } .gallery-filters button { font-size: .875rem; padding: 10px 14px; } .photo-dialog { padding: 12px; } .viewer-figure img { height: 58dvh; } }
-  @media (prefers-reduced-motion: reduce) { .photo-link img { transition: none; } .photo-link:hover img { transform: none; } }
 </style>
