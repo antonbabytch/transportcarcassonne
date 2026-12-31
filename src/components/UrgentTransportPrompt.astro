@@ -105,7 +105,7 @@ const hideOnThisPage = /^\/(?:transport-urgent-carcassonne|en\/urgent-transport-
       // Leave the bottom of the viewport free when an action scrolls into it.
       if (!window.IntersectionObserver) return;
       var home = prompt.hasAttribute('data-home');
-      var actions = document.querySelectorAll('.btn, .lift-actions, form, [data-photo-action], h1, .article-body, .dhero, .home-quick, .move-spotlight');
+      var actions = document.querySelectorAll('.btn, .lift-actions, form, [data-photo-action], h1, .article-body, .dhero, .home-quick');
       var nearby = new Set();
       var observer;
       function updateVisibility(entries) {
