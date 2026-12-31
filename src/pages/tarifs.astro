@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CTA from '../components/CTA.astro';
 import MovePlanning from '../components/MovePlanning.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
@@ -148,13 +147,10 @@ const tarifFaqs = [
     </div>
   </main>
 
-  <CTA
-    title="Obtenez un devis adapté à votre projet"
-    subtitle="Indiquez le volume, les accès, le trajet et la date souhaitée pour recevoir une proposition personnalisée."
-    btnHref="/devis/?source=tarifs"
-  />
-
-  <Footer />
+  <Footer quoteHref="/devis/?source=tarifs" invite={{
+    title: "Obtenez un devis adapté à votre projet",
+    subtitle: "Indiquez le volume, les accès, le trajet et la date souhaitée pour recevoir une proposition personnalisée.",
+  }} />
 </BaseLayout>
 
 <style>

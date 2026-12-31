@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CTA from '../components/CTA.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { SITE } from '../data/site.config';
 
@@ -208,13 +207,7 @@ const faqs = [
 
   <div id="quote"><QuoteForm title="Devis pour votre petit déménagement" subtitle="Décrivez votre projet · réponse selon nos disponibilités" /></div>
 
-  <CTA
-    btnHref="#quote"
-    title="Un seul meuble ou un studio à déménager ?"
-    subtitle="Décrivez le volume, les accès et le trajet pour recevoir une proposition personnalisée."
-  />
-
-  <Footer quoteHref="#quote" />
+  <Footer invite={false} />
 </BaseLayout>
 
 <style>

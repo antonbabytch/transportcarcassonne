@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
-import CTA from './CTA.astro';
 import type { Realisation, RealisationImage } from '../data/realisations';
 import { SITE } from '../data/site.config';
 
@@ -128,11 +127,12 @@ const articleSchema = {
         </div>
       </section>
     </article>
-
-    <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={localMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.')} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quoteHref} />
   </main>
 
-  <Footer lang={lang} quoteHref={quoteHref} />
+  <Footer lang={lang} quoteHref={quoteHref} invite={{
+    title: en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?',
+    subtitle: localMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.'),
+  }} />
 </BaseLayout>
 
 <style>

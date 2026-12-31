@@ -176,7 +176,7 @@ const homes = [
       </QuoteForm>
     </div>
   </main>
-  <Footer lang={lang} quoteHref="#quote" />
+  <Footer lang={lang} invite={false} />
 </BaseLayout>
 
 <script>
@@ -184,7 +184,7 @@ const homes = [
   const contact = document.querySelector<HTMLDetailsElement>('.contact-fab');
   if (contact && 'IntersectionObserver' in window) {
     const mobile = window.matchMedia('(width < 1024px)');
-    const controls = document.querySelectorAll('main a, main summary, main form, .full-frames img, .footer-invite');
+    const controls = document.querySelectorAll('main a, main summary, main form, .full-frames img, .site-footer');
     let observer: IntersectionObserver | undefined;
     const watchContactArea = () => {
       observer?.disconnect();

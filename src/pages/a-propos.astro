@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CTA from '../components/CTA.astro';
 import { SITE } from '../data/site.config';
 import { workImage } from '../data/workGallery';
 
@@ -140,9 +139,10 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
     </div>
   </section>
 
-  <CTA />
-
-  <Footer />
+  <Footer quoteHref="/devis/?source=cta" invite={{
+    title: 'Prêt à déménager ?',
+    subtitle: 'Décrivez votre projet en quelques minutes pour recevoir un devis adapté.',
+  }} />
 </BaseLayout>
 
 <style>
@@ -211,6 +211,7 @@ const description = `Découvrez Transport Carcassonne, son organisation et les i
   @media (max-width: 900px) {
     .about-layout { grid-template-columns: 1fr; }
     .about-sidebar { position: static; }
+    .about-contact-block { display: none; }
     .fleet-grid { grid-template-columns: 1fr; }
     .engagements-grid { grid-template-columns: 1fr; }
   }

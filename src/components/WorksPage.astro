@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import CTA from './CTA.astro';
 import WorkGallery from './WorkGallery.astro';
 import { getWorkStories, workStoryPath } from '../data/realisations';
 import { WORK_PHOTOS, workImage } from '../data/workGallery';
@@ -50,9 +49,12 @@ const path = en ? '/en/our-work/' : '/realisations/';
       </section>
     ))}
     <div id="photos"><WorkGallery lang={lang} /></div>
-    <CTA title={en ? 'A similar project in mind?' : 'Un projet similaire en tête ?'} subtitle={en ? 'Tell us what needs moving and the access at each end. We will prepare a quote for your project.' : 'Décrivez les biens à transporter et les accès. Nous étudierons ensemble les moyens adaptés à votre projet.'} btnLabel={en ? 'Request a free quote' : 'Demander un devis gratuit'} btnHref={en ? '/en/quote/?source=our-work' : '/devis/?source=realisations'} />
   </main>
-  <Footer lang={lang} />
+
+  <Footer lang={lang} quoteHref={en ? '/en/quote/?source=our-work' : '/devis/?source=realisations'} invite={{
+    title: en ? 'A similar project in mind?' : 'Un projet similaire en tête ?',
+    subtitle: en ? 'Tell us what needs moving and the access at each end. We will prepare a quote for your project.' : 'Décrivez les biens à transporter et les accès. Nous étudierons ensemble les moyens adaptés à votre projet.',
+  }} />
 </BaseLayout>
 <style>
   .works-intro { background: var(--color-navy); color: white; padding: 48px 0 64px; }

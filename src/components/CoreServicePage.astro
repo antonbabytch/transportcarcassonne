@@ -5,7 +5,6 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import QuoteForm from './QuoteForm.astro';
-import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import PianoplanCityLinks from './PianoplanCityLinks.astro';
@@ -485,14 +484,10 @@ const pageDescription = content.metaDescription;
 
   {!isPiano && <div id="quote"><QuoteForm lang={lang} prefilledService={service.slug} /></div>}
 
-  <CTA
-    title={isPiano ? (en ? 'Need to move a piano?' : 'Un piano à déplacer ?') : (en ? 'Ready to plan your move?' : `Prêt pour votre ${service.name.toLowerCase()} ?`)}
-    subtitle={en ? 'Tell us what you need. We’ll get back to you about availability.' : 'Décrivez votre projet · réponse selon nos disponibilités.'}
-    btnLabel={en ? 'Free quote →' : undefined}
-    btnHref={quoteHref}
-  />
-
-  <Footer lang={lang} quoteHref={quoteHref} />
+  <Footer lang={lang} quoteHref={quoteHref} invite={isPiano ? {
+    title: en ? 'Need to move a piano?' : 'Un piano à déplacer ?',
+    subtitle: en ? 'Tell us what you need. We’ll get back to you about availability.' : 'Décrivez votre projet · réponse selon nos disponibilités.',
+  } : false} />
 </BaseLayout>
 
 <style>

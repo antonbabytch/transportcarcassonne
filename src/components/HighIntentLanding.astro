@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import QuoteForm from './QuoteForm.astro';
 import StoragePhoto from './StoragePhoto.astro';
@@ -158,24 +157,20 @@ const serviceSchema = {
     </section>
   </main>
 
-  {page.embedQuoteForm ? (
+  {page.embedQuoteForm && (
     <div id="quote">
-    <QuoteForm
-      lang={lang}
-      title={page.ctaTitle ?? (en ? 'Describe your project' : 'Décrivez votre mission sur mesure')}
-      subtitle={page.ctaSubtitle ?? (en ? 'Tell us the addresses, preferred date, inventory and practical arrangements.' : 'Indiquez les lieux, la date, les biens concernés et les démarches pratiques à coordonner.')}
-      prefilledService={page.quote.service}
-    />
+      <QuoteForm
+        lang={lang}
+        title={page.ctaTitle ?? (en ? 'Describe your project' : 'Décrivez votre mission sur mesure')}
+        subtitle={page.ctaSubtitle ?? (en ? 'Tell us the addresses, preferred date, inventory and practical arrangements.' : 'Indiquez les lieux, la date, les biens concernés et les démarches pratiques à coordonner.')}
+        prefilledService={page.quote.service}
+      />
     </div>
-  ) : (
-    <CTA
-      title={page.ctaTitle ?? (en ? 'Planning a move in Carcassonne?' : 'Un projet à chiffrer à Carcassonne ?')}
-      subtitle={page.ctaSubtitle ?? (en ? 'Share both addresses, the inventory and access details for a quote tailored to the move.' : 'Transmettez les adresses, l’inventaire et les contraintes d’accès pour recevoir une proposition adaptée au périmètre réel.')}
-      btnLabel={en ? 'Free quote' : undefined}
-      btnHref={quoteHref}
-    />
   )}
-  <Footer lang={lang} quoteHref={page.embedQuoteForm || quoteAnchor ? quoteHref : undefined} />
+  <Footer lang={lang} quoteHref={quoteHref} invite={page.embedQuoteForm ? false : {
+    title: page.ctaTitle ?? (en ? 'Planning a move in Carcassonne?' : 'Un projet à chiffrer à Carcassonne ?'),
+    subtitle: page.ctaSubtitle ?? (en ? 'Share both addresses, the inventory and access details for a quote tailored to the move.' : 'Transmettez les adresses, l’inventaire et les contraintes d’accès pour recevoir une proposition adaptée au périmètre réel.'),
+  }} />
 </BaseLayout>
 
 <style>

@@ -208,7 +208,7 @@ const guides = en ? HOME_EN.guides : [
   <div id="quote">
     <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`} />
   </div>
-  <Footer lang={lang} quoteHref="#quote" />
+  <Footer lang={lang} invite={false} />
 </BaseLayout>
 
 <script>

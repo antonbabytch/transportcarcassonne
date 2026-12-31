@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import LocalRoutePicker from '../components/LocalRoutePicker.astro';
 import LocalHeavyQuoteLink from '../components/LocalHeavyQuoteLink.astro';
-import CTA from '../components/CTA.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PianoplanCityLinks from '../components/PianoplanCityLinks.astro';
@@ -428,13 +427,7 @@ const cityFaq = extra?.faq ?? [];
     </QuoteForm>
   </div>
 
-  <CTA
-    title={`Déménagement à ${city.name} ?`}
-    btnHref={quoteHref}
-    subtitle="Indiquez les adresses, le volume, les accès et la date souhaitée pour une proposition personnalisée."
-  />
-
-  <Footer quoteHref={quoteHref} />
+  <Footer invite={false} />
 </BaseLayout>
 
 <style>

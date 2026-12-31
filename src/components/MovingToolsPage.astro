@@ -1,6 +1,5 @@
 ---
 import MovingToolLayout from '../layouts/MovingToolLayout.astro';
-import CTA from './CTA.astro';
 import { localizeNavLink } from '../data/i18n';
 
 interface Props { lang: 'fr' | 'en'; }
@@ -32,6 +31,10 @@ const tools = [
 ---
 
 <MovingToolLayout lang={lang} quoteHref={quoteHref}
+  invite={{
+    title: en ? 'Ready to describe your move?' : 'Vos premières estimations sont prêtes ?',
+    subtitle: en ? 'Include your inventory, route, preferred date and access details.' : 'Réunissez-les dans une seule demande avec le trajet, la date et les accès.',
+  }}
   title={en ? 'Moving tools: volume, boxes and checklist' : 'Outils pour préparer un déménagement'}
   description={en ? 'Plan your move in Carcassonne. Estimate your volume and packing materials, follow a printable moving checklist and check shared-load options.' : 'Calculez votre volume et vos cartons, suivez une checklist interactive et consultez les possibilités de trajets groupés depuis Carcassonne.'}
   label={en ? 'Moving tools' : 'Préparation autonome'}
@@ -58,12 +61,6 @@ const tools = [
         <p>{en ? 'Moving the same load can take longer if the van has to park down the street or the wardrobe won’t fit in the lift. In your quote request, tell us about stairs, lifts, narrow passages, parking and heavy items. If we need photos, we’ll agree how to share them after first contact.' : 'Un même volume peut demander une organisation très différente selon les étages, la largeur des passages, l’ascenseur, le stationnement et les objets lourds. Indiquez ces contraintes dans votre demande de devis. Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après un premier échange.'}</p>
       </div>
     </section>
-    <CTA
-      title={en ? 'Ready to describe your move?' : 'Vos premières estimations sont prêtes ?'}
-      subtitle={en ? 'Include your inventory, route, preferred date and access details.' : 'Réunissez-les dans une seule demande avec le trajet, la date et les accès.'}
-      btnLabel={en ? 'Request a quote →' : 'Demander un devis →'}
-      btnHref={quoteHref}
-    />
   </Fragment>
 </MovingToolLayout>
 

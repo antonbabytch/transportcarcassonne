@@ -5,7 +5,6 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import GoogleReviews from './GoogleReviews.astro';
-import CTA from './CTA.astro';
 import { SITE } from '../data/site.config';
 import { PIANOPLAN_PATHS, UPPER_FLOOR_GUIDE } from '../data/i18n';
 import { stairs as hero, safe as detail } from '../data/pianoplanPhotos';
@@ -183,8 +182,10 @@ const preQuoteSteps = en ? [
       </div>
     </section>
   </main>
-  <CTA title={en ? 'A piano or heavy item to move?' : 'Un piano ou un objet lourd à déplacer ?'} subtitle={en ? 'Let’s check the item and access together before confirming the move.' : 'Vérifions ensemble l’objet et les accès avant de confirmer l’intervention.'} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quote} />
-  <Footer lang={lang} quoteHref={quote} />
+  <Footer lang={lang} quoteHref={quote} invite={{
+    title: en ? 'A piano or heavy item to move?' : 'Un piano ou un objet lourd à déplacer ?',
+    subtitle: en ? 'Let’s check the item and access together before confirming the move.' : 'Vérifions ensemble l’objet et les accès avant de confirmer l’intervention.',
+  }} />
 </BaseLayout>
 
 <style>
