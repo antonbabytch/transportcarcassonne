@@ -22,6 +22,9 @@ test('one accessible header contact menu serves both mobile and desktop', async 
   assert.equal((header.match(/<ContactButton\b/g) || []).length, 1);
   assert.match(header, /<ContactButton lang=\{lang\} \/>\s*\{languageSwitch/);
   assert.doesNotMatch(header, /class="nav-phone"/);
+  const menu = header.split('id="mobile-menu">')[1].split('<div class="nav-cta">')[0];
+  assert.match(menu, /class="contact-link"[^>]*>\{contact.label\}<\/a>\s*<\/div>\s*$/);
+  assert.doesNotMatch(menu, /tel:|mobile-cta|Devis gratuit|Free quote/);
   assert.doesNotMatch(component, /\.header-contact\s*\{[^}]*display:\s*none/);
   assert.doesNotMatch(layout, /<ContactButton\b|contact-fab|float-cta/);
   const prompt = await readFile(new URL('../src/components/UrgentTransportPrompt.astro', import.meta.url), 'utf8');
