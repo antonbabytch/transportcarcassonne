@@ -4,11 +4,14 @@ import photos from './villePhotos.json';
 export function cityPhoto(slug: CitySlug, lang: 'fr' | 'en') {
   const photo = photos[slug];
   const base = `/images/villes/${slug}`;
+  const revision = 'version' in photo ? `?v=${photo.version}` : '';
+  const src = `${base}.webp${revision}`;
+  const smallWidth = 'smallWidth' in photo ? photo.smallWidth : 720;
   return {
     ...photo,
-    src: `${base}.webp`,
-    srcset: `${base}-720.webp 720w, ${base}.webp ${photo.width}w`,
+    src,
+    srcset: `${base}-${smallWidth}.webp${revision} ${smallWidth}w, ${src} ${photo.width}w`,
     alt: photo[lang],
-    title: decodeURIComponent(photo.source.split('/File:')[1]).replaceAll('_', ' '),
+    title: 'source' in photo ? decodeURIComponent(photo.source.split('/File:')[1]).replaceAll('_', ' ') : null,
   };
 }
