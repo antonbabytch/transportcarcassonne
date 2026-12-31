@@ -1,5 +1,4 @@
 ---
-import { SITE } from '../data/site.config';
 import { CITIES } from '../data/cities';
 import { getLanguageSwitchPath, localizeNavLink } from '../data/i18n';
 import { serviceDirectory } from '../data/serviceDirectory';
@@ -9,9 +8,9 @@ interface Props { lang?: 'fr' | 'en'; quoteHref?: string; }
 const { lang = 'fr', quoteHref } = Astro.props;
 const isEnglish = lang === 'en';
 const home = isEnglish ? '/en/' : '/';
-const quoteLink = (source: string) => quoteHref ?? (isEnglish
-  ? `/en/quote/?source=${source}#quote`
-  : `/devis/?source=${source}#devis-wizard-title`);
+const quoteLink = quoteHref ?? (isEnglish
+  ? '/en/quote/?source=navigation#quote'
+  : '/devis/?source=navigation#devis-wizard-title');
 const languageSwitch = getLanguageSwitchPath(Astro.url.pathname);
 
 const navLink = (href: string, fr: string, en: string) => localizeNavLink(href, fr, en, lang);
@@ -99,18 +98,12 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
         </details>
       ))}
       <a class="contact-link" href={contact.href}>{contact.label}</a>
-      <div class="mobile-cta">
-        <a href={quoteLink('menu-mobile')} class="btn btn-primary btn-large">
-          {isEnglish ? 'Free quote' : 'Devis gratuit'}
-        </a>
-        <a href={`tel:${SITE.phone}`} class="btn btn-outline-light btn-large">{SITE.phoneDisplay}</a>
-      </div>
     </div>
 
     <div class="nav-cta">
       <ContactButton lang={lang} />
       {languageSwitch && <a class="lang-switch" data-language-switch href={languageSwitch} hreflang={isEnglish ? 'fr' : 'en'} lang={isEnglish ? 'fr' : 'en'} aria-label={isEnglish ? 'Version française' : 'English version'}>{isEnglish ? 'FR' : 'EN'}</a>}
-      <a href={quoteLink('navigation')} class="btn btn-primary">{isEnglish ? 'Free quote' : 'Devis gratuit'}</a>
+      <a href={quoteLink} class="btn btn-primary">{isEnglish ? 'Free quote' : 'Devis gratuit'}</a>
     </div>
 
     <button
@@ -197,7 +190,7 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
     outline-offset: 3px;
   }
 
-  .mobile-start, .mobile-title, .mobile-cta { display: none; }
+  .mobile-start, .mobile-title { display: none; }
   .nav-group summary::-webkit-details-marker { display: none; }
   .nav-group summary, .contact-link {
     display: flex;
@@ -303,21 +296,6 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
     color: var(--text-on-dark);
   }
 
-  .btn-outline-light {
-    background: transparent;
-    color: var(--text-on-dark);
-    border-color: var(--text-on-dark);
-  }
-  .btn-outline-light:hover {
-    background: var(--text-on-dark);
-    color: var(--bg-dark);
-  }
-
-  .btn-large {
-    padding: 14px 22px;
-    font-size: 15px;
-  }
-
   /* ── Burger button ────────────────────────── */
   .burger {
     display: none;
@@ -374,11 +352,8 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
       padding: 10px max(24px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
     }
     .mobile-menu.is-open { display: block; }
-    .mobile-start, .mobile-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .mobile-start { justify-content: space-between; color: var(--accent-on-dark); font-size: 14px; }
+    .mobile-start { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--accent-on-dark); font-size: 14px; }
     .mobile-start a { display: flex; align-items: center; min-height: 44px; }
-    .mobile-cta { padding-top: 16px; }
-    .mobile-cta .btn { flex: 1 1 12rem; }
     .mobile-title { display: inline; }
     .desktop-title { display: none; }
     .nav-group, .contact-link { border-top: 1px solid var(--line-dark); }
