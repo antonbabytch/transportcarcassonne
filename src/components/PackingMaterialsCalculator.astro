@@ -33,7 +33,6 @@ const materials = [
       <div class="packing-form__intro">
         <span class="section-label">{en ? 'Your home' : 'Votre logement'}</span>
         <h2 id="packing-calculator-title">{en ? 'Three questions to plan your packing' : 'Trois informations pour préparer vos cartons'}</h2>
-        <p>{en ? 'The calculation uses typical quantities. Adjust the result for storage spaces and fragile items.' : 'Le calcul utilise des moyennes de préparation. Ajustez ensuite le résultat selon votre cave, votre garage et vos objets fragiles.'}</p>
       </div>
 
       <div class="field-group">
@@ -69,10 +68,6 @@ const materials = [
         </div>
       </fieldset>
 
-      <div class="packing-extras">
-        <h3>{en ? 'What to add yourself' : 'Éléments à ajouter manuellement'}</h3>
-        <p>{en ? 'Check your cellar, loft, garage and workshop. Allow extra boxes for a large book collection.' : 'Le résultat ne compte pas précisément le contenu d’une cave, d’un grenier, d’un garage, d’un atelier ou d’une grande collection de livres.'}</p>
-      </div>
     </form>
 
     <aside class="packing-result">
@@ -106,7 +101,6 @@ const materials = [
   .packing-form { background: var(--bg-card); padding: 34px; }
   .packing-form__intro { margin-bottom: 28px; }
   .packing-form__intro h2 { margin: 8px 0 10px; }
-  .packing-form__intro p { color: var(--text-muted); line-height: 1.7; }
   .field-group { border: 0; padding: 22px 0; border-top: 1px solid var(--line); }
   .field-group > label, .field-group legend { display: block; color: var(--text); font-size: .86rem; font-weight: 800; margin-bottom: 11px; }
   .field-group select { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); padding: 0 14px; font: inherit; }
@@ -128,9 +122,6 @@ const materials = [
   .density-options small { color: var(--text-muted); font-size: .72rem; line-height: 1.45; }
   .density-options input:checked + span { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
   .density-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .packing-extras { padding: 20px; background: var(--bg-soft); border-radius: 8px; }
-  .packing-extras h3 { font-family: var(--font-sans); font-size: .86rem; margin-bottom: 5px; }
-  .packing-extras p { color: var(--text-muted); font-size: .78rem; line-height: 1.55; }
   .packing-result { position: sticky; top: 96px; padding: 28px; background: var(--bg-dark); border-color: var(--line-dark); color: var(--text-on-dark); }
   .packing-result__eyebrow { display: block; color: var(--text-on-dark-muted); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
   .packing-result__total { display: block; color: var(--accent); font-family: var(--font-display); font-size: 2.8rem; line-height: 1.1; margin: 8px 0 10px; }

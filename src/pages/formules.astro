@@ -94,7 +94,7 @@ const faqSchema = {
         <div class="section-heading">
           <span class="section-label">Comparer</span>
           <h2 id="plans-title">Quelle aide souhaitez-vous déléguer ?</h2>
-          <p>Les mentions ci-dessous décrivent l’esprit de chaque formule. Elles ne remplacent pas le devis.</p>
+          <p>Prix personnalisé sur devis pour chaque formule.</p>
         </div>
 
         <div class="plans-grid">
@@ -104,7 +104,6 @@ const faqSchema = {
               <p class="plan-card__kicker">{formula.kicker}</p>
               <h3>{formula.name}</h3>
               <p class="plan-card__description">{formula.description}</p>
-              <p class="plan-card__price">Prix personnalisé <span>selon devis</span></p>
               <ul>
                 {formula.items.map((item) => (
                   <li><span aria-hidden="true">✓</span>{item}</li>
@@ -191,9 +190,7 @@ const faqSchema = {
   .plan-card__kicker { color: var(--accent-ink); font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
   .plan-card h3 { margin: 7px 0 12px; font-size: 2rem; }
   .plan-card__description { color: var(--color-text-light); line-height: 1.65; min-height: 106px; }
-  .plan-card__price { margin: 24px 0 20px; padding-block: 15px; border-block: 1px solid var(--color-border); color: var(--color-navy); font-weight: 800; }
-  .plan-card__price span { display: block; color: var(--color-text-light); font-size: .76rem; font-weight: 500; }
-  .plan-card ul { display: grid; gap: 12px; margin-bottom: 28px; flex: 1; }
+  .plan-card ul { display: grid; gap: 12px; margin: 20px 0 28px; flex: 1; }
   .plan-card li { display: flex; gap: 10px; color: var(--color-text); font-size: .91rem; line-height: 1.5; }
   .plan-card li span { color: var(--accent-ink); font-weight: 800; }
   .plan-card .btn { width: 100%; justify-content: center; padding-inline: 14px; }

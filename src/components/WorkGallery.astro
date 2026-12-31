@@ -4,6 +4,8 @@ interface Props { lang?: 'fr' | 'en'; preview?: boolean }
 const { lang = 'fr', preview = false } = Astro.props;
 const en = lang === 'en';
 const photos = preview ? WORK_PHOTOS.slice(0, 3) : WORK_PHOTOS;
+const mobileLimit = 4;
+const remaining = photos.length - mobileLimit;
 const categories = en
   ? [['all', 'All photos'], ['loading', 'Loading'], ['handling', 'Handling'], ['storage', 'Transport to storage'], ['street', 'In town']]
   : [['all', 'Toutes les photos'], ['loading', 'Chargement'], ['handling', 'Manutention'], ['storage', 'Transport vers un box'], ['street', 'En ville']];
@@ -22,7 +24,7 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
     {!preview && <div class="gallery-filters" role="group" aria-label={en ? 'Filter photos' : 'Filtrer les photos'}>
       {categories.map(([id, label]) => <button type="button" data-filter={id} aria-pressed={id === 'all'}>{label}</button>)}
     </div>}
-    <div class="photo-grid">
+    <div class="photo-grid" id={preview ? undefined : 'work-photos'}>
       {photos.map((photo) => <figure data-category={photo.category}>
         <a class="photo-link" href={preview ? galleryPath : workImage(photo.id)}
           data-photo={!preview ? photo.id : undefined} data-caption={photo[lang]}
@@ -37,6 +39,11 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
         <figcaption>{photo[lang]}</figcaption>
       </figure>)}
     </div>
+    {!preview && remaining > 0 && (
+      <button type="button" class="gallery-more btn btn--outline" data-more-photos={mobileLimit} aria-controls="work-photos" hidden>
+        {en ? `Show ${remaining} more photos` : `Voir les ${remaining} autres photos`}
+      </button>
+    )}
     {!preview && <p class="gallery-note">{en ? 'Transport to storage units shown here does not imply that we operate the storage facilities.' : 'Les interventions vers des box présentées ici ne signifient pas que nous exploitons les sites de stockage.'}</p>}
   </div>
   {!preview && <dialog class="photo-dialog" aria-label={en ? 'Photo viewer' : 'Visionneuse de photos'}>
@@ -64,6 +71,11 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
     if (!dialog || !image || !caption || !counter) return;
     const cards = Array.from(gallery.querySelectorAll<HTMLElement>('[data-category]'));
     const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
+    const more = gallery.querySelector<HTMLButtonElement>('[data-more-photos]');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    const limit = Number(more?.dataset.morePhotos ?? cards.length);
+    let expanded = false;
+    let filter = 'all';
     let activeLinks = links;
     let index = 0;
     let opener: HTMLAnchorElement | null = null;
@@ -88,11 +100,30 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
       document.body.style.overflow = 'hidden';
       dialog.showModal();
     }));
+    function updateGrid() {
+      // Keep the photo that opened the viewer reachable after a screen rotation.
+      if (mobile.matches && filter === 'all' && opener && dialog?.open && links.indexOf(opener) >= limit) {
+        expanded = true;
+      }
+      const limited = mobile.matches && filter === 'all' && !expanded;
+      if (more) more.hidden = !limited;
+      cards.forEach((card, i) => {
+        card.hidden = filter === 'all' ? limited && i >= limit : card.dataset.category !== filter;
+      });
+    }
+    updateGrid();
+    mobile.addEventListener('change', updateGrid);
+    more?.addEventListener('click', () => {
+      expanded = true;
+      updateGrid();
+      links[limit]?.focus();
+    });
     gallery.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button => button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
+      filter = button.dataset.filter ?? 'all';
       gallery.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
-      activeLinks = links.filter(link => !link.closest<HTMLElement>('[data-category]')?.hidden);
+      updateGrid();
+      // The lightbox can browse the entire selection even before more thumbnails are shown.
+      activeLinks = filter === 'all' ? links : links.filter(link => !link.closest<HTMLElement>('[data-category]')?.hidden);
     }));
     dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
     dialog.querySelector('[data-prev]')?.addEventListener('click', () => show(index - 1));
@@ -120,10 +151,12 @@ const galleryPath = en ? '/en/our-work/' : '/realisations/';
   .gallery-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
   .gallery-filters button { padding: 12px 19px; border: 1px solid var(--color-border); border-radius: 100px; background: transparent; color: var(--color-text); font: inherit; cursor: pointer; }
   .gallery-filters button[aria-pressed="true"] { background: var(--color-navy); color: white; border-color: var(--color-navy); }
+  .gallery-more { margin-top: 24px; width: 100%; }
+  .gallery-more[hidden] { display: none; }
   .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .photo-grid figure { margin: 0; min-width: 0; }
   .photo-grid figure[hidden] { display: none; }
-  .photo-link { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--color-navy); }
+  .photo-link { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--color-navy); scroll-margin-top: 90px; }
   .photo-link img { width: 100%; height: auto; display: block; }
   .photo-link:hover .photo-open { border-color: var(--color-accent); }
   .photo-open { position: absolute; bottom: 14px; right: 14px; left: 14px; display: flex; justify-content: space-between; align-items: center; padding: 11px 15px; border: 1px solid #ffffff42; border-radius: 8px; background: #15191ce6; color: white; font-size: .875rem; }

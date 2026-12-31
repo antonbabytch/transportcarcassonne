@@ -21,10 +21,7 @@ const description = `Demandez un devis gratuit pour votre déménagement à Carc
         <div>
           <span class="section-label">Devis gratuit et sans engagement</span>
           <h1>Votre projet de déménagement</h1>
-          <p>
-            Indiquez vos deux villes, la date souhaitée et les biens à transporter.
-            Nous vérifions le volume, les accès et nos disponibilités avant de préparer votre devis écrit personnalisé.
-          </p>
+          <p>Indiquez le trajet, la date et les biens à transporter pour recevoir un devis écrit personnalisé.</p>
         </div>
         <ul aria-label="Avantages du devis en ligne">
           <li><strong>5 étapes</strong><span>Formulaire guidé</span></li>
@@ -42,17 +39,17 @@ const description = `Demandez un devis gratuit pour votre déménagement à Carc
           <article>
             <span>01</span>
             <h2>Et si je ne connais pas le volume ?</h2>
-            <p>Laissez le champ vide. Une liste des meubles, des appareils et des cartons nous aide à évaluer le volume avec vous.</p>
+            <p>Laissez le champ vide et listez simplement vos meubles, appareils et cartons.</p>
           </article>
           <article>
             <span>02</span>
             <h2>Comment envoyer des photos ?</h2>
-            <p>Après votre demande, vous pouvez envoyer des photos d’un meuble ou de l’escalier par <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>. Évitez les visages, les codes d’accès et les documents personnels.</p>
+            <p>Après l’envoi, utilisez <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>. Évitez les visages, les codes d’accès et les documents personnels.</p>
           </article>
           <article>
             <span>03</span>
-            <h2>Un échange humain</h2>
-            <p>Votre demande arrive directement à Transport Carcassonne. Elle n'est pas vendue à plusieurs prestataires.</p>
+            <h2>Qui reçoit ma demande ?</h2>
+            <p>Transport Carcassonne uniquement. Votre demande n’est pas revendue.</p>
           </article>
         </div>
       </div>
@@ -81,12 +78,15 @@ const description = `Demandez un devis gratuit pour votre déménagement à Carc
   .devis-reassurance p { color: var(--color-text-light); font-size: .85rem; line-height: 1.65; }
   .devis-reassurance a { color: var(--accent-ink); text-decoration: underline; }
   @media (max-width: 900px) {
-    .devis-hero__inner { grid-template-columns: 1fr; gap: 32px; }
-    .devis-hero ul { max-width: 600px; }
+    .devis-hero { padding: 28px 0; }
+    .devis-hero__inner { grid-template-columns: 1fr; }
+    .devis-hero h1 { margin: 0; }
+    .devis-hero ul, .devis-hero p { display: none; }
   }
   @media (max-width: 640px) {
-    .devis-hero { padding: 52px 0; }
-    .devis-hero ul, .devis-reassurance__grid { grid-template-columns: 1fr; }
-    .devis-hero li { display: flex; align-items: baseline; gap: 10px; }
+    .devis-reassurance { padding: 32px 0; }
+    .devis-reassurance__grid { grid-template-columns: 1fr; gap: 14px; }
+    .devis-reassurance article { padding-top: 6px; }
+    .devis-reassurance article > span { display: none; }
   }
 </style>

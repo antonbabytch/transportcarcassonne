@@ -27,7 +27,6 @@ const localMove = 'localMove' in city ? city.localMove : undefined;
 const showRoutes = !!localMove || city.slug === 'narbonne';
 
 const isBase = city.distance === 0;
-const distanceText = isBase ? 'notre ville de base' : `à ${city.distance} km de Carcassonne`;
 
 const title = isBase
   ? 'Déménager à Carcassonne : accès et stationnement par quartier'
@@ -37,9 +36,10 @@ const title = isBase
 const pageHeading = isBase ? 'Déménager à Carcassonne : les accès par quartier' : `Déménagement à ${city.name}`;
 const localQuote = isBase || !!localMove;
 const quoteHref = '#quote';
-const cityFacts = isBase
-  ? [['Rue', 'Place pour le camion'], ['Portage', 'Distance en mètres'], ['Entrée', 'Largeur du passage'], ['Étage', 'Escalier ou ascenseur']]
-  : [[city.population.toLocaleString('fr'), 'habitants'], [`${city.distance} km`, 'de Carcassonne'], ['Aude (11)', 'Occitanie'], ['En ligne', 'demande de devis']];
+const accessChecklist = [
+  ['Rue', 'Place pour le camion'], ['Portage', 'Distance en mètres'],
+  ['Entrée', 'Largeur du passage'], ['Étage', 'Escalier ou ascenseur'],
+];
 
 const cityContent: Record<string, { description?: string; intro: string; specifics: string }> = {
   carcassonne: {
@@ -63,12 +63,12 @@ const cityContent: Record<string, { description?: string; intro: string; specifi
     specifics: 'Pour déménager toute une maison vigneronne, ajoutez à la liste des pièces le contenu de la cave et de la remise. Précisez si la remise ouvre sur une autre rue : on peut parfois charger les meubles directement, sans traverser la maison.',
   },
   bram: {
-    intro: `Bram, commune audoise de 3 500 habitants à 23 km à l'ouest de Carcassonne sur la plaine lauragaise, est un village typique du Lauragais avec son plan circulaire médiéval unique.`,
-    specifics: `Le centre historique circulaire de Bram peut présenter des particularités d'accès. Le point de stationnement, le portage et le véhicule doivent être étudiés selon l’adresse.`,
+    intro: 'Dans la circulade, indiquez la rue qui mène à votre porte, surtout si l’entrée se trouve derrière une cour.',
+    specifics: 'Pour un meuble qui ne se démonte pas, mesurez aussi le passage le plus étroit entre la rue et le logement.',
   },
   capendu: {
-    intro: `Capendu, village de 1 500 habitants à 18 km au sud-est de Carcassonne, est idéalement situé entre Carcassonne et Narbonne. Le village offre un cadre de vie tranquille très prisé des familles.`,
-    specifics: `Capendu dispose d'un tissu résidentiel principalement composé de maisons individuelles et de mas. Pour les biens isolés, l’état du chemin et l’espace de manœuvre doivent être vérifiés.`,
+    intro: 'Pour un mas isolé, précisez où quitter la route principale et quelle entrée utiliser pour charger les meubles.',
+    specifics: 'Pensez aux dépendances : comptez les cartons de la remise et signalez les outils lourds à prendre dans l’atelier.',
   },
   pezens: {
     description: 'Déménagement entre Pezens et Carcassonne ou dans le village ? Préparez les accès au portail et aux étages, indiquez le volume et demandez un devis gratuit.',
@@ -76,15 +76,15 @@ const cityContent: Record<string, { description?: string; intro: string; specifi
     specifics: 'Si vous emménagez dans un appartement à Carcassonne, pensez aussi à l’arrivée : le lit passe-t-il dans l’escalier ? Indiquez la largeur du passage le plus étroit, l’étage et la présence d’un ascenseur.',
   },
   alzonne: {
-    intro: `Alzonne, village de 1 400 habitants à 15 km à l'ouest de Carcassonne sur la plaine lauragaise, est une commune résidentielle tranquille avec un tissu pavillonnaire bien développé.`,
-    specifics: `Le tissu résidentiel d'Alzonne est principalement composé de maisons individuelles avec jardin. L’accès réel, le stationnement et les contraintes de manutention restent à vérifier pour chaque adresse.`,
+    intro: 'Pour une maison avec jardin, ajoutez à votre inventaire les meubles de terrasse, les vélos et les outils du garage.',
+    specifics: 'Si un portillon donne sur une autre rue, indiquez sa largeur. Ce passage peut éviter de traverser la maison avec le mobilier de jardin.',
   },
 };
 
 const description = cityContent[city.slug]?.description
   ?? `Préparer un déménagement à ${city.name} (${city.distance} km de Carcassonne) : accès, stationnement, transport de meubles et demande de devis personnalisée. ${SITE.phoneDisplay}`;
 const content = cityContent[city.slug] ?? {
-  intro: `${city.name} est une commune de l'Aude située ${distanceText}. Une demande de déménagement dans ce secteur peut être étudiée selon le trajet et les disponibilités.`,
+  intro: 'Indiquez les deux adresses et la date souhaitée pour que nous puissions vérifier le trajet et nos disponibilités.',
   specifics: `Les accès, le stationnement, les étages, le volume et le créneau doivent être vérifiés pour chaque logement avant l’émission du devis.`,
 };
 
@@ -129,7 +129,7 @@ const cityExtra: Record<string, Extra> = {
   },
   bram: {
     quartiers: ['Circulade (centre médiéval)', 'Périphérie pavillonnaire', 'Route de Fanjeaux'],
-    acces: "Le plan circulaire (circulade) du centre présente des ruelles concentriques étroites : stationnement et portage organisés au plus proche. Périphérie d'accès facile.",
+    acces: 'Dans les ruelles étroites du centre, le camion peut devoir rester à l’extérieur de la circulade. Estimez la distance à pied depuis le stationnement possible et comptez les marches.',
     faq: [{ q: 'Comment gérez-vous l\'accès à la circulade de Bram ?', a: 'Nous repérons le point de chargement le plus proche et adaptons le véhicule ; le portage dans les ruelles concentriques est prévu au devis.' }],
   },
   capendu: {
@@ -148,7 +148,7 @@ const cityExtra: Record<string, Extra> = {
   },
   alzonne: {
     quartiers: ['Centre village', 'Zones pavillonnaires', 'Plaine lauragaise'],
-    acces: "Tissu pavillonnaire avec maisons à jardin facilitant les opérations. Accès directs et stationnement aisé dans la plupart des cas.",
+    acces: 'Le camion peut-il se garer dans l’allée ? Mesurez l’ouverture du portail entre les piliers. Si le camion doit rester dans la rue, indiquez la distance jusqu’à la porte.',
     faq: [{ q: 'Faut-il réserver à l\'avance pour Alzonne ?', a: 'Il est conseillé de transmettre la date souhaitée le plus tôt possible, notamment en été et en fin de mois. Aucun délai n’est garanti avant confirmation du créneau.' }],
   },
 };
@@ -162,12 +162,12 @@ const extra: Extra | undefined = cityExtra[city.slug];
 const cityHeroSub: Record<string, string> = {
   carcassonne: 'Où garer le camion ? Le canapé passera-t-il dans l’escalier ? De la Bastide aux maisons de Grazailles, voici les points à vérifier au départ et à l’arrivée.',
   trebes: 'Un appartement au bord du canal du Midi ou une maison avec jardin ? Notre équipe basée à Carcassonne organise votre déménagement dans Trèbes et entre les deux villes, dans les deux sens.',
-  narbonne: `Vers ou depuis Narbonne, nous déménageons votre logement ou quelques meubles sur devis écrit gratuit. À environ ${city.distance} km de notre base à Carcassonne, Narbonne dépasse notre rayon habituel de ${SITE.serviceRadius} km : nous vérifions le trajet avant de confirmer la date.`,
+  narbonne: `Nous déménageons votre logement ou quelques meubles vers ou depuis Narbonne. La ville dépasse notre rayon habituel de ${SITE.serviceRadius} km : nous vérifions le trajet avant de confirmer la date.`,
   'lezignan-corbieres': 'Appartement ou maison : notre équipe de Carcassonne vous accompagne à Lézignan et dans les environs.',
-  bram: "La circulade médiévale de Bram, à 23 km à l'ouest de Carcassonne, impose de repérer le point de chargement avant le jour du déménagement.",
-  capendu: "Entre Carcassonne et Narbonne, à 18 km de notre base, Capendu compte de nombreux mas et maisons isolées dont les chemins d'accès se vérifient en amont.",
+  bram: 'Vous quittez le centre historique de Bram ? Nous préparons le chargement selon la rue et la distance à parcourir à pied.',
+  capendu: 'Nous organisons votre déménagement dans le village ou depuis un mas entre Carcassonne et Narbonne.',
   pezens: 'Vous quittez un appartement à Carcassonne pour une maison à Pezens ? Nous organisons le trajet dans les deux sens, ainsi que les déménagements dans le village. Le devis tient compte des accès aux deux logements.',
-  alzonne: "Tissu pavillonnaire et maisons à jardin : à 15 km de Carcassonne sur la plaine lauragaise, Alzonne offre le plus souvent des accès directs.",
+  alzonne: 'Quelques meubles ou toute une maison ? Notre équipe assure les trajets entre Alzonne et Carcassonne dans les deux sens.',
 };
 
 const heroSub = cityHeroSub[city.slug]
@@ -222,7 +222,7 @@ const cityGuides: Record<string, Guide> = {
     links: [PRIX, VOLUME, CARTONS],
   },
   alzonne: {
-    lead: "Maisons à jardin et accès directs simplifient la logistique : le travail utile se fait surtout en amont, sur les cartons.",
+    lead: 'Estimez le nombre de cartons pièce par pièce, puis ajoutez les meubles à votre calcul de volume.',
     links: [CARTONS, VOLUME, CHECKLIST],
   },
 };
@@ -297,12 +297,11 @@ const cityFaq = extra?.faq ?? [];
         {city.slug === 'narbonne' && <p class="city-para"><PianoplanCityLinks city="Narbonne" lang="fr" /></p>}
         {city.slug === 'lezignan-corbieres' && <p class="city-para"><PianoplanCityLinks city="Lézignan-Corbières" lang="fr" /></p>}
 
-        <!-- Key facts -->
-        <div class="city-facts">
-          {cityFacts.map(([value, label]) => (
+        {isBase && <div class="city-facts">
+          {accessChecklist.map(([value, label]) => (
             <div class="city-fact"><strong>{value}</strong><span>{label}</span></div>
           ))}
-        </div>
+        </div>}
       </div>
 
       <!-- Sidebar -->
@@ -529,7 +528,7 @@ const cityFaq = extra?.faq ?? [];
     .city-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .city-hero-media { order: -1; }
     .city-layout { grid-template-columns: 1fr; }
-    .city-sidebar { position: static; }
+    .city-sidebar { display: none; }
     .city-facts { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 600px) {

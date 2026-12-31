@@ -93,7 +93,6 @@ const { title, description } = page;
             : 'Le Pianoplan a une capacité nominale de 600 kg. Son utilisation dépend de l’objet, de l’espace pour tourner sur les paliers et de la charge admissible de l’escalier, en tenant compte du poids de la machine.'}</p>
           <ul>{page.checklist.map(point => <li>{point}</li>)}</ul>
           <p class="lift-note">{page.limits}</p>
-          <a class="btn btn--primary" href={quote}>{page.quoteLabel}</a>
           <AccessPhotos lang={lang} />
         </div>
       </div>
