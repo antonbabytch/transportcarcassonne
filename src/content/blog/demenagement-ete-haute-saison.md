@@ -39,7 +39,7 @@ Votre demande doit idéalement comprendre :
 5. les prestations d’emballage, démontage et remontage ;
 6. les contraintes connues de la copropriété ou de la résidence.
 
-Le [devis intelligent](/devis/?source=article-ete&service=demenagement-local&depart=Carcassonne) aide à structurer ces informations. Une estimation en ligne reste indicative tant que les données n’ont pas été vérifiées.
+Le [devis intelligent](/devis/?source=article-ete) aide à structurer ces informations. Notre équipe vérifie votre inventaire et les accès avant d’établir le devis.
 
 La DGCCRF recommande de comparer plusieurs devis et rappelle qu’un devis de déménagement doit être gratuit. Sa [fiche officielle sur le déménagement](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/demenagement) détaille aussi les documents et les responsabilités des parties.
 
@@ -153,6 +153,6 @@ Ne bloquez pas un état des lieux, un voyage ou une remise de clés sur une hypo
 - **J-7 :** confirmation écrite du périmètre.
 - **Jour J :** eau, kit essentiel, autorisations et réception méthodique.
 
-Quand ces éléments sont réunis, transmettez-les via le [formulaire de devis](/devis/?source=article-ete&service=demenagement-local&depart=Carcassonne). Une demande complète permet d’étudier une organisation réaliste, sans transformer une préférence de date en promesse implicite.
+Quand ces éléments sont réunis, transmettez-les via le [formulaire de devis](/devis/?source=article-ete). Une demande complète permet d’étudier une organisation réaliste, sans transformer une préférence de date en promesse implicite.
 
 > Informations vérifiées le 19 juillet 2026. Contrôlez toujours les démarches municipales et les conditions contractuelles applicables à la date de votre projet.

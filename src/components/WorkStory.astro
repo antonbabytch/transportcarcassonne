@@ -13,13 +13,13 @@ const en = lang === 'en';
 const locale = en ? 'en-GB' : 'fr-FR';
 const candidates = (img: RealisationImage) => img.smallSrc ? `${img.smallSrc} 480w, ${img.src} ${img.width}w` : undefined;
 const firstImage = realisation.images[0];
-const housing = realisation.serviceLink?.href.split('#')[1];
-const localMove = housing === 'maison' || housing === 'appartement';
+const localMove = realisation.housing;
+const housingParam = localMove === 'house' ? '&logement=maison' : '';
 const pianoQuote = realisation.serviceLink?.href === (en ? '/en/piano-moving-carcassonne/' : '/services/transport-piano/')
   ? `${en ? '/en/quote/' : '/devis/'}?service=objet-lourd&source=pianoplan&item=piano`
   : undefined;
 const quoteHref = localMove
-  ? (en ? '/en/quote/?service=demenagement-local&source=our-work#quote' : `/devis/?service=demenagement-local&logement=${housing}&source=realisation`)
+  ? (en ? '/en/quote/?service=demenagement-local&source=our-work#quote' : `/devis/?service=demenagement-local${housingParam}&source=realisation#devis-wizard-title`)
   : pianoQuote;
 const publishedDate = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(realisation.publishedAt));
 
@@ -46,7 +46,7 @@ const articleSchema = {
   ogImage={firstImage?.src}
   ogImageAlt={firstImage?.alt}
 >
-  <Header lang={lang} quoteHref={pianoQuote} />
+  <Header lang={lang} quoteHref={quoteHref} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: en ? 'Our work' : 'Réalisations', href: en ? '/en/our-work/' : '/realisations/' }, { name: realisation.title }]} />
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
@@ -132,7 +132,7 @@ const articleSchema = {
     <CTA title={en ? 'Planning a similar move?' : 'Vous avez un projet comparable ?'} subtitle={localMove ? (en ? 'Tell us what needs moving and where the truck can stop at each address.' : 'Indiquez le mobilier à transporter et où le camion peut stationner à chaque adresse.') : (en ? 'Tell us about the instrument, the route and access at both ends.' : 'Décrivez votre instrument, le trajet et les accès au départ et à l’arrivée.')} btnLabel={en ? 'Request a quote' : 'Demander un devis'} btnHref={quoteHref} />
   </main>
 
-  <Footer lang={lang} quoteHref={pianoQuote} />
+  <Footer lang={lang} quoteHref={quoteHref} />
 </BaseLayout>
 
 <style>

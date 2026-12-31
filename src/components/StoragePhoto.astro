@@ -1,0 +1,21 @@
+---
+import type { storagePhoto } from '../data/storagePhotos';
+
+interface Props {
+  photo: Awaited<ReturnType<typeof storagePhoto>>;
+  hero?: boolean;
+}
+const { photo, hero = false } = Astro.props;
+---
+<a class:list={['storage-photo', { hero }]} href={photo.src}
+  aria-label={photo.lang === 'en' ? 'Enlarge photo: ' + photo.alt : 'Agrandir la photo : ' + photo.alt}>
+  <img src={photo.src} srcset={photo.srcset} sizes={hero ? '(max-width: 460px) 90vw, 420px' : '(max-width: 360px) 90vw, 320px'}
+    width="960" height="1280" alt={photo.alt} loading={hero ? 'eager' : 'lazy'}
+    fetchpriority={hero ? 'high' : 'auto'} decoding="async" />
+</a>
+
+<style>
+  .storage-photo { display: block; width: min(100%, 320px); margin-inline: auto; }
+  .storage-photo.hero { width: min(100%, 420px); }
+  .storage-photo img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }
+</style>

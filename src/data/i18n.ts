@@ -1,14 +1,10 @@
-import { ADDITIONAL_SERVICES } from './additionalServices.ts';
+import { SERVICE_ROUTE_PAIRS } from './serviceDirectory.ts';
+import { CITIES } from './cities.ts';
+export { PIANOPLAN_PATHS } from './serviceDirectory.ts';
 import { getPublishedRealisations, workStoryPath } from './realisations.ts';
 import { getQuoteLanguageSwitchPath } from './quoteContext.ts';
 export { QUOTE_SERVICE_PARAMS, getEnglishQuotePrefill, resolveQuotePrefill } from './quoteContext.ts';
 
-export const PIANOPLAN_PATHS = {
-  safe: { fr: '/transport-coffre-fort-carcassonne/', en: '/en/safe-moving-carcassonne/' },
-  stove: { fr: '/transport-poele-bois-insert/', en: '/en/stove-fireplace-insert-moving/' },
-  fridge: { fr: '/monter-frigo-americain-escalier/', en: '/en/american-fridge-stairs/' },
-  professional: { fr: '/manutention-materiel-professionnel/', en: '/en/heavy-equipment-handling/' },
-} as const;
 
 export const UPPER_FLOOR_GUIDE = {
   fr: '/blog/monter-objet-lourd-5e-etage-sans-ascenseur/',
@@ -17,9 +13,9 @@ export const UPPER_FLOOR_GUIDE = {
 
 const ROUTES = [
   [UPPER_FLOOR_GUIDE.fr, UPPER_FLOOR_GUIDE.en],
-  ...Object.values(PIANOPLAN_PATHS).map(({ fr, en }) => [fr, en] as const),
+  ...SERVICE_ROUTE_PAIRS,
   ...getPublishedRealisations().flatMap(item => item.english ? [[workStoryPath(item.slug, 'fr'), workStoryPath(item.english.slug, 'en')] as const] : []),
-  ...ADDITIONAL_SERVICES.map(service => [`/${service.slug}/`, `/en/${service.englishSlug}/`] as const),
+  ...CITIES.map(city => [city.fr, city.en] as const),
   ['/', '/en/'],
   ['/devis/', '/en/quote/'],
   ['/contact/', '/en/contact/'],
@@ -28,33 +24,13 @@ const ROUTES = [
   ['/a-propos/', '/en/about-transport-carcassonne/'],
   ['/nos-garanties/', '/en/why-choose-us/'],
   ['/realisations/', '/en/our-work/'],
-  ['/monte-escalier-pianoplan-carcassonne/', '/en/pianoplan-stair-climber-carcassonne/'],
   ['/assurance-demenagement/', '/en/removal-insurance/'],
   ['/comment-ca-marche/', '/en/how-it-works/'],
   ['/formules/', '/en/removal-services-carcassonne/'],
-  ['/petit-demenagement/', '/en/small-removals-carcassonne/'],
-  ['/transport-urgent-carcassonne/', '/en/urgent-transport-carcassonne/'],
-  ['/livraison-meubles-magasins-carcassonne/', '/en/furniture-delivery-carcassonne/'],
-  ['/demenagement-entreprise-carcassonne/', '/en/office-removals-carcassonne/'],
-  ['/demenagement-senior-carcassonne/', '/en/senior-removals-carcassonne/'],
-  ['/emballage-cartons-carcassonne/', '/en/packing-service-carcassonne/'],
-  ['/mission-logistique-longue-distance/', '/en/long-distance-logistics-assistance/'],
-  ['/services/demenagement-local/', '/en/local-removals-carcassonne/'],
-  ['/services/demenagement-longue-distance/', '/en/long-distance-removals-france/'],
-  ['/services/demenagement-international/', '/en/international-removals-carcassonne/'],
-  ['/services/transport-meubles/', '/en/furniture-transport-carcassonne/'],
-  ['/services/transport-piano/', '/en/piano-moving-carcassonne/'],
-  ['/services/evacuation-dechets-metaux/', '/en/bulky-item-removal-carcassonne/'],
-  ['/demenagement-carcassonne/', '/en/removals-carcassonne/'],
-  ['/demenagement-trebes/', '/en/removals-trebes/'],
-  ['/demenagement-limoux/', '/en/removals-limoux/'],
-  ['/demenagement-castelnaudary/', '/en/removals-castelnaudary/'],
-  ['/demenagement-narbonne/', '/en/removals-narbonne/'],
-  ['/demenagement-lezignan-corbieres/', '/en/removals-lezignan-corbieres/'],
-  ['/demenagement-bram/', '/en/removals-bram/'],
-  ['/demenagement-capendu/', '/en/removals-capendu/'],
-  ['/demenagement-pezens/', '/en/removals-pezens/'],
-  ['/demenagement-alzonne/', '/en/removals-alzonne/'],
+  ['/outils-demenagement/', '/en/moving-tools/'],
+  ['/calculateur-volume-demenagement/', '/en/moving-volume-calculator/'],
+  ['/calculateur-cartons-demenagement/', '/en/moving-box-calculator/'],
+  ['/checklist-demenagement/', '/en/moving-checklist/'],
   ['/blog/', '/en/blog/'],
 ] as const;
 
@@ -94,12 +70,3 @@ export function localizeNavLink(href: string, french: string, english: string, l
     hreflang: lang === 'en' ? translated ? 'en-GB' : 'fr-FR' : undefined,
   };
 }
-
-export const EN_SERVICE_NAMES = {
-  'demenagement-local': 'Local removals',
-  'demenagement-longue-distance': 'Long-distance removals',
-  'demenagement-international': 'International removals',
-  'transport-meubles': 'Furniture transport',
-  'transport-piano': 'Piano and heavy items',
-  'evacuation-dechets-metaux': 'Bulky and metal item removal',
-} as const;

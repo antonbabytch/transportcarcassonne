@@ -1,8 +1,8 @@
 ---
 import { SITE } from '../data/site.config';
-import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
-import { EN_SERVICE_NAMES, getLanguageSwitchPath, localizeNavLink } from '../data/i18n';
+import { getLanguageSwitchPath, localizeNavLink } from '../data/i18n';
+import { serviceDirectory } from '../data/serviceDirectory';
 import ContactButton from './ContactButton.astro';
 
 interface Props { lang?: 'fr' | 'en'; quoteHref?: string; }
@@ -13,40 +13,51 @@ const quote = isEnglish ? '/en/quote/' : '/devis/';
 const languageSwitch = getLanguageSwitchPath(Astro.url.pathname);
 
 const navLink = (href: string, fr: string, en: string) => localizeNavLink(href, fr, en, lang);
-const desktopLinks: (ReturnType<typeof navLink> & { urgent?: boolean })[] = [
-  navLink('/services/demenagement-local/', 'Déménagement', 'Removals'),
-  navLink('/petit-demenagement/', 'Petit déménagement', 'Small moves'),
-  { ...navLink('/transport-urgent-carcassonne/', 'Express 24–48 h', 'Express 24–48 h'), urgent: true },
-  navLink('/tarifs/', 'Tarifs', 'Prices'),
-  navLink('/outils-demenagement/', 'Outils', 'Tools'),
-  navLink('/aide/', 'Aide', 'Help'),
-  navLink('/blog/', 'Blog', 'Blog'),
+const shortTitles = {
+  moving: isEnglish ? 'Removals' : 'Déménagement',
+  delivery: 'Transport',
+  heavy: isEnglish ? 'Heavy items' : 'Objets lourds',
+};
+const groups = [
+  ...serviceDirectory(lang).map(group => ({
+    ...group,
+    shortTitle: shortTitles[group.id],
+  })),
+  {
+    title: isEnglish ? 'Areas we cover' : 'Zones d’intervention',
+    shortTitle: isEnglish ? 'Areas' : 'Zones',
+    links: CITIES.map(city => ({ href: city[lang], label: city.name, hreflang: undefined })),
+  },
+  {
+    title: isEnglish ? 'Pricing and tools' : 'Tarifs et outils',
+    shortTitle: isEnglish ? 'Pricing & tools' : 'Tarifs et outils',
+    links: [
+      navLink('/tarifs/', 'Comprendre les tarifs', 'How pricing works'),
+      navLink('/formules/', 'Formules', 'Service packages'),
+      navLink('/outils-demenagement/', 'Tous les outils', 'All moving tools'),
+      navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
+      navLink('/calculateur-cartons-demenagement/', 'Calculateur de cartons', 'Box calculator'),
+      navLink('/checklist-demenagement/', 'Checklist de déménagement', 'Moving checklist'),
+    ],
+  },
+  {
+    title: isEnglish ? 'Our work and credentials' : 'Réalisations et garanties',
+    shortTitle: isEnglish ? 'Our work' : 'Réalisations',
+    links: [
+      navLink('/realisations/', 'Nos réalisations', 'Our work'),
+      navLink('/comment-ca-marche/', 'Notre méthode', 'How it works'),
+      navLink('/nos-garanties/', 'Nos garanties', 'Why choose us'),
+      navLink('/assurance-demenagement/', 'Assurance', 'Insurance'),
+      navLink('/a-propos/', 'À propos', 'About us'),
+      navLink('/blog/', 'Conseils', 'Moving guides'),
+      navLink('/aide/', 'Questions fréquentes', 'Help and FAQs'),
+    ],
+  },
 ];
-
-const mobileLinks = [
-  navLink('/', 'Accueil', 'Home'),
-  navLink('/transport-urgent-carcassonne/', 'Transport express 24–48 h', 'Express transport 24–48 h'),
-  navLink('/livraison-meubles-magasins-carcassonne/', 'Livraison depuis un magasin', 'Furniture delivery'),
-  navLink('/tarifs/', 'Tarifs', 'Prices'),
-  navLink('/formules/', 'Formules', 'Service packages'),
-  navLink('/comment-ca-marche/', 'Méthode', 'How it works'),
-  navLink('/realisations/', 'Réalisations', 'Our work'),
-  navLink('/nos-garanties/', 'Nos garanties', 'Why choose us'),
-  navLink('/outils-demenagement/', 'Outils gratuits', 'Free tools'),
-  navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
-  navLink('/mission-logistique-longue-distance/', 'Mission logistique sur mesure', 'Bespoke logistics assistance'),
-  navLink('/blog/', 'Conseils', 'Blog'),
-  navLink('/aide/', 'Aide', 'Help'),
-  navLink('/a-propos/', 'À propos', 'About'),
-  navLink('/contact/', 'Contact', 'Contact'),
-];
-const serviceLinks = [
-  navLink('/petit-demenagement/', 'Petit déménagement', 'Small removals'),
-  ...SERVICES.map(service => navLink(`/services/${service.slug}/`, service.name, EN_SERVICE_NAMES[service.slug])),
-];
+const contact = navLink('/contact/', 'Contact', 'Contact');
 ---
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label={isEnglish ? 'Main navigation' : 'Navigation principale'}>
   <div class="container nav-inner">
 
     <a href={home} class="logo">
@@ -64,11 +75,32 @@ const serviceLinks = [
       </span>
     </a>
 
-    <ul class="nav-links">
-      {desktopLinks.map(item => (
-        <li><a href={item.href} hreflang={item.hreflang} class:list={[item.urgent && 'nav-urgent']}>{item.label}</a></li>
+    <div class="nav-links mobile-menu" id="mobile-menu">
+      <div class="mobile-start">
+        <a href={home}>{isEnglish ? 'Home' : 'Accueil'}</a>
+        <a href={`${home}#services`}>{isEnglish ? 'All services' : 'Toutes les prestations'}</a>
+      </div>
+      {groups.map(group => (
+        <details name="main-navigation" class="nav-group">
+          <summary>
+            <span class="desktop-title">{group.shortTitle}</span>
+            <span class="mobile-title">{group.title}</span>
+          </summary>
+          <ul>
+            {group.links.map(item => (
+              <li><a href={item.href} hreflang={item.hreflang} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </details>
       ))}
-    </ul>
+      <a class="contact-link" href={contact.href}>{contact.label}</a>
+      <div class="mobile-cta">
+        <a href={quoteHref ?? `${quote}?source=menu-mobile`} class="btn btn-primary btn-large">
+          {isEnglish ? 'Free quote' : 'Devis gratuit'}
+        </a>
+        <a href={`tel:${SITE.phone}`} class="btn btn-outline-light btn-large">{SITE.phoneDisplay}</a>
+      </div>
+    </div>
 
     <div class="nav-cta">
       <ContactButton lang={lang} variant="header" />
@@ -79,6 +111,8 @@ const serviceLinks = [
     <button
       class="burger"
       id="burger-btn"
+      type="button"
+      aria-controls="mobile-menu"
       aria-label={isEnglish ? 'Open menu' : 'Ouvrir le menu'}
       data-open-label={isEnglish ? 'Open menu' : 'Ouvrir le menu'}
       data-close-label={isEnglish ? 'Close menu' : 'Fermer le menu'}
@@ -92,45 +126,6 @@ const serviceLinks = [
   </div>
 </nav>
 
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-  <div class="mobile-menu-inner">
-
-    <nav class="mobile-section">
-      <p class="mobile-section-title">Navigation</p>
-      <ul>
-        {mobileLinks.map(item => <li><a href={item.href} hreflang={item.hreflang} class="mobile-menu-link">{item.label}</a></li>)}
-        {languageSwitch && <li><a href={languageSwitch} class="mobile-menu-link" data-language-switch lang={isEnglish ? 'fr' : 'en'} hreflang={isEnglish ? 'fr' : 'en'}>{isEnglish ? 'Version française' : 'English version'}</a></li>}
-      </ul>
-    </nav>
-
-    <nav class="mobile-section">
-      <p class="mobile-section-title">{isEnglish ? 'Our services' : 'Nos services'}</p>
-      <ul>
-        {serviceLinks.map(item => <li><a href={item.href} hreflang={item.hreflang} class="mobile-menu-link">{item.label}</a></li>)}
-      </ul>
-    </nav>
-
-    <nav class="mobile-section">
-      <p class="mobile-section-title">{isEnglish ? 'Service area' : 'Notre zone'}</p>
-      <ul>
-        {CITIES.slice(0, 5).map(c => (
-          <li><a href={isEnglish ? `/en/removals-${c.slug}/` : `/demenagement-${c.slug}/`} class="mobile-menu-link">{c.name}</a></li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="mobile-cta">
-      <a href={`tel:${SITE.phone}`} class="btn btn-primary btn-large mobile-menu-link">
-        📞 {SITE.phoneDisplay}
-      </a>
-      <a href={quoteHref ?? `${quote}?source=menu-mobile`} class="btn btn-outline-light btn-large mobile-menu-link">
-        {isEnglish ? 'Free quote' : 'Devis gratuit'}
-      </a>
-    </div>
-
-  </div>
-</div>
-
 <style>
   /* ── Nav base ─────────────────────────────── */
   .site-nav {
@@ -139,7 +134,6 @@ const serviceLinks = [
     z-index: 100;
     width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
     background: var(--bg-dark);
     color: var(--text-on-dark);
     border-bottom: 1px solid var(--line-dark);
@@ -193,35 +187,62 @@ const serviceLinks = [
     font-weight: 400;
   }
 
-  /* ── Desktop nav links ────────────────────── */
-  .nav-links {
+  .site-nav :is(a, summary, button):focus-visible {
+    outline: 2px solid var(--accent-on-dark);
+    outline-offset: 3px;
+  }
+
+  .mobile-start, .mobile-title, .mobile-cta { display: none; }
+  .nav-group summary::-webkit-details-marker { display: none; }
+  .nav-group summary, .contact-link {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: clamp(13px, 1.45vw, 22px);
-    flex: 1 1 auto;
-    min-width: 0;
+    min-height: 44px;
+    gap: 7px;
     list-style: none;
+    cursor: pointer;
   }
+  .nav-group summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: solid var(--accent-on-dark);
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .nav-group[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .nav-group li a { display: flex; align-items: center; min-height: 44px; padding: 5px 12px; }
+  .nav-group li a:hover, .nav-group li a[aria-current] { background: var(--bg-dark-alt); }
+  .nav-group[open] summary, .nav-group summary:hover, .nav-group a:hover,
+  .nav-group a[aria-current], .contact-link:hover { color: var(--accent-on-dark); }
 
-  .nav-links li {
-    flex: 0 0 auto;
+  @media (width > 1240px) {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, calc(5vw - 47px), 20px);
+      font-size: clamp(13px, 1.06vw, 14px);
+      white-space: nowrap;
+    }
+    .nav-group { position: relative; }
+    .nav-group ul {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: -20px;
+      width: 18rem;
+      max-height: calc(100dvh - 100px);
+      overflow-y: auto;
+      padding: 8px;
+      font-size: 14px;
+      white-space: normal;
+      border: 1px solid var(--line-dark);
+      border-radius: 8px;
+      background: var(--bg-dark);
+      box-shadow: var(--shadow-lg);
+    }
+    .nav-group:last-of-type ul { left: auto; right: -20px; }
   }
-
-  .nav-links a {
-    color: var(--text-on-dark);
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 400;
-    line-height: 1.2;
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover {
-    color: var(--accent-on-dark);
-  }
-  .nav-links .nav-urgent { color: var(--accent-on-dark); font-weight: 700; }
 
   /* ── Desktop CTA ──────────────────────────── */
   .nav-cta {
@@ -231,10 +252,6 @@ const serviceLinks = [
     flex-shrink: 0;
   }
 
-  @media (min-width: 1024px) {
-    /* Let the contact disclosure extend below the sticky bar. */
-    .site-nav { overflow: visible; }
-  }
   .lang-switch {
     display: inline-grid;
     place-items: center;
@@ -334,91 +351,37 @@ const serviceLinks = [
     transform: translateY(-6.5px) rotate(-45deg);
   }
 
-  /* ── Mobile menu overlay ──────────────────── */
-  .mobile-menu {
-    display: none;
-    visibility: hidden;
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--bg-dark);
-    z-index: 99;
-    overflow-y: auto;
-    transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.32s;
-  }
-
-  .mobile-menu.is-open {
-    visibility: visible;
-    transition-delay: 0s;
-    transform: translateX(0);
-  }
-
-  .mobile-menu-inner {
-    padding-top: 32px;
-    padding-bottom: 48px;
-    padding-left: max(24px, env(safe-area-inset-left));
-    padding-right: max(24px, env(safe-area-inset-right));
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-  }
-
-  /* ── Mobile sections ──────────────────────── */
-  .mobile-section-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
-    color: var(--accent-on-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    margin-bottom: 14px;
-  }
-
-  .mobile-section ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .mobile-section ul a {
-    display: block;
-    font-family: 'Instrument Serif', serif;
-    font-size: 22px;
-    font-weight: 400;
-    padding: 12px 0;
-    color: var(--text-on-dark);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-dark);
-    transition: color 0.2s;
-  }
-
-  .mobile-section ul a:hover,
-  .mobile-section ul a:active {
-    color: var(--accent-on-dark);
-  }
-
-  /* ── Mobile CTA ───────────────────────────── */
-  .mobile-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding-top: 8px;
-  }
-
-  .mobile-cta .btn {
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* ── Responsive ───────────────────────────── */
-  @media (max-width: 1180px) {
-    .nav-links {
+  @media (max-width: 1240px) {
+    :global(body:has(.mobile-menu.is-open)) { overflow: hidden; }
+    .mobile-menu {
       display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 100%);
+      height: calc(100dvh - 100%);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg-dark);
+      padding: 10px max(24px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
     }
+    .mobile-menu.is-open { display: block; }
+    .mobile-start, .mobile-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .mobile-start { justify-content: space-between; color: var(--accent-on-dark); font-size: 14px; }
+    .mobile-start a { display: flex; align-items: center; min-height: 44px; }
+    .mobile-cta { padding-top: 16px; }
+    .mobile-cta .btn { flex: 1 1 12rem; }
+    .mobile-title { display: inline; }
+    .desktop-title { display: none; }
+    .nav-group, .contact-link { border-top: 1px solid var(--line-dark); }
+    .nav-group summary, .contact-link {
+      justify-content: space-between;
+      min-height: 54px;
+      font: 400 23px/1.2 var(--font-display);
+    }
+    .nav-group ul { padding-bottom: 10px; }
+    .nav-group li a { font-size: 15px; }
 
     .nav-cta {
       margin-left: auto;
@@ -428,14 +391,8 @@ const serviceLinks = [
       display: none;
     }
 
-    .burger {
-      display: flex;
-    }
-
-    .mobile-menu {
-      display: block;
-      top: 64px;
-    }
+    .burger { display: flex; width: 44px; height: 44px; }
+    .lang-switch { width: 44px; height: 44px; flex-basis: 44px; }
 
     .nav-inner {
       padding-top: 14px;
@@ -483,44 +440,53 @@ const serviceLinks = [
     });
   }
 
-  // Both homepages share this section ID. Do not carry unknown fragments to other pages.
+  // Keep the shared home sections on a language switch, not arbitrary fragments.
   if ((location.pathname === '/' || /^\/en\/?$/.test(location.pathname)) && document.getElementById('services')) {
     const switches = document.querySelectorAll<HTMLAnchorElement>('a[data-language-switch]');
     const syncLanguageAnchor = () => {
-      for (const link of switches) link.hash = location.hash === '#services' ? '#services' : '';
+      const shared = ['#services', '#zones', '#avis-clients', '#quote'].includes(location.hash);
+      for (const link of switches) link.hash = shared ? location.hash : '';
     };
     syncLanguageAnchor();
     window.addEventListener('hashchange', syncLanguageAnchor);
   }
 
-  function openMenu() {
-    mobileMenu?.classList.add('is-open');
-    burgerBtn?.classList.add('is-active');
-    burgerBtn?.setAttribute('aria-expanded', 'true');
-    burgerBtn?.setAttribute('aria-label', burgerBtn?.dataset.closeLabel || 'Fermer le menu');
-    mobileMenu?.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+  if (burgerBtn && mobileMenu) {
+    const mobile = window.matchMedia('(max-width: 1240px)');
+    const nav = mobileMenu.closest('nav')!;
+    const setMenu = (open: boolean) => {
+      mobileMenu.classList.toggle('is-open', open);
+      burgerBtn.classList.toggle('is-active', open);
+      burgerBtn.setAttribute('aria-expanded', String(open));
+      burgerBtn.setAttribute('aria-label', (open ? burgerBtn.dataset.closeLabel : burgerBtn.dataset.openLabel)!);
+      if (open) {
+        mobileMenu.scrollTop = 0;
+        mobileMenu.querySelector('a')?.focus({ preventScroll: true });
+      } else {
+        mobileMenu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(group => { group.open = false; });
+      }
+    };
+    burgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
+    mobile.addEventListener('change', () => setMenu(false));
+    mobileMenu.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!mobile.matches && event.target instanceof Node && !mobileMenu.contains(event.target)) setMenu(false);
+    });
+    nav.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) setMenu(false);
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const active = mobileMenu.querySelector<HTMLDetailsElement>('details[open]');
+      if (active) {
+        active.open = false;
+        active.querySelector('summary')?.focus();
+      } else if (mobileMenu.classList.contains('is-open')) {
+        setMenu(false);
+        burgerBtn.focus();
+      }
+    });
   }
-
-  function closeMenu() {
-    mobileMenu?.classList.remove('is-open');
-    burgerBtn?.classList.remove('is-active');
-    burgerBtn?.setAttribute('aria-expanded', 'false');
-    burgerBtn?.setAttribute('aria-label', burgerBtn?.dataset.openLabel || 'Ouvrir le menu');
-    mobileMenu?.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  burgerBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.contains('is-open') ? closeMenu() : openMenu();
-  });
-
-  // The desktop header hides the mobile menu, so also release its scroll lock.
-  window.matchMedia('(max-width: 1180px)').addEventListener('change', ({ matches }) => {
-    if (!matches && mobileMenu?.classList.contains('is-open')) closeMenu();
-  });
-
-  document.querySelectorAll('.mobile-menu-link').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
 </script>

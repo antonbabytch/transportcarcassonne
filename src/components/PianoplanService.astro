@@ -1,4 +1,5 @@
 ---
+import AccessPhotos from './AccessPhotos.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -94,6 +95,7 @@ const { title, description } = page;
           <ul>{page.checklist.map(point => <li>{point}</li>)}</ul>
           <p class="lift-note">{page.limits}</p>
           <a class="btn btn--primary" href={quote}>{page.quoteLabel}</a>
+          <AccessPhotos lang={lang} />
         </div>
       </div>
     </section>

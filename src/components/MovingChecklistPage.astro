@@ -1,0 +1,37 @@
+---
+import MovingToolLayout from '../layouts/MovingToolLayout.astro';
+import MovingChecklist from './MovingChecklist.astro';
+import { localizeNavLink } from '../data/i18n';
+
+interface Props { lang: 'fr' | 'en'; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const quoteHref = en ? '/en/quote/?source=checklist-interactive' : '/devis/?source=checklist-interactive';
+const guide = localizeNavLink('/blog/checklist-demenagement-4-semaines/', 'Lire le guide complet', 'Read the full guide', lang);
+---
+
+<MovingToolLayout lang={lang} quoteHref={quoteHref}
+  title={en ? 'Interactive moving checklist | Carcassonne' : 'Checklist déménagement interactive | Carcassonne'}
+  description={en ? 'Tick off 20 tasks from four weeks before your move to delivery day. Save your progress in this browser or print the moving checklist.' : 'Checklist de déménagement interactive : 20 actions à suivre de quatre semaines avant le départ jusqu’à la livraison. Progression enregistrée.'}
+  breadcrumb={en ? 'Moving checklist' : 'Checklist déménagement'}
+  label={en ? 'Planning your move' : 'Outil de préparation'}
+  heading={en ? 'Interactive moving checklist' : 'Checklist déménagement interactive'}
+  intro={en ? 'Tick off each task as you go. Come back to this browser to pick up where you left off, or print a copy to use on moving day.' : 'Cochez les actions au fur et à mesure, retrouvez votre progression sur cet appareil et imprimez la liste si vous préférez travailler sur papier.'}>
+  <MovingChecklist lang={lang} quoteHref={quoteHref} />
+  <section class="section" slot="guide">
+    <div class="container article-link">
+      <div>
+        <span class="section-label">{en ? 'Need more detail?' : 'Besoin de détails ?'}</span>
+        <h2>{en ? 'A four-week guide to moving' : 'Le guide complet sur quatre semaines'}</h2>
+        <p>{en ? 'Our guide covers each step, from arranging parking to deciding which documents to keep with you on moving day.' : 'Notre guide explique chaque étape, de l’autorisation de stationnement aux documents à garder avec vous le jour du départ.'}</p>
+      </div>
+      <a class="btn btn--outline" href={guide.href} hreflang={guide.hreflang}>{guide.label} →</a>
+    </div>
+  </section>
+</MovingToolLayout>
+
+<style>
+  .article-link { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .article-link p { color: var(--text-muted); max-width: 650px; margin-top: 12px; }
+  @media (max-width: 720px) { .article-link { align-items: flex-start; flex-direction: column; } }
+</style>

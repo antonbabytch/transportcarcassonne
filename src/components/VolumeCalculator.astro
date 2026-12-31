@@ -1,106 +1,113 @@
 ---
-const categories = [
+interface Props { lang: 'fr' | 'en'; quoteHref: string; }
+const { lang, quoteHref } = Astro.props;
+const en = lang === 'en';
+const locale = en ? 'en-GB' : 'fr-FR';
+// IDs are also the keys for restoring quantities after a language switch.
+const categoriesIn = (en: boolean) => [
   {
-    id: 'salon', name: 'Salon', icon: '🛋️',
+    id: 'salon', name: en ? 'Living room' : 'Salon', icon: '🛋️',
     items: [
-      { id: 'canape2', name: 'Canapé 2 places', volume: 1.5, icon: '🛋️' },
-      { id: 'canape3', name: 'Canapé 3 places', volume: 2, icon: '🛋️' },
-      { id: 'fauteuil', name: 'Fauteuil', volume: 0.7, icon: '🪑' },
-      { id: 'table-basse', name: 'Table basse', volume: 0.3, icon: '▰' },
-      { id: 'meuble-tv', name: 'Meuble TV', volume: 0.6, icon: '▤' },
-      { id: 'television', name: 'Télévision', volume: 0.25, icon: '📺' },
-      { id: 'buffet', name: 'Buffet', volume: 1.2, icon: '▥' },
-      { id: 'bibliotheque', name: 'Bibliothèque', volume: 1, icon: '📚' },
+      { id: 'canape2', name: en ? '2-seater sofa' : 'Canapé 2 places', volume: 1.5, icon: '🛋️' },
+      { id: 'canape3', name: en ? '3-seater sofa' : 'Canapé 3 places', volume: 2, icon: '🛋️' },
+      { id: 'fauteuil', name: en ? 'Armchair' : 'Fauteuil', volume: 0.7, icon: '🪑' },
+      { id: 'table-basse', name: en ? 'Coffee table' : 'Table basse', volume: 0.3, icon: '▰' },
+      { id: 'meuble-tv', name: en ? 'TV unit' : 'Meuble TV', volume: 0.6, icon: '▤' },
+      { id: 'television', name: en ? 'Television' : 'Télévision', volume: 0.25, icon: '📺' },
+      { id: 'buffet', name: en ? 'Sideboard' : 'Buffet', volume: 1.2, icon: '▥' },
+      { id: 'bibliotheque', name: en ? 'Bookcase' : 'Bibliothèque', volume: 1, icon: '📚' },
     ],
   },
   {
-    id: 'chambre', name: 'Chambre', icon: '🛏️',
+    id: 'chambre', name: en ? 'Bedroom' : 'Chambre', icon: '🛏️',
     items: [
-      { id: 'lit-simple', name: 'Lit simple', volume: 1, icon: '🛏️' },
-      { id: 'lit-double', name: 'Lit double', volume: 1.8, icon: '🛏️' },
-      { id: 'matelas', name: 'Matelas', volume: 0.8, icon: '▱' },
-      { id: 'armoire-2p', name: 'Armoire 2 portes', volume: 1.5, icon: '🚪' },
-      { id: 'commode', name: 'Commode', volume: 0.7, icon: '▦' },
-      { id: 'chevet', name: 'Table de chevet', volume: 0.2, icon: '▣' },
-      { id: 'bureau', name: 'Bureau', volume: 0.8, icon: '🖥️' },
-      { id: 'chaise-chambre', name: 'Chaise', volume: 0.15, icon: '🪑' },
+      { id: 'lit-simple', name: en ? 'Single bed' : 'Lit simple', volume: 1, icon: '🛏️' },
+      { id: 'lit-double', name: en ? 'Double bed' : 'Lit double', volume: 1.8, icon: '🛏️' },
+      { id: 'matelas', name: en ? 'Mattress' : 'Matelas', volume: 0.8, icon: '▱' },
+      { id: 'armoire-2p', name: en ? 'Two-door wardrobe' : 'Armoire 2 portes', volume: 1.5, icon: '🚪' },
+      { id: 'commode', name: en ? 'Chest of drawers' : 'Commode', volume: 0.7, icon: '▦' },
+      { id: 'chevet', name: en ? 'Bedside table' : 'Table de chevet', volume: 0.2, icon: '▣' },
+      { id: 'bureau', name: en ? 'Desk' : 'Bureau', volume: 0.8, icon: '🖥️' },
+      { id: 'chaise-chambre', name: en ? 'Chair' : 'Chaise', volume: 0.15, icon: '🪑' },
     ],
   },
   {
-    id: 'cuisine', name: 'Cuisine', icon: '🍽️',
+    id: 'cuisine', name: en ? 'Kitchen' : 'Cuisine', icon: '🍽️',
     items: [
-      { id: 'refrigerateur', name: 'Réfrigérateur', volume: 1, icon: '▥' },
-      { id: 'congelateur', name: 'Congélateur', volume: 0.8, icon: '❄️' },
-      { id: 'lave-linge', name: 'Lave-linge', volume: 0.5, icon: '◉' },
-      { id: 'seche-linge', name: 'Sèche-linge', volume: 0.5, icon: '◉' },
-      { id: 'lave-vaisselle', name: 'Lave-vaisselle', volume: 0.5, icon: '▧' },
-      { id: 'four', name: 'Four / cuisinière', volume: 0.4, icon: '♨️' },
-      { id: 'micro-ondes', name: 'Micro-ondes', volume: 0.15, icon: '▰' },
-      { id: 'table-cuisine', name: 'Table à manger', volume: 0.8, icon: '▱' },
-      { id: 'chaise-cuisine', name: 'Chaise', volume: 0.15, icon: '🪑' },
+      { id: 'refrigerateur', name: en ? 'Fridge' : 'Réfrigérateur', volume: 1, icon: '▥' },
+      { id: 'congelateur', name: en ? 'Freezer' : 'Congélateur', volume: 0.8, icon: '❄️' },
+      { id: 'lave-linge', name: en ? 'Washing machine' : 'Lave-linge', volume: 0.5, icon: '◉' },
+      { id: 'seche-linge', name: en ? 'Tumble dryer' : 'Sèche-linge', volume: 0.5, icon: '◉' },
+      { id: 'lave-vaisselle', name: en ? 'Dishwasher' : 'Lave-vaisselle', volume: 0.5, icon: '▧' },
+      { id: 'four', name: en ? 'Oven / cooker' : 'Four / cuisinière', volume: 0.4, icon: '♨️' },
+      { id: 'micro-ondes', name: en ? 'Microwave' : 'Micro-ondes', volume: 0.15, icon: '▰' },
+      { id: 'table-cuisine', name: en ? 'Dining table' : 'Table à manger', volume: 0.8, icon: '▱' },
+      { id: 'chaise-cuisine', name: en ? 'Dining chair' : 'Chaise', volume: 0.15, icon: '🪑' },
     ],
   },
   {
-    id: 'bureau-pro', name: 'Bureau', icon: '🖥️',
+    id: 'bureau-pro', name: en ? 'Office' : 'Bureau', icon: '🖥️',
     items: [
-      { id: 'bureau-pro-meuble', name: 'Bureau professionnel', volume: 0.9, icon: '🖥️' },
-      { id: 'chaise-bureau', name: 'Chaise de bureau', volume: 0.35, icon: '🪑' },
-      { id: 'etagere-bureau', name: 'Étagère', volume: 0.7, icon: '▥' },
-      { id: 'armoire-dossiers', name: 'Armoire à dossiers', volume: 1, icon: '🗄️' },
-      { id: 'ordinateur', name: 'Ordinateur / écran', volume: 0.12, icon: '🖥️' },
-      { id: 'imprimante', name: 'Imprimante', volume: 0.1, icon: '🖨️' },
+      { id: 'bureau-pro-meuble', name: en ? 'Office desk' : 'Bureau professionnel', volume: 0.9, icon: '🖥️' },
+      { id: 'chaise-bureau', name: en ? 'Office chair' : 'Chaise de bureau', volume: 0.35, icon: '🪑' },
+      { id: 'etagere-bureau', name: en ? 'Shelving unit' : 'Étagère', volume: 0.7, icon: '▥' },
+      { id: 'armoire-dossiers', name: en ? 'Filing cabinet' : 'Armoire à dossiers', volume: 1, icon: '🗄️' },
+      { id: 'ordinateur', name: en ? 'Computer / monitor' : 'Ordinateur / écran', volume: 0.12, icon: '🖥️' },
+      { id: 'imprimante', name: en ? 'Printer' : 'Imprimante', volume: 0.1, icon: '🖨️' },
     ],
   },
   {
-    id: 'cartons', name: 'Cartons', icon: '📦',
+    id: 'cartons', name: en ? 'Boxes' : 'Cartons', icon: '📦',
     items: [
-      { id: 'carton-standard', name: 'Carton standard', volume: 0.06, icon: '📦' },
-      { id: 'carton-grand', name: 'Grand carton', volume: 0.1, icon: '📦' },
-      { id: 'carton-livres', name: 'Carton à livres', volume: 0.04, icon: '📚' },
-      { id: 'carton-penderie', name: 'Carton penderie', volume: 0.12, icon: '👔' },
-      { id: 'bac-plastique', name: 'Bac de rangement', volume: 0.08, icon: '▰' },
-      { id: 'valise', name: 'Valise', volume: 0.1, icon: '🧳' },
+      { id: 'carton-standard', name: en ? 'Standard box' : 'Carton standard', volume: 0.06, icon: '📦' },
+      { id: 'carton-grand', name: en ? 'Large box' : 'Grand carton', volume: 0.1, icon: '📦' },
+      { id: 'carton-livres', name: en ? 'Book box' : 'Carton à livres', volume: 0.04, icon: '📚' },
+      { id: 'carton-penderie', name: en ? 'Wardrobe box' : 'Carton penderie', volume: 0.12, icon: '👔' },
+      { id: 'bac-plastique', name: en ? 'Storage tub' : 'Bac de rangement', volume: 0.08, icon: '▰' },
+      { id: 'valise', name: en ? 'Suitcase' : 'Valise', volume: 0.1, icon: '🧳' },
     ],
   },
   {
-    id: 'exterieur', name: 'Garage & extérieur', icon: '🚲',
+    id: 'exterieur', name: en ? 'Garage & garden' : 'Garage & extérieur', icon: '🚲',
     items: [
-      { id: 'velo', name: 'Vélo', volume: 0.5, icon: '🚲' },
+      { id: 'velo', name: en ? 'Bicycle' : 'Vélo', volume: 0.5, icon: '🚲' },
       { id: 'barbecue', name: 'Barbecue', volume: 0.5, icon: '♨️' },
-      { id: 'tondeuse', name: 'Tondeuse', volume: 0.45, icon: '🌿' },
-      { id: 'salon-jardin', name: 'Salon de jardin', volume: 2, icon: '🪑' },
-      { id: 'plante', name: 'Grande plante', volume: 0.3, icon: '🪴' },
-      { id: 'outillage', name: 'Lot d’outillage', volume: 0.3, icon: '🧰' },
-      { id: 'trottinette', name: 'Trottinette', volume: 0.2, icon: '🛴' },
+      { id: 'tondeuse', name: en ? 'Lawnmower' : 'Tondeuse', volume: 0.45, icon: '🌿' },
+      { id: 'salon-jardin', name: en ? 'Garden furniture set' : 'Salon de jardin', volume: 2, icon: '🪑' },
+      { id: 'plante', name: en ? 'Large plant' : 'Grande plante', volume: 0.3, icon: '🪴' },
+      { id: 'outillage', name: en ? 'Tool set' : 'Lot d’outillage', volume: 0.3, icon: '🧰' },
+      { id: 'trottinette', name: en ? 'Scooter' : 'Trottinette', volume: 0.2, icon: '🛴' },
     ],
   },
   {
-    id: 'autres', name: 'Autres', icon: '➕',
+    id: 'autres', name: en ? 'Other' : 'Autres', icon: '➕',
     items: [
-      { id: 'miroir', name: 'Grand miroir', volume: 0.2, icon: '🪞' },
-      { id: 'tapis', name: 'Tapis roulé', volume: 0.18, icon: '▰' },
-      { id: 'lampadaire', name: 'Lampadaire', volume: 0.15, icon: '💡' },
-      { id: 'piano-droit', name: 'Piano droit', volume: 2, icon: '🎹' },
-      { id: 'coffre-fort', name: 'Coffre-fort', volume: 0.5, icon: '🔒' },
-      { id: 'objet-art', name: 'Tableau / objet d’art', volume: 0.25, icon: '🖼️' },
+      { id: 'miroir', name: en ? 'Large mirror' : 'Grand miroir', volume: 0.2, icon: '🪞' },
+      { id: 'tapis', name: en ? 'Rolled rug' : 'Tapis roulé', volume: 0.18, icon: '▰' },
+      { id: 'lampadaire', name: en ? 'Floor lamp' : 'Lampadaire', volume: 0.15, icon: '💡' },
+      { id: 'piano-droit', name: en ? 'Upright piano' : 'Piano droit', volume: 2, icon: '🎹' },
+      { id: 'coffre-fort', name: en ? 'Safe' : 'Coffre-fort', volume: 0.5, icon: '🔒' },
+      { id: 'objet-art', name: en ? 'Painting / artwork' : 'Tableau / objet d’art', volume: 0.25, icon: '🖼️' },
     ],
   },
 ];
+const categories = categoriesIn(en);
+const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(item => [item.id, item.name] as const)));
 ---
 
 <section class="volume-tool" aria-labelledby="volume-title" data-volume-calculator>
   <div class="volume-intro">
     <div>
-      <span class="section-label">Inventaire visuel gratuit</span>
-      <h2 id="volume-title">Que faut-il transporter ?</h2>
-      <p>Sélectionnez vos meubles, appareils et cartons. Le total et votre liste se mettent à jour immédiatement.</p>
+      <span class="section-label">{en ? 'Visual inventory' : 'Inventaire visuel'}</span>
+      <h2 id="volume-title">{en ? 'What are you moving?' : 'Que faut-il transporter ?'}</h2>
+      <p>{en ? 'Choose your furniture, appliances and boxes. Your list and total update as you go.' : 'Sélectionnez vos meubles, appareils et cartons. Le total et votre liste se mettent à jour immédiatement.'}</p>
     </div>
-    <div class="volume-intro__step"><span>1</span> Choisissez · <span>2</span> Vérifiez · <span>3</span> Demandez le devis</div>
+    <div class="volume-intro__step"><span>1</span> {en ? 'Select' : 'Choisissez'} · <span>2</span> {en ? 'Check' : 'Vérifiez'} · <span>3</span> {en ? 'Request a quote' : 'Demandez le devis'}</div>
   </div>
 
   <div class="calculator-shell">
     <div class="inventory-panel">
-      <div class="category-tabs" role="tablist" aria-label="Pièces et catégories">
+      <div class="category-tabs" role="tablist" aria-label={en ? 'Rooms and categories' : 'Pièces et catégories'}>
         {categories.map((category, index) => (
           <button type="button" role="tab" class:list={['category-tab', { 'is-active': index === 0 }]} aria-selected={index === 0 ? 'true' : 'false'} data-category-tab={category.id}>
             <span aria-hidden="true">{category.icon}</span><strong>{category.name}</strong><small data-category-count={category.id}>0</small>
@@ -110,56 +117,57 @@ const categories = [
 
       <label class="item-search" for="volume-search">
         <span aria-hidden="true">⌕</span>
-        <input id="volume-search" type="search" placeholder="Rechercher un meuble ou un objet…" autocomplete="off" />
-        <button type="button" data-clear-search>Effacer</button>
+        <input id="volume-search" type="search" aria-label={en ? 'Find an item' : 'Rechercher un objet'} placeholder={en ? 'Search for furniture or items…' : 'Rechercher un meuble ou un objet…'} autocomplete="off" />
+        <button type="button" data-clear-search>{en ? 'Clear' : 'Effacer'}</button>
       </label>
 
-      <p class="result-label" aria-live="polite"><span data-visible-count>8</span> objets proposés</p>
+      <p class="result-label" aria-live="polite"><span data-visible-count>{categories[0].items.length}</span> {en ? 'items shown' : 'objets proposés'}</p>
 
       <div class="item-grid" data-item-grid>
         {categories.flatMap((category, categoryIndex) => category.items.map((item) => (
-          <article class:list={['item-card', { 'is-hidden': categoryIndex !== 0 }]} data-item-card data-category={category.id} data-search={`${item.name} ${category.name}`.toLocaleLowerCase('fr')}>
+          <article class:list={['item-card', { 'is-hidden': categoryIndex !== 0 }]} data-item-card data-category={category.id} data-search={`${item.name} ${category.name}`.toLocaleLowerCase(lang)}>
             <div class="item-card__visual" aria-hidden="true">{item.icon}</div>
-            <div class="item-card__body"><strong>{item.name}</strong><small>{item.volume.toLocaleString('fr-FR')} m³ / unité</small></div>
+            <div class="item-card__body"><strong>{item.name}</strong><small>{item.volume.toLocaleString(locale)} m³ / {en ? 'item' : 'unité'}</small></div>
             <div class="qty-control">
-              <button type="button" data-action="minus" data-target={`qty-${item.id}`} aria-label={`Retirer : ${item.name}`}>−</button>
-              <input id={`qty-${item.id}`} name={item.id} type="number" inputmode="numeric" min="0" max="99" value="0" data-volume={item.volume} data-item-name={item.name} data-item-icon={item.icon} data-category={category.id} aria-label={`Quantité : ${item.name}`} />
-              <button type="button" data-action="plus" data-target={`qty-${item.id}`} aria-label={`Ajouter : ${item.name}`}>+</button>
+              <button type="button" data-action="minus" data-target={`qty-${item.id}`} aria-label={`${en ? 'Remove: ' : 'Retirer : '}${item.name}`}>−</button>
+              <input id={`qty-${item.id}`} name={item.id} type="number" inputmode="numeric" min="0" max="99" value="0" data-volume={item.volume} data-item-name={item.name} data-other-name={otherNames.get(item.id)} data-item-icon={item.icon} data-category={category.id} aria-label={`${en ? 'Quantity: ' : 'Quantité : '}${item.name}`} />
+              <button type="button" data-action="plus" data-target={`qty-${item.id}`} aria-label={`${en ? 'Add: ' : 'Ajouter : '}${item.name}`}>+</button>
             </div>
           </article>
         )))}
       </div>
 
-      <p class="no-results" data-no-results hidden>Aucun objet trouvé. Utilisez « Objet sur mesure » ci-dessous.</p>
+      <p class="no-results" data-no-results hidden>{en ? 'No items found. Add a custom item below.' : 'Aucun objet trouvé. Utilisez « Objet sur mesure » ci-dessous.'}</p>
 
       <details class="custom-object">
-        <summary><span aria-hidden="true">＋</span> Objet sur mesure avec ses dimensions</summary>
-        <form class="custom-object__form" data-custom-form>
-          <label class="custom-name"><span>Nom de l’objet</span><input name="custom-name" type="text" maxlength="60" placeholder="Ex. armoire ancienne" required /></label>
-          <label><span>Quantité</span><input name="custom-qty" type="number" inputmode="numeric" min="1" max="99" value="1" required /></label>
-          <label><span>Longueur</span><span class="dimension-input"><input name="custom-length" type="number" inputmode="decimal" min="1" max="1000" placeholder="120" required /><em>cm</em></span></label>
-          <label><span>Profondeur</span><span class="dimension-input"><input name="custom-depth" type="number" inputmode="decimal" min="1" max="1000" placeholder="60" required /><em>cm</em></span></label>
-          <label><span>Hauteur</span><span class="dimension-input"><input name="custom-height" type="number" inputmode="decimal" min="1" max="1000" placeholder="180" required /><em>cm</em></span></label>
-          <button class="btn btn--outline custom-submit" type="submit">Ajouter à l’inventaire</button>
+        <summary><span aria-hidden="true">＋</span> {en ? 'Add a custom item by size' : 'Objet sur mesure avec ses dimensions'}</summary>
+        <form class="custom-object__form" method="dialog" data-custom-form>
+          <label class="custom-name"><span>{en ? 'Item name' : 'Nom de l’objet'}</span><input name="custom-name" type="text" maxlength="60" placeholder={en ? 'e.g. antique wardrobe' : 'Ex. armoire ancienne'} required /></label>
+          <label><span>{en ? 'Quantity' : 'Quantité'}</span><input name="custom-qty" type="number" inputmode="numeric" min="1" max="99" value="1" required /></label>
+          <label><span>{en ? 'Length' : 'Longueur'}</span><span class="dimension-input"><input name="custom-length" type="number" inputmode="decimal" min="1" max="1000" placeholder="120" required /><em>cm</em></span></label>
+          <label><span>{en ? 'Depth' : 'Profondeur'}</span><span class="dimension-input"><input name="custom-depth" type="number" inputmode="decimal" min="1" max="1000" placeholder="60" required /><em>cm</em></span></label>
+          <label><span>{en ? 'Height' : 'Hauteur'}</span><span class="dimension-input"><input name="custom-height" type="number" inputmode="decimal" min="1" max="1000" placeholder="180" required /><em>cm</em></span></label>
+          <button class="btn btn--outline custom-submit" type="submit">{en ? 'Add to inventory' : 'Ajouter à l’inventaire'}</button>
         </form>
-        <p>Le volume géométrique est calculé à partir du gabarit extérieur. Indiquez au devis si l’objet sera démonté.</p>
+        <p>{en ? 'Measure the outside dimensions. Tell us in your quote request if you’ll dismantle the item.' : 'Le volume géométrique est calculé à partir du gabarit extérieur. Indiquez au devis si l’objet sera démonté.'}</p>
       </details>
     </div>
 
     <aside class="volume-summary" aria-live="polite">
-      <div class="summary-topline"><span>Votre inventaire</span><button type="button" data-reset-volume>Tout effacer</button></div>
+      <div class="summary-topline"><span>{en ? 'Your inventory' : 'Votre inventaire'}</span><button type="button" data-reset-volume>{en ? 'Clear all' : 'Tout effacer'}</button></div>
       <div class="selected-list" data-selected-list>
-        <div class="selected-empty" data-selected-empty><span aria-hidden="true">📦</span><strong>Votre liste est vide</strong><p>Ajoutez un premier objet pour commencer l’estimation.</p></div>
+        <div class="selected-empty" data-selected-empty><span aria-hidden="true">📦</span><strong>{en ? 'Your list is empty' : 'Votre liste est vide'}</strong><p>{en ? 'Add an item to start your estimate.' : 'Ajoutez un premier objet pour commencer l’estimation.'}</p></div>
       </div>
       <div class="volume-result">
-        <div><span>Volume estimé</span><strong><span data-total-volume>0,0</span> m³</strong></div>
+        <div><span>{en ? 'Estimated volume' : 'Volume estimé'}</span><strong><span data-total-volume>{en ? '0.0' : '0,0'}</span> m³</strong></div>
         <div class="result-truck" aria-hidden="true">🚚</div>
       </div>
       <div class="load-scale" aria-hidden="true"><span data-load-scale></span></div>
-      <p class="vehicle-advice" data-vehicle-advice>Ajoutez vos meubles pour obtenir un premier repère.</p>
-      <div class="summary-stats"><div><strong data-total-items>0</strong><span>unités</span></div><div><strong data-total-lines>0</strong><span>types d’objet</span></div></div>
-      <a class="btn btn--primary summary-cta" data-volume-devis-link href="/devis/?source=calculateur-volume">Utiliser cet inventaire pour mon devis →</a>
-      <p class="summary-note">Estimation indicative, non contractuelle. Le volume, le démontage et les accès seront vérifiés avant le devis définitif.</p>
+      <p class="vehicle-advice" data-vehicle-advice>{en ? 'Add your furniture for an idea of vehicle size.' : 'Ajoutez vos meubles pour obtenir un premier repère.'}</p>
+      <div class="summary-stats"><div><strong data-total-items>0</strong><span>{en ? 'items' : 'unités'}</span></div><div><strong data-total-lines>0</strong><span>{en ? 'item types' : 'types d’objet'}</span></div></div>
+      <a class="btn btn--primary summary-cta" data-volume-devis-link href={quoteHref}>{en ? 'Use this inventory for my quote →' : 'Utiliser cet inventaire pour mon devis →'}</a>
+      <p class="summary-note" data-transfer-note hidden>{en ? 'Your browser couldn’t save the list. Only the volume will carry over. Please copy the item details into your request.' : 'Votre navigateur n’a pas pu enregistrer la liste. Seul le volume sera transmis. Pensez à recopier les objets dans votre demande.'}</p>
+      <p class="summary-note">{en ? 'This is a guide only. We’ll check the volume, dismantling and access before confirming your quote.' : 'Estimation indicative, non contractuelle. Le volume, le démontage et les accès seront vérifiés avant le devis définitif.'}</p>
     </aside>
   </div>
 </section>
@@ -253,128 +261,230 @@ const categories = [
   @media (max-width: 430px) { .item-grid { grid-template-columns: 1fr; } .item-card { grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; } .item-card__visual { grid-row: 1 / 3; align-self: stretch; min-height: 108px; } .item-card__body { min-height: 0; padding: 12px 10px 2px; } .qty-control { margin: 6px 8px 9px; } .custom-object__form { grid-template-columns: 1fr; } .custom-object__form .custom-name { grid-column: auto; } }
 </style>
 
-<script is:inline>
-  (function () {
-    var root = document.querySelector('[data-volume-calculator]');
-    if (!root) return;
-    var STORAGE_KEY = 'tc-volume-inventory-v2';
-    var LEGACY_KEY = 'tc-volume-inventory-v1';
-    var inputs = Array.from(root.querySelectorAll('[data-volume]'));
-    var cards = Array.from(root.querySelectorAll('[data-item-card]'));
-    var tabs = Array.from(root.querySelectorAll('[data-category-tab]'));
-    var search = root.querySelector('#volume-search');
-    var visibleCount = root.querySelector('[data-visible-count]');
-    var noResults = root.querySelector('[data-no-results]');
-    var selectedList = root.querySelector('[data-selected-list]');
-    var emptyTemplate = root.querySelector('[data-selected-empty]').cloneNode(true);
-    var totalVolumeEl = root.querySelector('[data-total-volume]');
-    var totalItemsEl = root.querySelector('[data-total-items]');
-    var totalLinesEl = root.querySelector('[data-total-lines]');
-    var vehicleEl = root.querySelector('[data-vehicle-advice]');
-    var loadScale = root.querySelector('[data-load-scale]');
-    var devisLink = root.querySelector('[data-volume-devis-link]');
-    var customForm = root.querySelector('[data-custom-form]');
-    var activeCategory = 'salon';
-    var customItems = [];
+<script>
+  import { inventorySummary, quoteLinks } from '../scripts/moving-tools';
 
-    function clamp(value, min, max) { var number = Number(value); return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min; }
-    function normalize(value) { return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
-    function recommendation(volume) {
-      if (volume <= 0) return 'Ajoutez vos meubles pour obtenir un premier repère.';
-      if (volume <= 6) return 'Petit volume : utilitaire compact ou trajet groupé à étudier.';
-      if (volume <= 12) return 'Repère : capacité proche d’un fourgon de 12 m³, à confirmer.';
-      if (volume <= 20) return 'Repère : fourgon de 20 m³ ou organisation équivalente, à confirmer.';
-      if (volume <= 35) return 'Volume important : grand véhicule ou rotations à étudier selon le trajet.';
-      return 'Grand volume : une visite technique ou vidéo est recommandée avant le devis.';
+  interface Item {
+    id: string;
+    name: string;
+    otherName?: string;
+    qty: number;
+    icon: string;
+    volume: number;
+    category: string;
+    custom: boolean;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-volume-calculator]')!;
+  const storageKey = 'tc-volume-inventory-v2';
+  const legacyKey = 'tc-volume-inventory-v1';
+  const en = document.documentElement.lang.startsWith('en');
+  const locale = en ? 'en-GB' : 'fr-FR';
+  const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-volume]'));
+  const cards = root.querySelectorAll<HTMLElement>('[data-item-card]');
+  const tabs = root.querySelectorAll<HTMLElement>('[data-category-tab]');
+  const search = root.querySelector<HTMLInputElement>('#volume-search')!;
+  const visibleCount = root.querySelector<HTMLElement>('[data-visible-count]')!;
+  const noResults = root.querySelector<HTMLElement>('[data-no-results]')!;
+  const selectedList = root.querySelector<HTMLElement>('[data-selected-list]')!;
+  const emptyTemplate = root.querySelector<HTMLElement>('[data-selected-empty]')!;
+  const totalVolumeEl = root.querySelector<HTMLElement>('[data-total-volume]')!;
+  const totalItemsEl = root.querySelector<HTMLElement>('[data-total-items]')!;
+  const totalLinesEl = root.querySelector<HTMLElement>('[data-total-lines]')!;
+  const vehicleEl = root.querySelector<HTMLElement>('[data-vehicle-advice]')!;
+  const initialAdvice = vehicleEl.textContent;
+  const loadScale = root.querySelector<HTMLElement>('[data-load-scale]')!;
+  const devisLink = root.querySelector<HTMLAnchorElement>('[data-volume-devis-link]')!;
+  const transferNote = root.querySelector<HTMLElement>('[data-transfer-note]')!;
+  const updateLinks = quoteLinks(devisLink);
+  const customForm = root.querySelector<HTMLFormElement>('[data-custom-form]')!;
+  let activeCategory = tabs[0].dataset.categoryTab;
+  let customItems: Item[] = [];
+
+  function clamp(value: unknown, min: number, max: number) {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min;
+  }
+  function normalize(value = '') {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function recommendation(volume: number) {
+    if (volume <= 0) return initialAdvice;
+    if (volume <= 6) return en ? 'For a small load, ask about a compact van or a shared journey.' : 'Petit volume : utilitaire compact ou trajet groupé à étudier.';
+    if (volume <= 12) return en ? 'A 12 m³ van may be suitable, subject to a check of the load.' : 'Repère : capacité proche d’un fourgon de 12 m³, à confirmer.';
+    if (volume <= 20) return en ? 'A 20 m³ van or similar may be suitable. We’ll confirm after checking your inventory.' : 'Repère : fourgon de 20 m³ ou organisation équivalente, à confirmer.';
+    if (volume <= 35) return en ? 'Depending on the route, we may need a larger vehicle or several trips.' : 'Volume important : grand véhicule ou rotations à étudier selon le trajet.';
+    return en ? 'For a load this size, we recommend a visit or video survey before quoting.' : 'Grand volume : une visite technique ou vidéo est recommandée avant le devis.';
+  }
+
+  function makeButton(action: 'plus' | 'minus', item: Item) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = action === 'plus' ? '+' : '−';
+    const add = en ? 'Add: ' : 'Ajouter : ';
+    const remove = en ? 'Remove: ' : 'Retirer : ';
+    button.setAttribute('aria-label', (action === 'plus' ? add : remove) + item.name);
+    button.dataset.action = action;
+    button.dataset.target = item.id;
+    return button;
+  }
+
+  function renderSelected(selection: Item[]) {
+    selectedList.replaceChildren();
+    if (!selection.length) selectedList.append(emptyTemplate);
+    for (const item of selection) {
+      const row = document.createElement('div');
+      row.className = 'selected-row';
+      const icon = document.createElement('span');
+      icon.className = 'selected-row__icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = item.icon;
+      const text = document.createElement('span');
+      text.className = 'selected-row__text';
+      const name = document.createElement('strong');
+      name.textContent = item.name;
+      const volume = document.createElement('small');
+      volume.textContent = (item.volume * item.qty).toLocaleString(locale, { maximumFractionDigits: 2 }) + ' m³';
+      text.append(name, volume);
+      const controls = document.createElement('span');
+      controls.className = 'selected-row__controls';
+      const count = document.createElement('span');
+      count.textContent = String(item.qty);
+      controls.append(makeButton('minus', item), count, makeButton('plus', item));
+      row.append(icon, text, controls);
+      selectedList.append(row);
     }
-    function standardSelection() {
-      return inputs.map(function (input) {
-        var qty = Math.round(clamp(input.value, 0, 99)); input.value = String(qty);
-        return { id: input.id, name: input.getAttribute('data-item-name') || input.name, icon: input.getAttribute('data-item-icon') || '📦', volume: Number(input.getAttribute('data-volume') || 0), qty: qty, category: input.getAttribute('data-category') || '', custom: false };
-      }).filter(function (item) { return item.qty > 0; });
-    }
-    function allSelection() { return standardSelection().concat(customItems.filter(function (item) { return item.qty > 0; })); }
-    function makeButton(label, action, item) {
-      var button = document.createElement('button'); button.type = 'button'; button.textContent = label;
-      button.setAttribute('aria-label', (action === 'plus' ? 'Ajouter : ' : 'Retirer : ') + item.name);
-      button.dataset.selectedAction = action; button.dataset.selectedTarget = item.id;
-      if (item.custom) button.dataset.customItem = 'true'; return button;
-    }
-    function renderSelected(selection) {
-      selectedList.replaceChildren();
-      if (!selection.length) { selectedList.appendChild(emptyTemplate.cloneNode(true)); return; }
-      selection.forEach(function (item) {
-        var row = document.createElement('div'); row.className = 'selected-row';
-        var icon = document.createElement('span'); icon.className = 'selected-row__icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = item.icon;
-        var text = document.createElement('span'); text.className = 'selected-row__text';
-        var name = document.createElement('strong'); name.textContent = item.name;
-        var volume = document.createElement('small'); volume.textContent = (item.volume * item.qty).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' m³'; text.append(name, volume);
-        var controls = document.createElement('span'); controls.className = 'selected-row__controls';
-        var count = document.createElement('span'); count.textContent = String(item.qty);
-        controls.append(makeButton('−', 'minus', item), count, makeButton('+', 'plus', item)); row.append(icon, text, controls); selectedList.appendChild(row);
+  }
+
+  function compute(save: boolean) {
+    const quantities: Record<string, number> = {};
+    const selection: Item[] = [];
+    for (const input of inputs) {
+      const qty = Math.round(clamp(input.value, 0, 99));
+      input.value = String(qty);
+      input.closest('[data-item-card]')!.classList.toggle('is-selected', qty > 0);
+      if (!qty) continue;
+      quantities[input.id] = qty;
+      selection.push({
+        id: input.id, name: input.dataset.itemName!, otherName: input.dataset.otherName, icon: input.dataset.itemIcon!,
+        volume: Number(input.dataset.volume), category: input.dataset.category!, qty, custom: false,
       });
     }
-    function save() {
-      var quantities = {}; inputs.forEach(function (input) { var qty = Math.round(clamp(input.value, 0, 99)); if (qty) quantities[input.id] = qty; });
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ quantities: quantities, customItems: customItems })); } catch (error) {}
-    }
-    function updateCategoryCounts(selection) {
-      tabs.forEach(function (tab) {
-        var id = tab.getAttribute('data-category-tab');
-        var total = selection.filter(function (item) { return !item.custom && item.category === id; }).reduce(function (sum, item) { return sum + item.qty; }, 0);
-        var badge = root.querySelector('[data-category-count="' + id + '"]'); if (badge) badge.textContent = String(total);
-      });
-    }
-    function compute(shouldSave) {
-      var selection = allSelection(); var total = selection.reduce(function (sum, item) { return sum + item.volume * item.qty; }, 0); total = Math.round(total * 100) / 100;
-      var units = selection.reduce(function (sum, item) { return sum + item.qty; }, 0);
-      totalVolumeEl.textContent = total.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }); totalItemsEl.textContent = String(units); totalLinesEl.textContent = String(selection.length);
-      vehicleEl.textContent = recommendation(total); loadScale.style.width = Math.min(100, total / 35 * 100) + '%'; renderSelected(selection); updateCategoryCounts(selection);
-      inputs.forEach(function (input) { var card = input.closest('[data-item-card]'); if (card) card.classList.toggle('is-selected', Number(input.value) > 0); });
-      var inventoryText = selection.map(function (item) { return item.qty + ' × ' + item.name; }).join(', ').slice(0, 1200);
-      var params = new URLSearchParams({ source: 'calculateur-volume-visuel' }); if (total > 0) params.set('volume', String(Math.max(1, Math.ceil(total)))); if (inventoryText) params.set('inventaire', inventoryText);
-      devisLink.href = '/devis/?' + params.toString(); if (shouldSave) save();
-    }
-    function filterCards() {
-      var query = normalize(search.value); var count = 0;
-      cards.forEach(function (card) { var show = Boolean((!query && card.getAttribute('data-category') === activeCategory) || (query && normalize(card.getAttribute('data-search')).includes(query))); card.classList.toggle('is-hidden', !show); if (show) count += 1; });
-      visibleCount.textContent = String(count); noResults.hidden = count !== 0;
-      tabs.forEach(function (tab) { var active = tab.getAttribute('data-category-tab') === activeCategory; tab.classList.toggle('is-active', active); tab.setAttribute('aria-selected', active ? 'true' : 'false'); });
-    }
-    function restore() {
-      try {
-        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (saved && saved.quantities) {
-          inputs.forEach(function (input) { if (saved.quantities[input.id] != null) input.value = saved.quantities[input.id]; });
-          customItems = Array.isArray(saved.customItems) ? saved.customItems.filter(function (item) { return item && typeof item.id === 'string' && typeof item.name === 'string' && Number(item.volume) > 0 && Number(item.qty) > 0; }).slice(0, 30) : []; return;
-        }
-        var legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}'); inputs.forEach(function (input) { if (legacy[input.id] != null) input.value = legacy[input.id]; });
-      } catch (error) {}
-    }
-
-    root.addEventListener('click', function (event) {
-      var target = event.target.closest('button'); if (!target) return;
-      if (target.matches('[data-category-tab]')) { activeCategory = target.getAttribute('data-category-tab') || activeCategory; search.value = ''; filterCards(); return; }
-      if (target.matches('[data-clear-search]')) { search.value = ''; filterCards(); search.focus(); return; }
-      if (target.matches('[data-action]')) { var input = root.querySelector('#' + CSS.escape(target.getAttribute('data-target'))); if (!input) return; var delta = target.getAttribute('data-action') === 'plus' ? 1 : -1; input.value = String(clamp(Number(input.value) + delta, 0, 99)); compute(true); return; }
-      if (target.matches('[data-reset-volume]')) { inputs.forEach(function (input) { input.value = '0'; }); customItems = []; try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_KEY); } catch (error) {} compute(false); }
+    selection.push(...customItems);
+    const { total, units, fields } = inventorySummary(selection, undefined, en ? 'en' : 'fr');
+    transferNote.hidden = !units || fields.inventaire === 1;
+    totalVolumeEl.textContent = total.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    totalItemsEl.textContent = String(units);
+    totalLinesEl.textContent = String(selection.length);
+    vehicleEl.textContent = recommendation(total);
+    loadScale.style.width = Math.min(100, total / 35 * 100) + '%';
+    renderSelected(selection);
+    tabs.forEach(tab => {
+      const count = selection.filter(item => !item.custom && item.category === tab.dataset.categoryTab)
+        .reduce((sum, item) => sum + item.qty, 0);
+      tab.querySelector('[data-category-count]')!.textContent = String(count);
     });
-    selectedList.addEventListener('click', function (event) {
-      var button = event.target.closest('[data-selected-action]'); if (!button) return;
-      var targetId = button.getAttribute('data-selected-target'); var delta = button.getAttribute('data-selected-action') === 'plus' ? 1 : -1;
-      if (button.hasAttribute('data-custom-item')) { var custom = customItems.find(function (item) { return item.id === targetId; }); if (custom) custom.qty = Math.round(clamp(custom.qty + delta, 0, 99)); customItems = customItems.filter(function (item) { return item.qty > 0; }); }
-      else { var input = root.querySelector('#' + CSS.escape(targetId)); if (input) input.value = String(clamp(Number(input.value) + delta, 0, 99)); }
+    updateLinks(fields);
+    if (save) {
+      try { localStorage.setItem(storageKey, JSON.stringify({ quantities, customItems })); }
+      catch { /* The calculator still works without local storage. */ }
+    }
+  }
+
+  function filterCards() {
+    const query = normalize(search.value);
+    let count = 0;
+    cards.forEach(card => {
+      const show = query ? normalize(card.dataset.search).includes(query) : card.dataset.category === activeCategory;
+      card.classList.toggle('is-hidden', !show);
+      if (show) count++;
+    });
+    visibleCount.textContent = String(count);
+    noResults.hidden = count !== 0;
+    tabs.forEach(tab => {
+      const active = tab.dataset.categoryTab === activeCategory;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      const quantities = saved?.quantities ?? JSON.parse(localStorage.getItem(legacyKey) || '{}');
+      inputs.forEach(input => { input.value = String(quantities[input.id] ?? 0); });
+      if (Array.isArray(saved?.customItems)) {
+        customItems = saved.customItems.filter((item: Item) => item &&
+          typeof item.id === 'string' && item.id.startsWith('custom-') &&
+          typeof item.name === 'string' && Number(item.volume) > 0 && Number(item.qty) > 0,
+        ).slice(0, 30).map((item: Item) => ({
+          ...item, volume: clamp(item.volume, .01, 1000), qty: Math.round(clamp(item.qty, 1, 99)), custom: true,
+        }));
+      }
+    } catch { /* Start with an empty inventory if storage is unavailable. */ }
+  }
+
+  root.addEventListener('click', event => {
+    const button = event.target instanceof Element && event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.categoryTab || button.hasAttribute('data-clear-search')) {
+      activeCategory = button.dataset.categoryTab || activeCategory;
+      search.value = '';
+      filterCards();
+      if (button.hasAttribute('data-clear-search')) search.focus();
+    } else if (button.dataset.action) {
+      const delta = button.dataset.action === 'plus' ? 1 : -1;
+      const target = button.dataset.target;
+      const custom = customItems.find(item => item.id === target);
+      if (custom) {
+        custom.qty = clamp(custom.qty + delta, 0, 99);
+        customItems = customItems.filter(item => item.qty > 0);
+      } else {
+        const input = inputs.find(input => input.id === target);
+        if (!input) return;
+        input.value = String(Number(input.value) + delta);
+      }
       compute(true);
+    } else if (button.hasAttribute('data-reset-volume')) {
+      inputs.forEach(input => { input.value = '0'; });
+      customItems = [];
+      try { localStorage.removeItem(storageKey); localStorage.removeItem(legacyKey); }
+      catch { /* Reset the visible list even if storage is unavailable. */ }
+      compute(false);
+    }
+  });
+
+  inputs.forEach(input => input.addEventListener('input', () => compute(true)));
+  search.addEventListener('input', filterCards);
+  customForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!customForm.reportValidity()) return;
+    const data = new FormData(customForm);
+    const name = String(data.get('custom-name') || '').trim();
+    const qty = Math.round(clamp(data.get('custom-qty'), 1, 99));
+    const length = clamp(data.get('custom-length'), 1, 1000);
+    const depth = clamp(data.get('custom-depth'), 1, 1000);
+    const height = clamp(data.get('custom-height'), 1, 1000);
+    const cubicMetres = length * depth * height / 1_000_000;
+    customItems.push({
+      id: 'custom-' + Date.now(), name: `${name} (${length} × ${depth} × ${height} cm)`,
+      icon: '📐', volume: Math.max(.01, Math.round(cubicMetres * 100) / 100), qty, category: 'autres', custom: true,
     });
-    inputs.forEach(function (input) { input.addEventListener('input', function () { compute(true); }); }); search.addEventListener('input', filterCards);
-    customForm.addEventListener('submit', function (event) {
-      event.preventDefault(); if (!customForm.reportValidity()) return; var data = new FormData(customForm);
-      var name = String(data.get('custom-name') || '').trim(); var qty = Math.round(clamp(data.get('custom-qty'), 1, 99)); var length = clamp(data.get('custom-length'), 1, 1000); var depth = clamp(data.get('custom-depth'), 1, 1000); var height = clamp(data.get('custom-height'), 1, 1000);
-      var volume = Math.round((length * depth * height / 1000000) * 100) / 100;
-      customItems.push({ id: 'custom-' + Date.now(), name: name + ' (' + length + ' × ' + depth + ' × ' + height + ' cm)', icon: '📐', volume: Math.max(.01, volume), qty: qty, category: 'autres', custom: true });
-      customForm.reset(); customForm.querySelector('[name="custom-qty"]').value = '1'; compute(true);
+    customForm.reset();
+    compute(true);
+  });
+
+  devisLink.addEventListener('click', () => {
+    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    gtag?.('event', 'volume_calculator_complete', {
+      event_category: 'lead',
+      value: Number(totalVolumeEl.textContent?.replace(',', '.')) || 0,
+      item_count: Number(totalItemsEl.textContent) || 0,
+      page_path: window.location.pathname,
     });
-    devisLink.addEventListener('click', function () { if (typeof window.gtag === 'function') window.gtag('event', 'volume_calculator_complete', { event_category: 'lead', value: Number(String(totalVolumeEl.textContent).replace(',', '.')) || 0, item_count: Number(totalItemsEl.textContent) || 0, page_path: window.location.pathname }); });
-    restore(); filterCards(); compute(false);
-  })();
+  });
+
+  restore();
+  filterCards();
+  compute(false);
 </script>

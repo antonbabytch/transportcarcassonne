@@ -135,6 +135,6 @@ Avant de demander un devis, regroupez :
 7. deux adresses, étages et stationnement ;
 8. date souhaitée et prestations d’emballage.
 
-Ces informations peuvent être jointes à votre [demande de devis](/devis/?source=article-volume&service=demenagement-local&depart=Carcassonne). Pour comprendre comment elles influencent le chiffrage, lisez également nos [scénarios de prix à Carcassonne](/blog/prix-demenagement-carcassonne-scenarios/).
+Ces informations peuvent être jointes à votre [demande de devis](/devis/?source=article-volume). Pour comprendre comment elles influencent le chiffrage, lisez également nos [scénarios de prix à Carcassonne](/blog/prix-demenagement-carcassonne-scenarios/).
 
 > Une estimation de volume reste indicative tant que l’inventaire, le mode de démontage et les conditions de chargement n’ont pas été validés.

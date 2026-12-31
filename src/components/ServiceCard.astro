@@ -3,20 +3,19 @@ interface Props {
   slug: string;
   name: string;
   description: string;
-  priceFrom: number;
   icon: string;
 }
 
-const { slug, name, description, priceFrom, icon } = Astro.props;
+const { slug, name, description, icon } = Astro.props;
 ---
 
 <a href={`/services/${slug}/`} class="service-card">
-  <div class="service-card__icon">{icon}</div>
+  <div class="service-card__icon" aria-hidden="true">{icon}</div>
   <h3 class="service-card__name">{name}</h3>
   <p class="service-card__desc">{description}</p>
   <div class="service-card__footer">
-    <span class="service-card__price">À partir de {priceFrom} €</span>
-    <span class="service-card__arrow">→</span>
+    <span class="service-card__label">Voir la prestation</span>
+    <span class="service-card__arrow" aria-hidden="true">→</span>
   </div>
 </a>
 
@@ -62,7 +61,7 @@ const { slug, name, description, priceFrom, icon } = Astro.props;
     padding-top: 16px;
     border-top: 1px solid var(--color-border);
   }
-  .service-card__price {
+  .service-card__label {
     font-size: .9rem;
     font-weight: 600;
     color: var(--accent-ink);

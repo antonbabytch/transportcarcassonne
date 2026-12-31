@@ -51,7 +51,7 @@ export const BLOG_EN: Record<string, ArticleSummary> = {
   },
   'prix-demenagement-carcassonne-scenarios': {
     title: 'Moving prices in Carcassonne: four examples explained',
-    description: 'Four scenarios illustrating guide prices and the factors that determine your actual moving quote.',
+    description: 'Four scenarios illustrating the factors that determine your actual moving quote.',
     category: 'Prices',
   },
   'verifier-demenageur-legal-documents': {

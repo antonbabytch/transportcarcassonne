@@ -16,7 +16,7 @@ type ServiceCopy = {
 export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
   'demenagement-local': {
     name: 'Local removals',
-    title: 'Flat and house removals in Carcassonne',
+    title: 'Local removals in and around Carcassonne',
     summary: 'From loading to room-by-room delivery within 50 km of Carcassonne.',
     body: [
       'Packing your own boxes? Label each one with the room it belongs in. If you would like us to pack or take a wardrobe apart, ask for these options when you request your quote.',
@@ -26,11 +26,11 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
     included: ['Loading furniture and boxes', 'Furniture protection with blankets', 'Transport to your destination', 'Unloading and placement', 'Securing furniture in the van', 'Detailed written quote'],
     notIncluded: ['Box packing (paid option)', 'Furniture dismantling and reassembly (paid option)', 'External lifting equipment if needed (by quote)', 'Any storage arrangement not listed in the quote'],
     faqs: [
-      { q: 'Can you move a flat without a lift?', a: 'Yes, subject to an access check. Tell us the floor, stair width, tight turns and dimensions of bulky furniture. We can then check what will fit on the stairs and which items need another approach.' },
-      { q: 'Can I get a house move quote without knowing the volume?', a: 'Start with a room-by-room list of furniture and boxes, then check the garage, cellar and garden. Give the dimensions of any furniture that needs dismantling and say who will take it apart.' },
+      { q: 'Is a move between two towns still local?', a: 'Yes, for a journey of up to 50 km in the Carcassonne area. Give us both towns and postcodes so we can check the distance.' },
+      { q: 'Can I pack the boxes and leave the loading to you?', a: 'Yes. Tell us what will already be packed and which items need dismantling. Your quote will show the transport and any extras you request.' },
       { q: 'How far ahead should I book a local move?', a: 'It depends on availability, volume, route and access. A slot is not guaranteed before written confirmation.' },
       { q: 'Do you offer weekend slots?', a: 'Saturday slots are subject to availability. We are closed on Sundays.' },
-      { q: 'How is the price of a local move calculated?', a: 'It depends on volume, distance, access, parking, timing and options. The studio price is a starting point only. Your written quote gives the actual price.' },
+      { q: 'How is the price of a local move calculated?', a: 'It depends on volume, distance, access, parking, timing and options. Your written quote gives the actual price.' },
       { q: 'What if something changes on moving day?', a: 'The cancellation and rescheduling terms and any associated charges are the ones supplied before you accepted. Contact us as soon as possible if anything changes.' },
       { q: 'Do I need to be there throughout the move?', a: 'We recommend that you or an authorised representative be present at collection and delivery. Any different arrangements should be agreed in writing beforehand.' },
       { q: 'How will my furniture be protected?', a: 'The protection needed depends on the items. Check your quote for the materials planned for furniture, appliances, screens and delicate surfaces.' },
@@ -56,7 +56,7 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
       { q: 'Is storage available if the dates do not line up?', a: 'No in-house storage is promised. A third-party arrangement must be confirmed and priced in writing.' },
       { q: 'Which destinations in France can you assess?', a: 'We review long-distance routes across mainland France. Send both addresses so we can check the route and schedule and confirm feasibility in writing.' },
       { q: 'How is protection planned for a long journey?', a: 'Declare fragile and valuable items. The proposal should state how belongings will be protected and secured and specify the vehicle and any applicable limits.' },
-      { q: 'Do I need to arrange a return journey?', a: 'No. A one-way move can be quoted; you do not need to arrange what the vehicle does after delivery. The €950 starting price is only a guide.' },
+      { q: 'Do I need to arrange a return journey?', a: 'No. A one-way move can be quoted; you do not need to arrange what the vehicle does after delivery.' },
     ],
   },
   'demenagement-international': {
@@ -89,12 +89,12 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
       'Send a list with dimensions and approximate weights, and say whether each item is assembled or needs dismantling. We confirm the equipment and vehicle in the quote.',
       'Protection depends on the item and its value. Flag fragile surfaces, antiques or existing marks before collection, so the planned protection and any limits can be documented.',
       'We cover Carcassonne and nearby towns within 50 km. For a longer trip, ask us to assess the actual route and dates.',
-      'Price depends on the load, distance and access, including stairs, parking and carrying distance. The €80 starting guide is indicative; your written quote confirms the price.',
+      'Price depends on the load, distance and access, including stairs, parking and carrying distance. Your written quote confirms the price.',
     ],
     included: ['Furniture loading and transport', 'Protection with blankets and wrapping', 'Delivery upstairs if agreed', 'Unloading and placement', 'Scratch protection and securing'],
     notIncluded: ['Dismantling and reassembly (priced option)', 'External lift if needed (by quote)', 'Box packing (not applicable)'],
     faqs: [
-      { q: 'Can you transport one sofa?', a: 'Yes, we can assess a single item. The starting guide of €80 is indicative and depends on route, weight and access.' },
+      { q: 'Can you transport one sofa?', a: 'Yes, we can assess a single item. Tell us its dimensions, the route and how easy it is to get in and out.' },
       { q: 'Can you dismantle wardrobes or beds?', a: 'Dismantling and reassembly can be requested. The exact items, work and price should be listed in the quote.' },
       { q: 'Can you collect an item on the same day?', a: 'We can review an urgent request, but cannot promise a time until we have checked availability.' },
       { q: 'Can you collect from a marketplace seller?', a: 'We can assess collection from the seller and delivery to your home. The quote confirms responsibilities, timing and price.' },
@@ -135,7 +135,7 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
       'We consider old furniture, broken appliances, scrap metal, non-hazardous construction waste, rubble, timber and pallets. State what the load contains before booking.',
       'A request can cover a cellar, attic, garage or plot of land. Send a list with quantities and flag anything unusually heavy. If items were left by a previous owner, make sure you have authority to remove them.',
       'The disposal route should suit each type of material. Ask for the destination, exclusions and any relevant documents to be specified in the proposal.',
-      'Price depends on volume, weight, sorting, access, travel distance and disposal fees. The amount shown is only a guide; the quote confirms the price.',
+      'Price depends on volume, weight, sorting, access, travel distance and disposal fees. We confirm the price in writing.',
       'Timing depends on the materials, equipment and availability. An urgent request can be reviewed, but timing is not guaranteed before confirmation.',
     ],
     included: ['Loading bulky waste and scrap', 'Transport to suitable facilities', 'Furniture and appliance removal', 'Scrap and assorted metals', 'Non-hazardous construction waste'],

@@ -62,7 +62,7 @@ Notre [guide des accès par quartier à Carcassonne](/demenagement-carcassonne/)
 
 Selon l'organisation retenue, la demande peut être préparée par le client ou intégrée à la préparation avec le déménageur. Dans tous les cas, vérifiez par écrit qui s'en charge. Une phrase vague comme « accès facile » sur un devis ne remplace pas une autorisation municipale.
 
-Au moment de demander un [devis de déménagement](/devis/?source=article-stationnement&service=demenagement-local&depart=Carcassonne), transmettez :
+Au moment de demander un [devis de déménagement](/devis/?source=article-stationnement), transmettez :
 
 - une photo de la rue prise depuis l'entrée ;
 - l'étage et la présence d'un ascenseur ;
@@ -88,6 +88,6 @@ La veille, contrôlez que la signalisation demandée est bien en place et que le
 - [ ] Confirmer par écrit qui gère l'autorisation.
 - [ ] Garder l'arrêté disponible le jour J.
 
-Vous préparez un déménagement dans une rue étroite de Carcassonne ? [Indiquez les deux adresses et décrivez l’accès dans la demande de devis](/devis/?source=article-stationnement&service=demenagement-local&depart=Carcassonne). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
+Vous préparez un déménagement dans une rue étroite de Carcassonne ? [Indiquez les deux adresses et décrivez l’accès dans la demande de devis](/devis/?source=article-stationnement). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
 
 > Informations vérifiées le 19 juillet 2026 à partir de la page officielle de la Ville de Carcassonne. Les prescriptions figurant sur votre arrêté municipal restent prioritaires.

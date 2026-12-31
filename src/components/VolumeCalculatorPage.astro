@@ -1,0 +1,57 @@
+---
+import MovingToolLayout from '../layouts/MovingToolLayout.astro';
+import VolumeCalculator from './VolumeCalculator.astro';
+import CTA from './CTA.astro';
+
+interface Props { lang: 'fr' | 'en'; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const quoteHref = en ? '/en/quote/?source=calculateur-volume-visuel' : '/devis/?source=calculateur-volume-visuel';
+---
+
+<MovingToolLayout lang={lang} quoteHref={quoteHref}
+  title={en ? 'Moving volume calculator in cubic metres (m³)' : 'Calculateur de volume déménagement en m³'}
+  description={en ? 'Estimate your moving volume in cubic metres. Add furniture, appliances and boxes room by room, check the van size and use your inventory in a quote request.' : 'Estimez le volume de votre déménagement pièce par pièce. Inventaire meubles et cartons, recommandation de véhicule et transmission vers votre devis.'}
+  breadcrumb={en ? 'Volume calculator' : 'Calculateur de volume'}
+  label={en ? 'Room-by-room inventory' : 'Inventaire par pièce'}
+  heading={en ? 'How much space will your move take up?' : 'Calculez le volume de votre déménagement'}
+  intro={en ? 'Work through each room to estimate the total in cubic metres. Your list is saved in this browser so you can come back to it later.' : 'Construisez votre inventaire pièce par pièce et obtenez une première estimation en mètres cubes. Votre liste reste enregistrée sur cet appareil pendant votre préparation.'}>
+  <VolumeCalculator lang={lang} quoteHref={quoteHref} />
+  <Fragment slot="guide">
+    <section class="section guide">
+      <div class="container guide-grid">
+        <div>
+          <span class="section-label">{en ? 'Using your result' : 'Bien utiliser le résultat'}</span>
+          <h2>{en ? 'Why volume matters' : 'Pourquoi le volume est essentiel'}</h2>
+          <p>{en ? 'Volume helps us plan the vehicle, crew and loading time. We also check the route, floor levels, lifts, parking and any items that need extra protection.' : 'Le volume aide à choisir le véhicule, le nombre de déménageurs et le temps de manutention. La distance, les étages, l’ascenseur, le stationnement et les objets nécessitant une protection particulière comptent aussi.'}</p>
+        </div>
+        <div class="guide-card">
+          <h3>{en ? 'Before you finish your list' : 'Pour une estimation plus fiable'}</h3>
+          <ul>
+            <li>{en ? 'Check the garage, cellar and balcony.' : 'Comptez aussi le contenu du garage, de la cave et du balcon.'}</li>
+            <li>{en ? 'Count the boxes you still need to pack.' : 'Ajoutez les cartons que vous prévoyez encore de remplir.'}</li>
+            <li>{en ? 'Flag heavy items and furniture that won’t come apart.' : 'Signalez les meubles non démontables et les objets lourds.'}</li>
+            <li>{en ? 'Take photos of the rooms and access points.' : 'Préparez quelques photos des accès et des pièces.'}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <CTA
+      title={en ? 'Finished your inventory?' : 'Votre inventaire est prêt ?'}
+      subtitle={en ? 'Use your estimated volume and add details about access at both addresses.' : 'Transmettez le volume estimé et complétez les accès pour recevoir un devis personnalisé.'}
+      btnLabel={en ? 'Continue to my quote →' : 'Continuer vers le devis →'}
+      btnHref={quoteHref}
+    />
+  </Fragment>
+</MovingToolLayout>
+
+<style>
+  .guide-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .guide-grid p { color: var(--text-muted); margin-top: 16px; line-height: 1.75; }
+  .guide-card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; background: var(--bg-card); }
+  .guide-card h3 { margin-bottom: 16px; }
+  .guide-card ul { display: grid; gap: 12px; }
+  .guide-card li { position: relative; padding-left: 20px; color: var(--text-muted); }
+  .guide-card li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  @media (max-width: 760px) { .guide-grid { grid-template-columns: 1fr; gap: 28px; } }
+</style>

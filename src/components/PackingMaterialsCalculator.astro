@@ -1,18 +1,29 @@
 ---
+interface Props { lang: 'fr' | 'en'; quoteHref: string; }
+const { lang, quoteHref } = Astro.props;
+const en = lang === 'en';
 const homes = [
-  { value: 'studio', label: 'Studio', base: 14 },
-  { value: 't1', label: 'T1', base: 18 },
-  { value: 't2', label: 'T2', base: 26 },
-  { value: 't3', label: 'T3', base: 38 },
-  { value: 't4', label: 'T4', base: 52 },
-  { value: 't5', label: 'T5 ou plus', base: 68 },
-  { value: 'maison', label: 'Maison avec dépendances', base: 84 },
+  { value: 'studio', label: en ? 'Studio flat' : 'Studio', base: 14 },
+  { value: 't1', label: en ? 'One room, separate kitchen (T1)' : 'T1', base: 18 },
+  { value: 't2', label: en ? 'One bedroom (T2)' : 'T2', base: 26 },
+  { value: 't3', label: en ? 'Two bedrooms (T3)' : 'T3', base: 38 },
+  { value: 't4', label: en ? 'Three bedrooms (T4)' : 'T4', base: 52 },
+  { value: 't5', label: en ? 'Four or more bedrooms (T5+)' : 'T5 ou plus', base: 68 },
+  { value: 'maison', label: en ? 'House with outbuildings' : 'Maison avec dépendances', base: 84 },
 ];
 
 const densities = [
-  { value: 'light', label: 'Peu chargé', hint: 'Tri régulier, peu de décoration', factor: .75 },
-  { value: 'normal', label: 'Standard', hint: 'Placards normalement remplis', factor: 1 },
-  { value: 'dense', label: 'Très chargé', hint: 'Nombreux objets, déco ou collections', factor: 1.35 },
+  { value: 'light', label: en ? 'Light' : 'Peu chargé', hint: en ? 'Few ornaments, plenty of spare space' : 'Tri régulier, peu de décoration', factor: .75 },
+  { value: 'normal', label: en ? 'Average' : 'Standard', hint: en ? 'Most cupboards in use' : 'Placards normalement remplis', factor: 1 },
+  { value: 'dense', label: en ? 'Full' : 'Très chargé', hint: en ? 'Lots of belongings, ornaments or collections' : 'Nombreux objets, déco ou collections', factor: 1.35 },
+];
+
+const materials = [
+  { id: 'small-boxes', icon: 'S', name: en ? 'small boxes' : 'petits cartons', note: en ? 'crockery, fragile items and small objects' : 'vaisselle, fragile et petits objets' },
+  { id: 'large-boxes', icon: en ? 'L' : 'G', name: en ? 'large boxes' : 'grands cartons', note: en ? 'bedding, clothes and light items' : 'linge, vêtements et objets légers' },
+  { id: 'book-boxes', icon: en ? 'B' : 'L', name: en ? 'book boxes' : 'cartons à livres', note: en ? 'smaller boxes to keep the weight down' : 'format réduit pour limiter le poids' },
+  { id: 'tape-rolls', icon: en ? 'T' : 'A', name: en ? 'rolls of packing tape' : 'rouleaux d’adhésif', note: en ? 'excluding labelling tape' : 'hors ruban de marquage spécifique' },
+  { id: 'bubble-meters', icon: en ? 'W' : 'B', name: en ? 'of bubble wrap' : 'de papier bulle', note: en ? 'allow extra for delicate items' : 'à augmenter pour objets très fragiles' },
 ];
 ---
 
@@ -20,41 +31,35 @@ const densities = [
   <div class="packing-layout">
     <form class="packing-form" id="packing-form">
       <div class="packing-form__intro">
-        <span class="section-label">Votre logement</span>
-        <h2 id="packing-calculator-title">Trois informations pour préparer vos cartons</h2>
-        <p>Le calcul utilise des moyennes de préparation. Ajustez ensuite le résultat selon votre cave, votre garage et vos objets fragiles.</p>
+        <span class="section-label">{en ? 'Your home' : 'Votre logement'}</span>
+        <h2 id="packing-calculator-title">{en ? 'Three questions to plan your packing' : 'Trois informations pour préparer vos cartons'}</h2>
+        <p>{en ? 'The calculation uses typical quantities. Adjust the result for storage spaces and fragile items.' : 'Le calcul utilise des moyennes de préparation. Ajustez ensuite le résultat selon votre cave, votre garage et vos objets fragiles.'}</p>
       </div>
 
       <div class="field-group">
-        <label for="packing-home">Type de logement</label>
+        <label for="packing-home">{en ? 'Type of home' : 'Type de logement'}</label>
         <select id="packing-home" name="home">
           {homes.map((home) => <option value={home.value} data-base={home.base} selected={home.value === 't2'}>{home.label}</option>)}
         </select>
       </div>
 
       <fieldset class="field-group people-group">
-        <legend>Nombre d’occupants</legend>
+        <legend>{en ? 'How many people are moving?' : 'Nombre d’occupants'}</legend>
         <div class="stepper">
-          <button type="button" id="people-minus" aria-label="Retirer un occupant">−</button>
+          <button type="button" id="people-minus" aria-label={en ? 'Remove one person' : 'Retirer un occupant'}>−</button>
           <output id="people-output" for="packing-people" aria-live="polite">2</output>
           <input id="packing-people" name="people" type="hidden" value="2" />
-          <button type="button" id="people-plus" aria-label="Ajouter un occupant">+</button>
+          <button type="button" id="people-plus" aria-label={en ? 'Add one person' : 'Ajouter un occupant'}>+</button>
         </div>
-        <p>Comptez les adultes et les enfants dont les affaires doivent être emballées.</p>
+        <p>{en ? 'Include adults and children whose belongings need packing.' : 'Comptez les adultes et les enfants dont les affaires doivent être emballées.'}</p>
       </fieldset>
 
       <fieldset class="field-group density-group">
-        <legend>Quantité d’affaires</legend>
+        <legend>{en ? 'How much do you have to pack?' : 'Quantité d’affaires'}</legend>
         <div class="density-options">
           {densities.map((density) => (
             <label>
-              <input
-                type="radio"
-                name="density"
-                value={density.value}
-                data-factor={density.factor}
-                checked={density.value === 'normal'}
-              />
+              <input type="radio" name="density" value={density.value} data-factor={density.factor} checked={density.value === 'normal'} />
               <span>
                 <strong>{density.label}</strong>
                 <small>{density.hint}</small>
@@ -65,42 +70,31 @@ const densities = [
       </fieldset>
 
       <div class="packing-extras">
-        <h3>Éléments à ajouter manuellement</h3>
-        <p>Le résultat ne compte pas précisément le contenu d’une cave, d’un grenier, d’un garage, d’un atelier ou d’une grande collection de livres.</p>
+        <h3>{en ? 'What to add yourself' : 'Éléments à ajouter manuellement'}</h3>
+        <p>{en ? 'Check your cellar, loft, garage and workshop. Allow extra boxes for a large book collection.' : 'Le résultat ne compte pas précisément le contenu d’une cave, d’un grenier, d’un garage, d’un atelier ou d’une grande collection de livres.'}</p>
       </div>
     </form>
 
     <aside class="packing-result">
       <p class="packing-live-status" id="packing-live-status" role="status" aria-live="polite"></p>
-      <span class="packing-result__eyebrow">Estimation actuelle</span>
-      <strong class="packing-result__total"><span id="total-boxes">0</span> cartons</strong>
-      <p id="result-context">Pour un T2, 2 occupants, avec une quantité d’affaires standard.</p>
+      <span class="packing-result__eyebrow">{en ? 'Your estimate' : 'Estimation actuelle'}</span>
+      <strong class="packing-result__total"><span id="total-boxes">0</span> {en ? 'boxes' : 'cartons'}</strong>
+      <p id="result-context"></p>
 
       <div class="material-list">
-        <div class="material-item">
-          <span class="material-item__icon" aria-hidden="true">S</span>
-          <div><strong id="small-boxes">0</strong><span>petits cartons</span><small>vaisselle, fragile et petits objets</small></div>
-        </div>
-        <div class="material-item">
-          <span class="material-item__icon" aria-hidden="true">G</span>
-          <div><strong id="large-boxes">0</strong><span>grands cartons</span><small>linge, vêtements et objets légers</small></div>
-        </div>
-        <div class="material-item">
-          <span class="material-item__icon" aria-hidden="true">L</span>
-          <div><strong id="book-boxes">0</strong><span>cartons à livres</span><small>format réduit pour limiter le poids</small></div>
-        </div>
-        <div class="material-item">
-          <span class="material-item__icon" aria-hidden="true">A</span>
-          <div><strong id="tape-rolls">0</strong><span>rouleaux d’adhésif</span><small>hors ruban de marquage spécifique</small></div>
-        </div>
-        <div class="material-item">
-          <span class="material-item__icon" aria-hidden="true">B</span>
-          <div><strong><span id="bubble-meters">0</span> m</strong><span>de papier bulle</span><small>à augmenter pour objets très fragiles</small></div>
-        </div>
+        {materials.map(({ id, icon, name, note }) => (
+          <div class="material-item">
+            <span class="material-item__icon" aria-hidden="true">{icon}</span>
+            <div>
+              <strong><span id={id}>0</span>{id === 'bubble-meters' && ' m'}</strong>
+              <span>{name}</span><small>{note}</small>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <a class="btn btn--primary" id="packing-devis-link" href="/devis/?source=calculateur-cartons">Continuer vers le devis →</a>
-      <p class="packing-result__note">Estimation indicative et non contractuelle. Les formats varient selon les fournisseurs et les besoins réels doivent être vérifiés avant achat ou préparation.</p>
+      <a class="btn btn--primary" id="packing-devis-link" href={quoteHref}>{en ? 'Continue to my quote' : 'Continuer vers le devis'} →</a>
+      <p class="packing-result__note">{en ? 'Box sizes vary by supplier. Check your actual needs before ordering or packing.' : 'Estimation indicative et non contractuelle. Les formats varient selon les fournisseurs et les besoins réels doivent être vérifiés avant achat ou préparation.'}</p>
     </aside>
   </div>
 </section>
@@ -164,95 +158,71 @@ const densities = [
   }
 </style>
 
-<script is:inline>
-  (function () {
-    var form = document.getElementById('packing-form');
-    var home = document.getElementById('packing-home');
-    var people = document.getElementById('packing-people');
-    var peopleOutput = document.getElementById('people-output');
-    var minus = document.getElementById('people-minus');
-    var plus = document.getElementById('people-plus');
-    var totalEl = document.getElementById('total-boxes');
-    var smallEl = document.getElementById('small-boxes');
-    var largeEl = document.getElementById('large-boxes');
-    var booksEl = document.getElementById('book-boxes');
-    var tapeEl = document.getElementById('tape-rolls');
-    var bubbleEl = document.getElementById('bubble-meters');
-    var contextEl = document.getElementById('result-context');
-    var liveStatus = document.getElementById('packing-live-status');
-    var devisLink = document.getElementById('packing-devis-link');
-    if (!form || !home || !people || !peopleOutput || !totalEl || !smallEl || !largeEl || !booksEl || !tapeEl || !bubbleEl || !contextEl || !liveStatus || !devisLink) return;
+<script>
+  import { packingList, quoteLinks } from '../scripts/moving-tools';
 
-    function clamp(value, min, max) {
-      var number = Math.round(Number(value));
-      return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min;
+  const form = document.querySelector<HTMLFormElement>('#packing-form')!;
+  const home = form.querySelector<HTMLSelectElement>('#packing-home')!;
+  const people = form.querySelector<HTMLInputElement>('#packing-people')!;
+  const minus = form.querySelector<HTMLButtonElement>('#people-minus')!;
+  const plus = form.querySelector<HTMLButtonElement>('#people-plus')!;
+  const devisLink = document.querySelector<HTMLAnchorElement>('#packing-devis-link')!;
+  const updateLinks = quoteLinks(devisLink);
+  const en = document.documentElement.lang.startsWith('en');
+  const storageKey = 'tc-packing-options-v1';
+
+  function calculate() {
+    const occupants = Math.min(8, Math.max(1, Math.round(Number(people.value)) || 1));
+    people.value = String(occupants);
+    document.getElementById('people-output')!.textContent = String(occupants);
+    minus.disabled = occupants <= 1;
+    plus.disabled = occupants >= 8;
+
+    const option = home.selectedOptions[0];
+    const density = form.querySelector<HTMLInputElement>('input[name="density"]:checked')!;
+    const densityLabel = density.closest('label')!.querySelector('strong')!.textContent;
+    const { total, small, large, books, tape, bubble, fields } = packingList(
+      Number(option.dataset.base), occupants, Number(density.dataset.factor),
+    );
+    document.getElementById('total-boxes')!.textContent = String(total);
+    document.getElementById('small-boxes')!.textContent = String(small);
+    document.getElementById('large-boxes')!.textContent = String(large);
+    document.getElementById('book-boxes')!.textContent = String(books);
+    document.getElementById('tape-rolls')!.textContent = String(tape);
+    document.getElementById('bubble-meters')!.textContent = String(bubble);
+    updateLinks(fields);
+
+    const unit = en ? (occupants === 1 ? 'person' : 'people') : (occupants === 1 ? 'occupant' : 'occupants');
+    document.getElementById('result-context')!.textContent = `${option.text} · ${occupants} ${unit} · ${densityLabel}`;
+    document.getElementById('packing-live-status')!.textContent = en
+      ? `Updated estimate: ${total} boxes in total, including ${small} small, ${large} large and ${books} book boxes. ${tape} rolls of tape and about ${bubble} metres of bubble wrap.`
+      : `Estimation mise à jour : ${total} cartons au total, dont ${small} petits, ${large} grands et ${books} cartons à livres ; ${tape} rouleaux d’adhésif et environ ${bubble} mètres de papier bulle.`;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ home: home.value, occupants, density: density.value }));
+    } catch { /* The calculator also works when browser storage is disabled. */ }
+  }
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (saved && Array.from(home.options).some(option => option.value === saved.home)) {
+      home.value = saved.home;
+      people.value = String(saved.occupants);
+      const density = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="density"]'))
+        .find(input => input.value === saved.density);
+      if (density) density.checked = true;
     }
+  } catch { /* Use the initial values. */ }
 
-    function selectedOption() {
-      return home.options[home.selectedIndex];
-    }
-
-    function selectedDensity() {
-      return form.querySelector('input[name="density"]:checked');
-    }
-
-    function calculate() {
-      var occupants = clamp(people.value, 1, 8);
-      people.value = String(occupants);
-      peopleOutput.textContent = String(occupants);
-      if (minus) minus.disabled = occupants <= 1;
-      if (plus) plus.disabled = occupants >= 8;
-
-      var homeOption = selectedOption();
-      var densityInput = selectedDensity();
-      var base = Number(homeOption.getAttribute('data-base') || 14);
-      var factor = Number(densityInput && densityInput.getAttribute('data-factor') || 1);
-      var total = Math.max(8, Math.round((base + (occupants - 1) * 6) * factor));
-      var bookShare = factor > 1 ? .19 : factor < 1 ? .12 : .16;
-      var books = Math.max(1, Math.round(total * bookShare));
-      var standard = total - books;
-      var small = Math.max(2, Math.round(standard * .4));
-      var large = Math.max(2, standard - small);
-      var tape = Math.max(2, Math.ceil(total / 10));
-      var bubble = Math.max(10, Math.ceil((small * 1.1 + books * .35) / 5) * 5);
-
-      totalEl.textContent = String(total);
-      smallEl.textContent = String(small);
-      largeEl.textContent = String(large);
-      booksEl.textContent = String(books);
-      tapeEl.textContent = String(tape);
-      bubbleEl.textContent = String(bubble);
-      devisLink.href = '/devis/?source=calculateur-cartons&cartons_total=' + encodeURIComponent(String(total)) +
-        '&cartons_petits=' + encodeURIComponent(String(small)) +
-        '&cartons_grands=' + encodeURIComponent(String(large)) +
-        '&cartons_livres=' + encodeURIComponent(String(books));
-
-      var densityLabel = densityInput && densityInput.nextElementSibling && densityInput.nextElementSibling.querySelector('strong');
-      contextEl.textContent = 'Pour ' + homeOption.textContent + ', ' + occupants + (occupants > 1 ? ' occupants' : ' occupant') + ', avec une quantité d’affaires ' + String(densityLabel && densityLabel.textContent || 'standard').toLowerCase() + '.';
-      liveStatus.textContent = 'Estimation mise à jour : ' + total + ' cartons au total, dont ' + small + ' petits, ' + large + ' grands et ' + books + ' cartons à livres ; ' + tape + ' rouleaux d’adhésif et environ ' + bubble + ' mètres de papier bulle.';
-    }
-
-    minus && minus.addEventListener('click', function () {
-      people.value = String(clamp(Number(people.value) - 1, 1, 8));
-      calculate();
+  minus.addEventListener('click', () => { people.value = String(Number(people.value) - 1); calculate(); });
+  plus.addEventListener('click', () => { people.value = String(Number(people.value) + 1); calculate(); });
+  form.addEventListener('change', calculate);
+  devisLink.addEventListener('click', () => {
+    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    gtag?.('event', 'packing_calculator_complete', {
+      event_category: 'lead',
+      total_boxes: Number(document.getElementById('total-boxes')!.textContent) || 0,
+      page_path: window.location.pathname,
     });
-    plus && plus.addEventListener('click', function () {
-      people.value = String(clamp(Number(people.value) + 1, 1, 8));
-      calculate();
-    });
-    home.addEventListener('change', calculate);
-    form.querySelectorAll('input[name="density"]').forEach(function (input) {
-      input.addEventListener('change', calculate);
-    });
-    devisLink.addEventListener('click', function () {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'packing_calculator_complete', {
-          event_category: 'lead',
-          total_boxes: Number(totalEl.textContent) || 0,
-          page_path: window.location.pathname
-        });
-      }
-    });
-    calculate();
-  })();
+  });
+  calculate();
 </script>

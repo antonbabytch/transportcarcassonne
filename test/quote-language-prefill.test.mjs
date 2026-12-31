@@ -2,12 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   QUOTE_SERVICE_PARAMS,
+  QUOTE_SERVICES,
   getEnglishQuotePrefill,
   getPriceSelection,
   getQuoteLanguageSwitchPath,
   resolveQuotePrefill,
 } from '../src/data/quoteContext.ts';
 import { getLanguageSwitchPath } from '../src/data/i18n.ts';
+import { serviceLink } from '../src/data/serviceDirectory.ts';
+
+test('short form choices correspond to unique bilingual services', () => {
+  assert.equal(new Set(QUOTE_SERVICES.map(item => item.id)).size, QUOTE_SERVICES.length);
+  for (const service of QUOTE_SERVICES) {
+    for (const language of ['fr', 'en']) {
+      assert.ok(service[language].trim());
+      const href = serviceLink(service.id, language).href;
+      assert.equal(href.startsWith('/en/'), language === 'en');
+    }
+  }
+});
 
 test('English quote query prefill accepts only services rendered by QuoteForm', () => {
   assert.deepEqual([...QUOTE_SERVICE_PARAMS], [

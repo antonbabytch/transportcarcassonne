@@ -1,4 +1,5 @@
 ---
+import AccessPhotos from './AccessPhotos.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -34,14 +35,14 @@ const quoteService = isPiano
   ? `${quote}?service=objet-lourd&source=pianoplan&item=piano`
   : `${quote}?service=${service.slug}&source=service`;
 const quoteAnchor = isLocal ? (en ? '#quote' : '#devis-wizard-title') : '';
-const quoteHref = quoteService + quoteAnchor;
+const useShortForm = service.slug === 'evacuation-dechets-metaux' || service.slug === 'transport-meubles';
+const quoteHref = useShortForm ? '#quote' : quoteService + quoteAnchor;
 const servicePath = en ? `/en/${englishPage.slug}/` : `/services/${service.slug}/`;
 const localStories = getLocalMoveStories(lang);
 const towns = CITIES.filter(city => city.distance > 0 && city.distance <= SITE.serviceRadius);
 const priceGuide = en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements';
 const englishCopy = en ? CORE_SERVICES_EN[service.slug] : undefined;
 const serviceName = englishCopy?.name ?? service.name;
-const price = en ? `€${new Intl.NumberFormat('en-GB', { useGrouping: true }).format(service.priceFrom)}` : `${service.priceFrom} €`;
 
 type ServiceContent = {
   title: string;
@@ -56,9 +57,9 @@ type ServiceContent = {
 
 const serviceContent: Record<string, ServiceContent> = {
   'demenagement-local': {
-    title: 'Déménagement d’appartement ou de maison à Carcassonne',
-    metaTitle: 'Déménagement local à Carcassonne : appartement ou maison',
-    metaDescription: 'Déménagement d’appartement ou de maison dans un rayon de 50 km autour de Carcassonne : protection des meubles, transport et mise en place. Devis écrit gratuit.',
+    title: 'Déménagement local autour de Carcassonne',
+    metaTitle: 'Déménagement local autour de Carcassonne | Rayon de 50 km',
+    metaDescription: 'Un déménagement dans un rayon de 50 km autour de Carcassonne ? Organisez le chargement, le transport et la livraison avec notre équipe. Devis écrit gratuit.',
     body: [
       'Vous préparez vos cartons ? Notez la pièce de destination sur chacun. Si vous préférez nous confier l’emballage ou le démontage d’une armoire, indiquez-le dès la demande pour que ces options figurent au devis.',
       'À partir de votre inventaire et des accès, nous prévoyons le véhicule et l’équipe. Signalez les objets lourds ou fragiles. Le devis écrit précise les prestations, le prix et les conditions avant la réservation.',
@@ -79,8 +80,8 @@ const serviceContent: Record<string, ServiceContent> = {
       'Solution de stockage éventuelle, uniquement si elle figure au devis',
     ],
     faqs: [
-      { q: 'Peut-on déménager un appartement sans ascenseur ?', a: 'Oui, après vérification des accès. Indiquez l’étage, la largeur de l’escalier, les virages et les dimensions des meubles encombrants. Nous vérifierons ce qui peut passer par l’escalier et ce qui demande une autre solution.' },
-      { q: 'Comment estimer le volume de ma maison sans connaître les mètres cubes ?', a: 'Listez les meubles et les cartons pièce par pièce, puis faites un second tour du garage, de la cave et du jardin. Pour un meuble à démonter, donnez ses dimensions et précisez qui le démontera.' },
+      { q: 'Mon déménagement est-il local si je change de commune ?', a: 'Oui, pour un trajet de 50 km maximum dans le secteur de Carcassonne. Indiquez les deux communes et leurs codes postaux pour que nous vérifiions la distance.' },
+      { q: 'Puis-je préparer les cartons et vous confier le chargement ?', a: 'Oui. Dites-nous ce qui sera déjà emballé et signalez les meubles à démonter. Le devis distinguera le transport des options demandées.' },
       { q: 'Quel est le délai pour réserver un déménagement local ?', a: 'Le délai dépend du planning, du volume, du trajet et des accès. Aucun créneau n’est garanti avant confirmation écrite.' },
       { q: 'Proposez-vous des créneaux le week-end ?', a: 'Le samedi, selon les disponibilités. Nous sommes fermés le dimanche.' },
       { q: 'Comment est calculé le prix d\'un déménagement local ?', a: 'Le prix dépend du volume, de la distance, des accès, du stationnement, du créneau et des options. Le montant applicable figure sur le devis écrit.' },
@@ -92,8 +93,8 @@ const serviceContent: Record<string, ServiceContent> = {
   },
   'demenagement-longue-distance': {
     title: 'Déménagement longue distance depuis Carcassonne',
-    metaTitle: 'Déménagement longue distance Carcassonne | dès 950 €',
-    metaDescription: `Déménagement longue distance depuis Carcassonne. Repère indicatif dès 950 €, prix et trajet confirmés sur devis. ${SITE.phoneDisplay}`,
+    metaTitle: 'Déménagement longue distance depuis Carcassonne | Devis',
+    metaDescription: `Déménagement longue distance depuis Carcassonne. Trajet, volume, accès et services étudiés pour établir votre devis gratuit. ${SITE.phoneDisplay}`,
     body: [
       `Vous quittez l'Aude pour vous installer ailleurs en France ? Une demande longue distance peut être étudiée selon la destination, le volume, les accès et le planning.`,
       `Un déménagement longue distance demande une organisation rigoureuse. Le véhicule, le chargement, les étapes et le créneau de livraison sont définis selon le volume, le trajet et les accès.`,
@@ -159,15 +160,15 @@ const serviceContent: Record<string, ServiceContent> = {
   },
   'transport-meubles': {
     title: 'Transport de meubles à Carcassonne et dans l\'Aude',
-    metaTitle: 'Transport de meubles à Carcassonne | dès 80 €',
-    metaDescription: `Transport de meubles à Carcassonne et dans l'Aude. Un meuble ou plusieurs objets ; repère indicatif dès 80 €, montant confirmé sur devis. ${SITE.phoneDisplay}`,
+    metaTitle: 'Transport de meubles à Carcassonne | Devis gratuit',
+    metaDescription: `D’un canapé à plusieurs meubles, indiquez les dimensions, le trajet et les accès. Devis personnalisé à Carcassonne et dans l’Aude. ${SITE.phoneDisplay}`,
     body: [
       `Vous avez besoin de transporter un ou plusieurs meubles sans pour autant faire appel à un service de déménagement complet ? Transport Carcassonne propose un service de transport de meubles à la pièce ou par lots, adapté à vos besoins précis.`,
       `Notre service de transport de meubles est idéal dans de nombreuses situations : achat d\'un meuble chez un particulier ou en magasin, livraison d\'un meuble en cadeau, transfert de quelques objets entre deux logements, récupération d\'héritage familial, vente de meubles en ligne.`,
       `Le type de véhicule et les moyens de manutention sont définis selon les dimensions, le poids, la quantité de mobilier et les accès. Ils doivent être précisés sur le devis.`,
       `Les protections nécessaires dépendent du meuble et de sa valeur. Signalez les surfaces fragiles ou anciennes afin que le matériel prévu et les limites éventuelles soient décrits avant l’intervention.`,
       `Notre service de transport de meubles couvre Carcassonne et les communes environnantes dans un rayon de 50 km. Pour les destinations plus lointaines, contactez-nous : nous étudions chaque demande selon les disponibilités.`,
-      `Le tarif est établi selon le volume, la distance et les difficultés d’accès (étage, portage, stationnement). Le montant dès 80 € est un repère indicatif non contractuel ; seul le devis confirme le prix.`,
+      `Pour établir votre devis, nous vérifions les dimensions des meubles, le trajet, les étages et la distance entre le camion et la porte.`,
     ],
     included: [
       'Chargement et transport du meuble',
@@ -182,7 +183,7 @@ const serviceContent: Record<string, ServiceContent> = {
       'Emballage cartons (non applicable)',
     ],
     faqs: [
-      { q: 'Puis-je faire transporter un seul canapé ?', a: 'Une demande pour un seul meuble peut être étudiée. Le repère dès 80 € reste indicatif et varie selon le trajet, le poids et les accès.' },
+      { q: 'Puis-je faire transporter un seul canapé ?', a: 'Oui. Indiquez sa longueur et sa profondeur, les étages, les accès et le trajet pour recevoir un devis adapté.' },
       { q: 'Proposez-vous le démontage de meubles ?', a: 'Cette option doit être confirmée selon le meuble. Son périmètre et son prix figurent sur le devis.' },
       { q: 'Intervenez-vous le même jour ?', a: 'Une demande urgente peut être étudiée, sans promesse de délai avant confirmation du planning.' },
       { q: 'Faites-vous la livraison Le Bon Coin ou Vinted ?', a: 'Une demande de retrait chez un vendeur et de livraison à domicile peut être étudiée. Les responsabilités, le créneau et le prix sont confirmés sur devis.' },
@@ -193,7 +194,7 @@ const serviceContent: Record<string, ServiceContent> = {
   },
   'transport-piano': {
     title: 'Transport piano et objets lourds à Carcassonne',
-    metaTitle: 'Transport piano & objets lourds Carcassonne | dès 350 €',
+    metaTitle: 'Transport de piano à Carcassonne | Escaliers et accès',
     metaDescription: `Projet de transport de piano ou d'objet lourd à Carcassonne. Faisabilité, moyens de levage, protections et prix confirmés après étude et devis. ${SITE.phoneDisplay}`,
     body: [
       'Votre piano ne rentre pas dans l’ascenseur ? Nous pouvons déplacer un seul instrument entre deux étages ou le transporter à une autre adresse. Nous étudions tous les types de pianos : droit, numérique, quart-de-queue, demi-queue ou piano à queue de concert.',
@@ -228,14 +229,14 @@ const serviceContent: Record<string, ServiceContent> = {
   },
   'evacuation-dechets-metaux': {
     title: 'Évacuation de déchets et métaux à Carcassonne',
-    metaTitle: 'Évacuation déchets & ferraille Carcassonne | dès 150 €',
+    metaTitle: 'Évacuation de déchets et ferraille à Carcassonne | Devis',
     metaDescription: `Demande d'évacuation de déchets encombrants, ferraille et métaux à Carcassonne. Nature des déchets, filière, délai et prix confirmés sur devis. ${SITE.phoneDisplay}`,
     body: [
       `Vous avez des encombrants à évacuer, de la ferraille à faire enlever ou des déchets à transporter vers la déchetterie ? Transport Carcassonne propose un service d\'évacuation de déchets et de métaux rapide et efficace.`,
       `Notre service d\'évacuation couvre tout type de déchets encombrants : vieux meubles, électroménager hors d\'usage, ferraille, métaux divers (aluminium, cuivre, acier), déchets de chantier non dangereux, gravats, bois et palettes.`,
       `Une demande peut concerner une cave, un grenier, un garage ou un terrain. La nature et le volume des déchets doivent être déclarés avant de confirmer la manutention, le transport et la destination.`,
       `La filière envisagée doit être adaptée à chaque type de déchet. Demandez que la destination, les exclusions et les éventuels justificatifs figurent dans la proposition.`,
-      `Le prix dépend du volume, du poids, du tri nécessaire, des accès, de la distance et des frais de traitement. Tout montant affiché constitue seulement un repère indicatif confirmé sur devis.`,
+      `Le prix dépend du volume, du poids, du tri nécessaire, des accès, de la distance et des frais de traitement. Nous le confirmons par écrit.`,
       `Le délai dépend de la nature des déchets, des moyens nécessaires et du planning. Une demande urgente peut être étudiée sans garantie avant confirmation écrite.`,
     ],
     included: [
@@ -301,7 +302,7 @@ const pageDescription = content.metaDescription;
     ],
     ...(en || isPiano ? { availableChannel: {
       '@type': 'ServiceChannel',
-      serviceUrl: `${SITE.url}${isPiano ? quoteHref : quote}`,
+      serviceUrl: new URL(quoteHref, SITE.url + servicePath).href,
       servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone, availableLanguage: ['en', 'fr'] },
     } } : {}),
   })} />
@@ -316,7 +317,7 @@ const pageDescription = content.metaDescription;
       })),
     })} />
   )}
-  <Header lang={lang} quoteHref={isLocal || isPiano ? quoteHref : undefined} />
+  <Header lang={lang} quoteHref={quoteHref} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: home }, { name: 'Services', href: `${home}#services` }, { name: content.title }]} />
 
   <!-- Page Hero -->
@@ -330,9 +331,6 @@ const pageDescription = content.metaDescription;
         </div>
         <h1>{content?.title ?? service.name}</h1>
         <p class="svc-hero-desc">{englishCopy?.summary ?? (isLocal ? `Du chargement à la mise en place, dans un rayon de ${SITE.serviceRadius} km.` : service.description)}</p>
-        <div class="svc-hero-price">
-          {isLocal ? (en ? 'Studio flat from ' : 'Studio dès ') : (en ? 'Indicative from ' : 'Repère indicatif dès ')}<strong>{price}</strong>{en ? ' · confirmed by quote' : ' · confirmé sur devis'}
-        </div>
         <div class="svc-hero-ctas">
           <a href={quoteHref} class="btn btn--primary btn--lg">{en ? 'Free quote →' : 'Devis gratuit →'}</a>
           <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
@@ -367,14 +365,14 @@ const pageDescription = content.metaDescription;
     <div class="container svc-layout">
       <div class="svc-body">
         {isLocal && <>
-          <h2 id="appartement">{en ? 'Moving into or out of a flat' : 'Déménagement d’appartement à Carcassonne'}</h2>
-          <p class="svc-para">{en ? 'Tell us which floor you are on at each address, whether your largest piece of furniture fits in the lift and where the van can stop. No volume estimate? A list of furniture and boxes is enough to get started.' : 'Du studio au T4, indiquez l’étage à chaque adresse, si votre plus grand meuble passe dans l’ascenseur et où le camion peut stationner. Vous ne connaissez pas le volume ? Une liste des meubles et des cartons suffit pour commencer.'} <a href={quoteHref}><u>{en ? 'Get a quote for my flat move' : 'Demander un devis pour mon appartement'}</u></a>.</p>
-          <p class="svc-para">{en ? 'Compare studios, one-bedroom (T2) and two-bedroom flats (T3) in our ' : 'Pour un premier budget, comparez les lignes studio, T2 et T3 de notre '}<a href={priceGuide}><u>{en ? 'local moving price guide' : 'grille des tarifs locaux'}</u></a>.</p>
+          <h2 id="appartement">{en ? 'Shared entrances and lifts' : 'Accès en immeuble'}</h2>
+          <p class="svc-para">{en ? 'Check whether you need to reserve the lift and where the van can stop.' : 'Vérifiez si l’ascenseur doit être réservé et où le camion pourra stationner.'} <a href={en ? '/en/flat-removals-carcassonne/' : '/demenagement-appartement-carcassonne/'}><u>{en ? 'Plan my flat move' : 'Préparer mon déménagement d’appartement'}</u></a>.</p>
+          <p class="svc-para"><a href={priceGuide}><u>{en ? 'How stairs, lifts and parking affect your quote' : 'Comment les étages, l’ascenseur et le stationnement influent sur le prix'}</u></a>.</p>
           {localStories.apartment.map(story => <p class="svc-para">{en ? 'A flat move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
           <GoogleReviews id="avis-clients" lang={lang} placement="apartment" />
-          <h2 id="maison">{en ? 'Moving house in Carcassonne and the Aude' : 'Déménagement de maison à Carcassonne et dans l’Aude'}</h2>
-          <p class="svc-para">{en ? 'Walk through the house room by room, including the garage and garden shed. Tell us which furniture needs dismantling and whether the van can reach the front door or must stay on the road.' : 'Faites le tour des pièces sans oublier le garage ni l’abri de jardin. Précisez quels meubles sont à démonter et si le camion peut entrer dans l’allée ou doit rester dans la rue.'} <a href={en ? quoteHref : quoteService + '&logement=maison' + quoteAnchor}><u>{en ? 'Get a quote for my house move' : 'Demander un devis pour ma maison'}</u></a>.</p>
-          <p class="svc-para"><a href={priceGuide}><u>{en ? 'See the price guide for a house move' : 'Voir le tarif indicatif pour une maison'}</u></a>. {en ? 'The price depends on what you take with you, not just the floor area.' : 'À surface égale, le budget varie selon ce que vous emportez.'}</p>
+          <h2 id="maison">{en ? 'Driveways and outbuildings' : 'Allée, garage et dépendances'}</h2>
+          <p class="svc-para">{en ? 'Tell us if the van must stay on the road and what to collect outside the main building.' : 'Indiquez si le camion doit rester dans la rue et ce qu’il faut prendre dans les dépendances.'} <a href={en ? '/en/house-removals-carcassonne/' : '/demenagement-maison-carcassonne/'}><u>{en ? 'Plan my house move' : 'Préparer mon déménagement de maison'}</u></a>.</p>
+          <p class="svc-para"><a href={priceGuide}><u>{en ? 'How we price a house move' : 'Comprendre le prix du déménagement d’une maison'}</u></a>. {en ? 'The price depends on what you take with you, not just the floor area.' : 'À surface égale, le budget varie selon ce que vous emportez.'}</p>
           {localStories.house.map(story => <p class="svc-para">{en ? 'A house move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
           <h2>{en ? 'From packing to delivery: who does what?' : 'Des cartons à la livraison : qui fait quoi ?'}</h2>
         </>}
@@ -440,17 +438,16 @@ const pageDescription = content.metaDescription;
         </div>
       </div>
 
-      <!-- Sidebar price block -->
+      <!-- Sidebar quote block -->
       <aside class="svc-sidebar">
         <div class="price-block">
-          <div class="price-block__label">{en ? 'Price guide' : 'Repère indicatif'}</div>
-          <div class="price-block__price">{en ? 'From ' : 'Dès '}{price}</div>
-          <p class="price-block__note">{isLocal
-            ? (en ? 'Studio flat only. Ask for a quote for your move.' : 'Repère pour un studio. Le prix de votre déménagement est confirmé sur devis.')
-            : (en ? 'Indicative only; confirmed in your quote' : 'Montant non contractuel, confirmé sur devis')}</p>
+          <div class="price-block__label">{en ? 'Free written quote' : 'Devis écrit gratuit'}</div>
+          <div class="price-block__price">{en ? 'Your project' : 'Votre projet'}</div>
+          <p class="price-block__note">{en ? 'Tell us what needs moving and how close we can park at each address.' : 'Précisez les biens à transporter et la distance de stationnement à chaque adresse.'}</p>
           <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:12px">
             {en ? 'Request a quote' : 'Demander un devis'}
           </a>
+          {isPiano && <AccessPhotos lang={lang} />}
           <a href={`tel:${SITE.phone}`} class="btn btn--outline" style="width:100%;justify-content:center">
             {en ? '📞 Call now' : '📞 Appeler maintenant'}
           </a>
@@ -486,16 +483,16 @@ const pageDescription = content.metaDescription;
     </section>
   )}
 
-  {!isPiano && <QuoteForm lang={lang} prefilledService={service.slug} />}
+  {!isPiano && <div id="quote"><QuoteForm lang={lang} prefilledService={service.slug} /></div>}
 
   <CTA
     title={isPiano ? (en ? 'Need to move a piano?' : 'Un piano à déplacer ?') : (en ? 'Ready to plan your move?' : `Prêt pour votre ${service.name.toLowerCase()} ?`)}
     subtitle={en ? 'Tell us what you need. We’ll get back to you about availability.' : 'Décrivez votre projet · réponse selon nos disponibilités.'}
     btnLabel={en ? 'Free quote →' : undefined}
-    btnHref={isPiano ? quoteHref : `${quote}?service=${service.slug}&source=cta${quoteAnchor}`}
+    btnHref={quoteHref}
   />
 
-  <Footer lang={lang} quoteHref={isLocal || isPiano ? quoteHref : undefined} />
+  <Footer lang={lang} quoteHref={quoteHref} />
 </BaseLayout>
 
 <style>
@@ -536,12 +533,6 @@ const pageDescription = content.metaDescription;
   .svc-icon { font-size: 1.1em; }
   .svc-hero-content h1 { color: white; margin-bottom: 16px; }
   .svc-hero-desc { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 16px; }
-  .svc-hero-price {
-    font-size: 1rem;
-    color: rgba(255,255,255,.75);
-    margin-bottom: 28px;
-  }
-  .svc-hero-price strong { color: var(--color-accent); font-size: 1.3rem; }
   .svc-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
   .svc-hero-media { border-radius: var(--radius-lg); overflow: hidden; }
 

@@ -1,46 +1,44 @@
-import { housingPrices } from './removalPrices.ts';
-
 export const SERVICES = [
   {
     slug: 'demenagement-local',
     name: 'Déménagement local',
     description: 'Carcassonne et environs (rayon 50 km)',
-    priceFrom: housingPrices.find(home => home.id === 'studio')!.local,
+    englishSlug: 'local-removals-carcassonne',
     icon: '🏠',
   },
   {
     slug: 'demenagement-longue-distance',
     name: 'Déménagement longue distance',
     description: 'Carcassonne vers toute la France',
-    priceFrom: 950,
+    englishSlug: 'long-distance-removals-france',
     icon: '🚚',
   },
   {
     slug: 'demenagement-international',
     name: 'Déménagement international',
     description: "Espagne, Italie, Belgique au départ de Carcassonne",
-    priceFrom: 2500,
+    englishSlug: 'international-removals-carcassonne',
     icon: '🌍',
   },
   {
     slug: 'transport-meubles',
     name: 'Transport de meubles',
     description: 'Un meuble, plusieurs objets, livraison',
-    priceFrom: 80,
+    englishSlug: 'furniture-transport-carcassonne',
     icon: '🛋️',
   },
   {
     slug: 'transport-piano',
-    name: 'Transport piano et objets lourds',
-    description: "Pianos, coffres-forts, œuvres d'art",
-    priceFrom: 350,
+    name: 'Transport de piano',
+    description: 'Piano droit ou à queue, après vérification des accès',
+    englishSlug: 'piano-moving-carcassonne',
     icon: '🎹',
   },
   {
     slug: 'evacuation-dechets-metaux',
     name: 'Évacuation déchets et métaux',
     description: 'Transport de ferraille et déchets encombrants',
-    priceFrom: 150,
+    englishSlug: 'bulky-item-removal-carcassonne',
     icon: '♻️',
   },
 ] as const;

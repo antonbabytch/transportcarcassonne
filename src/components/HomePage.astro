@@ -7,13 +7,11 @@ import RoadDivider from './RoadDivider.astro';
 import QuoteForm from './QuoteForm.astro';
 import ComboOffer from './ComboOffer.astro';
 import GoogleReviews from './GoogleReviews.astro';
-import AdditionalServices from './AdditionalServices.astro';
-import InsuranceNotice from './InsuranceNotice.astro';
 import WorkGallery from './WorkGallery.astro';
 import { INSURANCE_FAQS } from '../data/insurance';
 import HomeMoveSpotlight from './HomeMoveSpotlight.astro';
 import { SITE } from '../data/site.config';
-import { SERVICES } from '../data/services';
+import { serviceDirectory } from '../data/serviceDirectory';
 import { CITIES } from '../data/cities';
 import { HOME_EN } from '../data/homeEnglish';
 import { getLanguageAlternates } from '../data/i18n';
@@ -30,68 +28,18 @@ const localLink = (href: string) => {
   return alternate ? { href: alternate.english + href.slice(path.length) } : { href, hreflang: 'fr' };
 };
 const frenchOnly = (href: string) => en && !getLanguageAlternates(href) ? ' (FR)' : '';
-const quickServices = [
-  { href: '/services/demenagement-local/#appartement', fr: 'Déménagement d’appartement', en: 'Flat removals' },
-  { href: '/services/demenagement-local/#maison', fr: 'Déménagement de maison', en: 'House removals' },
-  { href: '/demenagement-entreprise-carcassonne/', fr: 'Déménagement de bureaux', en: 'Office removals' },
-  { href: '/transport-urgent-carcassonne/', fr: 'Transport express', en: 'Express transport' },
-  { href: '/services/transport-piano/', fr: 'Piano et objets lourds', en: 'Pianos and heavy items' },
-] as const;
-
 const title = en ? HOME_EN.title : 'Déménageur à Carcassonne et dans l’Aude | Devis gratuit';
-const description = en ? HOME_EN.description : `Déménagement d’appartement ou de maison à Carcassonne et dans un rayon de ${SITE.serviceRadius} km. Consultez nos tarifs par logement et demandez votre devis écrit gratuit.`;
-
-const stats = en ? HOME_EN.stats : [
-  { value: String(SITE.serviceRadius), sup: 'km', label: 'Autour de Carcassonne' },
-  { value: '3', sup: '', label: 'Formules à comparer' },
-  { value: '4', sup: '', label: 'Outils gratuits' },
-  { value: '6', sup: 'j/7', label: SITE.hours },
-];
-
-const garanties = en ? HOME_EN.garanties : [
-  { num: '01', title: 'Estimation expliquée', desc: 'La fourchette en ligne reste indicative ; le montant applicable figure dans le devis accepté.' },
-  { num: '02', title: 'Périmètre écrit', desc: 'Emballage, démontage, accès, stationnement et objets particuliers sont clarifiés avant engagement.' },
-  { num: '03', title: 'Identité vérifiable', desc: `Entreprise déclarée sous le SIRET ${SITE.siret}, avec un contact direct affiché sur le site.` },
-  { num: '04', title: 'Documents à contrôler', desc: 'Le devis et les documents utiles permettent de vérifier les informations retenues pour le projet.' },
-  { num: '05', title: 'Données protégées', desc: 'Les photos sont facultatives, limitées au devis et ne doivent contenir aucun document sensible.' },
-  { num: '06', title: 'Preuves réelles uniquement', desc: 'Aucun faux avis, faux label ou chantier reconstitué ne doit remplacer une preuve autorisée.' },
-];
-
-const fourgons = en ? HOME_EN.fourgons : [
-  { name: 'Gabarit autour de 12 m³', desc: 'Un repère courant pour un petit volume, à confirmer après inventaire et contrôle des accès.', cap: '≈ 12 m³', payload: 'Selon véhicule' },
-  { name: 'Gabarit autour de 20 m³', desc: 'Un repère pour un logement plus fourni ; plusieurs rotations peuvent rester nécessaires.', cap: '≈ 20 m³', payload: 'Selon véhicule' },
-];
-
-const steps = en ? HOME_EN.steps : [
-  { num: '01', title: 'Décrivez le projet', desc: 'Utilisez le devis intelligent ou appelez-nous avec le trajet, le volume et les accès.' },
-  { num: '02', title: 'Visite ou inventaire', desc: 'Le volume, les accès et les prestations utiles sont précisés avant l’établissement du devis.' },
-  { num: '03', title: 'Organisation confirmée', desc: 'Le créneau, les moyens prévus et le périmètre de la prestation sont repris dans les documents acceptés.' },
-  { num: '04', title: 'Livraison & réception', desc: 'La livraison et les éventuelles options de remontage suivent le périmètre écrit du devis.' },
-];
-
-const specialties = en ? HOME_EN.specialties : [
-  { title: 'Objets lourds à monter ou à descendre', text: 'Frigo américain, poêle en fonte, piano : notre Pianoplan sur chenilles est prévu pour 600 kg maximum. Nous vérifions le passage dans votre escalier avant le devis.', href: '/monte-escalier-pianoplan-carcassonne/' },
-  { title: 'Déménagement d’entreprise', text: 'Bureaux, commerces et activités : inventaire, accès et continuité à cadrer avant intervention.', href: '/demenagement-entreprise-carcassonne/' },
-  { title: 'Accompagnement senior', text: 'Une préparation progressive et un périmètre d’aide clairement défini avec la personne concernée.', href: '/demenagement-senior-carcassonne/' },
-  { title: 'Emballage et cartons', text: 'Matériel, objets fragiles et responsabilités détaillés dans la formule et le devis.', href: '/emballage-cartons-carcassonne/' },
-  { title: 'Mission logistique sur mesure', text: 'Effets personnels, bagages, clés, véhicule et plusieurs étapes à coordonner sur une longue distance.', href: '/mission-logistique-longue-distance/' },
-];
+const description = en ? HOME_EN.description : `Déménagement d’appartement, de maison ou de bureaux à Carcassonne et dans un rayon de ${SITE.serviceRadius} km. Transport de meubles et d’objets lourds sur devis gratuit.`;
 
 const faqs = en ? HOME_EN.faqs : [
-  { q: 'Combien coûte un déménagement à Carcassonne ?', a: 'Les repères publiés commencent actuellement à 450 € pour un studio et 650 € pour un T2 local. Ils restent indicatifs : le volume, la distance, les accès, la date et les options déterminent le devis personnalisé.' },
+  { q: 'Combien coûte un déménagement à Carcassonne ?', a: 'Pour préparer votre devis, nous vérifions le volume, le trajet, les étages, le stationnement et la date. Précisez aussi si vous souhaitez nous confier l’emballage ou le démontage des meubles.' },
   { q: 'Pouvez-vous déménager un appartement sans ascenseur ?', a: 'Oui. Indiquez l’étage, la largeur de l’escalier et la distance entre le camion et l’entrée. Pour un canapé ou une armoire, les dimensions des paliers nous aident à vérifier le passage.' },
   { q: 'Que faut-il compter pour déménager toute une maison ?', a: 'Faites le tour de chaque pièce, y compris la cave, le garage et le jardin. Signalez les meubles à démonter, les outils lourds et les objets qui demandent une protection particulière.' },
   { q: 'Intervenez-vous hors de Carcassonne ?', a: `Oui, dans un rayon de ${SITE.serviceRadius} km, notamment à Trèbes, Pezens, Limoux, Bram, Lézignan-Corbières et Castelnaudary. Nous desservons aussi Narbonne, au-delà de cette zone, et organisons des déménagements longue distance en France.` },
-  ...INSURANCE_FAQS.fr.slice(0, 2),
-  { q: 'Pouvez-vous intervenir aujourd’hui ou demain à Carcassonne ?', a: 'Une demande urgente locale peut être étudiée immédiatement selon le planning, le volume, les accès et les moyens nécessaires. Appelez avec les deux adresses, l’inventaire et l’heure limite ; le créneau et le tarif sont confirmés avant intervention.' },
-  { q: 'Proposez-vous l\'emballage des cartons ?', a: 'L’emballage peut être étudié comme option. Le devis doit préciser qui fournit les cartons, quels objets sont emballés et quels matériaux sont compris.' },
-  { q: 'Comment protégez-vous les objets transportés ?', a: 'Les protections et la manutention prévues dépendent de l’inventaire, des accès et de la valeur déclarée. Elles doivent être décrites dans le devis, notamment pour les objets fragiles ou de grande valeur.' },
-  { q: 'Faites-vous un petit déménagement (1-2 meubles) ?', a: 'Les petits volumes et transports de quelques meubles peuvent être étudiés selon le trajet, les accès, le poids et le planning. Le prix applicable est celui du devis écrit.' },
+  INSURANCE_FAQS.fr[0],
+  { q: 'Pouvez-vous intervenir aujourd’hui ou demain à Carcassonne ?', a: 'Appelez-nous avec les deux adresses, la liste des objets et l’heure limite. Nous vérifions les accès et le planning avant de vous proposer un créneau.' },
   { q: 'Transportez-vous les pianos et objets lourds ?', a: 'Décrivez l’objet, son poids si vous le connaissez et les accès. Après notre premier échange, nous vous indiquerons quelles photos peuvent aider à vérifier la faisabilité.' },
-  { q: 'Comment obtenir un devis ?', a: 'Remplissez le devis intelligent ou appelez-nous directement au ' + SITE.phoneDisplay + '. Préparez le trajet, la date, le volume et les contraintes d’accès pour faciliter l’évaluation.' },
 ];
-
-const marquee = en ? HOME_EN.marquee : ['Déménagement d’appartement', 'Déménagement de maison', 'Bureaux', 'Longue distance', 'International', 'Transport de meubles', 'Piano & objets lourds', 'Transport express', 'Retrait en magasin'];
 const guides = en ? HOME_EN.guides : [
   {
     title: 'Déménager à Carcassonne, quartier par quartier',
@@ -114,7 +62,6 @@ const guides = en ? HOME_EN.guides : [
     href: '/blog/demenagement-ete-haute-saison/',
   },
 ];
-const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format(n)}` : new Intl.NumberFormat('fr-FR').format(n) + ' €';
 ---
 
 <BaseLayout
@@ -131,80 +78,47 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   })} />
   <Header lang={lang} />
 
-  <!-- ============ DELIVERY HERO (corner video card, scrubbed) ============ -->
   <DeliveryHero lang={lang} />
 
-  <nav class="container home-quick" aria-label={en ? 'Find the right service' : 'Choisir une prestation'}>
-    {quickServices.map(service => (
-      <a class="zone-city" {...localLink(service.href)}>{service[lang]}</a>
-    ))}
-    {hasGoogleReviews && <a class="home-quick__reviews" href="#avis-clients">{en ? 'Google reviews' : 'Avis Google'}</a>}
-  </nav>
-
-  <HomeMoveSpotlight lang={lang} />
-
-  <GoogleReviews lang={lang} id="avis-clients" />
-  <div class="container"><InsuranceNotice lang={lang} /></div>
-  <WorkGallery preview lang={lang} />
-
-  <!-- ============ MARQUEE ============ -->
-  <div class="marquee">
-    <div class="marquee-in">
-      <span>{marquee.map(m => (<>{m} <i class="dot">·</i> </>))}</span>
-      <span>{marquee.map(m => (<>{m} <i class="dot">·</i> </>))}</span>
-    </div>
-  </div>
-
-  <!-- ============ STATS ============ -->
-  <section class="d-stats">
-    <div class="container stats-row">
-      {stats.map((s, i) => (
-        <div class="stat reveal" data-i={i}>
-          <div class="stat-num">{s.value}<sup>{s.sup}</sup></div>
-          <div class="stat-label">{s.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="d-section" id="services">
+  <section class="d-section home-quick" id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="d-head reveal">
-        <h2 class="display">{en ? t.servicesLead : "Nos"} <em>{en ? t.servicesEm : "prestations."}</em></h2>
-        <p>{en ? t.servicesIntro : "Du déménagement local aux trajets plus longs, chaque demande est étudiée selon le volume, les accès et les moyens nécessaires."}</p>
+        <h2 class="display" id="services-title">{en ? t.servicesLead : 'Nos'} <em>{en ? t.servicesEm : 'prestations.'}</em></h2>
+        <p>{en ? t.servicesIntro : 'Vous changez de logement, attendez un meuble ou devez monter un appareil à l’étage ? Choisissez la prestation qui vous convient.'}</p>
       </div>
       <div class="svc-grid">
-        {SERVICES.map((s, i) => (
-          <a {...localLink(`/services/${s.slug}/`)} class="svc-item reveal" data-i={i}>
-            <div class="svc-num">— {String(i + 1).padStart(2, '0')}</div>
-            <h3>{en ? HOME_EN.services[s.slug].name : s.name}</h3>
-            <p>{en ? HOME_EN.services[s.slug].description : s.description}</p>
-            <div class="svc-price">{en ? t.priceFrom : "repère indicatif dès"} {priceFmt(s.priceFrom)}</div>
-            <span class="svc-link">{en ? t.learnMore : "En savoir plus"}</span>
-          </a>
+        {serviceDirectory(lang).map((group, i) => (
+          <details class="svc-group" open>
+            <summary><span aria-hidden="true">0{i + 1}</span> {group.title}</summary>
+            <ul>
+              {group.links.map(item => (
+                <li><a href={item.href} hreflang={item.hreflang}>{item.label} <span aria-hidden="true">→</span></a></li>
+              ))}
+            </ul>
+          </details>
         ))}
-        <a {...localLink('/devis/?source=cas-particulier')} class="svc-item svc-item--dark reveal" data-i={6}>
-          <div class="svc-num">— {en ? t.specialCase : "Cas particulier ?"}</div>
-          <h3>{en ? t.describeLead : "Décrivez votre"}<br/>{en ? t.describeTail : "situation."}</h3>
-          <p>{en ? t.specialCaseText : "Volume hors normes, objet fragile ou accès complexe : décrivez les faits pour que nous puissions étudier une solution adaptée."}</p>
-          <span class="svc-link">{en ? t.contactUs : "Nous contacter"}</span>
-        </a>
+      </div>
+      <div class="svc-more">
+        <a {...localLink('/formules/')}>{en ? 'Compare removal packages' : 'Comparer les formules'}</a>
+        <a href="#zones">{en ? 'Areas we cover' : 'Zones desservies'}</a>
+        {hasGoogleReviews && <a href="#avis-clients">{en ? 'Google reviews' : 'Avis Google'}</a>}
       </div>
     </div>
   </section>
 
-  <!-- ============ CALCULATEUR DE VOLUME ============ -->
-  <AdditionalServices lang={lang} />
+  <HomeMoveSpotlight lang={lang} />
+  <WorkGallery preview lang={lang} />
+  <GoogleReviews lang={lang} id="avis-clients" />
 
+  <!-- ============ CALCULATEUR DE VOLUME ============ -->
   <section class="volume-promo">
     <div class="container volume-promo__grid">
       <div class="volume-promo__copy reveal">
-        <span class="mono-label">{en ? t.volumeKicker : "Outil gratuit · résultat immédiat"}</span>
+        <span class="mono-label">{en ? t.volumeKicker : "Calculateur de volume gratuit"}</span>
         <h2 class="display">{en ? t.volumeTitleLead : "Combien de m³"}<br/>{en ? t.volumeTitleMid : "faut-il"} <em>{en ? t.volumeTitleEm : "prévoir ?"}</em></h2>
-        <p>{en ? t.volumeIntro : "Sélectionnez vos meubles et cartons en quelques clics. Le calculateur prépare votre inventaire, estime le volume et le transmet directement dans votre demande de devis."}</p>
+        <p>{en ? t.volumeIntro : "Sélectionnez vos meubles et cartons pour préparer votre inventaire et estimer le volume à transporter."}</p>
         <ul>
-          <li>{en ? t.volumeBullets[0] : "Plus de 50 meubles, appareils et cartons"}</li>
+          <li>{en ? t.volumeBullets[0] : "Meubles, appareils et cartons classés par pièce"}</li>
           <li>{en ? t.volumeBullets[1] : "Ajout possible d’un objet avec ses dimensions"}</li>
           <li>{en ? t.volumeBullets[2] : "Inventaire conservé pendant votre navigation"}</li>
         </ul>
@@ -215,17 +129,17 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
       <div class="volume-promo__preview reveal" aria-hidden="true">
         <div class="volume-promo__preview-head">
           <span>{en ? t.loadPreview : "Aperçu de votre chargement"}</span>
-          <span class="volume-promo__status">{en ? t.liveCalculation : "Calcul en direct"}</span>
+          <span class="volume-promo__status">{en ? t.volumeExample : "Exemple"}</span>
         </div>
         <div class="volume-promo__items">
           <div class="volume-promo__item"><span class="volume-promo__icon">🛋️</span><span><strong>{en ? t.sofa : "Canapé 3 places"}</strong><small>{en ? '2.0' : '2,0'} m³</small></span><b>1</b></div>
-          <div class="volume-promo__item"><span class="volume-promo__icon">🛏️</span><span><strong>{en ? t.doubleBed : "Lit double"}</strong><small>{en ? '1.4' : '1,4'} m³</small></span><b>1</b></div>
+          <div class="volume-promo__item"><span class="volume-promo__icon">🛏️</span><span><strong>{en ? t.doubleBed : "Lit double"}</strong><small>{en ? '1.8' : '1,8'} m³</small></span><b>1</b></div>
           <div class="volume-promo__item"><span class="volume-promo__icon">📦</span><span><strong>{en ? t.standardBox : "Carton standard"}</strong><small>{en ? '0.06' : '0,06'} m³ / {en ? t.perUnit : "unité"}</small></span><b>12</b></div>
         </div>
         <div class="volume-promo__meter"><span style="width: 46%"></span></div>
         <div class="volume-promo__result">
           <span>{en ? t.volumeResult : "Volume estimé"}</span>
-          <strong>{en ? '4.1' : '4,1'} <small>m³</small></strong>
+          <strong>{en ? '4.52' : '4,52'} <small>m³</small></strong>
         </div>
         <p>{en ? t.vanNote : "Petit volume · utilitaire à confirmer selon les accès et la charge"}</p>
       </div>
@@ -234,50 +148,6 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
 
   <RoadDivider />
 
-  <!-- ============ FLOTTE ============ -->
-  <section class="d-section d-section--alt">
-    <div class="container">
-      <div class="fleet-grid reveal">
-        <div class="fleet-left">
-          <span class="mono-label">{en ? t.fleetKicker : "Repères de volume"}</span>
-          <h2 class="display">{en ? t.fleetTitleLead : "Choisir le bon gabarit"}<br/>{en ? t.fleetTitleMid : "pour"} <em>{en ? t.fleetTitleEm : "le projet."}</em></h2>
-          <p>{en ? t.fleetIntro : "Le gabarit du véhicule dépend du volume, de la charge, des accès et du trajet. Les valeurs ci-contre sont des repères : le moyen réellement prévu doit apparaître dans l’organisation confirmée."}</p>
-        </div>
-        <div class="fleet-cards">
-          {fourgons.map(f => (
-            <div class="fleet-card">
-              <h3>{f.name}</h3>
-              <p>{f.desc}</p>
-              <div class="fleet-specs">
-                <div><span class="spec-k">{en ? t.capacity : "Capacité"}</span><span class="spec-v">{f.cap}</span></div>
-                <div><span class="spec-k">{en ? t.payload : "Charge utile"}</span><span class="spec-v">{f.payload}</span></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GARANTIES ============ -->
-  <section class="d-section d-dark">
-    <div class="container">
-      <div class="d-head d-head--center reveal">
-        <h2 class="display">{en ? t.guaranteesLead : "Six repères,"}<br/>{en ? t.guaranteesMid : "une décision"} <em>{en ? t.guaranteesEm : "éclairée."}</em></h2>
-        <p>{en ? t.guaranteesIntro : "Des informations contrôlables sont plus utiles qu’une longue liste de promesses générales."}</p>
-      </div>
-      <div class="gar-grid">
-        {garanties.map((g, i) => (
-          <div class="gar reveal" data-i={i}>
-            <div class="gar-num">— {g.num}</div>
-            <h3>{g.title}</h3>
-            <p>{g.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- ============ ZONE ============ -->
   <section class="d-section" id="zones">
     <div class="container">
@@ -285,11 +155,11 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
         <div class="zone-left reveal">
           <span class="mono-label">{en ? t.areaKicker : "Zone d'intervention"}</span>
           <h2 class="display">{en ? t.areaLead : "Carcassonne"}<br/>{en ? t.areaMid : "et"} <em>{en ? t.areaEm : "environs."}</em></h2>
-          <p>{en ? t.areaIntro : `Nous intervenons dans un rayon de ${SITE.serviceRadius} km autour de Carcassonne, et bien au-delà pour la longue distance. Cliquez sur votre commune pour votre page dédiée.`}</p>
+          <p>{en ? t.areaIntro : `Nous intervenons dans un rayon de ${SITE.serviceRadius} km autour de Carcassonne et au-delà pour les trajets longue distance. Choisissez votre commune pour préparer les accès et le stationnement.`}</p>
         </div>
         <div class="zone-cities">
-          {CITIES.map((c, i) => (
-            <a {...localLink(`/demenagement-${c.slug}/`)} class={(i < 5 ? 'zone-city main' : 'zone-city') + ' reveal'} data-i={i}>{c.name}{frenchOnly(`/demenagement-${c.slug}/`)}</a>
+          {CITIES.map(city => (
+            <a href={city[lang]} class="zone-city">{city.name}</a>
           ))}
         </div>
       </div>
@@ -301,7 +171,7 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
     <div class="container">
       <div class="d-head reveal">
         <h2 class="display">{en ? t.guidesLead : "Préparer votre"}<br/><em>{en ? t.guidesEm : "déménagement."}</em></h2>
-        <p>{en ? t.guidesIntro : "Nos guides pratiques répondent aux questions concrètes avant le jour J, avec les règles locales vérifiées."}</p>
+        <p>{en ? t.guidesIntro : "Du stationnement aux cartons, retrouvez nos conseils pratiques pour organiser votre déménagement."}</p>
       </div>
       <div class="guide-grid">
         {guides.map((guide, i) => (
@@ -314,40 +184,6 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
         ))}
       </div>
       <a class="all-guides reveal" {...localLink('/blog/')}>{en ? t.allGuides : "Voir tous les conseils"} <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- ============ METHODE ============ -->
-  <section class="d-section">
-    <div class="container">
-      <div class="d-head reveal"><h2 class="display">{en ? t.methodLead : "Notre"} <em>{en ? t.methodEm : "méthode."}</em></h2><p>{en ? t.methodIntro : "Un processus simple et transparent en quatre étapes, du premier appel à l'installation chez vous."}</p></div>
-      <div class="steps-grid">
-        {steps.map((s, i) => (
-          <div class="step reveal" data-i={i}>
-            <div class="step-num">— {en ? t.step : "Étape"} {s.num}</div>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SPECIALITES ============ -->
-  <section class="d-section d-dark">
-    <div class="container">
-      <div class="d-head reveal"><h2 class="display">{en ? t.specialtiesLead : "Des besoins"}<br/><em>{en ? t.specialtiesEm : "différents."}</em></h2><p>{en ? t.specialtiesIntro : "Chaque situation mérite une page utile et un devis qui distingue clairement les prestations incluses."}</p></div>
-      <div class="specialty-grid">
-        {specialties.map((item, i) => (
-          <a {...localLink(item.href)} class="specialty-card reveal" data-i={i}>
-            <span>0{i + 1}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <strong>{en ? t.serviceLink : "Voir la prestation"} →</strong>
-          </a>
-        ))}
-      </div>
-      <a class="specialty-formulas reveal" {...localLink('/formules/')}>{en ? t.compareFormulas : "Comparer les trois formules"} →</a>
     </div>
   </section>
 
@@ -369,18 +205,29 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   <RoadDivider />
 
   <ComboOffer lang={lang} />
-  <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`} />
-  <Footer lang={lang} />
+  <div id="quote">
+    <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`} />
+  </div>
+  <Footer lang={lang} quoteHref="#quote" />
 </BaseLayout>
+
+<script>
+  const narrow = window.matchMedia('(max-width: 900px)');
+  function syncServiceGroups() {
+    document.querySelectorAll<HTMLDetailsElement>('#services .svc-group').forEach(group => {
+      group.open = !narrow.matches;
+    });
+  }
+  syncServiceGroups();
+  narrow.addEventListener('change', syncServiceGroups);
+</script>
 
 <style>
   .display { font-family: 'Instrument Serif', serif; font-weight: 400; line-height: 1.16; }
   .display em, em { font-style: italic; color: var(--accent); }
   .mono-label { font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--accent-ink); font-weight: 500; display: block; margin-bottom: 22px; }
-  .home-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 14px; }
-  .home-quick a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
-  .home-quick__reviews { padding-inline: 8px; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-  .home-quick a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  #services, #zones, #quote, :global(#avis-clients) { scroll-margin-top: 80px; }
+  .home-quick :is(a, summary):focus-visible, .zone-city:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 
   .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .guide-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; }
@@ -393,84 +240,28 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
 
   @media (max-width: 700px) { .guide-grid { grid-template-columns: 1fr; } }
 
-  /* HERO content (over 3D scene) */
-  .hero-content { position: relative; max-width: 600px; }
-  .hero-screen { position: absolute; max-width: 620px; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 13px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 26px; }
-  .hero-eyebrow span { width: 32px; height: 1px; background: var(--accent); }
-  .hero-title { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--text-on-dark); font-size: clamp(52px, 7vw, 102px); line-height: .97; letter-spacing: -.02em; margin-bottom: 24px; }
-  .hero-sub { font-size: 18px; color: var(--text-on-dark-muted); max-width: 460px; margin-bottom: 34px; }
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn-hero-ghost { background: transparent; color: var(--text-on-dark); border: 1px solid var(--line-dark); }
-  .btn-hero-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* MARQUEE */
-  .marquee { background: var(--bg-dark); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); padding: 18px 0; overflow: hidden; }
-  .marquee-in { display: flex; gap: 46px; white-space: nowrap; animation: marq 40s linear infinite; color: var(--text-on-dark-muted); font-size: 14px; }
-  .marquee-in span { display: flex; align-items: center; gap: 46px; padding-right: 46px; }
-  .marquee .dot { color: var(--accent); font-style: normal; }
-  @keyframes marq { to { transform: translateX(-50%); } }
-
   /* SECTION SHELL */
-  .d-section { padding: 120px 0; background: var(--bg); }
+  .d-section { padding: clamp(52px, 6vw, 88px) 0; background: var(--bg); }
   .d-section--alt { background: var(--bg-soft); }
-  .d-dark { background: var(--bg-dark); color: var(--text-on-dark); }
-  .d-dark .display { color: var(--text-on-dark); }
-  .d-dark .display em { color: var(--accent-on-dark); }
   .d-head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: end; margin-bottom: 64px; }
   .d-head h2 { font-size: clamp(38px, 5vw, 68px); }
   .d-head p { color: var(--text-muted); font-size: 17px; max-width: 480px; }
-  .d-dark .d-head p { color: var(--text-on-dark-muted); }
   .d-head--center { grid-template-columns: 1fr; gap: 20px; text-align: center; justify-items: center; }
   .d-head--center p { margin: 0 auto; }
 
-  /* STATS */
-  .d-stats { background: var(--bg-dark); color: var(--text-on-dark); }
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 44px 24px; border-right: 1px solid var(--line-dark); text-align: center; }
-  .stat:last-child { border-right: none; }
-  .stat-num { font-family: 'Instrument Serif', serif; font-size: 60px; line-height: 1; color: var(--text-on-dark); }
-  .stat-num sup { font-size: 20px; color: var(--accent-on-dark); font-style: italic; margin-left: 2px; }
-  .stat-label { font-size: 13px; color: var(--text-on-dark-muted); margin-top: 10px; }
-
   /* SERVICES */
-  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .svc-item { position: relative; background: var(--bg); padding: 42px 34px; min-height: 300px; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: background .3s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
-  .svc-item:hover { background: var(--bg-card); transform: translateY(-4px); box-shadow: var(--shadow-soft-light); z-index: 1; }
-  .svc-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 13px; color: var(--text-muted); margin-bottom: 32px; }
-  .svc-item h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 29px; line-height: 1.16; margin-bottom: 14px; }
-  .svc-item p { color: var(--text-muted); font-size: 14px; flex: 1; }
-  .svc-price { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-ink); font-size: 18px; margin: 18px 0; }
-  .svc-link { font-size: 11px; text-transform: uppercase; letter-spacing: .18em; display: inline-flex; align-items: center; gap: 8px; }
-  .svc-link::after { content: '→'; transition: transform .3s; }
-  .svc-item:hover .svc-link::after { transform: translateX(4px); }
-  .svc-item--dark { background: var(--bg-dark); color: var(--text-on-dark); }
-  .svc-item--dark:hover { background: var(--bg-dark-alt); box-shadow: var(--shadow-soft); }
-  .svc-item--dark h3 { color: var(--text-on-dark); }
-  .svc-item--dark p { color: var(--text-on-dark-muted); }
-  .svc-item--dark .svc-num, .svc-item--dark .svc-link { color: var(--accent-on-dark); }
-
-  /* FLEET */
-  .fleet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .fleet-left h2 { font-size: clamp(34px, 4.4vw, 56px); margin-bottom: 26px; }
-  .fleet-left p { color: var(--text-muted); font-size: 16px; line-height: 1.65; }
-  .fleet-cards { display: grid; gap: 16px; }
-  .fleet-card { background: var(--bg-card); border: 1px solid var(--line); padding: 30px; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s var(--ease-out); }
-  .fleet-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft-light); border-color: var(--accent); }
-  .fleet-card h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; margin-bottom: 10px; }
-  .fleet-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
-  .fleet-specs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding-top: 18px; }
-  .fleet-specs div { display: flex; flex-direction: column; gap: 4px; }
-  .spec-k { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); }
-  .spec-v { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--accent); }
-
-  /* GARANTIES */
-  .gar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
-  .gar { position: relative; background: var(--bg-dark); padding: 38px 32px; transition: background .3s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
-  .gar:hover { background: var(--bg-dark-alt); transform: translateY(-4px); box-shadow: var(--shadow-soft); z-index: 1; }
-  .gar-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 13px; color: var(--accent-on-dark); margin-bottom: 26px; }
-  .gar h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24px; color: var(--text-on-dark); margin-bottom: 14px; }
-  .gar p { font-size: 14px; color: var(--text-on-dark-muted); line-height: 1.6; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+  .svc-group { padding: 0 clamp(16px, 2vw, 28px); background: var(--bg-card); }
+  .svc-group summary { display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 84px; font: 400 clamp(23px, 2.2vw, 29px)/1.2 var(--font-display); color: var(--text); list-style: none; }
+  .svc-group summary::-webkit-details-marker { display: none; }
+  .svc-group summary span { color: var(--accent-ink); font: 500 12px var(--font-sans); }
+  .svc-group summary::after { content: '+'; margin-left: auto; color: var(--accent-ink); }
+  .svc-group[open] summary::after { content: '−'; }
+  .svc-group ul { padding-bottom: 20px; }
+  .svc-group a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; border-top: 1px solid var(--line); }
+  .svc-group a span, .svc-group a:hover { color: var(--accent-ink); }
+  .svc-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 16px; }
+  .svc-more a { display: flex; align-items: center; min-height: 44px; color: var(--accent-deep); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
   /* ZONE */
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
@@ -479,26 +270,6 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   .zone-cities { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
   .zone-city { border: 1px solid var(--line); padding: 10px 18px; border-radius: 4px; font-size: 13px; color: var(--text); text-decoration: none; transition: all .2s; }
   .zone-city:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .zone-city.main { background: var(--bg-dark); color: var(--text-on-dark); border-color: var(--bg-dark); }
-  .zone-city.main:hover { background: var(--accent-fill); border-color: var(--accent); color: var(--bg-dark); }
-
-  /* STEPS */
-  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
-  .step { border-top: 2px solid var(--text); padding-top: 26px; }
-  .step-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 14px; color: var(--accent-ink); margin-bottom: 70px; }
-  .step h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; margin-bottom: 12px; }
-  .step p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-
-  /* SPECIALITES */
-  .specialty-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .specialty-card { display: flex; flex-direction: column; min-height: 285px; background: var(--bg-dark-alt); border: 1px solid var(--line-dark); padding: 34px; transition: border-color .3s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
-  .specialty-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-  .specialty-card > span { color: var(--accent-on-dark); font-size: 11px; letter-spacing: .16em; }
-  .specialty-card h3 { color: var(--text-on-dark); font-size: 27px; margin: 32px 0 14px; }
-  .specialty-card p { color: var(--text-on-dark-muted); font-size: 14px; line-height: 1.65; }
-  .specialty-card strong { color: var(--accent-on-dark); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-top: auto; padding-top: 24px; }
-  .specialty-formulas { display: inline-block; margin-top: 26px; color: var(--accent-on-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-
   /* CALCULATEUR DE VOLUME */
   .volume-promo { position: relative; overflow: hidden; padding: 108px 0; background: var(--bg-soft); }
   .volume-promo::before { content: ''; position: absolute; width: 460px; height: 460px; right: -150px; top: -210px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); filter: blur(2px); }
@@ -540,26 +311,15 @@ const priceFmt = (n: number) => en ? `€${new Intl.NumberFormat('en-GB').format
   .faq[open] summary::after { content: '−'; }
   .faq p { padding: 0 24px 20px; font-size: 14px; color: var(--text-muted); line-height: 1.65; }
 
-  @media (max-width: 1024px) {
-    .hero-screen { max-width: 88%; }
-  }
   @media (max-width: 900px) {
-    .d-section { padding: 72px 0; }
-    .d-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 44px; }
-    .stats-row { grid-template-columns: 1fr 1fr; }
-    .stat:nth-child(2) { border-right: none; }
-    .stat { border-bottom: 1px solid var(--line-dark); }
-    .svc-grid, .gar-grid { grid-template-columns: 1fr; }
-    .fleet-grid, .zone-grid { grid-template-columns: 1fr; gap: 36px; }
+    .d-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 32px; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-group summary { min-height: 66px; padding: 10px 0; }
+    .zone-grid { grid-template-columns: 1fr; gap: 36px; }
     .volume-promo__grid { grid-template-columns: 1fr; gap: 54px; }
     .volume-promo__preview { max-width: 660px; transform: none; }
-    .steps-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .specialty-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .steps-grid { grid-template-columns: 1fr; }
-    .stats-row { grid-template-columns: 1fr; }
-    .stat { border-right: none; }
     .volume-promo { padding: 72px 0; }
     .volume-promo__preview { padding: 18px; border-radius: 18px; }
     .volume-promo__preview::before { display: none; }

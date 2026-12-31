@@ -1,0 +1,41 @@
+---
+import StoragePhoto from './StoragePhoto.astro';
+import { storagePhoto } from '../data/storagePhotos';
+
+interface Props { lang: 'fr' | 'en' }
+const en = Astro.props.lang === 'en';
+const furniture = await storagePhoto('furniture', Astro.props.lang);
+---
+
+<section class="section section--alt" id="carcassonne-montreal" aria-labelledby="storage-move-title">
+  <div class="container grid-2 storage-move">
+    <div>
+      <span class="section-label">{en ? 'Our work in the Aude' : 'Une réalisation dans l’Aude'}</span>
+      <h2 class="section-title" id="storage-move-title">
+        {en ? 'From a storage unit in Carcassonne to Montréal (Aude)' : 'D’un box à Carcassonne jusqu’à Montréal (Aude)'}
+      </h2>
+      <p class="section-subtitle">
+        {en
+          ? 'Our team collected 30 m³ of belongings from the storage unit, including the armchairs and chairs in the photos. The delivery to Montréal went smoothly.'
+          : 'Notre équipe a récupéré 30 m³ d’affaires dans le box, dont les fauteuils et les chaises visibles sur les photos. La livraison à Montréal s’est déroulée sans difficulté.'}
+      </p>
+      <p class="section-subtitle">
+        {en ? (
+          <>Moving out of storage? Check how to plan access for a <a href="/en/flat-removals-carcassonne/"><u>flat move</u></a> or a <a href="/en/house-removals-carcassonne/"><u>house move</u></a>.</>
+        ) : (
+          <>Vous sortez vos meubles d’un box ? Préparez les accès pour un <a href="/demenagement-appartement-carcassonne/"><u>déménagement d’appartement</u></a> ou un <a href="/demenagement-maison-carcassonne/"><u>déménagement de maison</u></a>.</>
+        )}
+      </p>
+    </div>
+    <StoragePhoto photo={furniture} />
+  </div>
+</section>
+
+<style>
+  #carcassonne-montreal { scroll-margin-top: 150px; }
+  .storage-move { align-items: center; }
+  .storage-move > div { min-width: 0; }
+  @media (max-width: 800px) {
+    .storage-move.grid-2 { grid-template-columns: 1fr; }
+  }
+</style>

@@ -33,7 +33,7 @@ Un devis utile doit préciser au minimum :
 - les prestations incluses : protection, démontage, remontage, cartons ;
 - les conditions de paiement et les éventuels suppléments clairement identifiés.
 
-Consultez nos [tarifs indicatifs à Carcassonne](/tarifs/) pour préparer votre budget, puis demandez un prix correspondant à votre situation réelle.
+Consultez nos [conseils sur le prix d’un déménagement à Carcassonne](/tarifs/) pour préparer votre budget, puis demandez un prix correspondant à votre situation réelle.
 
 ### Vérifier les accès
 
@@ -114,4 +114,4 @@ Quand une pièce est vide, vérifiez placards, prises, cave et balcon. Relevez l
 - **J-2 :** kit essentiel, appareils, clés et documents.
 - **Jour J :** briefing, contrôles pièce par pièce, compteurs et réception.
 
-Pour obtenir un chiffrage adapté, indiquez votre inventaire, les deux adresses et les difficultés d’accès dans notre [formulaire de devis](/devis/?source=article-checklist&service=demenagement-local&depart=Carcassonne). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
+Pour obtenir un chiffrage adapté, indiquez votre inventaire, les deux adresses et les difficultés d’accès dans notre [formulaire de devis](/devis/?source=article-checklist). Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.
