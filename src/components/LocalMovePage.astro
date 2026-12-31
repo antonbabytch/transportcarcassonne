@@ -1,9 +1,9 @@
 ---
-import { getImage, Image } from 'astro:assets';
-import movingVan from '../assets/demenagement-limoux-materiel-fourgon.jpeg';
-import wrappedFurniture from '../assets/demenagement-limoux-protection-meubles.jpeg';
+import { Image } from 'astro:assets';
 import packedRoom from '../assets/demenagement-castelnaudary-cartons-maison.jpg';
-import tailLift from '../assets/demenagement-castelnaudary-chargement-hayon.jpg';
+import wrappedFurniture from '../assets/demenagement-limoux-protection-meubles.jpeg';
+import CityPhoto from './CityPhoto.astro';
+import { cityPhoto } from '../data/cityPhoto';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -30,27 +30,21 @@ const copy = localMovePages[citySlug]({ en, distance: city.distance });
 const { title, description, faq } = copy;
 const heading = en ? `Removals in ${city.name}` : `Déménagement à ${city.name}`;
 const isCastelnaudary = citySlug === 'castelnaudary';
-const photos = isCastelnaudary ? {
-  // Illustrations: Brett Jordan (JUWY3uzN_Is) and Markus Spiske (RWTUrJf7I5w), Unsplash.
-  hero: packedRoom,
-  heroAlt: en ? 'Moving boxes and furniture gathered in a living room' : 'Cartons de déménagement et meubles réunis dans un salon',
-  faq: tailLift,
-  faqAlt: en ? 'A pallet of taped boxes on a lorry’s tail lift' : 'Palette de cartons sur le hayon élévateur d’un camion',
+const photo = cityPhoto(citySlug, lang);
+const packing = isCastelnaudary ? {
+  // Illustration: Brett Jordan (JUWY3uzN_Is), Unsplash.
+  faq: packedRoom,
+  faqAlt: en ? 'Moving boxes and furniture gathered in a living room' : 'Cartons de déménagement et meubles réunis dans un salon',
   caption: en
     ? 'No need to measure every box. Give us a rough count and let us know which ones are particularly heavy.'
     : 'Inutile de mesurer chaque carton. Indiquez-nous leur nombre approximatif et signalez les plus lourds.',
-} : {
-  hero: movingVan,
-  heroAlt: en ? 'Sack trucks, moving blankets and traffic cones inside the removal van' : 'Diables, couvertures de déménagement et cônes de signalisation dans le fourgon',
+} : citySlug === 'limoux' ? {
   faq: wrappedFurniture,
   faqAlt: en ? 'Wrapped furniture and moving blankets inside the removal van' : 'Meubles emballés et couvertures de protection dans le camion',
   caption: en
     ? 'Moving a fragile piece of furniture? Tell us when you request a quote so we can bring the right protective materials.'
     : 'Un meuble fragile à transporter ? Signalez-le dès la demande de devis pour que nous prévoyions les protections adaptées.',
-};
-const image = await getImage({
-  src: photos.hero, width: 1200, widths: [480, 800, 1200], format: 'webp', quality: 82,
-});
+} : null;
 const imageSizes = '(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 48px), (max-width: 1160px) calc(50vw - 52px), 528px';
 const stories = getWorkStories(lang);
 const homes = [
@@ -73,15 +67,14 @@ const homes = [
 ];
 ---
 <BaseLayout lang={en ? 'en-GB' : 'fr-FR'} title={title} description={description}
-  ogImage={image.src} ogImageAlt={photos.heroAlt}>
-  <link slot="head" rel="preload" as="image" imagesrcset={image.srcSet.attribute} imagesizes={imageSizes} fetchpriority="high" />
+  ogImage={photo.src} ogImageAlt={photo.alt}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [{
       '@type': 'Service', '@id': url + '#service', name: heading, url, description,
       serviceType: en ? 'House and flat removals' : 'Déménagement de maison et d’appartement',
       provider: { '@id': SITE.url + '/#business' },
-      areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: 'Aude' } },
+      areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: city.department } },
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: url + '#quote' },
     }, {
       '@type': 'FAQPage', '@id': url + '#faq',
@@ -94,7 +87,7 @@ const homes = [
     <section class="section section--navy hero">
       <div class="container split">
         <div>
-          <span class="section-label">{en ? 'Local removals' : 'Déménageur local'} · {copy.postcode} · Aude</span>
+          <span class="section-label">{en ? 'Local removals' : 'Déménageur local'} · {copy.postcode} · {city.department}</span>
           <h1>{heading}</h1>
           <p>{copy.intro}<LocalHeavyQuoteLink town={citySlug} lang={lang} /></p>
           <div class="actions">
@@ -102,8 +95,7 @@ const homes = [
             <a class="phone" href={`tel:${SITE.phone}`} data-source={`${citySlug}-hero`}>{en ? 'Call +33 6 80 87 30 47' : 'Appeler le ' + SITE.phoneDisplay}</a>
           </div>
         </div>
-        <img src={image.src} srcset={image.srcSet.attribute} sizes={imageSizes} alt={photos.heroAlt}
-          width={photos.hero.width} height={photos.hero.height} fetchpriority="high" />
+        <CityPhoto photo={photo} lang={lang} />
       </div>
     </section>
 
@@ -153,19 +145,18 @@ const homes = [
       </div>
     </section>
 
-    <section class="container section split faq" id="faq">
+    <section class:list={['container section faq', { split: packing }]} id="faq">
       <div>
         <h2>{en ? `Questions about moving in ${city.name}` : `Vos questions sur le déménagement à ${city.name}`}</h2>
         {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
         <a class="link" href={localPath}>{en ? 'Our local removals in the Aude' : 'Nos déménagements locaux dans l’Aude'} →</a>
       </div>
-      <figure id="protection-meubles">
-        <Image src={photos.faq} alt={photos.faqAlt}
-          width={isCastelnaudary ? 1008 : 1200} widths={isCastelnaudary ? [336, 672, 1008] : [480, 800, 1200]}
-          sizes={isCastelnaudary ? '(max-width: 368px) calc(100vw - 32px), 336px' : imageSizes}
+      {packing && <figure id="protection-meubles">
+        <Image src={packing.faq} alt={packing.faqAlt}
+          width={1200} widths={[480, 800, 1200]} sizes={imageSizes}
           format="webp" quality={82} loading="lazy" decoding="async" />
-        <figcaption>{photos.caption}</figcaption>
-      </figure>
+        <figcaption>{packing.caption}</figcaption>
+      </figure>}
     </section>
 
     <div id="quote">
@@ -212,7 +203,6 @@ const homes = [
   .hero h1 { color:var(--text-on-dark); }
   :global(.contact-fab.over-action:not([open]):not(:focus-within)) { visibility:hidden; }
   .hero .section-label { color:#d09a67; }
-  .hero img { width:100%; aspect-ratio:1200/896; object-fit:cover; object-position:50% 72%; border-radius:var(--radius-lg); }
   .hero p { margin:16px 0 28px; color:rgba(255,255,255,.82); font-size:1.05rem; }
   .actions { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
   .phone { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:6px; }
@@ -230,9 +220,9 @@ const homes = [
   .budget .btn { display:flex; margin-top:20px; }
   .faq { align-items:start; }
   .faq figure { margin:0; scroll-margin-top:100px; }
-  .faq img { width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 80%; border-radius:var(--radius-lg); }
-  .full-frames .faq figure { width:min(100%, 336px); justify-self:center; }
-  .full-frames :is(.hero, .faq, .example) img { height:auto; aspect-ratio:auto; object-fit:contain; }
+  .faq img { width:100%; height:auto; border-radius:var(--radius-lg); }
+  .faq:not(.split) { max-width:860px; }
+  .full-frames .example img { height:auto; aspect-ratio:auto; object-fit:contain; }
   .faq figcaption { margin-top:12px; color:var(--text-muted); font-size:.94rem; line-height:1.55; }
   .faq h2 { margin-bottom:24px; text-wrap:balance; }
   details { margin-bottom:12px; padding:16px 20px; }
@@ -243,7 +233,9 @@ const homes = [
   #quote :global(.qf-header) { margin-bottom:20px; }
   @media (max-width:900px) {
     .split, .homes { grid-template-columns: minmax(0, 1fr); gap:28px; }
-    .hero { padding:44px 0; }
+    .hero { padding:28px 0 44px; }
+    .hero .split { gap:20px; }
+    .hero :global(.town-view) { order:-1; }
   }
   @media (max-width:600px) {
     .faq { padding-block:40px; }

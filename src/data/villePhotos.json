@@ -1,0 +1,152 @@
+{
+  "carcassonne": {
+    "author": "Lynx1211",
+    "source": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_de_Carcassonne_et_Pont-Vieux.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "La Cité de Carcassonne et le Pont-Vieux vus depuis les berges de l’Aude",
+    "en": "The medieval Cité of Carcassonne and the Pont-Vieux seen from the banks of the Aude",
+    "width": 1440,
+    "height": 960
+  },
+  "trebes": {
+    "author": "Kathleen Conklin",
+    "source": "https://commons.wikimedia.org/wiki/File:Trebes_Canal_du_Midi.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "fr": "Bateaux amarrés sur le canal du Midi à Trèbes, derrière un massif de fleurs rouges",
+    "en": "Red flowers and boats moored along the Canal du Midi in Trèbes",
+    "width": 1440,
+    "height": 1080
+  },
+  "limoux": {
+    "author": "Tournasol7",
+    "source": "https://commons.wikimedia.org/wiki/File:Pont-Neuf_de_Limoux005.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "fr": "Les arches du Pont-Neuf sur l’Aude et le clocher de Limoux",
+    "en": "The arches of the Pont-Neuf across the Aude and the church spire in Limoux",
+    "width": 1440,
+    "height": 960
+  },
+  "castelnaudary": {
+    "author": "Castelnaudary Tourisme",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Bassin_de_Castelnaudary.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Le Grand Bassin du canal du Midi et les maisons de Castelnaudary sur la rive opposée",
+    "en": "The Grand Bassin on the Canal du Midi with the houses of Castelnaudary on the far bank",
+    "width": 1440,
+    "height": 960
+  },
+  "narbonne": {
+    "author": "Jorge Franganillo",
+    "source": "https://commons.wikimedia.org/wiki/File:Narbonne_Canal_de_la_Robine_(52222940846).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "fr": "Le canal de la Robine et les tours du centre historique de Narbonne",
+    "en": "The Canal de la Robine and the towers of Narbonne’s historic centre",
+    "width": 1440,
+    "height": 864
+  },
+  "pezens": {
+    "author": "Jcb-caz-11",
+    "source": "https://commons.wikimedia.org/wiki/File:Pezens_(9).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Le clocher de Pezens au-dessus des toits de tuiles, avec les collines en arrière-plan",
+    "en": "The church tower above the tiled roofs of Pezens, with hills in the distance",
+    "width": 1440,
+    "height": 810
+  },
+  "capendu": {
+    "author": "Jcb-caz-11",
+    "source": "https://commons.wikimedia.org/wiki/File:Capendu_jcb.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Le village de Capendu et son clocher au-delà des vignes",
+    "en": "Capendu and its church tower across the vineyards",
+    "width": 1440,
+    "height": 810
+  },
+  "bram": {
+    "author": "Widlauragais",
+    "source": "https://commons.wikimedia.org/wiki/File:Bram_(Aude),_Circulade.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Vue aérienne des rues concentriques du centre historique de Bram",
+    "en": "Aerial view of the concentric streets in Bram’s historic centre",
+    "width": 1024,
+    "height": 768
+  },
+  "alzonne": {
+    "author": "Jcb-caz-11",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyr%C3%A9n%C3%A9es_27-03-24_(10)_Alzonne.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Les toits et les champs d’Alzonne avec les Pyrénées enneigées à l’horizon",
+    "en": "The rooftops and fields of Alzonne with the snow-capped Pyrenees in the distance",
+    "width": 1440,
+    "height": 810
+  },
+  "lezignan-corbieres": {
+    "author": "Yzergues",
+    "source": "https://commons.wikimedia.org/wiki/File:L%C3%A9zignan-Corbi%C3%A8res_-_cours_de_la_R%C3%A9publique.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Les façades du cours de la République sous le soleil à Lézignan-Corbières",
+    "en": "Sunlit façades along the cours de la République in Lézignan-Corbières",
+    "width": 1440,
+    "height": 1080
+  },
+  "castres": {
+    "author": "Basile Morin",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_houses_by_the_Agout_River_in_Castres.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Maisons aux façades colorées sur les bords de l’Agout à Castres",
+    "en": "Colourful houses along the River Agout in Castres",
+    "width": 1440,
+    "height": 1080
+  },
+  "mazamet": {
+    "author": "Francs Bouraings",
+    "source": "https://commons.wikimedia.org/wiki/File:Bel._Plo_Biz%2C_Mazam_(81).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Vue sur les toits de Mazamet depuis le belvédère du Plo de la Bise",
+    "en": "View over the rooftops of Mazamet from the Plo de la Bise lookout",
+    "width": 1200,
+    "height": 900
+  },
+  "revel": {
+    "author": "Ericalens",
+    "source": "https://commons.wikimedia.org/wiki/File:Beffroi_halle_revel_31250_france.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "fr": "Halle de Revel surmontée de son beffroi à horloge",
+    "en": "Revel’s covered market and the clock tower above its tiled roof",
+    "width": 1440,
+    "height": 1080
+  },
+  "labruguiere": {
+    "author": "Hernandlucas",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Labrugui%C3%A8re_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Clocher et toits de Labruguière avec les collines boisées en arrière-plan",
+    "en": "Church tower and rooftops of Labruguière against wooded hills",
+    "width": 1440,
+    "height": 1080
+  },
+  "aussillon": {
+    "author": "Jcb-caz-11",
+    "source": "https://commons.wikimedia.org/wiki/File:Aussillon_vu_du_nord.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fr": "Vue sur le village d’Aussillon et son clocher depuis les prés au nord",
+    "en": "Aussillon village and its church spire seen from the meadows to the north",
+    "width": 1440,
+    "height": 810
+  }
+}

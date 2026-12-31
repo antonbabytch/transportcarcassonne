@@ -24,11 +24,13 @@ const groups = [
     shortTitle: shortTitles[group.id],
   })),
   {
+    id: 'zones',
     title: isEnglish ? 'Areas we cover' : 'Zones d’intervention',
     shortTitle: isEnglish ? 'Areas' : 'Zones',
     links: CITIES.map(city => ({ href: city[lang], label: city.name, hreflang: undefined })),
   },
   {
+    id: 'tools',
     title: isEnglish ? 'Pricing and tools' : 'Tarifs et outils',
     shortTitle: isEnglish ? 'Pricing & tools' : 'Tarifs et outils',
     links: [
@@ -41,6 +43,7 @@ const groups = [
     ],
   },
   {
+    id: 'work',
     title: isEnglish ? 'Our work and credentials' : 'Réalisations et garanties',
     shortTitle: isEnglish ? 'Our work' : 'Réalisations',
     links: [
@@ -86,7 +89,7 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
             <span class="desktop-title">{group.shortTitle}</span>
             <span class="mobile-title">{group.title}</span>
           </summary>
-          <ul>
+          <ul class:list={{ 'area-links': group.id === 'zones' }}>
             {group.links.map(item => (
               <li><a href={item.href} hreflang={item.hreflang} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
             ))}
@@ -241,6 +244,8 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
       background: var(--bg-dark);
       box-shadow: var(--shadow-lg);
     }
+    .nav-group .area-links { width: 26rem; columns: 2; column-gap: 8px; }
+    .area-links li { break-inside: avoid; }
     .nav-group:last-of-type ul { left: auto; right: -20px; }
   }
 
@@ -382,6 +387,8 @@ const contact = navLink('/contact/', 'Contact', 'Contact');
     }
     .nav-group ul { padding-bottom: 10px; }
     .nav-group li a { font-size: 15px; }
+    .area-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0 8px; }
+    .area-links li a { padding-inline: 5px; font-size: 14px; }
 
     .nav-cta {
       margin-left: auto;

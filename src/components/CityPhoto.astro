@@ -1,0 +1,33 @@
+---
+import type { cityPhoto } from '../data/cityPhoto';
+
+interface Props {
+  photo: ReturnType<typeof cityPhoto>;
+  lang: 'fr' | 'en';
+}
+const { photo, lang } = Astro.props;
+const en = lang === 'en';
+---
+<figure class="town-view">
+  <img src={photo.src} srcset={photo.srcset}
+    sizes="(max-width: 960px) calc(100vw - 40px), (max-width: 1160px) 46vw, 528px"
+    width={photo.width} height={photo.height} alt={photo.alt} fetchpriority="high" decoding="async" />
+  <figcaption>
+    <details>
+      <summary>© {photo.author} · {photo.license}</summary>
+      <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.title}</a>
+      · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">Licence {photo.license}</a>
+      <br />{en ? 'Resized and converted to WebP.' : 'Photo redimensionnée et convertie en WebP.'}
+    </details>
+  </figcaption>
+</figure>
+<style>
+  .town-view { margin: 0; min-width: 0; width: 100%; }
+  .town-view img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  figcaption { margin-top: 4px; text-align: right; color: var(--text-on-dark-muted); font: 400 12px/1.6 var(--font-sans); }
+  summary { cursor: pointer; line-height: 26px; }
+  details { overflow-wrap: anywhere; }
+  summary:hover, summary:focus-visible { color: var(--text-on-dark); }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover, a:focus-visible { color: var(--text-on-dark); }
+</style>

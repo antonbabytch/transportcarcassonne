@@ -1,4 +1,5 @@
-import { CITIES } from './cities';
+import { CITIES, type CitySlug } from './cities';
+import { cityPhoto } from './cityPhoto';
 import { SITE } from './site.config';
 import { ADDITIONAL_ENGLISH_PAGES } from './additionalServices';
 import { getLocalMoveStories } from './realisations';
@@ -21,6 +22,7 @@ export interface EnglishPage {
   frenchPath: string;
   image: string;
   imageAlt: string;
+  townView?: ReturnType<typeof cityPhoto>;
   serviceName?: string;
   formService?: string;
   highlights: Array<{ value: string; label: string }>;
@@ -30,6 +32,11 @@ export interface EnglishPage {
   steps: Array<{ title: string; text: string }>;
   faqs: Array<{ q: string; a: string }>;
   related?: Array<{ href: string; title: string; text: string }>;
+}
+
+function townImage(slug: CitySlug) {
+  const townView = cityPhoto(slug, 'en');
+  return { townView, image: townView.src, imageAlt: townView.alt };
 }
 
 const standardSteps = [
@@ -54,8 +61,7 @@ const commercialPages: EnglishPage[] = [
     heading: 'Moving in Carcassonne: parking and access',
     intro: 'Can the van stop near your front door? Will the sofa fit up the stairs? Here’s what to check at both ends of your move, from a flat in the Bastide to a house in Grazailles.',
     frenchPath: '/demenagement-carcassonne/',
-    image: '/images/demenagement-ville.webp',
-    imageAlt: 'Removal van serving homes in Carcassonne and the Aude',
+    ...townImage('carcassonne'),
     highlights: [
       { value: 'Parking', label: 'Space for the van' },
       { value: 'Carry distance', label: 'Metres to the front door' },
@@ -840,8 +846,7 @@ function residentialPage({ slug, name, localMove, distance }: ResidentialTown): 
     heading: `Removals in ${name}`,
     intro: copy.intro,
     frenchPath: `/demenagement-${slug}/`,
-    image: '/images/demenagement-ville.webp',
-    imageAlt: 'Removal van serving homes in the Aude',
+    ...townImage(slug),
     serviceName: `House and flat removals in ${name}`,
     highlights: [
       { value: `${distance} km`, label: 'Approx. from Carcassonne' },
@@ -881,7 +886,7 @@ const cityNotes: Record<Extract<typeof CITIES[number], { page: 'standard' }>['sl
   alzonne: 'Alzonne is about 15 km west of Carcassonne. Older properties and nearby rural homes may require measurements for gates, stairs or private access roads.',
 };
 
-// Carcassonne, Limoux and Castelnaudary have dedicated pages.
+// The Carcassonne guide and the LocalMovePage routes have their own content.
 const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && city.page !== 'dedicated')
   .map(city => 'localMove' in city ? residentialPage(city) : ({
   slug: `removals-${city.slug}`,
@@ -891,8 +896,7 @@ const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && 
   heading: `Removals in ${city.name}, planned with clear access details`,
   intro: `${cityNotes[city.slug]} Transport Carcassonne can assess home moves, furniture transport and collections between ${city.name}, Carcassonne and other destinations.`,
   frenchPath: `/demenagement-${city.slug}/`,
-  image: '/images/demenagement-ville.webp',
-  imageAlt: `Local removal service in ${city.name} near Carcassonne`,
+  ...townImage(city.slug),
   serviceName: `Removal service in ${city.name}`,
   highlights: [
     { value: `${city.distance} km`, label: 'Approx. from Carcassonne' },
