@@ -100,7 +100,6 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
     <div>
       <span class="section-label">{en ? 'Visual inventory' : 'Inventaire visuel'}</span>
       <h2 id="volume-title">{en ? 'What are you moving?' : 'Que faut-il transporter ?'}</h2>
-      <p>{en ? 'Choose your furniture, appliances and boxes. Your list and total update as you go.' : 'Sélectionnez vos meubles, appareils et cartons. Le total et votre liste se mettent à jour immédiatement.'}</p>
     </div>
     <div class="volume-intro__step"><span>1</span> {en ? 'Select' : 'Choisissez'} · <span>2</span> {en ? 'Check' : 'Vérifiez'} · <span>3</span> {en ? 'Request a quote' : 'Demandez le devis'}</div>
   </div>
@@ -156,7 +155,7 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
     <aside class="volume-summary" aria-live="polite">
       <div class="summary-topline"><span>{en ? 'Your inventory' : 'Votre inventaire'}</span><button type="button" data-reset-volume>{en ? 'Clear all' : 'Tout effacer'}</button></div>
       <div class="selected-list" data-selected-list>
-        <div class="selected-empty" data-selected-empty><span aria-hidden="true">📦</span><strong>{en ? 'Your list is empty' : 'Votre liste est vide'}</strong><p>{en ? 'Add an item to start your estimate.' : 'Ajoutez un premier objet pour commencer l’estimation.'}</p></div>
+        <div class="selected-empty" data-selected-empty><span aria-hidden="true">📦</span><strong>{en ? 'Your list is empty' : 'Votre liste est vide'}</strong></div>
       </div>
       <div class="volume-result">
         <div><span>{en ? 'Estimated volume' : 'Volume estimé'}</span><strong><span data-total-volume>{en ? '0.0' : '0,0'}</span> m³</strong></div>
@@ -177,7 +176,6 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
   .volume-tool { max-width: 1180px; margin: 0 auto; }
   .volume-intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
   .volume-intro h2 { margin: 8px 0 10px; }
-  .volume-intro p { max-width: 720px; color: var(--text-muted); line-height: 1.65; }
   .volume-intro__step { flex-shrink: 0; color: var(--text-muted); font-size: .76rem; }
   .volume-intro__step span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 3px; border-radius: 50%; color: var(--bg-card); background: var(--bg-dark); font-weight: 800; }
   .calculator-shell { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 24px; align-items: start; }
@@ -232,7 +230,6 @@ const otherNames = new Map(categoriesIn(!en).flatMap(group => group.items.map(it
   .selected-empty { display: grid; place-items: center; gap: 5px; padding: 28px 20px; color: var(--text-muted); text-align: center; }
   .selected-empty > span { font-size: 2rem; }
   .selected-empty strong { color: var(--text); font-size: .86rem; }
-  .selected-empty p { max-width: 220px; font-size: .72rem; }
   :global(.selected-row) { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
   :global(.selected-row__icon) { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: var(--bg-soft); }
   :global(.selected-row__text) { min-width: 0; }

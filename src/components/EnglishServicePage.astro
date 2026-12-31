@@ -25,11 +25,19 @@ const heroPhoto = page.townView || vehicles ? undefined : await servicePhoto(pag
 const portrait = heroPhoto && heroPhoto.height > heroPhoto.width;
 const town = CITIES.find(city => city.en === `/en/${page.slug}/`);
 const isCityGuide = page.slug === 'removals-carcassonne';
+const isQuote = page.slug === 'quote';
+const isProcessGuide = page.slug === 'how-it-works';
+const isGuarantees = page.slug === 'why-choose-us';
 const quoteTown = isCityGuide ? undefined : town?.name;
 const localQuoteHref = page.slug === 'office-removals-carcassonne'
   ? '/en/quote/?context=business&service=demenagement-local&source=office-removals#quote'
   : '#quote';
 const isPriceGuide = page.slug === 'removal-prices-carcassonne';
+const detailsLabel = isPriceGuide ? 'Cost factors'
+  : isCityGuide ? 'Neighbourhoods'
+  : isProcessGuide ? 'Moving steps'
+  : isGuarantees ? 'Business details'
+  : 'Service details';
 const pageUrl = new URL(`/en/${page.slug}/`, SITE.url).href;
 const defaultRelated = [
   { href: '/en/removals-carcassonne/', title: 'Access in Carcassonne', text: 'Parking and access by neighbourhood.' },
@@ -100,14 +108,14 @@ const structuredData = {
   </nav>
 
   <main>
-    <section class:list={['en-hero', { 'town-hero': page.townView }]}>
+    <section class:list={['en-hero', { 'town-hero': page.townView, 'quote-hero': isQuote }]}>
       <div class="container en-hero__grid">
         <div class="en-hero__copy hero-stagger">
           <span class="en-eyebrow">{page.eyebrow}</span>
           <h1>{page.heading}</h1>
           <p>{page.intro}{town && <LocalHeavyQuoteLink town={town.slug} lang="en" />}</p>
           <div class="en-hero__actions">
-            <a class="btn btn--primary btn--lg" href={localQuoteHref}>{page.slug === 'office-removals-carcassonne' ? 'Get an office move quote' : 'Request a free quote'}</a>
+            {!isQuote && <a class="btn btn--primary btn--lg" href={localQuoteHref}>{page.slug === 'office-removals-carcassonne' ? 'Get an office move quote' : 'Request a free quote'}</a>}
             <a class="en-phone" href={`tel:${SITE.phone}`} data-source="english-hero">Call +33 6 80 87 30 47</a>
           </div>
           <p class="en-language-note"><a data-language-switch href={page.frenchPath} hreflang="fr" lang="fr">Voir cette information en français</a></p>
@@ -117,35 +125,42 @@ const structuredData = {
             {vehicles ? <StoragePhoto photo={vehicles} hero /> : <img {...heroPhoto} alt={page.imageAlt}
               sizes={portrait ? '(max-width: 420px) 90vw, 380px' : '(max-width: 960px) calc(100vw - 32px), (max-width: 1160px) 43vw, 482px'}
               fetchpriority="high" decoding="async" />}
-            <figcaption>Carcassonne-based · English written enquiries welcome</figcaption>
+            {!isQuote && <figcaption>Carcassonne-based · English written enquiries welcome</figcaption>}
           </figure>
         )}
       </div>
     </section>
 
-    <section class="en-facts" aria-label="Key information">
+    {isQuote && (
+      <div id="quote">
+        <QuoteForm lang="en" title="Your contact and move details"
+          subtitle="Rough dimensions are fine." />
+      </div>
+    )}
+
+    {page.highlights.length > 0 && <section class="en-facts" aria-label="Key information">
       <div class="container en-facts__grid">
         {page.highlights.map(item => (
           <div class="en-fact"><strong>{item.value}</strong><span>{item.label}</span></div>
         ))}
       </div>
-    </section>
+    </section>}
 
-    {['why-choose-us', 'piano-moving-carcassonne'].includes(page.slug) && <div class="container"><InsuranceNotice lang="en" /></div>}
-    <nav class="en-onpage" aria-label="On this page">
+    {isGuarantees && <div class="container"><InsuranceNotice lang="en" /></div>}
+    {!isQuote && <nav class="en-onpage" aria-label="On this page">
       <div class="container">
-        <a href="#details">{isPriceGuide ? 'Cost factors' : isCityGuide ? 'Neighbourhoods' : 'Service details'}</a>
+        <a href="#details">{detailsLabel}</a>
         {isPriceGuide && <a href="#calc">Plan your move</a>}
-        <a href="#process">How it works</a>
+        {page.steps && <a href="#process">How it works</a>}
         <a href="#faq">Questions</a>
         <a href="#quote">Get a quote</a>
       </div>
-    </nav>
+    </nav>}
 
     {isPriceGuide && <MovePlanning lang="en" />}
 
-    <section class="en-content" id="details">
-      <div class="container en-content__grid">
+    {page.sections.length > 0 && <section class="en-content" id="details">
+      <div class="container en-content__grid" id={isProcessGuide ? 'process' : undefined}>
         <div class="en-content__intro reveal">
           <span class="en-eyebrow">Practical information</span>
           <h2>{page.detailsTitle ?? 'Plan the real job, not a generic package'}</h2>
@@ -173,11 +188,11 @@ const structuredData = {
           ))}
         </div>
       </div>
-    </section>
+    </section>}
 
     {vehicles && <StorageMoveExample lang="en" />}
 
-    <section class="en-process" id="process">
+    {page.steps && <section class="en-process" id="process">
       <div class="container">
         <div class="en-heading reveal">
           <span class="en-eyebrow">From enquiry to booking</span>
@@ -193,24 +208,9 @@ const structuredData = {
           ))}
         </ol>
       </div>
-    </section>
+    </section>}
 
-    <section class="en-trust">
-      <div class="container en-trust__grid">
-        <div class="reveal">
-          <span class="en-eyebrow">A registered local business</span>
-          <h2>Details you can verify</h2>
-          <p>Transport Carcassonne is the trade name of Andriy KARPOV, entrepreneur individuel, registered under SIRET {SITE.siret} and R.C.S. Carcassonne {SITE.siren}.</p>
-        </div>
-        <ul class="reveal">
-          <li><strong>Direct contact</strong><span>{SITE.email} · +33 6 80 87 30 47</span></li>
-          <li><strong>Written scope</strong><span>Route, load, access, included work and price</span></li>
-          <li><strong>Local base</strong><span>Carcassonne, Aude, Occitanie</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="en-related" aria-labelledby="related-title">
+    {!isQuote && <section class="en-related" aria-labelledby="related-title">
       <div class="container">
         <div class="en-heading reveal"><span class="en-eyebrow">Related information</span><h2 id="related-title">Continue planning your move</h2></div>
         <div class="en-related__grid">
@@ -219,35 +219,39 @@ const structuredData = {
           ))}
         </div>
       </div>
-    </section>
+    </section>}
 
     <section class="en-faq" id="faq">
       <div class="container en-faq__wrap">
-        <div class="en-heading reveal"><span class="en-eyebrow">Frequently asked questions</span><h2>Before you request a quote</h2></div>
+        <div class="en-heading reveal"><span class="en-eyebrow">Frequently asked questions</span><h2>{isQuote ? 'About your request' : 'Before you request a quote'}</h2></div>
         <div class="en-faq__list">
           {page.faqs.map((faq, index) => (
             <details class="reveal" data-i={index}><summary>{faq.q}</summary><p>{faq.a}</p></details>
           ))}
+        </div>
+        <div class="en-references">
+          {!page.steps && !isProcessGuide && <a id="process" href="/en/how-it-works/#details">How your move works →</a>}
+          {!isGuarantees && <a href="/en/why-choose-us/">Business details and insurance →</a>}
         </div>
       </div>
     </section>
 
     {isCityGuide && <GoogleReviews lang="en" />}
 
-    <div id="quote">
+    {!isQuote && <div id="quote">
       <QuoteForm
         lang="en"
+        showInsuranceNotice={!isGuarantees}
         prefilledCity={quoteTown}
         routeExample={quoteTown ? [quoteTown, SITE.hq.city] : undefined}
         prefilledService={page.formService}
         title={quoteTown ? `Your free quote for ${quoteTown}` : 'Tell us what needs to be moved'}
-        subtitle="Route, inventory, access and preferred date · English written enquiries welcome"
       >
         <Fragment slot="routes">{town && ('localMove' in town || town.slug === 'narbonne') && <LocalRoutePicker town={town.name} lang="en" />}</Fragment>
       </QuoteForm>
-    </div>
+    </div>}
   </main>
-  {page.slug === 'quote' && <HeavyItemQuote lang="en" />}
+  {isQuote && <HeavyItemQuote lang="en" />}
 
   <Footer lang="en" invite={false} />
 </BaseLayout>
@@ -257,7 +261,7 @@ const structuredData = {
   .en-breadcrumbs .container { display: flex; gap: 9px; padding-top: 11px; padding-bottom: 11px; font-size: 12px; }
   .en-breadcrumbs a { color: var(--accent-on-dark); flex-shrink: 0; }
   .en-breadcrumbs span[aria-current] { min-width: 0; }
-  .en-process, .en-faq { scroll-margin-top: 100px; }
+  #process, .en-faq { scroll-margin-top: 100px; }
   .en-hero { background: var(--bg-dark); color: var(--text-on-dark); padding: 72px 0 82px; }
   .en-hero__grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: 64px; align-items: center; }
   .en-hero h1 { color: var(--text-on-dark); font-size: clamp(2.65rem, 6vw, 5.6rem); font-weight: 400; }
@@ -287,7 +291,7 @@ const structuredData = {
   .en-content { padding: 96px 0; scroll-margin-top: 100px; }
   .en-content__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; align-items: start; }
   .en-content__intro { position: sticky; top: 160px; }
-  .en-content__intro h2, .en-heading h2, .en-trust h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; }
+  .en-content__intro h2, .en-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; }
   .en-content__intro p { color: var(--text-muted); margin-top: 18px; line-height: 1.7; }
   .en-sections { display: grid; gap: 54px; }
   .en-section { border-top: 1px solid var(--line); padding-top: 24px; }
@@ -305,14 +309,8 @@ const structuredData = {
   .en-process__grid span { color: var(--accent-on-dark); font-size: 11px; letter-spacing: .16em; }
   .en-process__grid h3 { color: var(--text-on-dark); font-family: var(--font-sans); font-size: 1rem; margin: 24px 0 10px; }
   .en-process__grid p { color: var(--text-on-dark-muted); font-size: .87rem; line-height: 1.65; }
-  .en-trust { padding: 86px 0; background: var(--bg-soft); }
-  .en-trust__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-  .en-trust p { margin-top: 18px; color: var(--text-muted); line-height: 1.75; }
-  .en-trust ul { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 28px; }
-  .en-trust li { padding: 18px 0; display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
-  .en-trust li:last-child { border-bottom: 0; }
-  .en-trust li strong { font-size: .88rem; }
-  .en-trust li span { color: var(--text-muted); font-size: .82rem; text-align: right; }
+  .en-references { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 18px; }
+  .en-references a { padding-block: 12px; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
   .en-related { padding: 90px 0; }
   .en-related__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 38px; }
   .en-related__grid a { border: 1px solid var(--line); border-radius: 12px; padding: 28px; background: var(--bg-card); transition: transform .2s, border-color .2s; }
@@ -336,7 +334,13 @@ const structuredData = {
     .en-hero.town-hero { padding: 28px 0 44px; }
     .town-hero .en-hero__grid { gap: 20px; grid-template-columns: minmax(0, 1fr); }
     .town-hero :global(.town-view) { order: -1; }
-    .en-hero__grid, .en-content__grid, .en-trust__grid { grid-template-columns: 1fr; gap: 42px; }
+    .en-hero__grid, .en-content__grid { grid-template-columns: 1fr; gap: 42px; }
+    .en-hero.quote-hero { padding: 24px 0 0; }
+    .quote-hero .en-hero__grid { gap: 18px; }
+    .quote-hero .en-hero__media { max-width: 220px; margin-inline: auto; }
+    .quote-hero .en-hero__actions, .quote-hero .en-hero__copy > p { margin-top: 12px; }
+    .quote-hero + #quote :global(.qf-section) { padding-top: 28px; }
+    .quote-hero + #quote { scroll-margin-top: 88px; }
     .en-content__intro { position: static; }
     .en-process__grid { grid-template-columns: 1fr 1fr; }
     .en-process__grid li:nth-child(3) { border-left: 0; border-top: 1px solid var(--line-dark); }
@@ -355,11 +359,9 @@ const structuredData = {
     .en-process__grid li + li { border-left: 0; border-top: 1px solid var(--line-dark); }
     .en-content, .en-process, .en-related, .en-faq { padding: 66px 0; }
     .en-section ul { grid-template-columns: 1fr; }
-    .en-trust li { flex-direction: column; }
-    .en-trust li span { text-align: left; }
   }
   @media (max-width: 410px) {
-    .en-onpage .container:not(:has(> a:nth-child(5))) a { min-width: 38%; text-align: center; }
+    .en-onpage .container:has(> a:nth-child(4):last-child) a { min-width: 38%; text-align: center; }
   }
   @media (max-height: 480px) {
     .en-onpage { position: static; }

@@ -20,6 +20,7 @@ interface Props { lang?: 'fr' | 'en'; }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
 const t = HOME_EN.labels;
+const visibleCities = 4;
 const localLink = (href: string) => {
   if (!en) return { href };
   const path = href.split(/[?#]/)[0];
@@ -156,9 +157,22 @@ const guides = en ? HOME_EN.guides : [
           <p>{en ? t.areaIntro : `Nous intervenons dans un rayon de ${SITE.serviceRadius} km autour de Carcassonne et au-delà pour les trajets longue distance. Choisissez votre commune pour préparer les accès et le stationnement.`}</p>
         </div>
         <div class="zone-cities">
-          {CITIES.map(city => (
+          {CITIES.slice(0, visibleCities).map(city => (
             <a href={city[lang]} class="zone-city">{city.name}</a>
           ))}
+          {CITIES.length > visibleCities && (
+            <>
+              <button type="button" class="zone-toggle" aria-controls="more-cities" aria-expanded="false" hidden>
+                <span>{en ? `Show all ${CITIES.length} towns` : `Voir les ${CITIES.length} communes`}</span>
+                <span>{en ? 'Show fewer towns' : 'Voir moins de communes'}</span>
+              </button>
+              <div id="more-cities">
+                {CITIES.slice(visibleCities).map(city => (
+                  <a href={city[lang]} class="zone-city">{city.name}</a>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -173,12 +187,12 @@ const guides = en ? HOME_EN.guides : [
       </div>
       <div class="guide-grid">
         {guides.map((guide, i) => (
-          <article class="guide-card reveal" data-i={i}>
-            <span class="guide-card__num">0{i + 1}</span>
-            <h3><a {...localLink(guide.href)}>{guide.title}{frenchOnly(guide.href)}</a></h3>
+          <a class="guide-card reveal" data-i={i} {...localLink(guide.href)} aria-labelledby={`guide-title-${i}`}>
+            <span class="guide-card__num" aria-hidden="true">0{i + 1}</span>
+            <h3 id={`guide-title-${i}`}>{guide.title}{frenchOnly(guide.href)}</h3>
             <p>{guide.desc}</p>
-            <a class="guide-card__link" {...localLink(guide.href)}>{en ? t.guideLink + frenchOnly(guide.href) : "Lire le guide"} <span aria-hidden="true">→</span></a>
-          </article>
+            <span class="guide-card__link" aria-hidden="true"><span>{en ? t.guideLink : "Lire le guide"}</span> →</span>
+          </a>
         ))}
       </div>
       <a class="all-guides reveal" {...localLink('/blog/')}>{en ? t.allGuides : "Voir tous les conseils"} <span aria-hidden="true">→</span></a>
@@ -222,6 +236,14 @@ const guides = en ? HOME_EN.guides : [
   }
   syncServiceGroups();
   narrow.addEventListener('change', syncServiceGroups);
+
+  const cityToggle = document.querySelector<HTMLButtonElement>('.zone-toggle');
+  if (cityToggle) {
+    cityToggle.hidden = false;
+    cityToggle.addEventListener('click', () => {
+      cityToggle.setAttribute('aria-expanded', String(cityToggle.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
 </script>
 
 <style>
@@ -229,18 +251,16 @@ const guides = en ? HOME_EN.guides : [
   .display em, em { font-style: italic; color: var(--accent); }
   .mono-label { font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--accent-ink); font-weight: 500; display: block; margin-bottom: 22px; }
   #services, #zones, #quote, :global(#avis-clients) { scroll-margin-top: 80px; }
-  .home-quick :is(a, summary):focus-visible, .zone-city:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+  .home-quick :is(a, summary):focus-visible, .zone-cities :focus-visible, .guide-card:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 
   .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .guide-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; }
   .guide-card__num { display: block; color: var(--accent-deep); font-size: 11px; letter-spacing: .18em; margin-bottom: 22px; }
   .guide-card h3 { font-size: 1.55rem; margin-bottom: 12px; }
-  .guide-card h3 a:hover { color: var(--accent-deep); }
+  .guide-card:hover h3 { color: var(--accent-deep); }
   .guide-card p { color: var(--text-muted); margin-bottom: 22px; }
   .guide-card__link, .all-guides { color: var(--accent-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   .all-guides { display: inline-block; margin-top: 24px; }
-
-  @media (max-width: 700px) { .guide-grid { grid-template-columns: 1fr; } }
 
   /* SECTION SHELL */
   .d-section { padding: clamp(52px, 6vw, 88px) 0; background: var(--bg); }
@@ -271,6 +291,8 @@ const guides = en ? HOME_EN.guides : [
   .zone-left h2 { font-size: clamp(34px, 4.6vw, 60px); margin-bottom: 24px; }
   .zone-left p { color: var(--text-muted); font-size: 16px; line-height: 1.65; }
   .zone-cities { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+  #more-cities { display: contents; }
+  .zone-toggle { display: none; }
   .zone-city { border: 1px solid var(--line); padding: 10px 18px; border-radius: 4px; font-size: 13px; color: var(--text); text-decoration: none; transition: all .2s; }
   .zone-city:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
   /* CALCULATEUR DE VOLUME */
@@ -322,11 +344,18 @@ const guides = en ? HOME_EN.guides : [
     .volume-promo__grid { grid-template-columns: 1fr; gap: 54px; }
     .volume-promo__preview { max-width: 660px; transform: none; }
   }
-  @media (max-width: 560px) {
-    .volume-promo { padding: 72px 0; }
-    .volume-promo__preview { padding: 18px; border-radius: 18px; }
-    .volume-promo__preview::before { display: none; }
-    .volume-promo__preview-head { align-items: flex-start; flex-direction: column; }
-    .volume-promo__result strong { font-size: 46px; }
+  @media (max-width: 768px) {
+    .volume-promo { padding: 48px 0; }
+    .volume-promo__preview { display: none; }
+    .zone-city { min-height: 44px; }
+    .zone-toggle:not([hidden]) { display: block; flex-basis: 100%; min-height: 44px; border: 0; background: none; text-align: left; font: inherit; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .zone-toggle[aria-expanded="false"]:not([hidden]) + #more-cities,
+    .zone-toggle[aria-expanded="false"] span:last-child,
+    .zone-toggle[aria-expanded="true"] span:first-child { display: none; }
+    .guide-grid { grid-template-columns: 1fr; gap: 8px; }
+    .guide-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+    .guide-card h3 { font: 600 1rem/1.45 var(--font-sans); margin: 0; }
+    .guide-card__num, .guide-card p, .guide-card__link span { display: none; }
+    .guide-card__link { text-decoration: none; }
   }
 </style>

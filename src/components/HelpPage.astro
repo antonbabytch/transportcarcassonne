@@ -58,11 +58,11 @@ const questions = en ? [
     <section class="section section--alt" aria-label={en ? 'Common questions' : 'Questions fréquentes'}>
       <div class="container help-grid">
         {questions.map(({ question, answer, label, href }) => (
-          <article class="help-card">
-            <h2>{question}</h2>
+          <details class="help-card" open>
+            <summary><h2>{question}</h2></summary>
             <p>{answer}</p>
             <a href={href}>{label}</a>
-          </article>
+          </details>
         ))}
       </div>
     </section>
@@ -74,15 +74,39 @@ const questions = en ? [
       </div>
     </section>
   </main>
-  <Footer lang={lang} />
+  <Footer lang={lang} desktopInviteOnly />
 </BaseLayout>
+
+<script>
+  const mobile = window.matchMedia('(max-width: 768px)');
+  function syncAnswers() {
+    document.querySelectorAll<HTMLDetailsElement>('.help-card').forEach(card => {
+      card.open = !mobile.matches;
+    });
+  }
+  syncAnswers();
+  mobile.addEventListener('change', syncAnswers);
+</script>
 
 <style>
   .help-intro h1 { color: var(--color-white); }
   .help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .help-card { display: flex; flex-direction: column; padding: 24px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-  .help-card h2 { font-size: 1.35rem; margin-bottom: 10px; }
-  .help-card p { margin-bottom: 16px; }
+  .help-card[open]::details-content { display: flex; flex-direction: column; flex: 1; }
+  .help-card summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+  .help-card summary::-webkit-details-marker { display: none; }
+  .help-card summary::after { content: '+'; color: var(--accent-deep); font-size: 20px; }
+  .help-card[open] summary::after { content: '−'; }
+  .help-card :is(summary, a):focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+  .help-card h2 { font-size: 1.35rem; }
+  .help-card p { margin: 10px 0 16px; }
   .help-card a { align-self: flex-start; margin-top: auto; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 700px) { .help-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) {
+    .help-grid { grid-template-columns: 1fr; gap: 8px; }
+    .help-card { padding: 0 16px; }
+    .help-card summary { min-height: 48px; padding: 14px 0; }
+    .help-card h2 { font: 600 1rem/1.45 var(--font-sans); }
+    .help-card p { margin: 0 0 8px; }
+    .help-card a { display: flex; align-items: center; min-height: 44px; margin-bottom: 10px; }
+  }
 </style>

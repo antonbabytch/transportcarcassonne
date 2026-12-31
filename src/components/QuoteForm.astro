@@ -29,12 +29,12 @@ const projectPage = isEnglish ? getLanguageSwitchPath(Astro.url.pathname) ?? Ast
 const isOffice = isEnglish && /^\/en\/office-removals-carcassonne\/?$/.test(Astro.url.pathname);
 const isBespokeLogistics = prefilledService === 'mission-logistique';
 const formTitle = title ?? (isEnglish ? 'Request your free quote' : 'Demandez votre devis gratuit');
-const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, access and preferred date.' : 'Décrivez votre trajet, les biens à transporter, les accès et la date souhaitée.');
+const formSubtitle = subtitle ?? (isEnglish ? 'Tell us where and when you’re moving.' : 'Indiquez les deux villes et la date souhaitée.');
 ---
 
 <section class="qf-section">
   <div class="container">
-    <div class="qf-header reveal">
+    <div class:list={['qf-header', { reveal: !allowQueryPrefill }]}>
       <span class="section-label">{isEnglish ? 'Free, no-obligation quote' : 'Devis gratuit'}</span>
       <h2 class="section-title">{formTitle}</h2>
       <p class="section-subtitle">{formSubtitle}</p>
@@ -42,7 +42,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
 
     {showInsuranceNotice && !allowQueryPrefill && <InsuranceNotice lang={lang} />}
     <form
-      class="qf reveal"
+      class:list={['qf', { reveal: !allowQueryPrefill }]}
       name="devis-transport"
       method="POST"
       action={isEnglish ? '/en/thank-you/' : '/merci/'}
@@ -187,21 +187,22 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
               : (isEnglish ? 'Property size, floor, lift, parking, heavy or fragile items…' : 'Surface habitable, étage, ascenseur, objets spéciaux (piano, coffre-fort…)')}
           ></textarea>
           <small class="qf__help" id="qf-details-help">{isEnglish
-            ? 'A list of items is enough if you don’t know the volume. Mention stairs, lifts, parking and any help you need with packing.'
-            : 'Si vous ne connaissez pas le volume, une liste suffit. Précisez les escaliers, l’ascenseur, le stationnement et vos besoins d’emballage.'}</small>
+            ? 'Not sure of the volume? Just list what you’re moving.'
+            : 'Vous ne connaissez pas le volume ? Une liste des biens suffit.'}</small>
+          {allowQueryPrefill && <p class="qf__transfer" data-project-transfer hidden></p>}
         </div>
       </div>
 
       <SpecialItemsNotice lang={lang} piano={prefilledService === 'transport-piano'} />
 
       <div class="qf__row qf__summary">
-        <div data-project-summary hidden>
-          <h3>{isEnglish ? 'Your move at a glance' : 'Votre projet de déménagement'}</h3>
+        <details data-project-summary hidden>
+          <summary>{isEnglish ? 'Review your move details' : 'Vérifier mon projet'}</summary>
           <ul data-project-preview></ul>
-        </div>
+        </details>
         <p>{isEnglish
-          ? 'We check the route, inventory, access and availability before preparing a personalised written quote.'
-          : 'Nous vérifions le trajet, les biens à transporter, les accès et nos disponibilités avant de préparer un devis écrit personnalisé.'}</p>
+          ? 'We’ll check availability before sending your written quote.'
+          : 'Nous vérifions nos disponibilités avant de vous envoyer un devis écrit personnalisé.'}</p>
         <p>{isEnglish ? 'After your request, you can send photos of the items or access separately via ' : 'Après votre demande, vous pouvez envoyer des photos des biens ou des accès séparément par '}
           <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>{isEnglish
             ? '. Leave out faces, access codes and personal documents.'
@@ -236,7 +237,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     const en = field('language').value === 'en';
     const select = form.elements.namedItem('type_demenagement') as HTMLSelectElement;
     const details = form.elements.namedItem('message') as HTMLTextAreaElement;
-    const summary = form.querySelector<HTMLElement>('[data-project-summary]');
+    const summary = form.querySelector<HTMLDetailsElement>('[data-project-summary]');
     const list = form.querySelector<HTMLElement>('[data-project-preview]');
     prepareQuoteForm(form, en ? 'en' : 'fr');
     const url = new URL(window.location.href);
@@ -273,7 +274,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       });
     }
 
-    let projectLines: string[] = [];
+    let reviewLines: string[] = [];
     if (dedicated) {
       const prefill = resolveQuotePrefill(form.dataset.staticService || '', params, true);
       const selection = getPriceSelection(params);
@@ -299,11 +300,19 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       const boxes = Object.fromEntries(Object.entries(saved || {}).filter(([key]) => key.startsWith('cartons_')));
       const volume = recalculated ? tools.volume : saved?.volume_m3 ?? tools.volume;
       const cartons = { ...boxes, ...tools.cartons };
-      projectLines = [
+      reviewLines = [
         ...englishWizardDetails(saved ?? {}),
         selection && selection.service === service && !saved?.logement_depart ? 'Property: ' + selection.housing.en : '',
-        englishToolDetails({ volume, inventory, cartons }),
       ];
+      // The calculator's contribution isn't in the editable textarea. Keep it
+      // visible even with the review closed, and include it once on submission.
+      const toolDetails = englishToolDetails({ volume, inventory, cartons });
+      const transfer = form.querySelector<HTMLElement>('[data-project-transfer]');
+      if (transfer && toolDetails) {
+        transfer.textContent = toolDetails;
+        transfer.hidden = false;
+      }
+      const projectLines = [...reviewLines, toolDetails];
       form.addEventListener('formdata', ({ formData }) => {
         if (projectLines.some(Boolean)) formData.set('message', combineDetails(String(formData.get('message') ?? ''), ...projectLines));
       });
@@ -334,16 +343,17 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       const from = field('depart_ville').value.trim();
       const to = field('arrivee_ville').value.trim();
       const date = field('date').value;
-      showProject(list, [
-        select.value ? select.selectedOptions[0].text : en ? 'Choose a service above' : 'Prestation à préciser',
-        `${from || (en ? 'Collection town' : 'Ville de départ')} → ${to || (en ? 'Delivery town' : 'Ville d’arrivée')}`,
-        date ? (en ? 'Preferred date: ' : 'Date souhaitée : ') + new Date(date + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'fr-FR')
-          : en ? 'Date to be confirmed' : 'Date à préciser',
+      const rows = [
+        select.value ? select.selectedOptions[0].text : '',
+        from && to ? `${from} → ${to}` : from ? (en ? 'From: ' : 'Départ : ') + from : to && (en ? 'To: ' : 'Arrivée : ') + to,
+        date && (en ? 'Preferred date: ' : 'Date souhaitée : ') + new Date(date + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'fr-FR'),
         urgent && field('urgent_deadline').value.trim() ? 'Deadline: ' + field('urgent_deadline').value.trim() : '',
-        ...projectLines,
-        details.value.trim() || (projectLines.some(Boolean) ? '' : en ? 'Inventory and access to be confirmed' : 'Biens et accès à préciser'),
-      ]);
-      summary.hidden = false;
+        ...reviewLines,
+        details.value.trim(),
+      ];
+      showProject(list, rows);
+      summary.hidden = !rows.some(Boolean);
+      if (summary.hidden) summary.open = false;
     };
     form.addEventListener('input', updateSummary);
     form.addEventListener('change', updateSummary);
@@ -461,7 +471,8 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
     color: var(--text-on-dark-muted);
     overflow-wrap: anywhere;
   }
-  .qf__summary h3 { font: 600 1rem var(--font-sans); color: var(--text-on-dark); }
+  .qf__transfer { white-space: pre-line; overflow-wrap: anywhere; font-size: .88rem; }
+  .qf__summary summary { cursor: pointer; padding-block: 10px; font-weight: 600; color: var(--text-on-dark); }
   .qf__summary ul { margin: 10px 0 16px; padding-left: 1.25rem; list-style: disc; white-space: pre-line; color: var(--text-on-dark); }
   .qf__summary p { margin: 8px 0; }
   .qf__summary a { color: var(--accent-on-dark); text-decoration: underline; }
@@ -475,6 +486,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
 
   @media (max-width: 600px) {
     .qf-section { padding: 48px 0; }
+    .qf-header .section-label { display: none; }
     .qf-header { margin-bottom: 24px; }
     .qf { padding: 24px 16px; }
     .qf__row--2 { grid-template-columns: minmax(0, 1fr); }

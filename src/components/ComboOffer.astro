@@ -49,7 +49,8 @@ const en = lang === 'en';
         data-track="combo_devis_click"
         data-source="combo-transport"
       >
-        {en ? 'Get a clearance quote →' : 'Demander le devis débarras →'}
+        <span class="combo__desktop">{en ? 'Get a clearance quote →' : 'Demander le devis débarras →'}</span>
+        <span class="combo__mobile">{en ? 'House clearance: separate quote (in French) →' : 'Débarras Carcassonne : devis séparé →'}</span>
       </a>
       <a
         class="combo__btn combo__btn--ghost"
@@ -248,21 +249,20 @@ const en = lang === 'en';
     margin-right: auto;
   }
 
+  .combo__mobile { display: none; }
   @media (max-width: 768px) {
-    .combo {
-      padding: 64px 0;
+    .combo { padding: 10px 0; }
+    .combo__head, .combo__steps, .combo__note, .combo__desktop, .combo__btn--ghost { display: none; }
+    .combo__mobile { display: inline; }
+    .combo__cta { margin-top: 0; }
+    .combo__btn--primary {
+      min-height: 48px;
+      padding: 10px 0;
+      text-align: center;
+      background: transparent;
+      color: var(--accent-on-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .combo__steps {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .combo__cta {
-      flex-direction: column;
-      gap: 12px;
-    }
-    .combo__btn {
-      width: 100%;
-    }
-    .combo__btn--ghost { display: none; }
   }
 </style>

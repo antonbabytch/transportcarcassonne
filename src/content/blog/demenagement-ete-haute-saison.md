@@ -153,6 +153,6 @@ Ne bloquez pas un état des lieux, un voyage ou une remise de clés sur une hypo
 - **J-7 :** confirmation écrite du périmètre.
 - **Jour J :** eau, kit essentiel, autorisations et réception méthodique.
 
-Quand ces éléments sont réunis, transmettez-les via le [formulaire de devis](/devis/?source=article-ete). Une demande complète permet d’étudier une organisation réaliste, sans transformer une préférence de date en promesse implicite.
+Une date souhaitée reste une préférence tant que le créneau n’est pas confirmé.
 
 > Informations vérifiées le 19 juillet 2026. Contrôlez toujours les démarches municipales et les conditions contractuelles applicables à la date de votre projet.

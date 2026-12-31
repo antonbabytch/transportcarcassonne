@@ -19,9 +19,7 @@ export const CORE_SERVICES_EN: Record<ServiceSlug, ServiceCopy> = {
     title: 'Local removals in and around Carcassonne',
     summary: 'From loading to room-by-room delivery within 50 km of Carcassonne.',
     body: [
-      'Packing your own boxes? Label each one with the room it belongs in. If you would like us to pack or take a wardrobe apart, ask for these options when you request your quote.',
-      'We use your inventory and access details to choose the vehicle and plan the team. Let us know about heavy or fragile items. Your written quote sets out the work, price and terms before you book.',
-      'On moving day, we protect furniture with blankets and secure it in the van. At the new address we put it in the rooms you choose. We reassemble furniture if you selected that option.',
+      'Label each box you pack with its destination room. Tell us about heavy or fragile items and furniture that needs dismantling so we can plan the team and vehicle.',
     ],
     included: ['Loading furniture and boxes', 'Furniture protection with blankets', 'Transport to your destination', 'Unloading and placement', 'Securing furniture in the van', 'Detailed written quote'],
     notIncluded: ['Box packing (paid option)', 'Furniture dismantling and reassembly (paid option)', 'External lifting equipment if needed (by quote)', 'Any storage arrangement not listed in the quote'],

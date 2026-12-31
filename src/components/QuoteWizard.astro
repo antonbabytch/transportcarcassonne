@@ -13,15 +13,14 @@ const {
 } = Astro.props;
 ---
 
-<section class="wizard-section" aria-labelledby="devis-wizard-title">
-  <div class="container">
+<section class="wizard-section" aria-labelledby="devis-form-title">
+  <div class="container" id="devis-wizard-title">
     <div class="wizard-heading">
       <span class="section-label">Demande de devis guidée</span>
-      <h2 id="devis-wizard-title">{title}</h2>
+      <h2 id="devis-form-title">{title}</h2>
       <p>{subtitle}</p>
     </div>
 
-    <InsuranceNotice />
     <form
       class="wizard"
       id="devis-intelligent"
@@ -77,7 +76,7 @@ const {
             Vérifiez les champs signalés avant de continuer.
           </div>
           <details class="wizard__mobile-preview" data-mobile-preview hidden>
-            <summary>Votre projet de déménagement</summary>
+            <summary>Vérifier mon projet</summary>
             <ul data-project-preview></ul>
           </details>
 
@@ -404,11 +403,11 @@ const {
             </legend>
             <p class="wizard__intro">Nous vérifions votre inventaire, les accès et la date avant de préparer un devis écrit personnalisé.</p>
 
-            <div class="wizard__summary">
-              <h3>Récapitulatif de votre projet</h3>
+            <details class="wizard__summary">
+              <summary>Récapitulatif de votre projet</summary>
               <ul data-summary></ul>
               <button type="button" class="wizard__edit" data-edit-step="3">Revoir et modifier le projet</button>
-            </div>
+            </details>
 
             <div class="wizard__grid wizard__grid--2">
               <label class="field">
@@ -472,6 +471,7 @@ const {
         </aside>
       </div>
     </form>
+    <InsuranceNotice />
   </div>
 </section>
 
@@ -535,7 +535,8 @@ const {
   .choice-card strong { color: var(--color-navy); font-size: .88rem; }
   .choice-card small { color: var(--color-text-light); font-size: .7rem; line-height: 1.35; }
   .access-card { margin-top: 18px; padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-alt); }
-  .access-card h3, .wizard__group h3, .wizard__summary h3 { margin: 0; color: var(--color-navy); font-family: var(--font-sans); font-size: .9rem; font-weight: 700; }
+  .access-card h3, .wizard__group h3, .wizard__summary h3, .wizard__summary summary { margin: 0; color: var(--color-navy); font-family: var(--font-sans); font-size: .9rem; font-weight: 700; }
+  .wizard__summary summary { cursor: pointer; }
   .access-card .field input, .access-card .field select { background: var(--color-white); }
   .wizard__group { margin-top: 24px; }
   .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
@@ -568,6 +569,8 @@ const {
   .wizard__submit-note { margin: 10px 0 0; color: var(--color-text-light); font-size: .72rem; text-align: right; }
 
   @media (max-width: 900px) {
+    .wizard-heading, .wizard.is-enhanced .wizard__eyebrow, .wizard__step[data-step="0"] .wizard__intro { display: none; }
+    .wizard__step[data-step="0"] .wizard__choice-grid { margin-top: 18px; }
     .wizard__layout { grid-template-columns: 1fr; }
     .wizard__main { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
     .wizard__aside { display: none; }
@@ -576,7 +579,7 @@ const {
     .wizard__mobile-preview ul { display: grid; gap: 6px; padding: 12px; background: var(--color-bg-alt); border-radius: var(--radius); }
   }
   @media (max-width: 680px) {
-    .wizard-section { padding: 52px 0 72px; }
+    .wizard-section { padding: 24px 0; }
     .wizard__progress { padding: 14px 16px 12px; }
     .wizard__progress li { justify-content: center; }
     .wizard__progress li strong { display: none; }
@@ -759,7 +762,7 @@ const {
         lift && `ascenseur : ${lift.toLowerCase()}`,
         parking && `stationnement : ${parking.toLowerCase()}`,
         side === 'depart' && selected('acces_depart'),
-      ].filter(Boolean).join(', ') || 'accès à préciser';
+      ].filter(Boolean).join(', ');
     };
 
     const deadline = field('urgent_deadline') as HTMLInputElement;
@@ -780,15 +783,18 @@ const {
       setValue('estimation_volume_m3', volume);
       const routeLabels: Record<string, string> = { local: 'Trajet local', france: 'Longue distance en France', international: 'Trajet international' };
       const date = value('date_souhaitee');
-      const route = [value('depart_ville').trim() || 'Départ à préciser', value('arrivee_ville').trim() || 'Arrivée à préciser'];
+      const from = value('depart_ville').trim();
+      const to = value('arrivee_ville').trim();
+      const departureAccess = access('depart');
+      const arrivalAccess = access('arrivee');
       const options = Array.from(form.querySelectorAll<HTMLInputElement>('.check-card input:checked'), input => input.nextElementSibling?.textContent).join(', ');
       const overview = [
-        route.join(' → '),
-        routeLabels[value('type_trajet')] || 'Type de trajet à préciser',
-        date ? [`Date souhaitée : ${new Date(date + 'T12:00:00').toLocaleDateString('fr-FR')}`, selected('flexibilite_date')].filter(Boolean).join(' · ') : selected('flexibilite_date') || 'Date à préciser',
-        volume ? `Volume indiqué : ${volume.replace('.', ',')} m³` : 'Volume à vérifier',
-        `Départ : ${access('depart')}`,
-        `Arrivée : ${access('arrivee')}`,
+        from && to ? `${from} → ${to}` : from ? `Départ : ${from}` : to && `Arrivée : ${to}`,
+        routeLabels[value('type_trajet')] || '',
+        date ? [`Date souhaitée : ${new Date(date + 'T12:00:00').toLocaleDateString('fr-FR')}`, selected('flexibilite_date')].filter(Boolean).join(' · ') : selected('flexibilite_date'),
+        volume && `Volume indiqué : ${volume.replace('.', ',')} m³`,
+        departureAccess && `Départ : ${departureAccess}`,
+        arrivalAccess && `Arrivée : ${arrivalAccess}`,
       ];
       if (options) overview.push(`Objets et services : ${options}`);
       if (value('cartons_total')) {
@@ -800,7 +806,7 @@ const {
         overview.push(`Cartons calculés : ${value('cartons_total')}${details.length ? ` (${details.join(', ')})` : ''}`);
       }
       const mobile = form.querySelector<HTMLDetailsElement>('[data-mobile-preview]');
-      if (mobile) mobile.hidden = currentStep >= 3;
+      if (mobile) mobile.hidden = currentStep >= 3 || !overview.some(Boolean);
       form.querySelectorAll<HTMLElement>('[data-project-preview]').forEach(list => {
         showProject(list, currentStep >= 3 ? overview.slice(0, 4) : overview);
       });

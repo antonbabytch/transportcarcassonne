@@ -29,7 +29,7 @@ export interface EnglishPage {
   detailsTitle?: string;
   detailsIntro?: string;
   sections: EnglishPageSection[];
-  steps: Array<{ title: string; text: string }>;
+  steps?: Array<{ title: string; text: string }>;
   faqs: Array<{ q: string; a: string }>;
   related?: Array<{ href: string; title: string; text: string }>;
 }
@@ -38,13 +38,6 @@ function townImage(slug: CitySlug) {
   const townView = cityPhoto(slug, 'en');
   return { townView, image: townView.src, imageAlt: townView.alt };
 }
-
-const standardSteps = [
-  { title: 'Describe the move', text: 'Send both locations, the preferred date, an inventory and clear access details.' },
-  { title: 'Check the practical details', text: 'Volume, stairs, lifts, parking, carrying distance and any fragile or heavy items are reviewed.' },
-  { title: 'Receive a written quote', text: 'The agreed scope, timing, resources and price are confirmed before you commit.' },
-  { title: 'Plan collection and delivery', text: 'Final contact details and access arrangements are checked before the booked slot.' },
-];
 
 const localStories = getLocalMoveStories('en');
 function localStoryLink(type: keyof typeof localStories) {
@@ -131,7 +124,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Three practical levels of help', paragraphs: ['You may prepare all boxes yourself, ask for help with fragile items and furniture, or request a wider packing scope. The quote states exactly what remains your responsibility and what is included.'] },
       { title: 'No vague package promises', paragraphs: ['Labels such as “standard” or “full service” are not enough on their own. Inventory, materials, access, labour and delivery requirements must appear in the accepted documents.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Which service should I choose?', a: 'Describe the inventory and what you want to prepare yourself. We can then identify whether a small move, local removal, long-distance move or optional packing is the right starting point.' },
       { q: 'Can services be combined?', a: 'Yes, provided each included task is listed in the quote. Packing, dismantling, transport and placement should not be assumed if they are not written down.' },
@@ -156,7 +148,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Which towns do we cover?', paragraphs: ['We assess removals across Carcassonne and nearby towns including Trèbes, Limoux, Bram, Pezens, Alzonne, Capendu, Lézignan-Corbières and Castelnaudary. Narbonne can also be considered although it sits just outside the stated core radius.'] },
       { title: 'The written quote is the final reference', paragraphs: ['The accepted quote confirms the declared load, labour, vehicle, journey, protections, timing and any chosen options.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'What counts as a local removal?', a: 'The stated core area is approximately 50 km around Carcassonne. Routes just beyond that area can still be considered and are priced according to the actual journey.' },
       { q: 'Can you move only part of a house?', a: 'Yes. A partial move, selected furniture or boxes can be quoted from an accurate inventory.' },
@@ -181,7 +172,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Dimensions still matter', paragraphs: ['For one large item, the key questions are often weight, package dimensions, doorways, stairs and the number of people required. Send these details to avoid a failed collection.'] },
       { title: 'Urgent does not mean unplanned', paragraphs: ['A same-day or next-day slot may be possible locally, but only after availability, access and safe handling requirements have been checked.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Will you move just one sofa?', a: 'Yes, a single-item request can be assessed. Provide the sofa dimensions, both addresses, floors, lift details and preferred date.' },
       { q: 'Can you collect an online purchase?', a: 'Yes, subject to collection authorisation, accurate dimensions, access and an agreed delivery slot.' },
@@ -235,7 +225,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Delivery to flats and villas', paragraphs: ['A ground-floor villa with a wide gate is different from an upper-floor flat with a narrow staircase. Placement inside the property is only included when it is feasible and written into the quote.'] },
       { title: 'For shops and property owners', paragraphs: ['One-off deliveries and recurring local requests can both be discussed. Commercial paperwork, proof of delivery and packaging removal must be specified before the first job if required.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can you collect from IKEA or another retailer?', a: 'Retail collections can be assessed when you provide the exact collection location, order authorisation, parcel count, dimensions and opening window.' },
       { q: 'Will you carry furniture upstairs?', a: 'This depends on weight, dimensions, staircase or lift access and the labour required. It must be confirmed in the quote.' },
@@ -260,7 +249,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Check that it will pass', paragraphs: ['Door widths, turns, stairs, balconies and lifts should be measured before the collection slot. An item that fits inside the room may still fail at the staircase.'] },
       { title: 'Protection and handling are defined in writing', paragraphs: ['The quote should identify the agreed handling and protection rather than rely on a general promise. Mention existing damage before collection.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Do you dismantle wardrobes or beds?', a: 'Dismantling and reassembly can be requested, but the exact items and work must be listed in the quote.' },
       { q: 'Can you transport antiques?', a: 'A fragile or high-value item needs a specific description, dimensions, declared value and access assessment before feasibility is confirmed.' },
@@ -286,7 +274,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Specialist resources are not assumed', paragraphs: ['Extra labour, lifting equipment or a different access solution may be necessary. Feasibility is only confirmed after those requirements are understood.'] },
       { title: 'Protect the instrument and the property', paragraphs: ['The agreed protection and handling method should cover both the item and vulnerable floors, walls or doorways. Existing damage should be documented before movement.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can every piano be moved?', a: 'No. Feasibility depends on the piano, access, weight, route and resources available. A detailed check is required before confirmation.' },
       { q: 'Do you move grand pianos?', a: 'A grand piano enquiry can be assessed, but it may require specialist preparation and equipment. Never assume the standard furniture service applies.' },
@@ -311,7 +298,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Removal after a house purchase', paragraphs: ['If belongings remain in a newly purchased property, make sure you are legally entitled to remove them. Separate what must be transported, donated, recycled or left in place.'] },
       { title: 'House clearance is a separate service', paragraphs: ['A complete clearance involves sorting, ownership questions and different disposal planning. For that need, use the dedicated Débarras Carcassonne service rather than treating it as a standard removal.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Will you take any type of waste?', a: 'No. Material type, quantity, access and the appropriate destination must be checked before acceptance.' },
       { q: 'Can you remove furniture left by a seller?', a: 'Only when you have the authority to remove it and the items are clearly listed. Ownership disputes must be resolved before collection.' },
@@ -375,7 +361,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Coordinate with family from abroad', paragraphs: ['A relative in the UK can send the inventory and access details in English. The person with authority in France should still approve the final scope and arrangements.'] },
       { title: 'Do not hide optional work inside a package name', paragraphs: ['Packing, dismantling, reassembly and placement should be individually confirmed so everyone knows what will happen on the day.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can a family member organise the move from the UK?', a: 'Yes, practical details can be coordinated remotely, provided the authorised person and on-site contacts are clearly identified.' },
       { q: 'Can you help decide what to discard?', a: 'Sorting decisions remain with the customer or authorised family. Removal, donation or clearance work must be listed separately.' },
@@ -399,7 +384,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Keep important items with you', paragraphs: ['Passports, property documents, medication, jewellery, cash, keys and irreplaceable personal records should not be placed in general removal boxes.'] },
       { title: 'Unpacking is a separate decision', paragraphs: ['Opening boxes, disposing of packing materials and placing contents are not automatically included. Request them explicitly if needed.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can I buy boxes without booking a full move?', a: 'Materials availability and quantity can be discussed separately. Any supply price should be confirmed before collection or delivery.' },
       { q: 'Will you pack everything in the house?', a: 'Only a clearly inventoried and quoted packing scope is included. Important documents and valuables should stay under your control.' },
@@ -424,7 +408,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Dedicated or grouped timing', paragraphs: ['Route organisation depends on volume, dates and availability. Never assume that a part load, grouped route or exclusive vehicle is included unless the accepted quote says so.'] },
       { title: 'Prepare for key and completion dates', paragraphs: ['If delivery depends on a property completion, tenancy handover or key collection, leave enough margin and identify who can receive the load if plans change.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Do you cover all of mainland France?', a: 'Long-distance requests across mainland France can be assessed from Carcassonne. Feasibility and timing depend on the actual route and schedule.' },
       { q: 'How long will delivery take?', a: 'Timing is route-specific. Collection and delivery windows are only confirmed after the load and organisation have been agreed.' },
@@ -449,7 +432,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'No customs promise without verification', paragraphs: ['This website is not customs advice. Any customs handling, documentation support, partner carrier or border charge must be explicitly verified and included before booking.'] },
       { title: 'Create a detailed international inventory', paragraphs: ['List boxes, furniture, appliances, fragile or high-value items and anything restricted. Serial numbers or values may be needed for certain paperwork or insurance discussions.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Which countries can you serve?', a: 'European routes can be assessed individually. A route is not confirmed until transport, legal and practical requirements have been checked.' },
       { q: 'Do you handle customs?', a: 'Do not assume customs handling is included. The required formalities and responsible party must be confirmed for the specific route before booking.' },
@@ -479,7 +461,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Plan the French address before the vehicle leaves', paragraphs: ['Check gate width, private roads, low branches, turning space, stairs and the distance from the safe parking point to the property. Rural villas may need a smaller local vehicle or a different delivery plan.'] },
       { title: 'Avoid fixed promises before the route is validated', paragraphs: ['Transit time and price depend on the load, collection point, crossing, formalities, delivery access and whether the service is dedicated or grouped. Only the accepted quote confirms the arrangement.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can you move my belongings from the UK to Carcassonne?', a: 'The route can be assessed, but transport and customs responsibilities must be confirmed for the specific goods and circumstances before acceptance.' },
       { q: 'Are customs formalities required after Brexit?', a: 'They may be. Requirements depend on the move and goods. Use current official guidance and make sure the responsible party is identified in writing.' },
@@ -504,7 +485,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'London access can be as important as the distance', paragraphs: ['Parking restrictions, controlled zones, building booking rules, lifts and carrying distance affect collection. Provide the exact London address and any management-company requirements.'] },
       { title: 'Prepare the Carcassonne delivery', paragraphs: ['Historic-centre streets and rural access create very different constraints. Send photographs or measurements if the French property has a narrow gate, private lane, steep approach or limited turning area.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can I request the whole quote in English?', a: 'Yes, send the inventory and practical information in English. Ask for clarification of any contractual wording you do not understand before acceptance.' },
       { q: 'Should I book before the French purchase completes?', a: 'You can plan early, but final transport dates should account for legal completion, keys and a realistic fallback if the property is unavailable.' },
@@ -529,7 +509,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Check what the seller is leaving', paragraphs: ['Furniture included in a property sale, items to be removed and goods still owned by the seller should be resolved before moving day. Do not authorise disposal of disputed belongings.'] },
       { title: 'Prepare rural access', paragraphs: ['For villas and village houses, measure gates and note private-road surfaces, gradients, low branches, courtyard turns and the final carrying distance.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Can I organise the move while I am in the UK?', a: 'Yes, provided the authorised contacts, access, keys and inventory are clear and someone can receive the delivery as agreed.' },
       { q: 'Can you combine several shop collections?', a: 'Multiple collections can be assessed when every address, order reference, package size and time window is supplied.' },
@@ -604,7 +583,6 @@ const commercialPages: EnglishPage[] = [
         link: { href: '#quote', label: 'Request a free written quote' },
       },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'How much is a move from Limoux to Carcassonne?', a: 'The route alone is not enough to give a price. Send a list of furniture and boxes, the floors and the distance from each entrance to the parking space.' },
       { q: 'How much does a 40 m³ house move cost?', a: '40 m³ measures the load, not the floor area. Tell us whether it includes the garage, cellar and garden furniture. We also check parking, the route and any dismantling before quoting.' },
@@ -622,19 +600,20 @@ const commercialPages: EnglishPage[] = [
     slug: 'how-it-works',
     title: 'How Our Carcassonne Removal Service Works',
     description: 'How to request and confirm a removal in Carcassonne: inventory, access review, written quote, booking, collection and delivery.',
-    eyebrow: 'A clear process from enquiry to delivery',
-    heading: 'How the removal process works',
-    intro: 'A reliable move starts with accurate information and ends with a clearly agreed handover. Here is the practical route from the first English-language enquiry to the booked service.',
+    eyebrow: 'From enquiry to delivery',
+    heading: 'How your move works',
+    intro: 'You can start with a rough box count and a list of larger items. We’ll ask for measurements or photos if we need them.',
     frenchPath: '/comment-ca-marche/',
     image: '/images/equipe.webp',
     imageAlt: 'Removal planning process in Carcassonne',
-    highlights: [{ value: '1', label: 'Complete enquiry' }, { value: '2', label: 'Written quote' }, { value: '3', label: 'Confirmed move' }],
+    highlights: [],
+    detailsTitle: 'What happens after you get in touch?',
+    detailsIntro: 'Sending a request does not reserve a date. Check the booking and payment conditions in your written quote.',
     sections: [
-      { title: 'Before the quote', paragraphs: ['We review the route, inventory, access, date and optional work. A visit or additional photographs may be requested when the volume or access is uncertain.'] },
-      { title: 'Before the booking', paragraphs: ['Read the quote, check the identities and addresses, and make sure every expected task appears. Ask about anything unclear before acceptance.'] },
-      { title: 'Before collection', paragraphs: ['Reconfirm contact people, keys, parking and any changes to the load. Undeclared additions can affect vehicle capacity, timing and price.'] },
+      { title: 'Describe your move', paragraphs: ['Send both locations, your preferred date and the items to move. Tell us about stairs, lifts, parking and any packing or dismantling you need. We use these details to plan the team and vehicle.'] },
+      { title: 'Check the quote and confirm your booking', paragraphs: ['Before you accept, check the names, addresses, included work, price and timing. If a task is missing, ask us to add it in writing.'] },
+      { title: 'Prepare for collection and delivery', paragraphs: ['Confirm who will have the keys and where the van can stop at each address. Tell us if the load changes, as extra items may affect space, timing and price.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'When will I get a price?', a: 'We check your inventory, the route and access before sending a written quote.' },
       { q: 'Will you visit the property first?', a: 'A visit or further evidence may be requested when volume, access or specialist items cannot be assessed reliably from the enquiry.' },
@@ -645,23 +624,24 @@ const commercialPages: EnglishPage[] = [
     slug: 'why-choose-us',
     title: 'Transport Carcassonne | Business Details and Safeguards',
     description: 'Check the identity, quote process, contact details and service safeguards behind Transport Carcassonne before booking your removal.',
-    eyebrow: 'Verifiable details before promises',
+    eyebrow: 'Transport Carcassonne',
     heading: 'What you can verify before booking',
-    intro: 'A polished website should not replace due diligence. Transport Carcassonne publishes its French business identity, direct contact details and a quote process designed to make the service scope checkable before commitment.',
+    intro: 'Check who will handle your move, what the price covers and how to request proof of insurance.',
     frenchPath: '/nos-garanties/',
     image: '/images/equipe.webp',
     imageAlt: 'Transport Carcassonne business and removal team information',
-    highlights: [{ value: '104 166 780', label: 'SIREN' }, { value: 'Carcassonne', label: 'RCS registration' }, { value: 'Direct', label: 'Phone and email contact' }],
+    highlights: [],
+    detailsTitle: 'Who is responsible for your move?',
+    detailsIntro: 'Your enquiry goes directly to Transport Carcassonne. If another carrier is involved, ask which part of the move they will handle.',
     sections: [
-      { title: 'Published business identity', paragraphs: ['The business operates under the trade name Transport Carcassonne. The registered individual entrepreneur is Andriy KARPOV, SIRET 104 166 780 00015, R.C.S. Carcassonne.'] },
-      { title: 'A scope that can be checked', paragraphs: ['The quote should identify what is included, what remains the customer’s responsibility, the applicable price and the information used to calculate it.'] },
-      { title: 'Real evidence only', paragraphs: ['Customer reviews are linked to the public Google profile. The website does not add self-serving review structured data or invent accreditations, vehicles, teams or completed projects.'] },
+      { title: 'Business registration', paragraphs: [`Transport Carcassonne is the trading name of Andriy KARPOV, entrepreneur individuel. SIRET ${SITE.siret} · R.C.S. Carcassonne ${SITE.siren}.`] },
+      { title: 'Your written quote', paragraphs: ['Check both addresses, the inventory, access, price and payment terms. Ask which tasks are yours, especially packing and dismantling.'] },
+      { title: 'Previous moves', paragraphs: ['See how the team handled narrow staircases, heavy items and long carries on local moves.'], link: { href: '/en/our-work/', label: 'See the moves in photos' } },
     ],
-    steps: standardSteps,
     faqs: [
-      { q: 'Is Transport Carcassonne a registered business?', a: 'The published registration is SIRET 104 166 780 00015 and R.C.S. Carcassonne 104 166 780.' },
-      { q: 'What should I verify before acceptance?', a: 'Check the business identity, addresses, inventory, access assumptions, included work, price, payment conditions and any insurance information relevant to your goods.' },
-      { q: 'Are Google reviews shown as rich-result markup?', a: 'No. Reviews may be displayed as editorial content, but the site does not mark its own displayed reviews as AggregateRating or Review structured data.' },
+      { q: 'What if a task is missing from my quote?', a: 'Ask for the task and any change in price to be confirmed in writing before accepting the quote.' },
+      { q: 'What should I check for valuable items?', a: 'Tell us about them before booking. Ask which protections, limits and exclusions apply to each item.' },
+      { q: 'Where can I read customer reviews?', a: 'Look for Transport Carcassonne on Google Maps to read reviews on the business profile.' },
     ],
   },
   {
@@ -680,7 +660,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Services assessed individually', paragraphs: ['The business handles local and longer removals, furniture transport, shop deliveries, packing options and selected heavy-item enquiries. The photo shows boxes ready for loading on a real move; see more in the work gallery below.'] },
       { title: 'English-language enquiries welcome', paragraphs: ['British property owners can send written requirements in English. If any French contractual wording is unclear, request an explanation before acceptance.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Where is the business based?', a: 'The business is registered in Carcassonne and serves the city, nearby Aude towns and longer routes subject to assessment.' },
       { q: 'Is this a comparison or lead-selling website?', a: 'No. Enquiries submitted on this site go directly to Transport Carcassonne.' },
@@ -751,20 +730,15 @@ const commercialPages: EnglishPage[] = [
     slug: 'quote',
     title: 'English Removal Quote Carcassonne | Free Request',
     description: 'Request a removal or transport quote in English for Carcassonne and the Aude. Send your route, inventory, access, date and optional services.',
-    eyebrow: 'Free quote request · No lead resale',
-    heading: 'Request your Carcassonne removal quote in English',
-    intro: 'Give enough information for a useful first assessment: collection and delivery locations, preferred date, property access, inventory and any packing, dismantling or special handling you want included.',
+    eyebrow: 'Transport Carcassonne',
+    heading: 'Request a free quote',
+    intro: 'Write to us in English. If you need transport today, please call as well.',
     frenchPath: '/devis/',
     image: '/images/transport.webp',
     imageAlt: 'Request an English removal quote in Carcassonne',
     serviceName: 'Removal quote request',
-    highlights: [{ value: 'Free', label: 'No-obligation request' }, { value: 'Direct', label: 'Sent to the business' }, { value: 'English', label: 'Written enquiries welcome' }],
-    sections: [
-      { title: 'What helps us prepare your quote', paragraphs: ['Room count is only a starting point. A furniture and box inventory and approximate dimensions for large items reduce uncertainty. You can’t attach photos to this form. If they would help us assess access or a large item, we’ll agree how to send them after our first exchange.'], bullets: ['Both full locations or towns', 'Preferred date or date range', 'Floors, lifts, gates and parking', 'Furniture, boxes and appliances', 'Packing, dismantling or heavy items'] },
-      { title: 'Your online request is not the final contract', paragraphs: ['The information is reviewed before a firm written quote is issued. Check every assumption and included task before accepting.'] },
-      { title: 'For urgent local work', paragraphs: ['If the job must happen today, call as well as sending the form. Immediate availability can only be checked against the live schedule.'] },
-    ],
-    steps: standardSteps,
+    highlights: [],
+    sections: [],
     faqs: [
       { q: 'Is the quote request free?', a: 'Yes. Sending the request is free and does not oblige you to accept a later proposal.' },
       { q: 'Will my enquiry be sold to other movers?', a: 'No. The request is sent directly to Transport Carcassonne.' },
@@ -787,7 +761,6 @@ const commercialPages: EnglishPage[] = [
       { title: 'Opening hours', paragraphs: [`${SITE.hoursEn}. Closed on Sundays. Please book your slot in advance.`] },
       { title: 'What to include in the first message', paragraphs: ['State both towns, the preferred date, the items, floors, lifts, parking and whether any item is heavy, fragile or needs dismantling.'] },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'What number should I use from the UK?', a: 'Use +33 6 80 87 30 47. From a French telephone, use 06 80 87 30 47.' },
       { q: 'Can I contact you on WhatsApp?', a: 'Yes. Written details are useful, especially for item dimensions and access information.' },
@@ -871,7 +844,6 @@ function residentialPage({ slug, name, localMove, distance }: ResidentialTown): 
         link: { href: '/en/removal-prices-carcassonne/#details', label: 'What affects your moving costs?' },
       },
     ],
-    steps: standardSteps,
     faqs: copy.faqs,
     related: [
       { href: '/en/flat-removals-carcassonne/', title: 'Flat moves', text: 'Plan for lifts, stairs and shared access.' },
@@ -916,7 +888,6 @@ function narbonnePage(city: Extract<typeof CITIES[number], { slug: 'narbonne' }>
         link: { href: '/en/moving-volume-calculator/', label: 'Build your room-by-room inventory' },
       },
     ],
-    steps: standardSteps,
     faqs: [
       { q: 'Does the quote allow for travel from Carcassonne?', a: 'Yes. We take the journey from our base into account as well as loading, delivery and the route between your two addresses.' },
       { q: 'What if both addresses are in Narbonne?', a: 'Enter Narbonne for collection and delivery. Describe each entrance separately, for example “collect from a second-floor flat without a lift, deliver through a ground-floor garage”.' },
@@ -931,9 +902,9 @@ function narbonnePage(city: Extract<typeof CITIES[number], { slug: 'narbonne' }>
 }
 
 const cityNotes: Record<Exclude<Extract<typeof CITIES[number], { page: 'standard' }>['slug'], 'narbonne'>, string> = {
-  bram: 'Bram is about 23 km west of Carcassonne. Property gates, village streets and the safe parking position are useful details for the quote.',
-  capendu: 'Capendu is about 18 km east of Carcassonne. Narrow village access and rural delivery points should be checked before choosing the vehicle.',
-  alzonne: 'Alzonne is about 15 km west of Carcassonne. Older properties and nearby rural homes may require measurements for gates, stairs or private access roads.',
+  bram: 'In Bram’s circular old town, tell us which street leads to your door and how far the team may need to carry your furniture.',
+  capendu: 'Moving to a farmhouse near Capendu? Tell us where to turn off the main road, how wide the track is and whether a van can turn around.',
+  alzonne: 'For a house in Alzonne, measure the gap between the gateposts and include garden furniture and tools in your list.',
 };
 
 // The Carcassonne guide and the LocalMovePage routes have their own content.
@@ -943,8 +914,9 @@ const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && 
   title: `Removals in ${city.name} | English Enquiries`,
   description: `Local removals in ${city.name} near Carcassonne for homes, flats, villas, furniture and boxes. English enquiries and written quotes welcome.`,
   eyebrow: `${city.name} · Local removal service`,
-  heading: `Removals in ${city.name}, planned with clear access details`,
-  intro: `${cityNotes[city.slug]} Transport Carcassonne can assess home moves, furniture transport and collections between ${city.name}, Carcassonne and other destinations.`,
+  heading: `Removals in ${city.name}`,
+  intro: cityNotes[city.slug],
+  detailsTitle: `Moving to or from ${city.name}`,
   frenchPath: `/demenagement-${city.slug}/`,
   ...townImage(city.slug),
   serviceName: `Removal service in ${city.name}`,
@@ -968,7 +940,6 @@ const cityPages: EnglishPage[] = CITIES.filter(city => city.page !== 'guide' && 
       paragraphs: ['The quote should state the declared load, both addresses, access assumptions, labour, vehicle, protections, included options and price.'],
     },
   ],
-  steps: standardSteps,
   faqs: [
     { q: `Do you provide removals in ${city.name}?`, a: `Yes, requests in ${city.name} can be assessed from the Carcassonne base. The date is confirmed according to route, volume, access and availability.` },
     { q: `Can you move furniture between ${city.name} and Carcassonne?`, a: 'Yes, single items, several pieces or a partial load can be quoted from accurate dimensions and access information.' },

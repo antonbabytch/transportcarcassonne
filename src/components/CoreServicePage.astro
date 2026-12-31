@@ -61,9 +61,7 @@ const serviceContent: Record<string, ServiceContent> = {
     metaTitle: 'Déménagement local autour de Carcassonne | Rayon de 50 km',
     metaDescription: 'Un déménagement dans un rayon de 50 km autour de Carcassonne ? Organisez le chargement, le transport et la livraison avec notre équipe. Devis écrit gratuit.',
     body: [
-      'Vous préparez vos cartons ? Notez la pièce de destination sur chacun. Si vous préférez nous confier l’emballage ou le démontage d’une armoire, indiquez-le dès la demande pour que ces options figurent au devis.',
-      'À partir de votre inventaire et des accès, nous prévoyons le véhicule et l’équipe. Signalez les objets lourds ou fragiles. Le devis écrit précise les prestations, le prix et les conditions avant la réservation.',
-      'Le jour du départ, nous protégeons les meubles avec des couvertures et les calons dans le véhicule. À l’arrivée, nous les déposons dans les pièces indiquées. Le remontage est prévu si vous avez retenu cette option.',
+      'Notez la pièce de destination sur chaque carton que vous préparez. Signalez les objets lourds ou fragiles et les meubles à démonter : nous pourrons ainsi prévoir le véhicule et l’équipe adaptés.',
     ],
     included: [
       'Chargement des meubles et des cartons',
@@ -364,12 +362,10 @@ const heroPhoto = isPiano ? upright.image : content?.image?.startsWith('/') ? aw
         {isLocal && <>
           <h2 id="appartement">{en ? 'Shared entrances and lifts' : 'Accès en immeuble'}</h2>
           <p class="svc-para">{en ? 'Check whether you need to reserve the lift and where the van can stop.' : 'Vérifiez si l’ascenseur doit être réservé et où le camion pourra stationner.'} <a href={en ? '/en/flat-removals-carcassonne/' : '/demenagement-appartement-carcassonne/'}><u>{en ? 'Plan my flat move' : 'Préparer mon déménagement d’appartement'}</u></a>.</p>
-          <p class="svc-para"><a href={priceGuide}><u>{en ? 'How stairs, lifts and parking affect your quote' : 'Comment les étages, l’ascenseur et le stationnement influent sur le prix'}</u></a>.</p>
           {localStories.apartment.map(story => <p class="svc-para">{en ? 'A flat move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
           <GoogleReviews id="avis-clients" lang={lang} placement="apartment" />
           <h2 id="maison">{en ? 'Driveways and outbuildings' : 'Allée, garage et dépendances'}</h2>
           <p class="svc-para">{en ? 'Tell us if the van must stay on the road and what to collect outside the main building.' : 'Indiquez si le camion doit rester dans la rue et ce qu’il faut prendre dans les dépendances.'} <a href={en ? '/en/house-removals-carcassonne/' : '/demenagement-maison-carcassonne/'}><u>{en ? 'Plan my house move' : 'Préparer mon déménagement de maison'}</u></a>.</p>
-          <p class="svc-para"><a href={priceGuide}><u>{en ? 'How we price a house move' : 'Comprendre le prix du déménagement d’une maison'}</u></a>. {en ? 'The price depends on what you take with you, not just the floor area.' : 'À surface égale, le budget varie selon ce que vous emportez.'}</p>
           {localStories.house.map(story => <p class="svc-para">{en ? 'A house move in photos: ' : 'En images : '}<a href={story.href}><u>{story.title}</u></a>.</p>)}
           <h2>{en ? 'From packing to delivery: who does what?' : 'Des cartons à la livraison : qui fait quoi ?'}</h2>
         </>}
@@ -380,6 +376,7 @@ const heroPhoto = isPiano ? upright.image : content?.image?.startsWith('/') ? aw
         ))}
         {isPiano && <GoogleReviews id="avis-clients" lang={lang} placement="piano" />}
         {isLocal && <>
+          <p class="svc-para"><a href={priceGuide}><u>{en ? 'How inventory, stairs and parking affect the cost of a flat or house move' : 'Appartement ou maison : comment le volume, les étages et le stationnement influent sur le prix'}</u></a>.</p>
           <p class="svc-para">
             {en ? 'Where can the van park? Check ' : 'Où garer le camion ? Consultez notre '}
             <a href={en ? '/en/removals-carcassonne/' : '/demenagement-carcassonne/'}><u>{en ? 'parking and access by neighbourhood in Carcassonne' : 'guide des accès et du stationnement par quartier à Carcassonne'}</u></a>.
@@ -442,14 +439,16 @@ const heroPhoto = isPiano ? upright.image : content?.image?.startsWith('/') ? aw
       </div>
 
       <!-- Sidebar quote block -->
-      <aside class="svc-sidebar">
+      <aside class:list={['svc-sidebar', { 'svc-sidebar--piano': isPiano }]}>
         <div class="price-block">
-          <div class="price-block__label">{en ? 'Free written quote' : 'Devis écrit gratuit'}</div>
-          <div class="price-block__price">{en ? 'Your project' : 'Votre projet'}</div>
-          <p class="price-block__note">{en ? 'Tell us what needs moving and how close we can park at each address.' : 'Précisez les biens à transporter et la distance de stationnement à chaque adresse.'}</p>
-          <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:12px">
-            {en ? 'Request a quote' : 'Demander un devis'}
-          </a>
+          <div class="price-block__quote">
+            <div class="price-block__label">{en ? 'Free written quote' : 'Devis écrit gratuit'}</div>
+            <div class="price-block__price">{en ? 'Your project' : 'Votre projet'}</div>
+            <p class="price-block__note">{en ? 'Tell us what needs moving and how close we can park at each address.' : 'Précisez les biens à transporter et la distance de stationnement à chaque adresse.'}</p>
+            <a href={quoteHref} class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:12px">
+              {en ? 'Request a quote' : 'Demander un devis'}
+            </a>
+          </div>
           {isPiano && <AccessPhotos lang={lang} />}
           <a href={`tel:${SITE.phone}`} class="btn btn--outline" style="width:100%;justify-content:center">
             {en ? '📞 Call now' : '📞 Appeler maintenant'}
@@ -628,7 +627,10 @@ const heroPhoto = isPiano ? upright.image : content?.image?.startsWith('/') ? aw
     .svc-hero-layout { grid-template-columns: 1fr; gap: 32px; }
     .svc-hero-media { order: -1; }
     .svc-layout { grid-template-columns: 1fr; }
-    .svc-sidebar { position: static; }
+    .svc-sidebar:not(.svc-sidebar--piano), .svc-sidebar .trust-block,
+    .price-block__quote, .price-block > .btn { display: none; }
+    .svc-sidebar--piano { position: static; }
+    .svc-sidebar--piano .price-block :global(p) { margin-top: 0; }
     .svc-lists { grid-template-columns: 1fr; }
   }
 </style>

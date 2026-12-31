@@ -65,26 +65,27 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
             return (
               <article class:list={['article-card', index === 0 && 'article-card--featured']}>
                 {post.data.image && (
-                  <a href={href} tabindex="-1" aria-hidden="true">
-                    <img class="article-card__image" src={post.data.image}
-                      srcset={post.data.imageThumbnail ? `${post.data.imageThumbnail} 512w, ${post.data.image} ${post.data.imageWidth}w` : undefined}
-                      sizes="(max-width: 720px) calc(100vw - 80px), min(480px, 42vw)"
-                      alt="" width={post.data.imageWidth} height={post.data.imageHeight} loading="lazy" decoding="async" />
-                  </a>
+                  <img class="article-card__image" src={post.data.image}
+                    srcset={post.data.imageThumbnail ? `${post.data.imageThumbnail} 512w, ${post.data.image} ${post.data.imageWidth}w` : undefined}
+                    sizes="(max-width: 768px) calc(100vw - 70px), min(480px, 42vw)"
+                    alt="" width={post.data.imageWidth} height={post.data.imageHeight} loading="lazy" decoding="async" />
                 )}
                 <div class="article-card__meta">
                   <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                   <span>·</span>
                   <span lang={cardLang}>{translated?.category ?? post.data.tags[0] ?? 'Conseils'}</span>
                 </div>
-                <h2 lang={cardLang}><a href={href} hreflang={english ? 'en' : 'fr'}>{cardTitle}</a></h2>
+                <h2>
+                  <a href={href} hreflang={english ? 'en' : 'fr'} aria-label={`${cardTitle} — ${readLabel}`}>
+                    <span lang={cardLang}>{cardTitle}</span>
+                    {en && !english && <span class="article-card__language"> (in French)</span>}
+                  </a>
+                </h2>
                 <p lang={cardLang}>
                   {translated?.description ?? post.data.description}
-                  {translated?.quote && <><br /><a class="article-card__link" href={translated.quote.href}>{translated.quote.label}</a></>}
+                  {translated?.quote && <a class="article-card__link article-card__quote" href={translated.quote.href}>{translated.quote.label}</a>}
                 </p>
-                <a class="article-card__link" href={href} hreflang={english ? 'en' : 'fr'} aria-label={`${readLabel} : ${cardTitle}`}>
-                  {readLabel}
-                </a>
+                <span class="article-card__link" aria-hidden="true">{readLabel}</span>
               </article>
             );
           })}
@@ -112,6 +113,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
   .article-card__image { width: 100%; height: auto; border-radius: 10px; margin-bottom: 24px; }
   .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .article-card {
+    position: relative;
     background: var(--color-white);
     border: 1.5px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -133,6 +135,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
   }
   .article-card h2 { font-size: 1.65rem; margin-bottom: 14px; }
   .article-card h2 a:hover { color: var(--color-accent-deep); }
+  .article-card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+  .article-card h2 a:focus-visible::after { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+  .article-card__language { display: none; }
+  .article-card__quote { position: relative; display: block; width: fit-content; }
   .article-card p { color: var(--color-text-light); line-height: 1.7; margin-bottom: 24px; }
   .article-card__link {
     margin-top: auto;
@@ -141,8 +147,14 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(locale, {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  @media (max-width: 720px) {
-    .article-grid { grid-template-columns: 1fr; }
-    .article-card { min-height: 0; padding: 26px 22px; }
+  @media (max-width: 768px) {
+    .article-grid { grid-template-columns: 1fr; gap: 14px; }
+    .article-card { min-height: 0; padding: 18px; }
+    .article-card__meta { margin-bottom: 10px; }
+    .article-card h2 { margin-bottom: 10px; font-size: 1.45rem; color: var(--color-accent-deep); }
+    .article-card__language { display: inline; font: 500 .9rem/1.4 var(--font-sans); }
+    .article-card p { margin-bottom: 0; line-height: 1.55; }
+    .article-card > .article-card__link { display: none; }
+    .article-card__quote { display: flex; align-items: center; min-height: 44px; margin-top: 6px; }
   }
 </style>

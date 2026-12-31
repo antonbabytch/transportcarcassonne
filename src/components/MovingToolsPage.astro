@@ -73,5 +73,16 @@ const tools = [
   .tool-card a { color: var(--accent-deep); font-weight: 700; margin-top: auto; padding-top: 24px; }
   .limits { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
   .limits p { color: var(--text-muted); line-height: 1.75; }
-  @media (max-width: 720px) { .tools-grid, .limits { grid-template-columns: 1fr; } .limits { gap: 22px; } }
+  @media (max-width: 720px) {
+    .tools-grid, .limits { grid-template-columns: 1fr; }
+    .limits { gap: 22px; }
+    .tools-grid { gap: 10px; }
+    .tool-card { min-height: 0; padding: 16px 18px; position: relative; }
+    .tool-card > span { display: none; }
+    .tool-card h2 { margin: 0 0 5px; font-size: 1.35rem; }
+    .tool-card p { line-height: 1.45; font-size: .9rem; }
+    .tool-card a { padding-top: 8px; font-size: .9rem; }
+    .tool-card a::after { content: ''; position: absolute; inset: 0; }
+    .tool-card:focus-within { outline: 2px solid var(--accent-deep); }
+  }
 </style>
