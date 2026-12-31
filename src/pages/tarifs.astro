@@ -3,26 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CTA from '../components/CTA.astro';
-import Calculator from '../components/Calculator.astro';
+import MovePlanning from '../components/MovePlanning.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { housingPrices } from '../data/removalPrices';
 
 const title = 'Tarifs de déménagement à Carcassonne | Appartement et maison';
-const description = 'Quel prix pour un déménagement à Carcassonne ? Studio dès 450 €, T2 dès 650 € en local. Comparez les tarifs et estimez le coût selon les étages et les accès.';
-
-const longDistancePrices = [
-  { label: 'Studio', price: 950, note: 'Toute la France' },
-  { label: 'T2 / T3', price: 1800, note: 'Toute la France' },
-  { label: 'Maison', price: 2800, note: 'Toute la France' },
-];
-
-const additionalServices = [
-  { label: 'Fournitures d’emballage', price: 'Sur devis', unit: 'selon nature et quantité' },
-  { label: 'Main-d’œuvre d’emballage', price: 'Sur devis', unit: 'selon volume et niveau de préparation' },
-  { label: 'Démontage / remontage de meubles', price: 'Sur devis', unit: 'selon nombre et complexité' },
-  { label: 'Protections des meubles', price: 'Selon devis', unit: 'matériel et périmètre précisés par écrit' },
-  { label: 'Piano ou objet lourd', price: 'Sur étude', unit: 'selon poids, accès et trajet' },
-  { label: 'Coffre-fort', price: 'Sur étude', unit: 'selon poids, accès et moyens nécessaires' },
+const description = 'Quel prix pour votre déménagement à Carcassonne ? Volume, trajet, étages et stationnement : préparez votre inventaire et recevez un devis écrit gratuit.';
+const factors = [
+  ['Appartement', 'Un ascenseur peut accueillir les cartons, mais pas le canapé. Indiquez les étages, les dimensions de la cabine et les virages de l’escalier.', '/demenagement-appartement-carcassonne/'],
+  ['Maison', 'Ajoutez le garage, la cave, le jardin et les dépendances à votre inventaire. Mesurez la distance entre le portail et la porte.', '/demenagement-maison-carcassonne/'],
+  ['Trajet et stationnement', 'Nous évaluons le temps de route, les étapes, les péages éventuels et le portage entre le camion et chaque porte. Précisez les créneaux imposés.', '/services/demenagement-longue-distance/'],
+  ['Équipe et matériel', 'Pour un piano ou un coffre-fort, les dimensions, le poids et les paliers déterminent les moyens de manutention et l’équipe à prévoir.', '/monte-escalier-pianoplan-carcassonne/'],
+  ['Emballage et démontage', 'Vous préparez les cartons ? Indiquez ce que vous faites vous-même et ce que vous nous confiez, du démontage au remontage.', '/emballage-cartons-carcassonne/'],
+  ['International', 'Le devis tient compte de l’itinéraire, des formalités et des éventuels intervenants à destination.', '/services/demenagement-international/'],
 ];
 
 const inclus = [
@@ -47,11 +39,11 @@ const nonInclus = [
 ];
 
 const tarifFaqs = [
-  { q: 'Quel tarif prévoir pour un déménagement de Limoux à Carcassonne ?', a: 'Pour un studio, les tarifs locaux commencent à 450 €. Ce n’est pas un forfait Limoux–Carcassonne. Indiquez les meubles, les cartons, les étages et la distance entre le camion et chaque porte pour obtenir un devis.' },
+  { q: 'Quel tarif prévoir pour un déménagement de Limoux à Carcassonne ?', a: 'Le trajet seul ne suffit pas pour chiffrer le déménagement. Indiquez les meubles, les cartons, les étages et la distance entre le camion et chaque porte pour obtenir un devis.' },
   { q: 'Comment estimer le déménagement d’une maison de 40 m³ ?', a: 'Les 40 m³ indiquent le volume à transporter, pas la surface du logement. Précisez si ce volume comprend le garage, la cave et le mobilier de jardin. Nous vérifions aussi le stationnement, le trajet et les meubles à démonter avant de chiffrer le déménagement.' },
-  { q: 'Le prix affiché sur cette page est-il définitif ?', a: 'Non. Les montants de cette page sont des repères indicatifs et non contractuels. Seul le devis écrit précise le prix, le périmètre et les conditions applicables au projet.' },
+  { q: 'Quand connaîtrai-je le prix de mon déménagement ?', a: 'Nous vérifions votre inventaire et les accès. Si nécessaire, nous vous demandons des précisions, des photos ou une visite avant de vous remettre un devis gratuit avec le montant total et le détail des prestations.' },
   { q: 'Y a-t-il un acompte à verser ?', a: 'Les modalités d’acompte et de règlement doivent être vérifiées sur le devis et les conditions qui vous sont remis avant acceptation.' },
-  { q: 'Quel est le tarif pour un petit déménagement (1 ou 2 meubles) ?', a: 'Le repère de 150 € est indicatif, pas un forfait. Indiquez les dimensions des meubles, les deux adresses, les étages et les possibilités de stationnement pour obtenir un devis adapté.' },
+  { q: 'Quel est le tarif pour un petit déménagement (1 ou 2 meubles) ?', a: 'Indiquez les dimensions des meubles, les deux adresses, les étages et les possibilités de stationnement pour obtenir un devis adapté.' },
   { q: 'Faites-vous des remises pour les étudiants ou seniors ?', a: 'Toute remise éventuellement proposée doit figurer explicitement sur le devis. Cette page ne promet aucune réduction générale ou cumul automatique.' },
   { q: 'Que se passe-t-il si le volume réel est supérieur à celui annoncé ?', a: 'Signalez toute modification avant l’intervention. Ses conséquences éventuelles sur les moyens, le planning ou le prix doivent être convenues par écrit.' },
   { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Les moyens, échéances et éventuels frais de paiement applicables sont précisés dans les documents remis avant acceptation.' },
@@ -74,128 +66,35 @@ const tarifFaqs = [
   <!-- Hero -->
   <section class="tarifs-hero">
     <div class="container">
-      <span class="section-label">Repères tarifaires</span>
-      <h1>Tarifs de déménagement à Carcassonne</h1>
-      <p class="tarifs-hero-sub">
-        En local, comptez à partir de 450 € pour un studio et de 650 € pour un T2.
-        Comparez les <a href="#logements"><u>tarifs par logement</u></a> ou estimez votre budget selon les étages et les options. Seul le devis écrit confirme le prix.
-      </p>
+      <span class="section-label">Devis personnalisé</span>
+      <h1>Quel prix pour un déménagement à Carcassonne ?</h1>
+      <p class="tarifs-hero-sub">Deux appartements de même surface peuvent demander des équipes et des temps de chargement différents. Nous étudions le mobilier, le trajet et les accès aux deux adresses avant de vous remettre un devis écrit gratuit.</p>
+      <a class="btn btn--primary btn--lg" href="/devis/?source=tarifs#devis-wizard-title">Obtenir mon devis personnalisé →</a>
     </div>
   </section>
 
-  <Calculator />
+  <MovePlanning lang="fr" />
 
   <main class="section">
     <div class="container">
 
-      <!-- Local -->
       <div class="tarif-block">
         <div class="tarif-block__header">
-          <div class="tarif-block__icon">🏠</div>
           <div>
-            <h2 id="logements">Déménagement local : appartements et maisons</h2>
-            <p>Prix de départ indicatifs dans un rayon de 50 km autour de Carcassonne</p>
-          </div>
-        </div>
-        <div class="tarif-table">
-          <div class="tarif-table__head">
-            <span>Type de logement</span>
-            <span>Surface</span>
-            <span>Prix de départ</span>
-            <span></span>
-          </div>
-          {housingPrices.map((row, i) => (
-            <div class:list={['tarif-table__row', i % 2 === 0 && 'tarif-table__row--alt']}>
-              <span class="tarif-name">{row.fr}</span>
-              <span class="tarif-note">{row.area}</span>
-              <span class="tarif-price">{row.local.toLocaleString('fr-FR')} €</span>
-              <a href={`/devis/?logement=${row.id}&distance=local&source=tarifs`} class="tarif-cta" aria-label={`Demander un devis pour un déménagement local : ${row.fr}`}>Devis →</a>
-            </div>
-          ))}
-          <p>Ces prix de départ concernent le logement. Si une page locale affiche un prix pour le trajet entre deux villes, ne l’ajoutez pas au montant du tableau. Pour un déménagement complet, nous établissons un seul devis selon l’inventaire et les accès.</p>
-        </div>
-        <div class="tarif-notes">
-          <h3>Exemples de prix : un T2 au 5e étage et une maison avec garage</h3>
-          <ul>
-            <li><strong>Avec ascenseur :</strong> pour un <a class="tarif-cta" href="/services/demenagement-local/#appartement">déménagement d’appartement</a> en local, du rez-de-chaussée au 5e étage avec un ascenseur adapté, le calculateur indique 650 à 770 € sans option.</li>
-            <li><strong>Sans ascenseur :</strong> pour le même T2, il indique 750 à 890 € en choisissant « 4e et + ». Précisez l’étage exact, la largeur de l’escalier et les <a class="tarif-cta" href="/demenagement-carcassonne/">possibilités de stationnement à Carcassonne</a> pour le devis.</li>
-            <li><strong>Maison avec garage :</strong> le repère de 1 900 € concerne une <a class="tarif-cta" href="/services/demenagement-local/#maison">maison de plus de 100 m²</a>. Ajoutez à l’inventaire les étagères, outils et meubles de jardin, même s’ils ne sont pas dans les pièces à vivre.</li>
-            <li><a class="tarif-cta" href="#calc">Comparer les options dans le calculateur</a> ou <a class="tarif-cta" href="/devis/?source=tarifs&distance=local">demander un devis pour mon déménagement local</a>.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Longue distance -->
-      <div class="tarif-block">
-        <div class="tarif-block__header">
-          <div class="tarif-block__icon">🚚</div>
-          <div>
-            <h2>Déménagement longue distance</h2>
-            <p>Carcassonne vers toute la France métropolitaine</p>
-          </div>
-        </div>
-        <div class="tarif-table">
-          <div class="tarif-table__head">
-            <span>Type de logement</span>
-            <span>Zone</span>
-            <span>Repère indicatif</span>
-            <span></span>
-          </div>
-          {longDistancePrices.map((row, i) => (
-            <div class:list={['tarif-table__row', i % 2 === 0 && 'tarif-table__row--alt']}>
-              <span class="tarif-name">{row.label}</span>
-              <span class="tarif-note">{row.note}</span>
-              <span class="tarif-price">{row.price} €</span>
-              <a href={`/devis/?logement=${encodeURIComponent(row.label)}&distance=longue&source=tarifs`} class="tarif-cta">Devis →</a>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- International -->
-      <div class="tarif-block tarif-block--accent">
-        <div class="tarif-block__header">
-          <div class="tarif-block__icon">🌍</div>
-          <div>
-            <h2>Déménagement international</h2>
-            <p>Espagne, Italie, Belgique et Europe depuis Carcassonne</p>
-          </div>
-        </div>
-        <div class="tarif-intl">
-          <div class="tarif-intl__price">
-            <span class="tarif-intl__from">Repère indicatif dès</span>
-            <span class="tarif-intl__amount">2 500 €</span>
-            <span class="tarif-intl__range">(exemple de fourchette non contractuelle : 2 500 € – 5 000 €)</span>
-          </div>
-          <p class="tarif-intl__note">
-            Le tarif international dépend de la destination, du volume et des services choisis.
-            Le montant et les conditions sont confirmés sur devis selon les informations du projet.
-          </p>
-          <a href="/devis/?service=demenagement-international&source=tarifs" class="btn btn--primary">Demander un devis international →</a>
-        </div>
-      </div>
-
-      <!-- Additional services -->
-      <div class="tarif-block">
-        <div class="tarif-block__header">
-          <div class="tarif-block__icon">➕</div>
-          <div>
-            <h2>Services complémentaires</h2>
-            <p>Options disponibles pour tous types de déménagement</p>
+            <h2 id="logements">Comment calculons-nous votre tarif ?</h2>
+            <p>Le volume aide à choisir le véhicule. Les accès et le travail à réaliser déterminent le temps et l’équipe nécessaires.</p>
           </div>
         </div>
         <div class="additional-table">
-          {additionalServices.map((row, i) => (
-            <div class:list={['additional-row', i % 2 === 0 && 'additional-row--alt']}>
-              <span class="add-label">{row.label}</span>
-              <span class="add-price">{row.price}</span>
-              <span class="add-unit">{row.unit}</span>
+          {factors.map(([title, detail, href]) => (
+            <div class="additional-row">
+              <a class="add-label" href={href}><u>{title}</u> →</a>
+              <p>{detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <!-- Inclus / Non inclus -->
       <div class="tarif-block inclus-block">
         <div class="tarif-block__header">
           <div class="tarif-block__icon">✅</div>
@@ -222,16 +121,11 @@ const tarifFaqs = [
 
       <!-- Notes -->
       <div class="tarif-notes">
-        <h3>Du repère de prix au devis écrit</h3>
+        <h3>Pour aller plus loin</h3>
         <ul>
-          <li><strong>Repère :</strong> les tableaux vous situent par type de logement et de trajet. La surface n’est pas le volume à transporter.</li>
-          <li><strong>Estimation :</strong> le <a class="tarif-cta" href="#calc">calculateur de prix</a> donne une fourchette indicative selon le logement, le trajet, les étages et quelques options. Pour détailler les meubles et cartons, utilisez le <a class="tarif-cta" href="/calculateur-volume-demenagement/">calculateur de volume en m³</a>.</li>
-          <li><strong>Confirmation :</strong> <a class="tarif-cta" href="/devis/?source=tarifs">demandez un devis écrit</a> avec l’inventaire, les accès, le stationnement, la date souhaitée et les options. Seul ce devis confirme le prix et les prestations retenues.</li>
-          <li>Pour un <a class="tarif-cta" href="/demenagement-entreprise-carcassonne/">déménagement de bureaux</a>, les repères pour les logements ne s’appliquent pas. Le prix est étudié selon le mobilier, l’accès et le planning.</li>
-          <li>Le devis doit préciser le matériel de protection, la manutention et les options effectivement retenus.</li>
-          <li>Le traitement fiscal applicable et le montant total sont indiqués sur le devis.</li>
-          <li>Les modalités d’acompte et de paiement sont celles indiquées dans les documents remis avant acceptation.</li>
-          <li>La demande est étudiée selon les informations transmises et les disponibilités.</li>
+          <li><a href="/blog/prix-demenagement-carcassonne-scenarios/"><u>Comparer quatre situations de déménagement à Carcassonne</u></a></li>
+          <li><a href="/petit-demenagement/"><u>Transporter quelques meubles ou le contenu d’un studio</u></a></li>
+          <li><a href="/demenagement-entreprise-carcassonne/"><u>Préparer le transfert d’un bureau</u></a></li>
         </ul>
       </div>
 
@@ -281,7 +175,7 @@ const tarifFaqs = [
     overflow: hidden;
     margin-bottom: 32px;
   }
-  .tarif-block--accent { border-color: var(--color-accent); }
+  .tarifs-hero .btn { margin-top: 24px; }
 
   .tarif-block__header {
     display: flex;
@@ -301,67 +195,10 @@ const tarifFaqs = [
   }
   .tarif-block__header p { font-size: .88rem; color: var(--color-text-light); }
 
-  .tarif-table { padding: 0 28px 20px; }
-  .tarif-table__head {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 100px;
-    gap: 12px;
-    padding: 14px 0 10px;
-    border-bottom: 1px solid var(--color-border);
-    font-size: .75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .07em;
-    color: var(--color-text-light);
-  }
-  .tarif-table__row {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 100px;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--color-border);
-    align-items: center;
-  }
-  .tarif-table__row:last-child { border-bottom: none; }
-  .tarif-table__row--alt { background: var(--color-bg); margin: 0 -28px; padding: 16px 28px; }
-  .tarif-name { font-weight: 600; color: var(--color-navy); font-size: .95rem; }
-  .tarif-note { font-size: .85rem; color: var(--color-text-light); }
-  .tarif-price {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--accent-ink);
-  }
-  .tarif-cta {
-    font-size: .85rem;
-    font-weight: 600;
-    color: var(--color-navy);
-    text-decoration: none;
-    text-align: right;
-  }
-  .tarif-cta:hover { color: var(--accent-ink); }
-
-  .tarif-intl {
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .tarif-intl__price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .tarif-intl__from { font-size: .9rem; color: var(--color-text-light); }
-  .tarif-intl__amount {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent-ink);
-  }
-  .tarif-intl__range { font-size: .85rem; color: var(--color-text-light); }
-  .tarif-intl__note { font-size: .9rem; color: var(--color-text); line-height: 1.6; max-width: 560px; }
-
   .additional-table { padding: 12px 28px 20px; }
   .additional-row {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1.5fr;
+    grid-template-columns: 1fr 3fr;
     gap: 12px;
     padding: 13px 0;
     border-bottom: 1px solid var(--color-border);
@@ -369,10 +206,7 @@ const tarifFaqs = [
     font-size: .9rem;
   }
   .additional-row:last-child { border-bottom: none; }
-  .additional-row--alt { background: var(--color-bg); margin: 0 -28px; padding: 13px 28px; }
   .add-label { color: var(--color-text); font-weight: 500; }
-  .add-price { font-weight: 700; color: var(--color-navy); }
-  .add-unit { font-size: .82rem; color: var(--color-text-light); }
 
   .tarif-notes {
     background: var(--color-bg-alt);
@@ -479,17 +313,7 @@ const tarifFaqs = [
 
   @media (max-width: 700px) {
     .tarif-block__header { padding: 20px 16px; gap: 12px; align-items: flex-start; }
-    .tarif-table__head { display: none; }
-    .tarif-table__row {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-    }
-    .tarif-name { grid-column: 1 / -1; }
-    .tarif-note { grid-column: 1; }
-    .tarif-price { grid-column: 2; text-align: right; }
-    .tarif-cta { grid-column: 1 / -1; text-align: left; }
     .additional-row { grid-template-columns: 1fr; }
-    .add-price { font-size: 1rem; }
     .inclus-grid { grid-template-columns: 1fr; }
     .inclus-col + .inclus-col { border-left: none; border-top: 1px solid var(--color-border); }
   }

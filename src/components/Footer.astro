@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../data/site.config';
 import { localizeNavLink } from '../data/i18n';
+import { serviceLink } from '../data/serviceDirectory';
 
 interface Props { lang?: 'fr' | 'en'; quoteHref?: string; }
 const { lang = 'fr', quoteHref } = Astro.props;
@@ -12,17 +13,18 @@ const navLink = (href: string, fr: string, english: string, hash = '') => {
 };
 const groups = [
   { title: en ? 'Our services' : 'Nos services', links: [
-    navLink('/services/demenagement-local/', 'Appartement', 'Flat removals', '#appartement'),
-    navLink('/services/demenagement-local/', 'Maison', 'House removals', '#maison'),
-    navLink('/demenagement-entreprise-carcassonne/', 'Bureaux', 'Office removals'),
-    navLink('/monte-escalier-pianoplan-carcassonne/', 'Pianos et objets lourds', 'Pianos and heavy items'),
-    navLink('/services/demenagement-longue-distance/', 'Longue distance', 'Long-distance moves'),
+    serviceLink('flat', lang),
+    serviceLink('house', lang),
+    serviceLink('office', lang),
+    serviceLink('furniture', lang),
+    serviceLink('heavy', lang),
+    serviceLink('distance', lang),
     navLink('/', 'Tous nos services', 'Explore our services', '#services'),
   ]},
   { title: en ? 'Plan your move' : 'Préparer son déménagement', links: [
-    navLink('/tarifs/', 'Tarifs', 'Prices'),
+    navLink('/tarifs/', 'Comprendre les tarifs', 'How pricing works'),
     navLink('/realisations/', 'Nos réalisations', 'Our work'),
-    navLink('/calculateur-volume-demenagement/', 'Calculateur de volume', 'Volume calculator'),
+    navLink('/outils-demenagement/', 'Outils de déménagement', 'Moving tools'),
     navLink('/aide/', 'Questions fréquentes', 'Help and FAQs'),
     navLink('/', 'Zones desservies', 'Areas we cover', '#zones'),
     navLink('/assurance-demenagement/', 'Assurance', 'Insurance'),

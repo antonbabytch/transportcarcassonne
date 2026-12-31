@@ -39,6 +39,7 @@ export interface Realisation {
   origin: string;
   destination?: string;
   moveType: string;
+  housing?: 'apartment' | 'house';
   volumeM3?: number;
   vehicleCapacityM3?: number;
   clip?: { src: string; caption: { fr: string; en: string } };
@@ -80,13 +81,14 @@ export const REALISATIONS: Realisation[] = [{
   title: 'À Carcassonne, d’un box à un appartement au 5ᵉ étage',
   shortTitle: 'Appartement au 5ᵉ sans ascenseur',
   moveType: 'Déménagement d’appartement',
+  housing: 'apartment',
   description: 'À Carcassonne, notre équipe a déménagé environ 200 cartons depuis un box de stockage vers un appartement au cinquième étage, sans ascenseur.',
   services: ['Enlèvement des cartons au box', 'Transport et portage à l’étage'],
   constraints: ['À l’arrivée, le fourgon pouvait amener les cartons au pied de l’immeuble, mais pas au seuil du logement : cinq étages les séparaient, sans ascenseur.'],
   response: ['Nous avons récupéré les affaires au box, puis déchargé les cartons près de l’entrée de l’immeuble. Notre équipe a porté chaque carton à la main par l’escalier.'],
   outcome: 'Environ 200 cartons ont ainsi rejoint l’appartement de notre cliente au cinquième étage.',
   images: [flatImage('fourgon', 'Cartons empilés dans le fourgon ouvert à Carcassonne', 'Une partie des cartons à décharger au pied de l’immeuble.'), flatImage('palier', 'Cartons sur un palier, près de la rampe d’escalier', 'Du fourgon à l’appartement, le trajet se poursuit par l’escalier.')],
-  serviceLink: { href: '/services/demenagement-local/#appartement', label: 'Préparer mon déménagement d’appartement' },
+  serviceLink: { href: '/demenagement-appartement-carcassonne/', label: 'Préparer mon déménagement d’appartement' },
   english: {
     slug: 'carcassonne-fifth-floor-flat-move', moveType: 'Flat removal',
     title: 'From a storage unit to a fifth-floor flat in Carcassonne',
@@ -97,7 +99,7 @@ export const REALISATIONS: Realisation[] = [{
     response: ['We collected the belongings from storage and unloaded the boxes by the entrance. From there our team carried each box upstairs by hand.'],
     outcome: 'Around 200 boxes made it from the storage unit to our customer’s fifth-floor flat.',
     images: [flatImage('fourgon', 'Moving boxes stacked inside the open van in Carcassonne', 'Some of the boxes ready to unload outside the building.'), flatImage('palier', 'Boxes on a landing next to the stair rail', 'The stairs were the only way up to the flat.')],
-    serviceLink: { href: '/en/local-removals-carcassonne/#appartement', label: 'Plan my flat move' },
+    serviceLink: { href: '/en/flat-removals-carcassonne/', label: 'Plan my flat move' },
   },
 }, {
   slug: 'demenagement-maison-moussoulens-grazailles', status: 'published', publishedAt: '2026-12-12',
@@ -106,6 +108,7 @@ export const REALISATIONS: Realisation[] = [{
   title: 'Déménagement d’une maison de Moussoulens à Grazailles',
   shortTitle: 'Maison de Moussoulens à Grazailles',
   moveType: 'Déménagement de maison',
+  housing: 'house',
   description: 'Pour vider une grande maison à Moussoulens, nous avons utilisé un camion d’une capacité de 50 m³. Destination : le quartier de Grazailles, à Carcassonne.',
   services: ['Chargement du mobilier et des cartons', 'Manutention d’un appareil de jeu', 'Transport jusqu’à Grazailles'],
   constraints: ['Il fallait vider toute la maison. L’accès du camion et le stationnement étaient difficiles.', 'Dans la remise, un lourd appareil de jeu se trouvait en hauteur.'],
@@ -113,7 +116,7 @@ export const REALISATIONS: Realisation[] = [{
   outcome: 'La maison a été entièrement vidée. Toutes les affaires, y compris l’appareil de jeu, sont arrivées à Grazailles sans dommage.',
   images: [houseImage('mobilier', 'Fauteuil rouge, chaises et meubles en bois dans le camion', 'Une partie du mobilier de la maison de Moussoulens.'), houseImage('camion', 'Vue depuis le hayon : diable, coffre bleu et couvertures', 'Le chargement vu depuis l’arrière du camion.')],
   clip: { src: '/video/realisations/moussoulens-chargement.mp4', caption: { fr: 'Le chargement à bord du camion (extrait sans son).', en: 'A look inside the loaded truck (silent clip).' } },
-  serviceLink: { href: '/services/demenagement-local/#maison', label: 'Préparer un déménagement de maison à Carcassonne' },
+  serviceLink: { href: '/demenagement-maison-carcassonne/', label: 'Préparer un déménagement de maison à Carcassonne' },
   english: {
     slug: 'house-move-moussoulens-grazailles', moveType: 'House removal',
     title: 'Moving a house from Moussoulens to Grazailles in Carcassonne',
@@ -124,7 +127,7 @@ export const REALISATIONS: Realisation[] = [{
     response: ['We brought the machine down before loading it. The red armchair, wooden chairs and blue chest in the photos were also part of the move.'],
     outcome: 'We emptied the entire house. Everything, including the games machine, arrived in Grazailles undamaged.',
     images: [houseImage('mobilier', 'Red armchair, chairs and wooden furniture inside the truck', 'Some of the furniture from the house in Moussoulens.'), houseImage('camion', 'Sack truck, blue chest and blankets seen from the tail lift', 'The load seen from the rear of the truck.')],
-    serviceLink: { href: '/en/local-removals-carcassonne/#maison', label: 'Plan a house move in Carcassonne' },
+    serviceLink: { href: '/en/house-removals-carcassonne/', label: 'Plan a house move in Carcassonne' },
   },
 }, {
   slug: 'transport-piano-ginoles', status: 'published', publishedAt: '2026-12-08',
@@ -174,11 +177,10 @@ export const workStoryPath = (slug: string, lang: 'fr' | 'en') =>
   `${lang === 'en' ? '/en/our-work' : '/realisations'}/${slug}/`;
 
 export function getLocalMoveStories(lang: 'fr' | 'en') {
-  const service = lang === 'en' ? '/en/local-removals-carcassonne/' : '/services/demenagement-local/';
   const published = getWorkStories(lang);
-  const forSection = (section: 'appartement' | 'maison') => published
-    .filter(story => story.serviceLink?.href === `${service}#${section}`)
+  const forHousing = (housing: NonNullable<Realisation['housing']>) => published
+    .filter(story => story.housing === housing)
     .map(story => ({ ...story, href: workStoryPath(story.slug, lang) }));
-  return { apartment: forSection('appartement'), house: forSection('maison') };
+  return { apartment: forHousing('apartment'), house: forHousing('house') };
 }
 

@@ -8,7 +8,7 @@ export type HighIntentPage = {
   quote: {
     source: string;
     service: string;
-    depart: string;
+    depart?: string;
     logement?: string;
     distance?: string;
     urgent?: string;
@@ -38,7 +38,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Déménagement de bureaux à Carcassonne | Devis gratuit',
     metaDescription: 'Transfert de bureaux à Carcassonne : mobilier, postes de travail et cartons d’archives. Indiquez vos deux adresses et votre date de reprise pour un devis gratuit.',
     intro: 'Votre équipe change de locaux à Carcassonne ? Nous transportons bureaux, sièges et cartons d’archives. Indiquez-nous les deux adresses, le nombre de postes et la date de reprise : nous préparons un devis écrit et convenons avec vous des pièces à livrer en premier.',
-    quote: { source: 'landing-entreprise', service: 'demenagement-local', depart: 'Carcassonne', logement: 'bureau' },
+    quote: { source: 'landing-entreprise', service: 'demenagement-local', logement: 'bureau' },
     primaryCta: 'Demander un devis pour vos bureaux',
     ctaTitle: 'Préparons le transfert de vos bureaux',
     ctaSubtitle: 'Indiquez les deux adresses, le mobilier à déplacer et votre date de reprise. Nous pourrons chiffrer le transfert en tenant compte de vos contraintes.',
@@ -82,7 +82,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
       { q: 'Comment est calculé le prix d’un déménagement de bureaux ?', a: 'Le prix dépend du mobilier, du trajet, des accès, du nombre de personnes nécessaires, du créneau et des options retenues. Selon le projet, des photos ou un repérage peuvent être utiles avant le devis écrit.' },
     ],
     related: [
-      { label: 'Comprendre les tarifs', href: '/tarifs/', text: 'Les repères concernent les logements ; votre transfert professionnel est chiffré sur devis.' },
+      { label: 'Comprendre les tarifs', href: '/tarifs/', text: 'Accès, trajet, manutention : les éléments pris en compte pour votre devis.' },
       { label: 'Déplacer un coffre-fort ou une armoire forte', href: '/monte-escalier-pianoplan-carcassonne/#transport-coffre-fort', text: 'Une seule pièce à transférer ? Nous étudions aussi la manutention entre deux étages du même bureau.' },
       { label: 'Livraison pour les magasins à Carcassonne', href: '/prestataire-livraison-magasins-carcassonne/', text: 'Vous cherchez plutôt à faire livrer les achats de vos clients depuis votre magasin ? Découvrez le service destiné aux commerçants.' },
       { label: 'Préparer les cartons', href: '/emballage-cartons-carcassonne/', text: 'Organisation, fournitures et étiquetage par zone.' },
@@ -96,7 +96,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Déménagement senior Carcassonne | Organisation adaptée',
     metaDescription: 'Préparer un déménagement senior à Carcassonne : tri, inventaire, famille, résidence, accès et prestations clairement définies dans le devis.',
     intro: 'Quitter un logement occupé depuis longtemps demande souvent plus de préparation qu’un simple changement d’adresse. Le bon rythme consiste à décider tôt ce qui part, qui valide les choix et ce qui doit être réalisé par le déménageur.',
-    quote: { source: 'landing-senior', service: 'demenagement-local', depart: 'Carcassonne' },
+    quote: { source: 'landing-senior', service: 'demenagement-local' },
     contextTitle: 'Avancer sans imposer un rythme irréaliste',
     context: [
       'Le tri, les souvenirs, les documents et la destination de chaque meuble peuvent demander plusieurs échanges. Commencer par les pièces peu utilisées permet de conserver un quotidien stable jusqu’aux derniers jours.',
@@ -148,7 +148,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Emballage cartons Carcassonne | Préparer son déménagement',
     metaDescription: 'Cartons et emballage à Carcassonne : estimer les besoins, protéger les objets fragiles, étiqueter et préciser la prestation dans le devis.',
     intro: 'Un emballage adapté protège les biens et accélère le chargement. Le nombre de cartons, les matériaux fournis et les objets confiés au professionnel doivent être définis avant le devis.',
-    quote: { source: 'landing-emballage', service: 'demenagement-local', depart: 'Carcassonne' },
+    quote: { source: 'landing-emballage', service: 'demenagement-local' },
     contextTitle: 'Choisir le contenant selon le poids et la fragilité',
     context: [
       'Un grand carton rempli de livres devient difficile à manipuler et peut céder. Les petits formats conviennent aux objets denses ; les formats plus volumineux sont réservés au linge, aux coussins et aux objets légers.',
@@ -190,7 +190,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     related: [
       { label: 'Calcul du volume en m³', href: '/blog/calcul-volume-demenagement-m3/', text: 'Transformer un inventaire en estimation exploitable.' },
       { label: 'Checklist du déménagement', href: '/blog/checklist-demenagement-4-semaines/', text: 'Répartir les cartons dans le temps.' },
-      { label: 'Tarifs indicatifs', href: '/tarifs/', text: 'Comprendre les variables prises en compte.' },
+      { label: 'Comprendre les tarifs', href: '/tarifs/', text: 'Comprendre les variables prises en compte.' },
       { label: 'Transfert d’entreprise', href: '/demenagement-entreprise-carcassonne/', text: 'Préparer bureaux, archives et accès professionnels.' },
       { label: 'Déménagement senior', href: '/demenagement-senior-carcassonne/', text: 'Organiser progressivement le tri et l’installation.' },
     ],
@@ -202,7 +202,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Document ou objet oublié : transport urgent Carcassonne',
     metaDescription: 'Passeport, clés ou sac oublié à Carcassonne et attendu à Toulouse, Montpellier ou ailleurs en région : faisabilité et heure d’arrivée vérifiées avant tout engagement.',
     intro: 'Un passeport resté à l’hôtel, des clés oubliées chez un proche, un sac laissé dans un gîte — et quelqu’un qui attend à Toulouse, à Montpellier ou à Perpignan dans quelques heures. Ce type de demande sort du transport habituel : elle est traitée à part, au cas par cas, et seulement quand le trajet est réellement faisable dans le temps disponible.',
-    quote: { source: 'landing-objet-oublie', service: 'transport-meubles', depart: 'Carcassonne', logement: 'petit-volume', urgent: '1' },
+    quote: { source: 'landing-objet-oublie', service: 'transport-meubles', urgent: '1' },
     primaryCta: 'Décrire la situation',
     phoneCta: 'Appeler maintenant · 06 80 87 30 47',
     ctaTitle: 'Quelque chose est resté à Carcassonne ?',
@@ -238,8 +238,8 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
       'Toute contrainte connue : badge, accès réservé, horaires de réception',
     ],
     callout: {
-      title: 'Un tarif que vous pouvez vérifier vous-même',
-      text: '50 € jusqu’à 10 km, puis 2 € par kilomètre supplémentaire, comptés sur la distance aller depuis Carcassonne : le retour est compris. Une majoration de 50 € s’applique entre 20 h et 7 h. Le montant est annoncé au téléphone avant le départ et ne change pas à l’arrivée. Une heure d’arrivée réaliste est annoncée en même temps : si elle est trop tardive, cela vous est dit tout de suite, pendant qu’il vous reste la possibilité d’organiser autre chose.',
+      title: 'Un prix confirmé avant le départ',
+      text: 'Indiquez les lieux de retrait et de remise, l’objet et votre heure limite. Nous vérifions le trajet, le créneau et les contraintes de remise avant de vous annoncer le prix et une heure d’arrivée réaliste.',
     },
     faqs: [
       { q: 'Jusqu’où pouvez-vous aller ?', a: 'Toute la région est envisageable : Toulouse, Montpellier, Perpignan, Béziers, Narbonne et les communes entre les deux. La distance ne rend pas la course impossible, elle en change le délai et le prix. Seule l’heure limite réelle décide de la faisabilité.' },
@@ -247,7 +247,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
       { q: 'Et l’aéroport de Carcassonne, les gares, les hôtels ?', a: 'Oui. L’aéroport de Carcassonne-Salvaza, les gares et les hôtels du secteur sont proches et permettent des délais plus courts. Chaque point de remise est confirmé au moment de l’appel.' },
       { q: 'Un passeport ou des papiers d’identité, c’est possible ?', a: 'Oui, ce type de demande a déjà été traité. Les objets transportés sont couverts pendant le transport ; les plafonds et les exclusions figurent au contrat et vous sont indiqués avant le départ, afin que vous sachiez exactement ce qui est couvert avant de confier un document.' },
       { q: 'Y a-t-il des objets que vous ne prenez pas ?', a: 'Les espèces, les objets de valeur, les substances réglementées et tout ce dont la nature ne peut pas être vérifiée ne sont pas transportés. En cas de doute sur le contenu, la demande est refusée plutôt que traitée à l’aveugle.' },
-      { q: 'Combien cela coûte-t-il ?', a: 'La base est de 50 € jusqu’à 10 km, puis 2 € par kilomètre supplémentaire sur la distance aller depuis Carcassonne, retour compris. Entre 20 h et 7 h, une majoration de 50 € s’applique. Quelques repères en journée : Limoux environ 80 €, Narbonne environ 150 €, Béziers environ 170 €, Toulouse-Blagnac environ 220 €, Perpignan environ 250 €, Montpellier environ 330 €. Ces montants sont des ordres de grandeur ; le prix exact est confirmé au téléphone avant le départ.' },
+      { q: 'Combien cela coûte-t-il ?', a: 'Le tarif dépend de la distance à parcourir, de l’heure de retrait et des conditions de remise. Le montant total, y compris tout supplément éventuel de nuit, est confirmé par téléphone avant votre accord.' },
       { q: 'Est-ce un service disponible en permanence ?', a: 'Non, et il est important de le dire. Il s’agit d’une intervention exceptionnelle, possible selon le planning du moment. Elle ne remplace pas un service de coursier régulier et ne fait l’objet d’aucun engagement de disponibilité.' },
       { q: 'Comment savoir que l’objet est bien arrivé ?', a: 'La remise se fait en main propre à la personne annoncée, et vous êtes prévenu une fois faite. Si cette personne est injoignable sur place, vous êtes contacté avant toute autre décision.' },
     ],
@@ -264,7 +264,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Transport express Carcassonne | Urgent aujourd’hui ou demain',
     metaDescription: 'Transport express à Carcassonne pour meuble, électroménager, cartons, petit déménagement ou retrait magasin, aujourd’hui ou demain selon disponibilité.',
     intro: 'Un besoin de dernière minute ne permet pas d’attendre plusieurs jours de réponses. Pour un transport express local autour de Carcassonne, appelez directement avec les deux adresses, l’inventaire et l’heure limite : nous vérifions le créneau, les accès et les moyens disponibles avant de confirmer.',
-    quote: { source: 'landing-urgent', service: 'transport-meubles', depart: 'Carcassonne', logement: 'petit-volume', distance: 'local', urgent: '1' },
+    quote: { source: 'landing-urgent', service: 'transport-meubles', distance: 'local', urgent: '1' },
     primaryCta: 'Envoyer les détails maintenant',
     phoneCta: 'Appeler maintenant · 06 80 87 30 47',
     ctaTitle: 'Besoin d’un transport aujourd’hui ou demain ?',
@@ -314,7 +314,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
       { label: 'Transport de meubles', href: '/services/transport-meubles/', text: 'Un ou plusieurs meubles, achat en ligne ou livraison locale.' },
       { label: 'Livraison depuis un magasin', href: '/livraison-meubles-magasins-carcassonne/', text: 'Retrait et livraison d’un achat volumineux à Carcassonne.' },
       { label: 'Petit déménagement', href: '/petit-demenagement/', text: 'Studios, quelques meubles et petits volumes.' },
-      { label: 'Tarifs indicatifs', href: '/tarifs/', text: 'Comprendre les éléments qui déterminent le prix.' },
+      { label: 'Comprendre les tarifs', href: '/tarifs/', text: 'Comprendre les éléments qui déterminent le prix.' },
       { label: 'Objet ou document oublié', href: '/objet-oublie-transport-urgent-carcassonne/', text: 'Un papier, des clés ou un sac resté sur place et attendu ailleurs en région, dans la journée.' },
 ],
   },
@@ -325,7 +325,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Prestataire livraison pour magasins | Carcassonne',
     metaDescription: 'Confiez les livraisons de vos clients à Carcassonne : retrait en magasin, livraison à l’étage, bon de livraison signé et facture professionnelle.',
     intro: 'Un client achète un canapé le samedi et le prochain créneau de votre transporteur est dans trois semaines. Nous prenons en charge la livraison locale à votre place : retrait en magasin ou en dépôt, livraison à l’étage chez le client, bon de livraison signé et facture à votre nom.',
-    quote: { source: 'landing-prestataire-magasin', service: 'transport-meubles', depart: 'Carcassonne', logement: 'petit-volume', distance: 'local' },
+    quote: { source: 'landing-prestataire-magasin', service: 'transport-meubles', distance: 'local' },
     primaryCta: 'Décrire un besoin de livraison',
     phoneCta: 'Appeler · 06 80 87 30 47',
     ctaTitle: 'Une livraison à confier cette semaine ?',
@@ -386,7 +386,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Livraison meubles magasin Carcassonne | Transport local',
     metaDescription: 'Retrait et livraison locale d’un canapé, meuble ou électroménager acheté en magasin à Carcassonne. Créneau rapide selon disponibilité, accès et dimensions.',
     intro: 'Vous avez acheté un canapé, une table, un lit ou un appareil volumineux et le magasin ne peut pas livrer assez vite ? Nous pouvons étudier le retrait au point de vente et la livraison à domicile à Carcassonne et dans les communes proches.',
-    quote: { source: 'landing-livraison-magasin', service: 'transport-meubles', depart: 'Carcassonne', logement: 'petit-volume', distance: 'local' },
+    quote: { source: 'landing-livraison-magasin', service: 'transport-meubles', distance: 'local' },
     primaryCta: 'Décrire l’achat à livrer',
     phoneCta: 'Appeler · 06 80 87 30 47',
     ctaTitle: 'Un achat volumineux à récupérer ?',
@@ -445,7 +445,7 @@ export const HIGH_INTENT_PAGES: Record<string, HighIntentPage> = {
     metaTitle: 'Mission logistique longue distance | Carcassonne',
     metaDescription: 'Mission logistique sur mesure depuis Carcassonne : effets personnels, bagages, clés, véhicule et coordination pratique sur longue distance.',
     intro: 'Certaines situations ne rentrent pas dans la case d’un déménagement classique. Il faut parfois récupérer des effets personnels, déplacer des bagages, remettre des clés, coordonner un garage ou un proche et organiser plusieurs étapes entre Carcassonne et une autre ville. Nous étudions ces missions pratiques au cas par cas, avec un périmètre écrit avant le départ.',
-    quote: { source: 'landing-mission-logistique', service: 'mission-logistique', depart: 'Carcassonne', distance: 'france' },
+    quote: { source: 'landing-mission-logistique', service: 'mission-logistique', distance: 'france' },
     primaryCta: 'Décrire la situation',
     phoneCta: 'Parler de la mission · 06 80 87 30 47',
     ctaTitle: 'Une situation inhabituelle à organiser ?',

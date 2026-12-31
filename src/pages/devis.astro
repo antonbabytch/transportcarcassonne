@@ -7,28 +7,28 @@ import QuoteWizard from '../components/QuoteWizard.astro';
 import HeavyItemQuote from '../components/HeavyItemQuote.astro';
 import { SITE } from '../data/site.config';
 
-const title = 'Devis déménagement en ligne à Carcassonne | Estimation gratuite';
-const description = `Estimez votre déménagement à Carcassonne et dans l'Aude : trajet, volume, accès et options. Demande gratuite et sans engagement. ${SITE.phoneDisplay}`;
+const title = 'Devis déménagement à Carcassonne | Gratuit et personnalisé';
+const description = `Demandez un devis gratuit pour votre déménagement à Carcassonne ou dans l’Aude. Nous vérifions le trajet, le volume et les accès avant le devis écrit. ${SITE.phoneDisplay}`;
 ---
 
 <BaseLayout title={title} description={description}>
-  <Header />
+  <Header quoteHref="#devis-wizard-title" />
   <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Devis en ligne' }]} />
 
   <main>
     <section class="devis-hero">
       <div class="container devis-hero__inner">
         <div>
-          <span class="section-label">Estimation personnalisée</span>
-          <h1>Votre déménagement, mieux estimé dès le départ</h1>
+          <span class="section-label">Devis gratuit et sans engagement</span>
+          <h1>Votre projet de déménagement</h1>
           <p>
-            Décrivez votre trajet, vos accès et votre volume. Vous obtenez une première fourchette immédiatement,
-            puis nous vérifions les informations avant tout devis ferme.
+            Indiquez vos deux villes, la date souhaitée et les biens à transporter.
+            Nous vérifions le volume, les accès et nos disponibilités avant de préparer votre devis écrit personnalisé.
           </p>
         </div>
         <ul aria-label="Avantages du devis en ligne">
-          <li><strong>3 à 5 min</strong><span>Formulaire guidé</span></li>
-          <li><strong>0 €</strong><span>Gratuit, sans engagement</span></li>
+          <li><strong>5 étapes</strong><span>Formulaire guidé</span></li>
+          <li><strong>Gratuit</strong><span>Sans engagement</span></li>
           <li><strong>Direct</strong><span>Sans revente de votre demande</span></li>
         </ul>
       </div>
@@ -41,13 +41,13 @@ const description = `Estimez votre déménagement à Carcassonne et dans l'Aude 
         <div class="devis-reassurance__grid">
           <article>
             <span>01</span>
-            <h2>Une estimation, pas une promesse artificielle</h2>
-            <p>La fourchette aide à vous situer. Le devis écrit est établi seulement après contrôle du volume, des accès et de la date.</p>
+            <h2>Et si je ne connais pas le volume ?</h2>
+            <p>Laissez le champ vide. Une liste des meubles, des appareils et des cartons nous aide à évaluer le volume avec vous.</p>
           </article>
           <article>
             <span>02</span>
             <h2>Comment envoyer des photos ?</h2>
-            <p>Vous ne pouvez pas joindre de photos à ce formulaire. Si elles nous aident à évaluer un escalier, une rue étroite ou un meuble lourd, nous conviendrons avec vous d’un moyen de les envoyer après le premier échange.</p>
+            <p>Après votre demande, vous pouvez envoyer des photos d’un meuble ou de l’escalier par <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>. Évitez les visages, les codes d’accès et les documents personnels.</p>
           </article>
           <article>
             <span>03</span>
@@ -60,7 +60,7 @@ const description = `Estimez votre déménagement à Carcassonne et dans l'Aude 
   </main>
   <HeavyItemQuote lang="fr" />
 
-  <Footer />
+  <Footer quoteHref="#devis-wizard-title" />
 </BaseLayout>
 
 <style>
@@ -79,6 +79,7 @@ const description = `Estimez votre déménagement à Carcassonne et dans l'Aude 
   .devis-reassurance article > span { color: var(--accent-ink); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
   .devis-reassurance h2 { margin: 10px 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; }
   .devis-reassurance p { color: var(--color-text-light); font-size: .85rem; line-height: 1.65; }
+  .devis-reassurance a { color: var(--accent-ink); text-decoration: underline; }
   @media (max-width: 900px) {
     .devis-hero__inner { grid-template-columns: 1fr; gap: 32px; }
     .devis-hero ul { max-width: 600px; }

@@ -1,4 +1,5 @@
 ---
+import AccessPhotos from './AccessPhotos.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -112,6 +113,7 @@ const preQuoteSteps = en ? [
           <div class="lift-actions"><a class="btn btn--primary" href={quote}>{en ? 'Check access and get a quote' : 'Devis et vérification des accès'}</a><a class="lift-phone" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></div>
           <p class="capacity"><strong>600 kg</strong><span>{en ? 'Rated limit · access check required' : 'Charge nominale max. · accès à vérifier'}</span></p>
         </div>
+        <AccessPhotos lang={lang} />
         <figure>
           <img {...hero.image} sizes="(max-width: 850px) 100vw, (max-width: 1160px) 50vw, 556px" alt={hero.alt[lang]} fetchpriority="high" />
           <figcaption>{hero.caption[lang]}</figcaption>

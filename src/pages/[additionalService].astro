@@ -1,9 +1,14 @@
 ---
 import HighIntentLanding from '../components/HighIntentLanding.astro';
+import StorageMoveExample from '../components/StorageMoveExample.astro';
+import { storagePhoto } from '../data/storagePhotos';
 import { ADDITIONAL_FRENCH_PAGES } from '../data/additionalServices';
 export function getStaticPaths() {
   return ADDITIONAL_FRENCH_PAGES.map(page => ({ params: { additionalService: page.slug }, props: { page } }));
 }
 const { page } = Astro.props;
+const vehicles = page.slug === 'transport-box-stockage-carcassonne' ? await storagePhoto('vehicles', 'fr') : undefined;
 ---
-<HighIntentLanding page={page} />
+<HighIntentLanding page={page} heroPhoto={vehicles}>
+  {vehicles && <StorageMoveExample lang="fr" />}
+</HighIntentLanding>

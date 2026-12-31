@@ -28,6 +28,7 @@ test('Pianoplan specialties have reciprocal FR/EN routes and valid item presets'
 test('only approved heavy-item town slugs survive FR/EN switches, with or without an item', () => {
   for (const [slug, name] of [
     ['limoux', 'Limoux'], ['castelnaudary', 'Castelnaudary'], ['lezignan-corbieres', 'Lézignan-Corbières'],
+    ['narbonne', 'Narbonne'], ['trebes', 'Trèbes'],
   ]) {
     for (const item of ['', '&item=safe']) {
       const query = '?service=objet-lourd&source=pianoplan&town=' + slug + item + '&depart_ville=private&email=private';
@@ -39,7 +40,7 @@ test('only approved heavy-item town slugs survive FR/EN switches, with or withou
     }
   }
   for (const query of [
-    'town=limoux', 'service=demenagement-local&town=limoux', 'service=objet-lourd&town=narbonne',
+    'town=limoux', 'service=demenagement-local&town=limoux', 'service=objet-lourd&town=unknown',
     'service=objet-lourd&town=private%40example.com', 'service=objet-lourd&town=limoux&town=private',
   ]) {
     assert.equal(getHeavyQuoteTown(new URLSearchParams(query)), null);

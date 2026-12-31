@@ -8,8 +8,10 @@ import { safe, upright, stairs, handling, servicePhotos } from '../src/data/pian
 test('Pianoplan has reciprocal language routes, honest load limits and quote links', async () => {
   const page = await readFile('src/components/PianoplanPage.astro', 'utf8');
   const article = await readFile('src/content/blog/pianoplan-monte-escalier-carcassonne.md', 'utf8');
-  const routes = await readFile('src/data/i18n.ts', 'utf8');
-  assert.match(routes, /\['\/monte-escalier-pianoplan-carcassonne\/', '\/en\/pianoplan-stair-climber-carcassonne\/'\]/);
+  const fr = '/monte-escalier-pianoplan-carcassonne/';
+  const en = '/en/pianoplan-stair-climber-carcassonne/';
+  assert.equal(getLanguageSwitchPath(fr), en);
+  assert.equal(getLanguageSwitchPath(en), fr);
   assert.match(page, /600 kg est la charge maximale nominale/);
   assert.match(page, /L’escalier doit supporter la machine et sa charge/);
   assert.match(page, /service=objet-lourd&source=pianoplan/);

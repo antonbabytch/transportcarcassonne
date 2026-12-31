@@ -33,8 +33,6 @@ const heavyItem = articlePath === UPPER_FLOOR_GUIDE[lang] ||
 const quotePath = en ? '/en/quote/' : '/devis/';
 const quoteHref = heavyItem ? `${quotePath}?service=objet-lourd&source=pianoplan` : `${quotePath}?${new URLSearchParams({
   source: articleSources[postSlug] ?? 'article-blog',
-  service: 'demenagement-local',
-  depart: 'Carcassonne',
 }).toString()}`;
 const whatsappText = en
   ? 'Hello, I need a quote for a heavy item. Town: … / Item: … / Floor: …'

@@ -1,0 +1,59 @@
+---
+import HighIntentLanding from './HighIntentLanding.astro';
+import GoogleReviews from './GoogleReviews.astro';
+import { housingMoves, type Housing } from '../data/housingMoves';
+import { getLocalMoveStories } from '../data/realisations';
+
+interface Props { lang: 'fr' | 'en'; housing: Housing; }
+const { lang, housing } = Astro.props;
+const en = lang === 'en';
+const page = housingMoves[lang][housing];
+const stories = getLocalMoveStories(lang)[housing];
+const estimate = {
+  href: en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements',
+  label: en ? 'What affects the price of my move? →' : 'Comment est établi le prix de mon déménagement ? →',
+};
+---
+
+<HighIntentLanding page={page} lang={lang} quoteAnchor={en ? '#quote' : '#devis-wizard-title'} estimate={estimate}>
+  <p slot="checklist-help">
+    {housing === 'apartment' ? (
+      en
+        ? <a href="/en/blog/moving-heavy-item-fifth-floor-no-lift/"><u>How to check access for a heavy item without a lift</u></a>
+        : <a href="/blog/demenagement-sans-ascenseur-portage/"><u>Préparer le portage dans un immeuble sans ascenseur</u></a>
+    ) : (
+      <a href={en ? '/en/moving-volume-calculator/' : '/calculateur-volume-demenagement/'}>
+        <u>{en ? 'Estimate the volume of your furniture by room' : 'Calculer le volume de mes meubles pièce par pièce'}</u>
+      </a>
+    )}
+  </p>
+  {stories.map(story => {
+    const photo = story.images[0];
+    return (
+      <section class="section section--alt">
+        <div class="container grid-2">
+          <div>
+            <span class="section-label">{en ? 'A local move in pictures' : 'Un déménagement en images'}</span>
+            <h2 class="section-title">{story.title}</h2>
+            <p class="section-subtitle">{story.description}</p>
+            <p class="section-subtitle">
+              <a href={story.href}><u>{en ? 'See the full move' : 'Voir le reportage complet'}</u> →</a>
+            </p>
+          </div>
+          {photo && <a href={story.href}>
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+              loading="lazy" decoding="async" />
+          </a>}
+        </div>
+      </section>
+    );
+  })}
+  {housing === 'apartment' && <div class="container">
+    <GoogleReviews id="avis-clients" lang={lang} placement="apartment" />
+  </div>}
+</HighIntentLanding>
+
+<style>
+  .grid-2 { align-items: center; }
+  .grid-2 img { width: 100%; max-width: 320px; margin-inline: auto; height: auto; border-radius: var(--radius-lg); }
+</style>

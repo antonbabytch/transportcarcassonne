@@ -9,6 +9,10 @@ test('home, blog, quotes and service language switches go to reciprocal pages', 
     ['/devis/', '/en/quote/'],
     ['/aide/', '/en/help/'],
     ['/tarifs/', '/en/removal-prices-carcassonne/'],
+    ['/outils-demenagement/', '/en/moving-tools/'],
+    ['/calculateur-volume-demenagement/', '/en/moving-volume-calculator/'],
+    ['/calculateur-cartons-demenagement/', '/en/moving-box-calculator/'],
+    ['/checklist-demenagement/', '/en/moving-checklist/'],
     ['/demenagement-limoux/', '/en/removals-limoux/'],
     ['/demenagement-castelnaudary/', '/en/removals-castelnaudary/'],
     ['/demenagement-trebes/', '/en/removals-trebes/'],
@@ -16,6 +20,8 @@ test('home, blog, quotes and service language switches go to reciprocal pages', 
     ['/demenagement-pezens/', '/en/removals-pezens/'],
     ['/demenagement-entreprise-carcassonne/', '/en/office-removals-carcassonne/'],
     ['/services/demenagement-local/', '/en/local-removals-carcassonne/'],
+    ['/demenagement-appartement-carcassonne/', '/en/flat-removals-carcassonne/'],
+    ['/demenagement-maison-carcassonne/', '/en/house-removals-carcassonne/'],
     ['/services/transport-piano/', '/en/piano-moving-carcassonne/'],
     ['/realisations/', '/en/our-work/'],
   ]) {
@@ -27,11 +33,11 @@ test('home, blog, quotes and service language switches go to reciprocal pages', 
 });
 
 test('untranslated pages have no false alternate or homepage fallback', () => {
-  for (const path of ['/calculateur-volume-demenagement/', '/en/moving-to-carcassonne/', '/en/uk-france-removals-carcassonne/']) {
+  for (const path of ['/trajets-groupes/', '/en/moving-to-carcassonne/', '/en/uk-france-removals-carcassonne/']) {
     assert.equal(getLanguageAlternates(path), null);
     assert.equal(getLanguageSwitchPath(path), null);
   }
   assert.deepEqual(localizeNavLink('/outils-demenagement/', 'Outils', 'Tools', 'en'), {
-    href: '/outils-demenagement/', label: 'Tools (FR)', hreflang: 'fr-FR',
+    href: '/en/moving-tools/', label: 'Tools', hreflang: 'en-GB',
   });
 });

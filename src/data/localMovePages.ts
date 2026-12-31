@@ -3,7 +3,6 @@ import { localizeNavLink, PIANOPLAN_PATHS } from './i18n';
 interface MoveContext {
   en: boolean;
   distance: number;
-  price: string;
 }
 
 interface LocalMoveCopy {
@@ -27,7 +26,7 @@ interface LocalMoveCopy {
   faq: { q: string; a: string }[];
 }
 
-function limoux({ en, distance, price }: MoveContext): LocalMoveCopy {
+function limoux({ en, distance }: MoveContext): LocalMoveCopy {
   return {
     postcode: '11300',
     title: en ? 'Removals in Limoux | House & flat moves, free quotes' : 'Déménagement à Limoux (11300) | Appartement, maison et devis',
@@ -57,8 +56,8 @@ function limoux({ en, distance, price }: MoveContext): LocalMoveCopy {
     permitLabel: en ? 'Limoux town hall: how to apply (in French)' : 'Consulter la démarche sur le site de la mairie de Limoux',
     budgetTitle: en ? 'How much does a Limoux–Carcassonne move cost?' : 'Quel prix pour un déménagement Limoux–Carcassonne ?',
     budgetText: en
-      ? `Our local guide starts at ${price} for a studio. This isn’t a flat rate for the route. Two identical flats can cost different amounts to move if one has a lift and the other is three floors up a narrow staircase.`
-      : `Notre grille locale commence à ${price} pour un studio. Ce n’est pas un forfait pour ce trajet. À volume égal, un troisième étage sans ascenseur demande plus de temps qu’un rez-de-chaussée accessible au camion.`,
+      ? `Two identical flats can cost different amounts to move if one has a lift and the other is three floors up a narrow staircase.`
+      : `À volume égal, un troisième étage sans ascenseur demande plus de temps qu’un rez-de-chaussée accessible au camion.`,
     faq: en ? [
       { q: 'Can you take just a piano upstairs in Limoux without a lift?', a: 'Yes, you can ask for the stair move alone. Tell us whether it’s an upright or a grand, its dimensions, the number of steps and the size of the landings. Our stair climber is rated for up to 600 kg, but we need to check each turn before confirming the job.' },
       { q: 'Can you move me from Carcassonne to Limoux as well?', a: 'Yes. We cover both directions and moves within Limoux. Tell us when you get the keys so we can check the loading and delivery times before confirming a date.' },
@@ -73,7 +72,7 @@ function limoux({ en, distance, price }: MoveContext): LocalMoveCopy {
   };
 }
 
-function castelnaudary({ en, distance, price }: MoveContext): LocalMoveCopy {
+function castelnaudary({ en, distance }: MoveContext): LocalMoveCopy {
   return {
     postcode: '11400',
     title: en ? 'Removals in Castelnaudary | Free house & flat moving quotes' : 'Déménageur à Castelnaudary (11400) | Devis gratuit',
@@ -104,8 +103,8 @@ function castelnaudary({ en, distance, price }: MoveContext): LocalMoveCopy {
     permitLabel: en ? 'Get the town hall application form (in French)' : 'Accéder au formulaire de la mairie de Castelnaudary',
     budgetTitle: en ? 'How much does it cost to move from Castelnaudary to Carcassonne?' : 'Quel prix pour déménager de Castelnaudary à Carcassonne ?',
     budgetText: en
-      ? `Our guide for local moves starts at ${price} for a studio flat. This isn’t a fixed fare between the two towns. Carrying furniture down two flights of stairs and across a courtyard takes longer than loading at the front door.`
-      : `Pour un studio, nos tarifs locaux commencent à ${price}. Ce n’est pas un forfait entre les deux villes. Descendre deux étages à pied puis traverser une cour prend plus de temps que charger le camion devant la porte.`,
+      ? `Carrying furniture down two flights of stairs and across a courtyard takes longer than loading at the front door.`
+      : `Descendre deux étages à pied puis traverser une cour prend plus de temps que charger le camion devant la porte.`,
     faq: en ? [
       { q: 'Can you move me from Carcassonne to Castelnaudary?', a: 'Yes. Choose “Carcassonne → Castelnaudary” in the quote form. If you’re collecting the keys on moving day, tell us the earliest time you can get in.' },
       { q: 'What if I’m just changing streets in Castelnaudary?', a: 'Choose “Within Castelnaudary”. Even for a short move, we need to know about stairs, lifts and parking at both homes. A furniture list and an approximate box count are enough to get started.' },

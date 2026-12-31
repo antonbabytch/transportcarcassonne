@@ -134,6 +134,6 @@ Méfiez-vous des certifications, réseaux nationaux ou allégations environnemen
 - [ ] Lettre de voiture et bulletin de livraison prévus.
 - [ ] Coordonnées du médiateur et procédure de réclamation accessibles dans les documents contractuels.
 
-Pour une demande à Carcassonne, vous pouvez [nous transmettre les adresses, l’inventaire et les accès](/devis/?source=article-verification&service=demenagement-local&depart=Carcassonne). Comparez toujours le document reçu avec les informations que vous avez réellement communiquées.
+Pour une demande à Carcassonne, vous pouvez [nous transmettre les adresses, l’inventaire et les accès](/devis/?source=article-verification). Comparez toujours le document reçu avec les informations que vous avez réellement communiquées.
 
 > Sources officielles vérifiées le 19 juillet 2026. En cas de doute ou de litige, consultez les services compétents ou un professionnel du droit.

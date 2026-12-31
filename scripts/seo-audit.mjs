@@ -1,5 +1,21 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, resolve, sep } from 'node:path';
+import { getLanguageAlternates } from '../src/data/i18n.ts';
+import { HEAVY_ITEMS, QUOTE_SERVICE_PARAMS, getHeavyQuoteTown } from '../src/data/quoteContext.ts';
+import { CITIES } from '../src/data/cities.ts';
+
+const origin = 'https://transportcarcassonne.fr';
+const fragments = [];
+const anchors = new Map();
+const services = new Set([...QUOTE_SERVICE_PARAMS, 'trajet-groupe', 'petit-demenagement']);
+const invalid = (url) => {
+  const params = url.searchParams;
+  if (params.has('service') && !services.has(params.get('service'))) return true;
+  if (params.has('town') && !getHeavyQuoteTown(params)) return true;
+  if (params.has('item') && (params.get('service') !== 'objet-lourd' ||
+      !HEAVY_ITEMS.some(item => item.id === params.get('item')))) return true;
+  return ['email', 'phone', 'telephone', 'estimation_min', 'estimation_max'].some(key => params.has(key));
+};
 
 const root = resolve('dist');
 if (!existsSync(root)) {
@@ -60,25 +76,82 @@ for (const file of htmlFiles) {
   else if (title.length < 30 || title.length > 65) warnings.push(`${route}: titre de ${title.length} caractères`);
   if (!description) errors.push(`${route}: meta description absente`);
   else if (description.length < 70 || description.length > 170) warnings.push(`${route}: description de ${description.length} caractères`);
-  if (!canonical.startsWith('https://transportcarcassonne.fr/')) errors.push(`${route}: canonical invalide (${canonical || 'absente'})`);
+  if (canonical !== origin + route) errors.push(`${route}: canonical invalide (${canonical || 'absente'})`);
+  const alternates = new Map([...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/gi)]
+    .map(m => [m[1], m[2]]));
+  const pair = getLanguageAlternates(route);
+  if (pair) {
+    for (const [locale, dest] of [['fr-FR', pair.french], ['en-GB', pair.english], ['x-default', pair.french]]) {
+      if (alternates.get(locale) !== origin + dest || !existsSync(pageForHref(dest))) {
+        errors.push(`${route}: hreflang ${locale} doit pointer vers ${dest}`);
+      }
+    }
+  } else if (alternates.size) errors.push(`${route}: traduction absente du répertoire des langues`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/gi)].map(m => m[1]);
+  anchors.set(route, new Set(ids));
+  // Check visible copy, metadata and structured data, not JS/CSS or a free quote (0 €).
+  const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const publicCopy = [text(html), title, description, ...schemas.map(m => m[1])].join(' ');
+  if (/(?:[1-9][\d\s.,]*€|€\s*[1-9]|"(?:price|lowPrice|highPrice)"\s*:\s*"?[1-9])/i.test(publicCopy) ||
+      /devis_estimate_view|id="calc-out"/i.test(html)) {
+    errors.push(`${route}: vérifier le retour d’un montant non validé`);
+  }
   if (h1s.length !== 1) errors.push(`${route}: ${h1s.length} balise(s) H1`);
+
+  // Check generated HTML, not just the source data: a template can accidentally
+  // hard-code a town, preselect a service or drop an option in one language.
+  const town = CITIES.find(city => route === city.fr || route === city.en);
+  const form = html.match(/<form\b[^>]*\bname="devis-transport"[^>]*>[\s\S]*?<\/form>/i)?.[0];
+  if (town && !form) errors.push(`${route}: formulaire de ville absent`);
+  if (form) {
+    const select = form.match(/<select\b[^>]*\bname="type_demenagement"[^>]*>[\s\S]*?<\/select>/i)?.[0] ?? '';
+    const options = [...select.matchAll(/<option\b[^>]*\bvalue="([^"]*)"[^>]*>/gi)];
+    const choices = options.map(m => m[1]).filter(Boolean);
+    const selected = options.filter(m => /\sselected\b/.test(m[0])).map(m => m[1]);
+    const expected = town ? '' : form.match(/data-static-service="([^"]*)"/)?.[1] ?? '';
+    if (choices.length !== QUOTE_SERVICE_PARAMS.length || QUOTE_SERVICE_PARAMS.some(key => !choices.includes(key)) ||
+        selected.length !== 1 || selected[0] !== expected) {
+      errors.push(`${route}: choix de prestation ou présélection incorrecte`);
+    }
+    if (town) {
+      const field = form.match(/<input\b[^>]*\bname="depart_ville"[^>]*>/i)?.[0];
+      const departure = field?.match(/\svalue="([^"]*)"/)?.[1] ?? '';
+      if (!field || departure !== (town.page === 'guide' ? '' : town.name)) {
+        errors.push(`${route}: mauvaise ville de départ`);
+      }
+    }
+  }
 
   for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\salt=(?:"[^"]*"|'[^']*')/i.test(match[0])) errors.push(`${route}: image sans attribut alt`);
   }
-  for (const match of html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const match of schemas) {
     try { JSON.parse(match[1]); }
     catch (error) { errors.push(`${route}: JSON-LD invalide (${error.message})`); }
   }
-  for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
-    const target = pageForHref(match[1]);
-    if (!target) continue;
-    if (!existsSync(target)) errors.push(`${route}: lien interne cassé vers ${match[1]}`);
-    else inbound.set(routeFor(target), (inbound.get(routeFor(target)) ?? 0) + 1);
+  for (const match of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)) {
+    const url = new URL(match[1].replace(/&amp;/g, '&'), origin + route);
+    if (url.origin !== origin) continue;
+    const target = pageForHref(url.pathname);
+    if (!target || !existsSync(target)) {
+      errors.push(`${route}: lien interne cassé vers ${match[1]}`);
+      continue;
+    }
+    const dest = routeFor(target);
+    if (route !== dest) inbound.set(dest, (inbound.get(dest) ?? 0) + 1);
+    if (url.hash && dest.endsWith('/')) fragments.push([route, dest, decodeURIComponent(url.hash.slice(1))]);
+    if (dest === '/devis/' || dest === '/en/quote/') {
+      if (invalid(url)) errors.push(`${route}: paramètre de devis non reconnu vers ${dest}`);
+      if (route.startsWith('/en/') !== dest.startsWith('/en/') && !/hreflang=/.test(match[0]) &&
+          !['/devis/', '/en/quote/'].includes(route)) errors.push(`${route}: mauvaise langue du devis ${dest}`);
+    }
   }
   pages.push({ route, title, description, canonical, noindex });
 }
 
+for (const [route, dest, fragment] of fragments) {
+  if (!anchors.get(dest)?.has(fragment)) errors.push(`${route}: ancre absente ${dest}#${fragment}`);
+}
 for (const field of ['title', 'description', 'canonical']) {
   const seen = new Map();
   for (const page of pages.filter(page => !page.noindex)) {

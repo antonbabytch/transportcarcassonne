@@ -107,6 +107,6 @@ Un devis calculé sur des informations incomplètes est un devis qui bougera. Po
 
 Les photos valent mieux qu’une description : elles montrent ce qu’on oublie de mentionner. Estimez d’abord le volume avec notre [calculateur de volume](/calculateur-volume-demenagement/), puis ajoutez ces éléments d’accès.
 
-Vous pouvez ensuite [décrire votre projet](/devis/?source=article-portage&service=demenagement-local&depart=Carcassonne) en précisant les contraintes relevées. Signalez tout changement d’adresse, de volume ou d’accès avant l’intervention : le devis reste cohérent tant que le périmètre décrit correspond à la réalité.
+Vous pouvez ensuite [décrire votre projet](/devis/?source=article-portage) en précisant les contraintes relevées. Signalez tout changement d’adresse, de volume ou d’accès avant l’intervention : le devis reste cohérent tant que le périmètre décrit correspond à la réalité.
 
 À Carcassonne, les contraintes varient fortement selon le quartier. Consultez notre [guide des accès et du stationnement à Carcassonne](/demenagement-carcassonne/) pour la Cité, la Bastide Saint-Louis et les quartiers résidentiels.

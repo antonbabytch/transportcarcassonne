@@ -1,0 +1,41 @@
+---
+import { SITE } from '../data/site.config';
+import { getLocalMoveStories } from '../data/realisations';
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const examples = getLocalMoveStories(lang);
+const storage = en ? '/en/storage-unit-transport-carcassonne/' : '/transport-box-stockage-carcassonne/';
+const whatsapp = new URL('https://wa.me/' + SITE.phoneWhatsapp);
+whatsapp.searchParams.set('text', en
+  ? 'Hello, I’d like a moving quote. I can share photos of the items and access at both addresses.'
+  : 'Bonjour, je souhaite un devis de déménagement. Je peux vous envoyer des photos des biens et des accès aux deux adresses.');
+---
+<!-- Keep existing links to #calc useful without presenting a computed price. -->
+<section id="calc" class="section section--alt">
+  <div class="container grid-2">
+    <div>
+      <span class="section-label">{en ? 'Our work in the Aude' : 'Sur le terrain dans l’Aude'}</span>
+      <h2 class="section-title">{en ? 'What does 30 m³ tell us?' : 'Que nous disent 30 m³ ?'}</h2>
+      <p class="section-subtitle">{en
+        ? 'We collected 30 m³ from a storage unit in Carcassonne for delivery to Montréal. The lorry could pull up beside the unit. Carrying the same load down three flights of stairs would take a different amount of time.'
+        : 'Pour une livraison à Montréal, nous avons récupéré 30 m³ dans un box à Carcassonne. Le camion pouvait se placer devant le box. Descendre le même mobilier depuis un troisième étage sans ascenseur demanderait un autre temps de manutention.'}</p>
+      <p><a href={storage + '#carcassonne-montreal'}><u>{en ? 'See the storage move' : 'Voir le transport depuis le box'}</u></a></p>
+      {[...examples.apartment, ...examples.house].map(story => <p><a href={story.href}><u>{story.title}</u></a></p>)}
+    </div>
+    <div>
+      <span class="section-label">{en ? 'Prepare your quote' : 'Préparer mon devis'}</span>
+      <h2 class="section-title">{en ? 'Not sure of your volume?' : 'Vous ne connaissez pas le volume ?'}</h2>
+      <p class="section-subtitle">{en
+        ? 'Start with a room-by-room list or send photos of the furniture, stairs and landings. Please keep people, documents, door codes and valuables out of the picture.'
+        : 'Faites la liste des meubles pièce par pièce ou envoyez des photos du mobilier, de l’escalier et des paliers. Évitez les visages, documents, codes d’accès et objets de valeur.'}</p>
+      <p><a class="btn btn--primary" href={en ? '/en/moving-volume-calculator/' : '/calculateur-volume-demenagement/'}>{en ? 'Estimate volume in m³' : 'Calculer mon volume en m³'}</a></p>
+      <p><a href={whatsapp.href} target="_blank" rel="noopener noreferrer" data-source="prices-photos"><u>{en ? 'Send photos on WhatsApp' : 'Envoyer des photos sur WhatsApp'}</u> →</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  #calc { scroll-margin-top: 100px; }
+  p + p { margin-top: 14px; }
+  a { overflow-wrap: anywhere; }
+</style>

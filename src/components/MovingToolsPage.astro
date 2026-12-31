@@ -1,0 +1,80 @@
+---
+import MovingToolLayout from '../layouts/MovingToolLayout.astro';
+import CTA from './CTA.astro';
+import { localizeNavLink } from '../data/i18n';
+
+interface Props { lang: 'fr' | 'en'; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const quoteHref = en ? '/en/quote/?source=outils' : '/devis/?source=outils';
+const tools = [
+  {
+    title: en ? 'Moving volume calculator' : 'Calculateur de volume',
+    text: en ? 'List your furniture and boxes room by room to estimate the space you’ll need in cubic metres and get an idea of van size.' : 'Créez un inventaire pièce par pièce et obtenez une estimation en m³ ainsi qu’un premier repère de véhicule.',
+    link: localizeNavLink('/calculateur-volume-demenagement/', 'Calculer mon volume', 'Calculate my volume', lang),
+  },
+  {
+    title: en ? 'Moving box calculator' : 'Calculateur de cartons',
+    text: en ? 'Find out how many boxes, rolls of tape and metres of bubble wrap to set aside for your household.' : 'Estimez les cartons et les principaux matériaux à prévoir selon le logement et le nombre d’occupants.',
+    link: localizeNavLink('/calculateur-cartons-demenagement/', 'Préparer mes cartons', 'Estimate my boxes', lang),
+  },
+  {
+    title: en ? 'Interactive moving checklist' : 'Checklist interactive',
+    text: en ? 'Tick off 20 tasks from four weeks before the move to delivery. Save your progress in this browser or print a copy.' : 'Suivez vingt actions essentielles, enregistrez votre progression sur l’appareil et imprimez la liste.',
+    link: localizeNavLink('/checklist-demenagement/', 'Ouvrir la checklist', 'Open the checklist', lang),
+  },
+  {
+    title: en ? 'Shared loads' : 'Trajets groupés',
+    text: en ? 'Check for published journeys with space to spare. If your dates are flexible, you can also suggest a route.' : 'Consultez les trajets publiés ou proposez un trajet si vos dates sont flexibles.',
+    link: localizeNavLink('/trajets-groupes/', 'Voir les trajets', 'View shared journeys', lang),
+  },
+];
+---
+
+<MovingToolLayout lang={lang} quoteHref={quoteHref}
+  title={en ? 'Moving tools: volume, boxes and checklist' : 'Outils pour préparer un déménagement'}
+  description={en ? 'Plan your move in Carcassonne. Estimate your volume and packing materials, follow a printable moving checklist and check shared-load options.' : 'Calculez votre volume et vos cartons, suivez une checklist interactive et consultez les possibilités de trajets groupés depuis Carcassonne.'}
+  label={en ? 'Moving tools' : 'Préparation autonome'}
+  heading={en ? 'Plan your move step by step' : 'Les outils pour cadrer votre déménagement'}
+  intro={en ? 'Start with the items you’re taking, work out what you need to pack them and keep track of the jobs left to do.' : 'Des repères pratiques avant le devis : volume, matériel, organisation et possibilités de groupage. Les résultats restent indicatifs jusqu’à vérification du projet.'}>
+  <div class="tools-grid">
+    {tools.map(({ title, text, link }, index) => (
+      <article class="tool-card">
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <a href={link.href} hreflang={link.hreflang}>{link.label} →</a>
+      </article>
+    ))}
+  </div>
+
+  <Fragment slot="guide">
+    <section class="section">
+      <div class="container limits">
+        <div>
+          <span class="section-label">{en ? 'What the tools can’t see' : 'Ce que les outils ne voient pas'}</span>
+          <h2>{en ? 'Check access at both addresses' : 'Les accès restent déterminants'}</h2>
+        </div>
+        <p>{en ? 'Moving the same load can take longer if the van has to park down the street or the wardrobe won’t fit in the lift. In your quote request, tell us about stairs, lifts, narrow passages, parking and heavy items. If we need photos, we’ll agree how to share them after first contact.' : 'Un même volume peut demander une organisation très différente selon les étages, la largeur des passages, l’ascenseur, le stationnement et les objets lourds. Indiquez ces contraintes dans votre demande de devis. Si des photos sont utiles, nous conviendrons avec vous d’un moyen de les envoyer après un premier échange.'}</p>
+      </div>
+    </section>
+    <CTA
+      title={en ? 'Ready to describe your move?' : 'Vos premières estimations sont prêtes ?'}
+      subtitle={en ? 'Include your inventory, route, preferred date and access details.' : 'Réunissez-les dans une seule demande avec le trajet, la date et les accès.'}
+      btnLabel={en ? 'Request a quote →' : 'Demander un devis →'}
+      btnHref={quoteHref}
+    />
+  </Fragment>
+</MovingToolLayout>
+
+<style>
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tool-card { display: flex; flex-direction: column; min-height: 280px; padding: 30px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .tool-card > span { color: var(--accent-ink); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+  .tool-card h2 { font-size: 1.65rem; margin: 20px 0 12px; }
+  .tool-card p { color: var(--text-muted); line-height: 1.7; }
+  .tool-card a { color: var(--accent-deep); font-weight: 700; margin-top: auto; padding-top: 24px; }
+  .limits { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .limits p { color: var(--text-muted); line-height: 1.75; }
+  @media (max-width: 720px) { .tools-grid, .limits { grid-template-columns: 1fr; } .limits { gap: 22px; } }
+</style>

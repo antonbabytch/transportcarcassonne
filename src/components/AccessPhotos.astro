@@ -1,0 +1,21 @@
+---
+import { SITE } from '../data/site.config';
+interface Props { lang: 'fr' | 'en' }
+const en = Astro.props.lang === 'en';
+const contact = new URL('https://wa.me/' + SITE.phoneWhatsapp);
+contact.searchParams.set('text', en
+  ? 'Hello, could you check access for a heavy item? I can send photos of the item, stairs and landings.'
+  : 'Bonjour, pouvez-vous étudier le passage d’un objet lourd ? Je peux joindre des photos de l’objet, des marches et des paliers.');
+---
+<p>
+  <a href={contact.href} target="_blank" rel="noopener noreferrer" data-source="access-photos">
+    <u>{en ? 'Send photos on WhatsApp' : 'Envoyer des photos sur WhatsApp'}</u> →
+  </a><br />
+  <small>{en
+    ? 'Show the item and the tightest turn. Avoid faces, codes, documents and the contents of safes.'
+    : 'Montrez l’objet et le virage le plus étroit. Évitez les visages, codes, documents et le contenu des coffres.'}</small>
+</p>
+<style>
+  p { margin-top: 16px; }
+  a { display: inline-block; padding-block: 10px; }
+</style>

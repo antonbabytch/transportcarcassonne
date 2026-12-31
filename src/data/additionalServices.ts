@@ -42,9 +42,9 @@ export const ADDITIONAL_SERVICES: LocalService[] = [
   },
   {
     slug: 'transport-box-stockage-carcassonne', englishSlug: 'storage-unit-transport-carcassonne',
-    title: 'Transport vers un box de stockage à Carcassonne', englishTitle: 'Storage unit transport in Carcassonne',
-    intro: 'Entre deux logements, pendant des travaux ou pour libérer une pièce : faites transporter vos meubles et cartons vers le box que vous avez choisi, puis organisez leur retour quand vous êtes prêt.',
-    englishIntro: 'Between properties, renovating a house or clearing space? Arrange furniture and box transport to the storage unit you have chosen, with a separate return delivery when you are ready.',
+    title: 'Transport de meubles depuis ou vers un box à Carcassonne', englishTitle: 'Storage unit transport in Carcassonne',
+    intro: 'Votre nouveau logement est prêt ? Nous récupérons vos meubles et cartons dans votre box de stockage pour les livrer chez vous. Nous assurons aussi le trajet inverse, par exemple pendant des travaux ou entre deux remises de clés.',
+    englishIntro: 'Ready to move in? We collect furniture and boxes from your storage unit and deliver them to your new home. We can also take belongings into storage during renovations or between key handovers.',
     context: [
       'Nous étudions le trajet et la manutention entre votre logement et votre centre de stockage. La location du box, son assurance, son accès et les conditions du centre restent à organiser directement avec l’exploitant : nous n’annonçons pas de garde-meuble nous appartenant.',
       'Vérifiez la largeur de porte, la présence d’un monte-charge, les horaires, les règles de chargement et le stationnement. Un code d’accès ne vaut pas automatiquement autorisation de retrait : le titulaire du contrat doit confirmer les personnes habilitées.',
@@ -103,7 +103,7 @@ export const ADDITIONAL_FRENCH_PAGES: HighIntentPage[] = ADDITIONAL_SERVICES.map
   title: service.title, metaTitle: service.title,
   metaDescription: `${service.title} : transport sur devis selon les biens, les accès et la date. Contact direct, créneau confirmé avant intervention.`,
   intro: service.intro,
-  quote: { source: service.slug, service: service.slug, depart: 'Carcassonne' },
+  quote: { source: service.slug, service: service.slug },
   embedQuoteForm: true, primaryCta: 'Demander un devis', ctaTitle: 'Décrivez votre transport',
   ctaSubtitle: 'Votre email est obligatoire pour recevoir une réponse écrite. Le créneau et le prix sont confirmés avant intervention.',
   contextTitle: 'Une prestation adaptée à votre situation', context: service.context,

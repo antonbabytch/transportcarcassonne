@@ -1,47 +1,52 @@
 ---
+interface Props { lang: 'fr' | 'en'; quoteHref: string; }
+const { lang, quoteHref } = Astro.props;
+const en = lang === 'en';
+
+// Keep the original group IDs and task order: saved progress is shared across languages.
 const groups = [
   {
     id: 'm1',
-    title: '4 semaines avant',
+    title: en ? '4 weeks before' : '4 semaines avant',
     items: [
-      'Confirmer la date et demander les devis écrits',
-      'Trier, donner ou évacuer les objets inutiles',
-      'Créer l’inventaire pièce par pièce',
-      'Vérifier les accès et le stationnement aux deux adresses',
-      'Prévenir bailleur, syndic ou agence si nécessaire',
+      en ? 'Confirm the moving date and request written quotes' : 'Confirmer la date et demander les devis écrits',
+      en ? 'Sort through your belongings and donate or dispose of unwanted items' : 'Trier, donner ou évacuer les objets inutiles',
+      en ? 'Make a room-by-room inventory' : 'Créer l’inventaire pièce par pièce',
+      en ? 'Check access and parking at both addresses' : 'Vérifier les accès et le stationnement aux deux adresses',
+      en ? 'Notify your landlord, building manager or letting agent if needed' : 'Prévenir bailleur, syndic ou agence si nécessaire',
     ],
   },
   {
     id: 's2',
-    title: '2 semaines avant',
+    title: en ? '2 weeks before' : '2 semaines avant',
     items: [
-      'Commencer les cartons non essentiels',
-      'Étiqueter chaque carton par pièce et priorité',
-      'Organiser le transfert internet, énergie et assurance',
-      'Déclarer le changement d’adresse aux organismes utiles',
-      'Prévoir la garde des enfants ou animaux le jour J',
+      en ? 'Start packing things you won’t need straight away' : 'Commencer les cartons non essentiels',
+      en ? 'Label each box with the room and unpacking priority' : 'Étiqueter chaque carton par pièce et priorité',
+      en ? 'Arrange to transfer broadband, energy and insurance' : 'Organiser le transfert internet, énergie et assurance',
+      en ? 'Tell the relevant organisations your new address' : 'Déclarer le changement d’adresse aux organismes utiles',
+      en ? 'Arrange childcare or pet care for moving day' : 'Prévoir la garde des enfants ou animaux le jour J',
     ],
   },
   {
     id: 's1',
-    title: 'La dernière semaine',
+    title: en ? 'The final week' : 'La dernière semaine',
     items: [
-      'Confirmer les horaires et coordonnées avec le déménageur',
-      'Préparer les appareils électroménagers',
-      'Mettre documents, clés et objets de valeur à part',
-      'Photographier les objets sensibles et les branchements',
-      'Préparer un sac pour la première nuit',
+      en ? 'Confirm times and contact details with the removals team' : 'Confirmer les horaires et coordonnées avec le déménageur',
+      en ? 'Prepare household appliances for transport' : 'Préparer les appareils électroménagers',
+      en ? 'Set aside documents, keys and valuables' : 'Mettre documents, clés et objets de valeur à part',
+      en ? 'Photograph delicate items and cable connections' : 'Photographier les objets sensibles et les branchements',
+      en ? 'Pack a bag for your first night' : 'Préparer un sac pour la première nuit',
     ],
   },
   {
     id: 'j',
-    title: 'Jour J et arrivée',
+    title: en ? 'Moving day and arrival' : 'Jour J et arrivée',
     items: [
-      'Garder le téléphone chargé et les accès disponibles',
-      'Faire un dernier tour du logement de départ',
-      'Vérifier les compteurs si nécessaire',
-      'Contrôler les biens à la livraison avant signature',
-      'Noter immédiatement toute réserve utile sur les documents',
+      en ? 'Keep your phone charged and access routes clear' : 'Garder le téléphone chargé et les accès disponibles',
+      en ? 'Do a final walk-through of the old property' : 'Faire un dernier tour du logement de départ',
+      en ? 'Take meter readings if needed' : 'Vérifier les compteurs si nécessaire',
+      en ? 'Check your belongings on delivery before signing' : 'Contrôler les biens à la livraison avant signature',
+      en ? 'Note any damage or missing items on the delivery paperwork straight away' : 'Noter immédiatement toute réserve utile sur les documents',
     ],
   },
 ];
@@ -50,13 +55,13 @@ const groups = [
 <section class="checklist-tool" aria-labelledby="checklist-title">
   <div class="checklist-head">
     <div>
-      <span class="section-label">20 actions essentielles</span>
-      <h2 id="checklist-title">Votre préparation, étape par étape</h2>
-      <p>La progression est enregistrée uniquement dans votre navigateur.</p>
+      <span class="section-label">{en ? '20 moving tasks' : '20 actions essentielles'}</span>
+      <h2 id="checklist-title">{en ? 'Your move, step by step' : 'Votre préparation, étape par étape'}</h2>
+      <p>{en ? 'Your progress is saved only in this browser.' : 'La progression est enregistrée uniquement dans votre navigateur.'}</p>
     </div>
     <div class="progress-block" aria-live="polite">
-      <strong id="progress-value">0 %</strong>
-      <span>terminé</span>
+      <strong id="progress-value">{en ? '0%' : '0 %'}</strong>
+      <span>{en ? 'complete' : 'terminé'}</span>
     </div>
   </div>
   <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -78,9 +83,9 @@ const groups = [
   </div>
 
   <div class="checklist-actions">
-    <button type="button" class="btn btn--outline" id="print-checklist">Imprimer la checklist</button>
-    <button type="button" class="reset-checklist" id="reset-checklist">Tout décocher</button>
-    <a href="/devis/?source=checklist-interactive" class="btn btn--primary">Préparer mon devis →</a>
+    <button type="button" class="btn btn--outline" id="print-checklist">{en ? 'Print checklist' : 'Imprimer la checklist'}</button>
+    <button type="button" class="reset-checklist" id="reset-checklist">{en ? 'Clear all ticks' : 'Tout décocher'}</button>
+    <a href={quoteHref} class="btn btn--primary">{en ? 'Request a quote' : 'Préparer mon devis'} →</a>
   </div>
 </section>
 
@@ -125,7 +130,7 @@ const groups = [
     function update(save) {
       var completed = checks.filter(function (item) { return item.checked; });
       var percent = checks.length ? Math.round(completed.length / checks.length * 100) : 0;
-      progress.textContent = percent + ' %';
+      progress.textContent = percent + (document.documentElement.lang.startsWith('en') ? '%' : ' %');
       bar.style.width = percent + '%';
       if (save) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed.map(function (item) { return item.value; }))); } catch (error) {}

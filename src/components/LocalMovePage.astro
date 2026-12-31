@@ -12,8 +12,7 @@ import QuoteForm from './QuoteForm.astro';
 import LocalRoutePicker from './LocalRoutePicker.astro';
 import LocalHeavyQuoteLink from './LocalHeavyQuoteLink.astro';
 import { SITE } from '../data/site.config';
-import { CITIES } from '../data/cities';
-import { SERVICES } from '../data/services';
+import { CITIES, relatedCities } from '../data/cities';
 import { getWorkStories, workStoryPath } from '../data/realisations';
 import { localMovePages } from '../data/localMovePages';
 
@@ -24,12 +23,10 @@ interface Props {
 const { lang, citySlug } = Astro.props;
 const en = lang === 'en';
 const city = CITIES.find(c => c.slug === citySlug)!;
-const local = SERVICES.find(s => s.slug === 'demenagement-local')!;
-const price = en ? `€${local.priceFrom}` : `${local.priceFrom} €`;
 const home = en ? '/en/' : '/';
 const localPath = en ? '/en/local-removals-carcassonne/' : '/services/demenagement-local/';
 const url = new URL(Astro.url.pathname, SITE.url).href;
-const copy = localMovePages[citySlug]({ en, distance: city.distance, price });
+const copy = localMovePages[citySlug]({ en, distance: city.distance });
 const { title, description, faq } = copy;
 const heading = en ? `Removals in ${city.name}` : `Déménagement à ${city.name}`;
 const isCastelnaudary = citySlug === 'castelnaudary';
@@ -149,9 +146,10 @@ const homes = [
             ? <><a class="link" href={home}>Our team in Carcassonne</a> confirms the price in writing based on your inventory, access and chosen services.</>
             : <><a class="link" href={home}>Notre équipe de Carcassonne</a> établit un devis écrit selon vos meubles, les accès et les prestations choisies.</>}
           </p>
-          <a class="link" href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}>{en ? 'Compare flat and house prices' : 'Comparer les tarifs par logement'} →</a>
+          <a class="link" href={en ? '/en/removal-prices-carcassonne/#details' : '/tarifs/#logements'}>{en ? 'How we price your move' : 'Comprendre le coût du déménagement'} →</a>
           <a class="btn btn--primary" href="#quote">{en ? 'Request my quote' : 'Obtenir mon devis gratuit'} →</a>
         </div>
+        <p>{relatedCities(city).map((other, index) => <>{index > 0 && ' · '}<a class="link" href={other[lang]}>{other.name}</a></>)}</p>
       </div>
     </section>
 
@@ -171,7 +169,7 @@ const homes = [
     </section>
 
     <div id="quote">
-      <QuoteForm lang={lang} prefilledService={local.slug} routeExample={[city.name, SITE.hq.city]}
+      <QuoteForm lang={lang} prefilledCity={city.name} routeExample={[city.name, SITE.hq.city]}
         title={en ? `Your free quote for ${city.name}` : `Votre devis gratuit pour ${city.name}`}
         subtitle={en ? 'Tell us about both homes, the items to move and your preferred date. You can write in English.' : 'Décrivez les deux logements, les meubles à transporter et la date souhaitée.'}>
         <LocalRoutePicker slot="routes" town={city.name} lang={lang} />

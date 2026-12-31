@@ -1,6 +1,6 @@
 ---
 title: "Prix d’un déménagement à Carcassonne : 4 scénarios expliqués"
-description: "Quatre scénarios pour comprendre un prix de déménagement à Carcassonne, les repères de la grille tarifaire et les variables qui exigent un devis."
+description: "Prix d’un déménagement à Carcassonne : quatre exemples pour comprendre comment les accès, le mobilier et la distance changent le devis."
 pubDate: 2026-07-19
 updatedDate: 2026-07-19
 author: "Transport Carcassonne"
@@ -9,11 +9,11 @@ tags: ["Prix", "Carcassonne", "Devis"]
 
 Le prix d’un déménagement ne se déduit pas uniquement de la surface du logement. Deux T2 identiques peuvent demander des organisations différentes si l’un possède un ascenseur et l’autre se trouve dans une rue étroite avec cinquante mètres de portage.
 
-Les scénarios ci-dessous utilisent les **tarifs de départ actuellement publiés sur notre [grille tarifaire](/tarifs/)**. Ils servent de repères pédagogiques, pas de devis : seul un chiffrage établi à partir des adresses, de l’inventaire, de la date et des accès engage les parties.
+Voici quatre exemples pour comprendre [comment nous préparons votre devis](/tarifs/). Ils illustrent les choix à faire avant de réserver une équipe.
 
 ## Les cinq variables qui font réellement le prix
 
-Vous préparez déjà votre inventaire ? Retrouvez les points à vérifier pour [un déménagement d’appartement](/services/demenagement-local/#appartement) ou [un déménagement de maison](/services/demenagement-local/#maison). Pour des locaux professionnels, [le transfert de bureaux](/demenagement-entreprise-carcassonne/) est chiffré séparément, selon le nombre de postes et votre calendrier de reprise.
+Vous préparez déjà votre inventaire ? Retrouvez les points à vérifier pour [un déménagement d’appartement](/demenagement-appartement-carcassonne/) ou [un déménagement de maison](/demenagement-maison-carcassonne/). Pour des locaux professionnels, [le transfert de bureaux](/demenagement-entreprise-carcassonne/) est chiffré séparément, selon le nombre de postes et votre calendrier de reprise.
 
 Avant de comparer les scénarios, séparez les postes suivants :
 
@@ -27,11 +27,11 @@ Une formule basée uniquement sur le nombre de mètres carrés donne tout au plu
 
 ## Scénario 1 : un studio peu meublé en accès simple
 
-Imaginons un studio ou T1 situé à Carcassonne, avec un stationnement proche, peu de mobilier et une destination locale dans le rayon indiqué sur la grille.
+Imaginons un studio situé à Carcassonne, avec peu de mobilier, un stationnement proche et une destination locale.
 
-Le tarif publié pour la catégorie **Studio / T1 commence à 450 €**. Ce point de départ suppose que le projet corresponde bien à la catégorie annoncée. Il ne permet pas de conclure automatiquement à un prix de 450 €.
+Un inventaire court permet de prévoir le véhicule. Reste à vérifier que les meubles sortent sans démontage et que le camion peut aussi stationner près du logement à l’arrivée.
 
-Les éléments qui peuvent éloigner le devis de ce repère sont notamment :
+Les points à vérifier avant de chiffrer ce studio :
 
 - un volume supérieur à celui d’un studio peu meublé ;
 - plusieurs étages sans ascenseur ;
@@ -43,15 +43,15 @@ Pour quelques meubles seulement, comparez aussi le périmètre d’un [petit dé
 
 ## Scénario 2 : un T2 dans la Bastide sans ascenseur
 
-La grille affiche un départ à **650 € pour un T2**. Prenons toutefois un appartement de la Bastide Saint-Louis au deuxième étage, sans ascenseur, avec un point de stationnement à confirmer.
+Prenons un T2 dans la Bastide Saint-Louis au deuxième étage, sans ascenseur, avec un point de stationnement à confirmer.
 
-Dans ce cas, le repère de 650 € ne chiffre pas le scénario complet. Le temps de portage, la largeur de l’escalier, la possibilité de placer le véhicule et le démontage des meubles doivent être évalués. Une photo de la façade et de la cage d’escalier est plus utile qu’une simple mention « accès centre-ville ».
+Le temps de portage, la largeur de l’escalier, la possibilité de placer le véhicule et le démontage des meubles doivent être évalués. Une photo de la façade et de la cage d’escalier est plus utile qu’une simple mention « accès centre-ville ».
 
 Si l’occupation de la voie publique est nécessaire, consultez notre guide sur [l’autorisation de stationnement à Carcassonne](/blog/autorisation-stationnement-demenagement-carcassonne/). Le coût éventuel de la démarche et la personne qui s’en charge doivent être clarifiés avant le jour J.
 
 ## Scénario 3 : un T3 local avec emballage partiel
 
-Pour la catégorie T3, le tarif local publié commence à **950 €**. Imaginons maintenant que le client demande aussi l’emballage de la cuisine, des tableaux et de la vaisselle.
+Pour ce T3, le client souhaite aussi nous confier l’emballage de la cuisine, des tableaux et de la vaisselle.
 
 Le prix doit alors distinguer :
 
@@ -65,7 +65,7 @@ Une ligne générique « emballage inclus » ne permet pas de comparer correctem
 
 ## Scénario 4 : un T2 ou T3 de Carcassonne à Toulouse
 
-La grille longue distance publie actuellement un départ à **1 800 € pour un T2 / T3**. Ce montant est un repère général et non un tarif garanti pour le trajet Carcassonne–Toulouse.
+Un trajet entre Carcassonne et Toulouse implique de coordonner deux créneaux de stationnement et la remise des clés. Un accès possible seulement le matin peut changer toute l’organisation.
 
 Pour ce corridor, il faut combiner :
 
@@ -77,9 +77,9 @@ Pour ce corridor, il faut combiner :
 
 La page [déménagement Carcassonne–Toulouse](/demenagement-carcassonne-toulouse/) rassemble les contraintes spécifiques du trajet et renvoie vers la procédure officielle de stationnement de Toulouse Métropole.
 
-## Ce qu’un prix « à partir de » signifie
+## Comment comparer deux devis ?
 
-Un prix de départ correspond à une configuration définie et favorable. Il permet de situer un ordre de grandeur, mais ne doit pas masquer les hypothèses. Avant de signer, contrôlez que le devis reprend les informations réellement communiquées :
+Avant de signer, contrôlez que les deux offres portent sur les mêmes prestations :
 
 - adresses complètes ;
 - volume ou inventaire ;
@@ -103,6 +103,4 @@ Préparez au minimum :
 4. la date souhaitée et votre flexibilité ;
 5. les prestations que vous voulez réellement déléguer.
 
-Vous pouvez ensuite [transmettre votre projet](/devis/?source=article-prix&service=demenagement-local&depart=Carcassonne) à [notre équipe de déménageurs à Carcassonne](/) pour obtenir un devis adapté. Si le volume ou les accès changent, prévenez-nous avant le déménagement pour que nous puissions ajuster le devis.
-
-> Tarifs de départ relevés sur la grille du site le 19 juillet 2026. Ils peuvent être modifiés. Consultez toujours la page tarifs et le devis daté qui vous est remis.
+Vous pouvez ensuite [transmettre votre projet](/devis/?source=article-prix) à [notre équipe de déménageurs à Carcassonne](/) pour obtenir un devis adapté. Si le volume ou les accès changent, prévenez-nous avant le déménagement pour que nous puissions ajuster le devis.

@@ -5,14 +5,22 @@ import Footer from './Footer.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import QuoteForm from './QuoteForm.astro';
+import StoragePhoto from './StoragePhoto.astro';
+import type { storagePhoto } from '../data/storagePhotos';
 import type { HighIntentPage } from '../data/highIntentPages';
 import { SITE } from '../data/site.config';
 
-interface Props { page: HighIntentPage; lang?: 'fr' | 'en'; }
-const { page, lang = 'fr' } = Astro.props;
+interface Props {
+  page: HighIntentPage;
+  lang?: 'fr' | 'en';
+  quoteAnchor?: string;
+  heroPhoto?: Awaited<ReturnType<typeof storagePhoto>>;
+  estimate?: { href: string; label: string };
+}
+const { page, lang = 'fr', quoteAnchor = '', estimate, heroPhoto } = Astro.props;
 const en = lang === 'en';
 const canonical = `${SITE.url}/${en ? 'en/' : ''}${page.slug}/`;
-const quoteHref = `${en ? '/en/quote/' : '/devis/'}?${new URLSearchParams(page.quote).toString()}`;
+const quoteHref = page.embedQuoteForm ? '#quote' : `${en ? '/en/quote/' : '/devis/'}?${new URLSearchParams(page.quote).toString()}${quoteAnchor}`;
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -34,15 +42,16 @@ const serviceSchema = {
 };
 ---
 
-<BaseLayout lang={en ? 'en-GB' : 'fr-FR'} title={page.metaTitle} description={page.metaDescription} canonical={canonical}>
+<BaseLayout lang={en ? 'en-GB' : 'fr-FR'} title={page.metaTitle} description={page.metaDescription} canonical={canonical}
+  ogImage={heroPhoto?.src} ogImageAlt={heroPhoto?.alt}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <Header lang={lang} />
+  <Header lang={lang} quoteHref={page.embedQuoteForm || quoteAnchor ? quoteHref : undefined} />
   <Breadcrumbs lang={lang} items={[{ name: en ? 'Home' : 'Accueil', href: en ? '/en/' : '/' }, { name: page.title }]} />
 
   <main>
     <section class="intent-hero">
-      <div class="container intent-hero__inner">
+      <div class:list={['container intent-hero__inner', { 'with-photo': heroPhoto }]}>
         <div>
           <span class="section-label">{page.eyebrow}</span>
           <h1>{page.title}</h1>
@@ -51,6 +60,7 @@ const serviceSchema = {
             <a class="btn btn--primary btn--lg" href={page.embedQuoteForm ? '#quote' : quoteHref}>{page.primaryCta ?? (en ? 'Describe your project' : 'Décrire mon projet')}</a>
             <a class="intent-phone" href={`tel:${SITE.phone}`} data-source={`landing-${page.slug}`}>{page.phoneCta ?? SITE.phoneDisplay}</a>
           </div>
+          {estimate && <p class="intent-estimate"><a href={estimate.href}><u>{estimate.label}</u></a></p>}
         </div>
         <nav class="intent-summary" aria-label={en ? 'On this page' : 'Sur cette page'}>
           <strong>{en ? 'Prepare your request' : 'Préparer une demande utile'}</strong>
@@ -59,6 +69,7 @@ const serviceSchema = {
           <a href="#informations">{en ? 'What to tell us' : 'Informations à fournir'}</a>
           <a href="#questions">{en ? 'Common questions' : 'Questions fréquentes'}</a>
         </nav>
+        {heroPhoto && <div class="intent-photo"><StoragePhoto photo={heroPhoto} hero /></div>}
       </div>
     </section>
 
@@ -82,6 +93,8 @@ const serviceSchema = {
         ))}
       </div>
     </section>
+
+    <slot />
 
     <section class="section intent-method" id="methode">
       <div class="container">
@@ -107,6 +120,7 @@ const serviceSchema = {
           <ul class="intent-checklist">
             {page.checklist.map(item => <li>{item}</li>)}
           </ul>
+          <slot name="checklist-help" />
         </div>
         <aside class="intent-callout">
           <span>{en ? 'What to check' : 'À vérifier'}</span>
@@ -150,7 +164,6 @@ const serviceSchema = {
       lang={lang}
       title={page.ctaTitle ?? (en ? 'Describe your project' : 'Décrivez votre mission sur mesure')}
       subtitle={page.ctaSubtitle ?? (en ? 'Tell us the addresses, preferred date, inventory and practical arrangements.' : 'Indiquez les lieux, la date, les biens concernés et les démarches pratiques à coordonner.')}
-      prefilledCity="Carcassonne"
       prefilledService={page.quote.service}
     />
     </div>
@@ -162,7 +175,7 @@ const serviceSchema = {
       btnHref={quoteHref}
     />
   )}
-  <Footer lang={lang} />
+  <Footer lang={lang} quoteHref={page.embedQuoteForm || quoteAnchor ? quoteHref : undefined} />
 </BaseLayout>
 
 <style>
@@ -176,6 +189,16 @@ const serviceSchema = {
   .intent-summary strong { color: var(--accent-on-dark); margin-bottom: 4px; }
   .intent-summary a { color: rgba(255,255,255,.82); font-size: .9rem; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 10px; }
   .intent-summary a:last-child { border-bottom: 0; padding-bottom: 0; }
+  .intent-hero .intent-estimate { margin-top: 20px; font-size: .95rem; }
+  .intent-estimate a { display: inline-block; min-height: 44px; padding-block: 9px; }
+  @media (min-width: 901px) {
+    .intent-hero__inner.with-photo { grid-template-columns: minmax(0, 1fr) minmax(315px, 38%); row-gap: 24px; }
+    .with-photo > div:first-child { align-self: end; }
+    .with-photo .intent-summary { align-self: start; grid-template-columns: 1fr 1fr; gap: 8px 18px; padding: 18px; }
+    .with-photo .intent-summary strong { grid-column: 1 / -1; }
+    .with-photo .intent-summary a { padding: 0; border: 0; }
+    .intent-photo { grid-column: 2; grid-row: 1 / 3; }
+  }
   .intent-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
   .intent-intro h2 { margin-top: 12px; }
   .intent-copy p { color: var(--color-text); line-height: 1.78; margin-bottom: 18px; }

@@ -7,48 +7,45 @@ import QuoteForm from '../components/QuoteForm.astro';
 import { SITE } from '../data/site.config';
 
 const title = 'Petit déménagement à Carcassonne | Estimation sur devis';
-const description = `Petit déménagement à Carcassonne et dans l'Aude : studio, 1-2 meubles ou déménagement étudiant. Repères tarifaires indicatifs, montant confirmé sur devis. ${SITE.phoneDisplay}`;
+const description = `Petit déménagement à Carcassonne et dans l'Aude : studio, meubles ou chambre d’étudiant. Devis personnalisé gratuit après étude des accès et du trajet. ${SITE.phoneDisplay}`;
 
 const cases = [
   {
     icon: '🛏',
     title: 'Studio ou T1',
-    price: 'repère dès 250 €',
+    href: '/calculateur-volume-demenagement/', label: 'Calculer le volume',
     desc: 'Studio meublé ou non, déménagement étudiant, mobilier compact. Les moyens nécessaires sont précisés sur le devis.',
   },
   {
     icon: '🛋',
     title: '1 à 3 meubles',
-    price: 'repère dès 150 €',
+    href: '/services/transport-meubles/', label: 'Transport de meubles',
     desc: 'Canapé, lit, armoire ou table à transporter ? Idéal pour les achats Le Bon Coin, Vinted, IKEA.',
   },
   {
     icon: '🎓',
     title: 'Déménagement étudiant',
-    price: 'repère dès 220 €',
+    href: '/transport-etudiant-carcassonne/', label: 'Transport étudiant',
     desc: 'Chambre d\'étudiant, kitchenette : la prestation est dimensionnée selon le volume, les accès et le trajet.',
   },
   {
     icon: '🏢',
     title: 'Cabinet ou bureau',
-    price: 'repère dès 280 €',
+    href: '/demenagement-entreprise-carcassonne/', label: 'Transfert de bureaux',
     desc: 'Petit bureau ou cabinet : les créneaux et conditions d’intervention sont confirmés avant engagement.',
   },
 ];
 
-const priceMatrix = [
-  { type: '1 meuble (< 200 kg)', distance: '≤ 15 km', price: '150 €' },
-  { type: '2-3 meubles', distance: '≤ 30 km', price: '220 €' },
-  { type: 'Studio meublé', distance: '≤ 30 km', price: '280 €' },
-  { type: 'Studio + cartons', distance: '≤ 50 km', price: '350 €' },
-  { type: '5 m³ (chambre étudiant)', distance: '≤ 50 km', price: '320 €' },
-  { type: '8 m³ (mini-T1)', distance: '≤ 50 km', price: '420 €' },
+const examples = [
+  { type: 'Un canapé', check: 'Dimensions', detail: 'Portes et virages' },
+  { type: 'Un studio', check: 'Inventaire', detail: 'Étages et ascenseur' },
+  { type: 'Des cartons', check: 'Quantité', detail: 'Distance de portage' },
 ];
 
 const faqs = [
   {
     q: 'Quel est le prix minimum d\'un petit déménagement ?',
-    a: '150 € constitue uniquement un repère indicatif pour une intervention simple. Le montant réel dépend notamment du volume, des accès, de la distance, du créneau et des services retenus ; seul le devis écrit le confirme.',
+    a: 'Un seul meuble peut nécessiter deux personnes ou du matériel particulier. Indiquez ses dimensions, le trajet et les accès pour recevoir un devis adapté.',
   },
   {
     q: 'Faites-vous des déménagements le weekend ?',
@@ -96,7 +93,7 @@ const faqs = [
       { '@type': 'AdministrativeArea', name: 'Aude' },
     ],
   })} />
-  <Header />
+  <Header quoteHref="#quote" />
 
   <!-- Hero -->
   <section class="petit-hero">
@@ -105,10 +102,10 @@ const faqs = [
       <h1>Petit déménagement<br/><span class="highlight">à Carcassonne</span></h1>
       <p class="petit-hero-sub">
         Studio, étudiant, 1 ou 2 meubles, livraison Le Bon Coin : nous nous adaptons
-        à votre projet. <strong>Repère indicatif dès 150 €, montant confirmé sur devis.</strong>
+        à votre projet. <strong>Nous vérifions les accès avant de vous remettre un devis gratuit.</strong>
       </p>
       <div class="petit-hero-cta">
-        <a href="/devis/?service=petit-demenagement&source=petit-demenagement" class="btn btn--primary btn--lg">Devis gratuit →</a>
+        <a href="#quote" class="btn btn--primary btn--lg">Devis gratuit →</a>
         <a href={`tel:${SITE.phone}`} class="btn btn--white btn--lg">📞 {SITE.phoneDisplay}</a>
       </div>
     </div>
@@ -128,7 +125,7 @@ const faqs = [
           <div class="case-card">
             <div class="case-icon">{c.icon}</div>
             <h3 class="case-title">{c.title}</h3>
-            <div class="case-price">{c.price}</div>
+            <div class="case-price"><a href={c.href}><u>{c.label}</u> →</a></div>
             <p class="case-desc">{c.desc}</p>
           </div>
         ))}
@@ -136,30 +133,29 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Matrice des prix -->
   <section class="section section--alt">
     <div class="container">
       <div class="section-header" style="text-align:center;margin-bottom:32px">
-        <span class="section-label">Repères tarifaires</span>
-        <h2 class="section-title">Exemples de budget pour un petit déménagement</h2>
-        <p class="section-subtitle">Montants indicatifs et non contractuels : seul un devis personnalisé confirme le prix et le périmètre.</p>
+        <span class="section-label">Préparer le devis</span>
+        <h2 class="section-title">De quoi dépend le prix d’un petit déménagement ?</h2>
+        <p class="section-subtitle">Même sur un court trajet, le temps de manutention peut varier selon le mobilier et les accès.</p>
       </div>
       <div class="price-table">
         <div class="price-table__head">
           <span>Type d'intervention</span>
-          <span>Distance</span>
-          <span>Repère indicatif</span>
+          <span>À préciser</span>
+          <span>Accès à vérifier</span>
         </div>
-        {priceMatrix.map((row, i) => (
+        {examples.map((row, i) => (
           <div class:list={['price-table__row', i % 2 === 0 && 'price-table__row--alt']}>
             <span class="pt-type">{row.type}</span>
-            <span class="pt-distance">{row.distance}</span>
-            <span class="pt-price">{row.price}</span>
+            <span class="pt-distance">{row.check}</span>
+            <span class="pt-price">{row.detail}</span>
           </div>
         ))}
       </div>
       <p class="price-disclaimer">
-        💡 Ces exemples ne constituent pas une offre. Le devis détaille les moyens humains et matériels,
+        Le devis détaille les moyens humains et matériels,
         le transport, les protections, les options et les éventuels frais liés aux accès ou au trajet.
       </p>
     </div>
@@ -210,14 +206,15 @@ const faqs = [
     </div>
   </section>
 
-  <QuoteForm title="Devis pour votre petit déménagement" subtitle="Décrivez votre projet · réponse selon nos disponibilités" />
+  <div id="quote"><QuoteForm title="Devis pour votre petit déménagement" subtitle="Décrivez votre projet · réponse selon nos disponibilités" /></div>
 
   <CTA
+    btnHref="#quote"
     title="Un seul meuble ou un studio à déménager ?"
     subtitle="Décrivez le volume, les accès et le trajet pour recevoir une proposition personnalisée."
   />
 
-  <Footer />
+  <Footer quoteHref="#quote" />
 </BaseLayout>
 
 <style>

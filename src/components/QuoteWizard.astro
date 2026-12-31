@@ -1,6 +1,7 @@
 ---
 import InsuranceNotice from './InsuranceNotice.astro';
 import SpecialItemsNotice from './SpecialItemsNotice.astro';
+import { SITE } from '../data/site.config';
 interface Props {
   title?: string;
   subtitle?: string;
@@ -8,14 +9,14 @@ interface Props {
 
 const {
   title = 'Décrivez votre déménagement',
-  subtitle = 'Une estimation immédiate, puis un devis écrit après vérification du volume et des accès.',
+  subtitle = 'Vérifiez votre récapitulatif avant l’envoi. Vous pouvez laisser le volume vide si vous ne le connaissez pas.',
 } = Astro.props;
 ---
 
 <section class="wizard-section" aria-labelledby="devis-wizard-title">
   <div class="container">
     <div class="wizard-heading">
-      <span class="section-label">Devis intelligent</span>
+      <span class="section-label">Demande de devis guidée</span>
       <h2 id="devis-wizard-title">{title}</h2>
       <p>{subtitle}</p>
     </div>
@@ -75,6 +76,10 @@ const {
           <div class="wizard__error" role="alert" tabindex="-1" hidden>
             Vérifiez les champs signalés avant de continuer.
           </div>
+          <details class="wizard__mobile-preview" data-mobile-preview hidden>
+            <summary>Votre projet de déménagement</summary>
+            <ul data-project-preview></ul>
+          </details>
 
           <fieldset class="wizard__step" data-step="0">
             <legend tabindex="-1">
@@ -101,19 +106,19 @@ const {
             <div class="wizard__grid wizard__grid--2">
               <label class="field">
                 <span>Ville de départ *</span>
-                <input type="text" name="depart_ville" placeholder="Carcassonne" autocomplete="address-level2" required />
+                <input type="text" name="depart_ville" placeholder="Carcassonne" autocomplete="section-depart address-level2" pattern=".*\S.*" required />
               </label>
               <label class="field">
                 <span>Code postal de départ</span>
-                <input type="text" name="depart_code_postal" placeholder="11000" autocomplete="postal-code" inputmode="numeric" maxlength="10" />
+                <input type="text" name="depart_code_postal" placeholder="11000" autocomplete="section-depart postal-code" maxlength="10" />
               </label>
               <label class="field">
                 <span>Ville d'arrivée *</span>
-                <input type="text" name="arrivee_ville" placeholder="Toulouse" autocomplete="address-level2" required />
+                <input type="text" name="arrivee_ville" placeholder="Toulouse" autocomplete="section-arrivee address-level2" pattern=".*\S.*" required />
               </label>
               <label class="field">
                 <span>Code postal / pays</span>
-                <input type="text" name="arrivee_code_postal_pays" placeholder="31000, France" autocomplete="postal-code" />
+                <input type="text" name="arrivee_code_postal_pays" placeholder="31000, France" autocomplete="section-arrivee postal-code" />
               </label>
               <label class="field">
                 <span>Date souhaitée *</span>
@@ -122,6 +127,7 @@ const {
               <label class="field">
                 <span>Flexibilité</span>
                 <select name="flexibilite_date">
+                  <option value="">À préciser</option>
                   <option value="date-fixe">Date fixe</option>
                   <option value="plus-moins-3-jours">± 3 jours</option>
                   <option value="plus-moins-1-semaine">± 1 semaine</option>
@@ -150,7 +156,7 @@ const {
               <h3>Au départ</h3>
               <div class="wizard__grid wizard__grid--2">
                 <label class="field">
-                  <span>Type de logement *</span>
+                  <span>Lieu de départ *</span>
                   <select name="logement_depart" required>
                     <option value="">Choisir…</option>
                     <option value="petit-volume">Quelques meubles</option>
@@ -160,6 +166,8 @@ const {
                     <option value="t4">T4 / T5</option>
                     <option value="maison">Maison</option>
                     <option value="bureau">Bureau / local professionnel</option>
+                    <option value="stockage">Box / garde-meuble</option>
+                    <option value="autre">Autre</option>
                   </select>
                 </label>
                 <label class="field">
@@ -169,6 +177,7 @@ const {
                 <label class="field">
                   <span>Étage</span>
                   <select name="etage_depart">
+                    <option value="">À préciser</option>
                     <option value="0">Rez-de-chaussée</option>
                     <option value="1">1er étage</option>
                     <option value="2">2e étage</option>
@@ -180,6 +189,7 @@ const {
                 <label class="field">
                   <span>Ascenseur</span>
                   <select name="ascenseur_depart">
+                    <option value="">À préciser</option>
                     <option value="non">Non</option>
                     <option value="oui-grand">Oui, grand</option>
                     <option value="oui-petit">Oui, petit</option>
@@ -189,6 +199,7 @@ const {
                 <label class="field">
                   <span>Stationnement du véhicule</span>
                   <select name="stationnement_depart">
+                    <option value="">À préciser</option>
                     <option value="proche">Devant l'entrée / moins de 10 m</option>
                     <option value="10-30m">Entre 10 et 30 m</option>
                     <option value="plus-30m">Plus de 30 m</option>
@@ -198,6 +209,7 @@ const {
                 <label class="field">
                   <span>Accès particulier</span>
                   <select name="acces_depart">
+                    <option value="">À préciser</option>
                     <option value="standard">Accès standard</option>
                     <option value="rue-etroite">Rue étroite</option>
                     <option value="escaliers-complexes">Escaliers complexes</option>
@@ -212,8 +224,9 @@ const {
               <h3>À l'arrivée</h3>
               <div class="wizard__grid wizard__grid--2">
                 <label class="field">
-                  <span>Type de logement</span>
+                  <span>Lieu d’arrivée</span>
                   <select name="logement_arrivee">
+                    <option value="">À préciser</option>
                     <option value="appartement">Appartement</option>
                     <option value="maison">Maison</option>
                     <option value="bureau">Bureau / local professionnel</option>
@@ -224,6 +237,7 @@ const {
                 <label class="field">
                   <span>Étage</span>
                   <select name="etage_arrivee">
+                    <option value="">À préciser</option>
                     <option value="0">Rez-de-chaussée</option>
                     <option value="1">1er étage</option>
                     <option value="2">2e étage</option>
@@ -235,6 +249,7 @@ const {
                 <label class="field">
                   <span>Ascenseur</span>
                   <select name="ascenseur_arrivee">
+                    <option value="">À préciser</option>
                     <option value="non">Non</option>
                     <option value="oui-grand">Oui, grand</option>
                     <option value="oui-petit">Oui, petit</option>
@@ -244,6 +259,7 @@ const {
                 <label class="field">
                   <span>Stationnement du véhicule</span>
                   <select name="stationnement_arrivee">
+                    <option value="">À préciser</option>
                     <option value="proche">Devant l'entrée / moins de 10 m</option>
                     <option value="10-30m">Entre 10 et 30 m</option>
                     <option value="plus-30m">Plus de 30 m</option>
@@ -264,23 +280,24 @@ const {
               <span class="wizard__eyebrow">Étape 3 · Volume et services</span>
               Que faut-il transporter ?
             </legend>
-            <p class="wizard__intro">Vous pouvez donner un volume connu ou simplement quelques repères. Une vérification sera faite avant le devis ferme.</p>
+            <p class="wizard__intro">Indiquez le volume si vous le connaissez ou listez simplement les biens à transporter.</p>
 
             <div class="wizard__calculator-link">
               <span aria-hidden="true">📦</span>
-              <div><strong>Vous ne connaissez pas votre volume ?</strong><small>Créez un inventaire visuel pièce par pièce, puis revenez ici avec le volume et la liste déjà remplis.</small></div>
+              <div><strong>Besoin d’aide pour le volume ?</strong><small>Faites l’inventaire pièce par pièce et reportez le résultat dans votre demande.</small></div>
               <a href="/calculateur-volume-demenagement/?source=devis-volume">Ouvrir le calculateur →</a>
             </div>
 
             <div class="wizard__grid wizard__grid--2">
               <label class="field">
                 <span>Volume estimé, si connu</span>
-                <span class="field__suffix"><input type="number" name="volume_m3" min="1" max="120" step="1" inputmode="numeric" placeholder="20" /><em>m³</em></span>
+                <span class="field__suffix"><input type="number" name="volume_m3" min="0.01" step="0.01" inputmode="decimal" placeholder="20" /><em>m³</em></span>
               </label>
               <label class="field">
                 <span>Nombre de cartons</span>
                 <select name="nombre_cartons">
-                  <option value="0">Aucun / à déterminer</option>
+                  <option value="">À déterminer</option>
+                  <option value="0">Aucun</option>
                   <option value="10">Environ 10</option>
                   <option value="20">Environ 20</option>
                   <option value="40">Environ 40</option>
@@ -326,7 +343,7 @@ const {
 
             <div class="wizard__actions">
               <button class="btn btn--outline wizard__back" type="button">← Retour</button>
-              <button class="btn btn--primary wizard__next" type="button">Voir mon estimation →</button>
+              <button class="btn btn--primary wizard__next" type="button">Vérifier mon projet →</button>
             </div>
           </fieldset>
 
@@ -335,12 +352,14 @@ const {
               <span class="wizard__eyebrow">Étape 4 · Vérification</span>
               Vérification et visite vidéo
             </legend>
-            <p class="wizard__intro">Pour protéger vos données, aucune photo n'est transmise par ce formulaire. Si nécessaire, nous vous proposerons un canal adapté après le premier échange.</p>
+            <p class="wizard__intro">Vérifiez les informations ci-dessous. Si vous le souhaitez, envoyez séparément des photos des biens et des accès par <a href={`https://wa.me/${SITE.phoneWhatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a> après votre demande, sans visages, codes ni documents personnels.</p>
 
-            <div class="estimate-panel estimate-panel--mobile" aria-live="polite">
-              <span>Votre estimation indicative</span>
-              <strong data-estimate-output>À calculer</strong>
-              <small data-volume-output></small>
+            <div class="wizard__summary">
+              <h3>Votre projet de déménagement</h3>
+              <ul data-summary></ul>
+              <button type="button" class="wizard__edit" data-edit-step="0">Modifier le trajet</button>
+              <button type="button" class="wizard__edit" data-edit-step="1">Modifier les accès</button>
+              <button type="button" class="wizard__edit" data-edit-step="2">Modifier l’inventaire</button>
             </div>
 
             <div class="wizard__group">
@@ -355,8 +374,8 @@ const {
                   <span><strong>Si nécessaire</strong><small>Après un premier échange</small></span>
                 </label>
                 <label class="choice-card">
-                  <input type="radio" name="visite_video" value="non" checked />
-                  <span><strong>Non</strong><small>Les informations suffisent</small></span>
+                  <input type="radio" name="visite_video" value="non" />
+                  <span><strong>Non</strong><small>Je préfère un autre échange</small></span>
                 </label>
               </div>
               <label class="field wizard__conditional" data-video-slot hidden>
@@ -378,25 +397,18 @@ const {
               <span class="wizard__eyebrow">Étape 5 · Contact</span>
               Où vous envoyer la réponse ?
             </legend>
-            <p class="wizard__intro">Nous vérifions votre demande avant d'établir un devis écrit et contractuel.</p>
+            <p class="wizard__intro">Nous vérifions votre inventaire, les accès et la date avant de préparer un devis écrit personnalisé.</p>
 
-            <div class="estimate-panel estimate-panel--final" aria-live="polite">
-              <span>Estimation préliminaire</span>
-              <strong data-estimate-output>À calculer</strong>
-              <small data-volume-output></small>
-              <p>Fourchette non contractuelle. Le prix ferme dépend du volume réel, des adresses exactes, des accès et de la disponibilité.</p>
-            </div>
-
-            <div class="wizard__summary" aria-live="polite">
-              <h3>Récapitulatif</h3>
+            <div class="wizard__summary">
+              <h3>Récapitulatif de votre projet</h3>
               <ul data-summary></ul>
-              <button type="button" class="wizard__edit" data-edit-step="0">Modifier le trajet</button>
+              <button type="button" class="wizard__edit" data-edit-step="3">Revoir et modifier le projet</button>
             </div>
 
             <div class="wizard__grid wizard__grid--2">
               <label class="field">
                 <span>Nom et prénom *</span>
-                <input type="text" name="nom" autocomplete="name" required />
+                <input type="text" name="nom" autocomplete="name" pattern=".*\S.*" required />
               </label>
               <label class="field">
                 <span>Téléphone *</span>
@@ -410,6 +422,7 @@ const {
               <label class="field">
                 <span>Moyen de contact préféré</span>
                 <select name="contact_prefere">
+                  <option value="">Sans préférence</option>
                   <option value="telephone">Téléphone</option>
                   <option value="sms">SMS</option>
                   <option value="whatsapp">WhatsApp</option>
@@ -419,6 +432,7 @@ const {
               <label class="field field--full">
                 <span>Meilleur moment pour vous joindre</span>
                 <select name="creneau_rappel">
+                  <option value="">Sans préférence</option>
                   <option value="des-que-possible">Dès que possible</option>
                   <option value="8h-12h">8h–12h</option>
                   <option value="12h-14h">12h–14h</option>
@@ -442,20 +456,14 @@ const {
           </fieldset>
         </div>
 
-        <aside class="wizard__aside" aria-label="Estimation en cours">
-          <div class="estimate-card">
-            <span class="estimate-card__label">Estimation indicative</span>
-            <strong data-estimate-output>À calculer</strong>
-            <small data-volume-output>Complétez le logement ou le volume</small>
+        <aside class="wizard__aside" aria-label="Votre projet de déménagement">
+          <div class="project-card">
+            <span class="project-card__label">Votre projet de déménagement</span>
+            <ul data-project-preview></ul>
             <hr />
-            <p>Le montant s'actualise avec vos réponses.</p>
-            <ul>
-              <li>Gratuit et sans engagement</li>
-              <li>Prix ferme après vérification</li>
-              <li>Données transmises directement à l'entreprise</li>
-            </ul>
+            <p>Nous vérifions le trajet, le volume, les accès et la date avant de préparer un devis écrit personnalisé, gratuit et sans engagement.</p>
           </div>
-          <p class="wizard__draft-note">Votre brouillon est conservé uniquement dans cet onglet pendant votre visite.</p>
+          <p class="wizard__draft-note">Si votre navigateur le permet, votre brouillon est conservé dans cet onglet, sans vos coordonnées.</p>
         </aside>
       </div>
     </form>
@@ -500,7 +508,8 @@ const {
   .wizard__calculator-link a { color: var(--accent-ink); font-size: .76rem; font-weight: 750; }
   .wizard__grid { display: grid; gap: 16px; margin-top: 20px; }
   .wizard__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field { display: flex; flex-direction: column; gap: 7px; color: var(--color-navy); font-size: .78rem; font-weight: 700; }
+  .field { display: flex; flex-direction: column; min-width: 0; gap: 7px; color: var(--color-navy); font-size: .78rem; font-weight: 700; }
+  .field input, .field select, .field textarea { min-width: 0; }
   .field--full { grid-column: 1 / -1; }
   .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 1.5px solid var(--color-border); border-radius: var(--radius); color: var(--color-text); background: var(--color-white); font: 400 16px/1.35 var(--font-sans); appearance: none; }
   .field textarea { min-height: 100px; resize: vertical; }
@@ -531,26 +540,23 @@ const {
   .wizard__next, .wizard__back { display: none; }
   .wizard.is-enhanced .wizard__next, .wizard.is-enhanced .wizard__back { display: inline-flex; }
   .wizard__error { margin-bottom: 20px; padding: 12px 14px; border: 1px solid #f0b4ad; border-radius: var(--radius); background: #fff4f2; color: #912018; font-size: .84rem; font-weight: 600; }
-  .estimate-card__label { display: block; color: rgba(255,255,255,.6); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .estimate-card strong { display: block; margin: 8px 0 2px; color: var(--color-accent); font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
-  .estimate-card small { color: rgba(255,255,255,.72); font-size: .75rem; }
-  .estimate-card hr { margin: 20px 0; border: 0; border-top: 1px solid rgba(255,255,255,.14); }
-  .estimate-card p { margin-bottom: 14px; color: rgba(255,255,255,.72); font-size: .8rem; line-height: 1.55; }
-  .estimate-card ul { display: flex; flex-direction: column; gap: 9px; padding: 0; list-style: none; }
-  .estimate-card li { position: relative; padding-left: 18px; color: rgba(255,255,255,.86); font-size: .76rem; line-height: 1.4; }
-  .estimate-card li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent); }
-  .wizard__draft-note { margin: 20px 0 0; color: rgba(255,255,255,.5); font-size: .68rem; line-height: 1.5; }
-  .estimate-panel { padding: 20px; border: 1px solid var(--color-accent); border-radius: var(--radius-lg); background: rgba(168,112,63,.07); }
-  .estimate-panel--mobile { display: none; margin-bottom: 22px; }
-  .estimate-panel span, .estimate-panel small { display: block; color: var(--color-text-light); font-size: .75rem; }
-  .estimate-panel strong { display: block; margin: 4px 0; color: var(--accent-ink); font-family: var(--font-display); font-size: 2rem; }
-  .estimate-panel p { margin: 12px 0 0; color: var(--color-text-light); font-size: .76rem; line-height: 1.5; }
+  .wizard__intro a { color: var(--accent-ink); text-decoration: underline; }
+  .wizard__mobile-preview { display: none; }
+  .project-card__label { display: block; color: var(--accent-on-dark); font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .project-card hr { margin: 20px 0; border: 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .project-card p { margin-bottom: 14px; color: rgba(255,255,255,.8); font-size: .8rem; line-height: 1.55; }
+  .project-card ul { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
+  [data-summary], [data-project-preview] { min-width: 0; overflow-wrap: anywhere; }
+  .project-card :global(li) { color: rgba(255,255,255,.9); font-size: .85rem; line-height: 1.45; }
+  .wizard__draft-note { margin: 20px 0 0; color: rgba(255,255,255,.75); font-size: .72rem; line-height: 1.5; }
   .wizard__conditional { margin-top: 14px; }
   .wizard__conditional[hidden] { display: none; }
   .wizard__summary { margin: 18px 0 24px; padding: 18px; border-radius: var(--radius); background: var(--color-bg-alt); }
+  .wizard:not(.is-enhanced) :is(.wizard__summary, .wizard__aside, .wizard__progress) { display: none; }
+  .wizard:not(.is-enhanced) .wizard__layout { display: block; }
   .wizard__summary ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 12px 0; padding: 0; list-style: none; }
-  .wizard__summary li { color: var(--color-text); font-size: .8rem; line-height: 1.45; }
-  .wizard__edit { padding: 0; border: 0; color: var(--accent-ink); background: none; font: 600 .75rem var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .wizard__summary :global(li) { color: var(--color-text); font-size: .84rem; line-height: 1.45; white-space: pre-line; }
+  .wizard__edit { padding: 8px 10px 8px 0; border: 0; color: var(--accent-ink); background: none; font: 600 .8rem var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; color: var(--color-text-light); font-size: .76rem; line-height: 1.5; }
   .consent input { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--color-accent); }
   .consent a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -560,7 +566,9 @@ const {
     .wizard__layout { grid-template-columns: 1fr; }
     .wizard__main { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
     .wizard__aside { display: none; }
-    .estimate-panel--mobile { display: block; }
+    .wizard__mobile-preview:not([hidden]) { display: block; margin-bottom: 20px; font-size: .82rem; color: var(--color-text); }
+    .wizard__mobile-preview summary { cursor: pointer; color: var(--accent-ink); font-weight: 700; padding-block: 10px; }
+    .wizard__mobile-preview ul { display: grid; gap: 6px; padding: 12px; background: var(--color-bg-alt); border-radius: var(--radius); }
   }
   @media (max-width: 680px) {
     .wizard-section { padding: 52px 0 72px; }
@@ -581,6 +589,8 @@ const {
 </style>
 
 <script>
+  import { prepareQuoteForm, quoteRoute, quoteTools, quoteVolume, showProject } from '../scripts/quote-project';
+
   const form = document.querySelector<HTMLFormElement>('#devis-intelligent');
 
   if (form) {
@@ -594,22 +604,17 @@ const {
     const videoSlot = form.querySelector<HTMLElement>('[data-video-slot]');
     const stepNames = ['Trajet', 'Accès', 'Volume', 'Visite', 'Contact'];
     const storageKey = 'transport-carcassonne-devis-v1';
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get('service') || '';
     let currentStep = 0;
     let started = false;
-    let estimateViewed = false;
-
-    form.classList.add('is-enhanced');
 
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | RadioNodeList | null;
     const value = (name: string) => {
       const item = field(name);
       return item ? String(item.value || '') : '';
     };
-    const checked = (name: string) => {
-      const item = form.elements.namedItem(name) as HTMLInputElement | null;
-      return Boolean(item && item.checked);
-    };
-    const setHidden = (name: string, nextValue: string) => {
+    const setValue = (name: string, nextValue: string) => {
       const item = field(name);
       if (item) item.value = nextValue;
     };
@@ -625,60 +630,62 @@ const {
       track('devis_wizard_start', { form_version: 'smart-devis-v1' });
     };
 
-    const today = new Date();
-    const todayISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    if (dateInput) dateInput.min = todayISO;
+    prepareQuoteForm(form, 'fr');
 
     const hydrateAttribution = () => {
-      const params = new URLSearchParams(window.location.search);
-      setHidden('landing_page', window.location.pathname.slice(0, 500));
+      setValue('landing_page', window.location.pathname.slice(0, 500));
       if (document.referrer) {
         try {
           const referrerUrl = new URL(document.referrer);
-          setHidden('referrer', `${referrerUrl.origin}${referrerUrl.pathname}`.slice(0, 500));
+          setValue('referrer', `${referrerUrl.origin}${referrerUrl.pathname}`.slice(0, 500));
         } catch {
-          setHidden('referrer', '');
+          setValue('referrer', '');
         }
       }
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((key) => {
-        setHidden(key, (params.get(key) || '').slice(0, 150));
+        setValue(key, (params.get(key) || '').slice(0, 150));
       });
       const source = params.get('source');
-      if (source) setHidden('lead_source', source.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 100) || 'site-web');
+      if (source) setValue('lead_source', source.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 100) || 'site-web');
     };
 
+    // Include only the project steps. Never save or restore the contact
+    // step, consent, attribution, computed fields or the honeypot.
+    const projectControls = steps.slice(0, -1).flatMap(step => Array.from(
+      step.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')
+    ));
+    let draftService = service;
     const restoreDraft = () => {
       try {
         const raw = sessionStorage.getItem(storageKey);
         if (!raw) return;
-        const draft = JSON.parse(raw) as Record<string, string | boolean>;
-        Object.entries(draft).forEach(([name, saved]) => {
-          const elements = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${CSS.escape(name)}"]`));
-          elements.forEach((element) => {
-            if (element instanceof HTMLInputElement && (element.type === 'radio' || element.type === 'checkbox')) {
-              element.checked = saved === element.value || saved === true;
-            } else if (!(element instanceof HTMLInputElement && ['hidden', 'file'].includes(element.type))) {
-              element.value = String(saved);
-            }
-          });
+        const draft = JSON.parse(raw);
+        const returningWithVolume = !service && params.get('source') === 'calculateur-volume-visuel';
+        if (!draft.fields || (!returningWithVolume && draft.service !== service)) return;
+        draftService = draft.service;
+        projectControls.forEach(control => {
+          const saved = draft.fields[control.name];
+          if (typeof saved !== 'string') return;
+          if (control instanceof HTMLInputElement && ['radio', 'checkbox'].includes(control.type)) {
+            control.checked = saved === control.value;
+          } else {
+            control.value = saved;
+          }
         });
       } catch {
-        sessionStorage.removeItem(storageKey);
+        // A disabled or unreadable session must not block form completion.
       }
     };
 
     const saveDraft = () => {
       try {
-        const draft: Record<string, string | boolean> = {};
-        form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((element) => {
-          if (!element.name || ['hidden', 'file'].includes(element.type) || ['nom', 'telephone', 'email', 'consentement_confidentialite', 'bot-field'].includes(element.name)) return;
-          if (element instanceof HTMLInputElement && (element.type === 'radio' || element.type === 'checkbox')) {
-            if (element.checked) draft[element.name] = element.value || true;
-          } else {
-            draft[element.name] = element.value;
-          }
+        const fields: Record<string, string> = {};
+        projectControls.forEach(control => {
+          if (control.disabled || !control.name) return;
+          if (control instanceof HTMLInputElement && ['radio', 'checkbox'].includes(control.type) && !control.checked) return;
+          fields[control.name] = control.value;
         });
-        sessionStorage.setItem(storageKey, JSON.stringify(draft));
+        sessionStorage.setItem(storageKey, JSON.stringify({ service: draftService, fields }));
       } catch {
         // Storage can be unavailable in privacy mode; the form still works normally.
       }
@@ -690,170 +697,54 @@ const {
     };
 
     const applyQueryPrefill = () => {
-      const params = new URLSearchParams(window.location.search);
-      const prefills: Record<string, string> = {
-        depart: 'depart_ville',
-        arrivee: 'arrivee_ville',
-        volume: 'volume_m3',
-      };
-      Object.entries(prefills).forEach(([param, name]) => {
-        const raw = params.get(param);
-        const target = field(name);
-        if (!raw || !target) return;
-        if (param === 'volume') {
-          const numericVolume = Number(raw);
-          if (Number.isFinite(numericVolume) && numericVolume > 0) {
-            target.value = String(Math.min(120, Math.round(numericVolume)));
-          }
-        } else {
-          target.value = raw.slice(0, 120);
-        }
-      });
-      const inventory = params.get('inventaire');
-      const inventoryField = field('inventaire_details');
-      if (inventory && inventoryField) inventoryField.value = inventory.slice(0, 1800);
+      const { volume, inventory, cartons } = quoteTools(params, undefined, 'fr');
+      if (volume) setValue('volume_m3', volume);
+      if (inventory) setValue('inventaire_details', inventory);
+      for (const [name, count] of Object.entries(cartons)) setValue(name, count);
+
+      const route = quoteRoute(params);
+      if (route) setRadio('type_trajet', route);
+      const distance = params.get('distance');
+      if (distance && route) setValue('distance_prefill', distance.slice(0, 50));
+
+      // On a shared trip both endpoints are fixed. A landing town alone
+      // does not tell us whether the customer is moving to it or from it.
+      const departure = params.get('depart');
+      const arrival = params.get('arrivee');
+      if (departure && arrival) {
+        setValue('depart_ville', departure.slice(0, 120));
+        setValue('arrivee_ville', arrival.slice(0, 120));
+      }
       const logement = params.get('logement')?.trim().toLowerCase();
       const housingAliases: Record<string, string> = {
-        'petit-volume': 'petit-volume',
-        'quelques meubles': 'petit-volume',
-        'studio': 'studio',
-        'studio / t1': 'studio',
-        't1': 'studio',
-        't2': 't2',
-        't2 / t3': 't2',
-        't3': 't3',
-        't4': 't4',
-        't4 / t5': 't4',
-        't5': 't4',
-        'maison': 'maison',
-        'bureau': 'bureau',
+        'petit-volume': 'petit-volume', 'quelques meubles': 'petit-volume',
+        'studio': 'studio', 'studio / t1': 'studio', 't1': 'studio', 't2': 't2',
+        't3': 't3', 't4': 't4', 't4 / t5': 't4', 't5': 't4',
+        'maison': 'maison', 'bureau': 'bureau', 'stockage': 'stockage',
       };
-      if (logement && housingAliases[logement]) {
-        const housing = field('logement_depart');
-        if (housing) housing.value = housingAliases[logement];
-      }
-      const distance = params.get('distance');
-      if (distance) {
-        setHidden('distance_prefill', distance.slice(0, 50));
-        if (['local', 'moins-50-km'].includes(distance)) setRadio('type_trajet', 'local');
-        if (['longue', 'france', 'plus-50-km'].includes(distance)) setRadio('type_trajet', 'france');
-        if (['international', 'etranger'].includes(distance)) setRadio('type_trajet', 'international');
-      }
+      if (logement && Object.hasOwn(housingAliases, logement)) setValue('logement_depart', housingAliases[logement]);
+      if (params.get('context') === 'business') setValue('logement_depart', 'bureau');
       const formule = params.get('formule');
-      if (formule) setHidden('formule_prefill', formule.slice(0, 50));
-      ['cartons_total', 'cartons_petits', 'cartons_grands', 'cartons_livres'].forEach((name) => {
-        const raw = params.get(name);
-        if (raw === null || raw.trim() === '') return;
-        const count = Number(raw);
-        if (Number.isFinite(count) && count >= 0) {
-          setHidden(name, String(Math.min(500, Math.round(count))));
-        }
-      });
-      const service = params.get('service');
-      if (['livraison-leboncoin-carcassonne', 'transport-box-stockage-carcassonne', 'transport-etudiant-carcassonne'].includes(service || '')) {
-        setRadio('type_trajet', 'local');
-        setHidden('request_context', service || '');
-        const housing = field('logement_depart');
-        if (housing) housing.value = 'petit-volume';
-      }
-      if (service === 'demenagement-local') setRadio('type_trajet', 'local');
-      if (service === 'demenagement-longue-distance') setRadio('type_trajet', 'france');
-      if (service === 'demenagement-international') setRadio('type_trajet', 'international');
+      if (formule && ['essentielle', 'confort', 'clé-en-main'].includes(formule)) setValue('formule_prefill', formule);
+
+      if (draftService && [
+        'livraison-leboncoin-carcassonne', 'transport-box-stockage-carcassonne', 'transport-etudiant-carcassonne',
+        'transport-meubles', 'transport-piano', 'petit-demenagement', 'trajet-groupe', 'evacuation-dechets-metaux',
+      ].includes(draftService)) setValue('request_context', draftService);
+      if (draftService === 'mission-logistique') setValue('request_context', 'mission-logistique-longue-distance');
+      if (params.get('urgent') === '1') setValue('request_context', 'transport-urgent-local');
       if (service === 'transport-piano') {
-        const piano = field('objet_piano') as HTMLInputElement | null;
-        if (piano) piano.checked = true;
-      }
-      if (service === 'objet-lourd') {
-        const heavy = field('objet_lourd') as HTMLInputElement | null;
-        if (heavy) heavy.checked = true;
-      }
-      if (service === 'transport-meubles') {
-        const housing = field('logement_depart');
-        if (housing) housing.value = 'petit-volume';
-      }
-      if (service === 'petit-demenagement') {
-        setRadio('type_trajet', 'local');
-        const housing = field('logement_depart');
-        if (housing) housing.value = 'petit-volume';
-      }
-      if (service === 'trajet-groupe') {
-        setRadio('type_trajet', 'france');
-        setHidden('request_context', 'trajet-groupe');
-      }
-      if (service === 'mission-logistique') {
-        setRadio('type_trajet', 'france');
-        setHidden('request_context', 'mission-logistique-longue-distance');
-      }
-      if (params.get('urgent') === '1') {
-        setRadio('type_trajet', 'local');
-        setHidden('request_context', 'transport-urgent-local');
+        const piano = field('objet_piano') as HTMLInputElement;
+        piano.checked = true;
+        const notice = form.querySelector<HTMLDetailsElement>('[data-special-items]');
+        if (notice) notice.open = true;
       }
       const requestedDate = params.get('date');
-      if (requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) && dateInput) {
+      if (requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) && dateInput && requestedDate >= dateInput.min) {
         dateInput.value = requestedDate;
       }
-      const offeredVolume = Number(params.get('volume_max'));
-      if (Number.isFinite(offeredVolume) && offeredVolume > 0) {
-        setHidden('volume_offer_max', String(Math.min(120, Math.round(offeredVolume))));
-      }
-    };
-
-    const inferredVolume = () => {
-      const explicit = Number(value('volume_m3'));
-      if (explicit > 0) return Math.min(explicit, 120);
-      const defaults: Record<string, number> = { 'petit-volume': 5, studio: 10, t2: 18, t3: 28, t4: 38, maison: 50, bureau: 25 };
-      const housingVolume = defaults[value('logement_depart')] || 0;
-      const surface = Number(value('surface_depart_m2'));
-      const surfaceVolume = surface > 0 ? Math.round(surface * 0.42) : 0;
-      return Math.max(housingVolume, surfaceVolume);
-    };
-
-    const formatPrice = (price: number) => new Intl.NumberFormat('fr-FR').format(price);
-    const computeEstimate = () => {
-      const route = value('type_trajet');
-      const volume = inferredVolume();
-      if (!route || !volume) {
-        form.querySelectorAll<HTMLElement>('[data-estimate-output]').forEach((element) => { element.textContent = 'À calculer'; });
-        form.querySelectorAll<HTMLElement>('[data-volume-output]').forEach((element) => { element.textContent = 'Complétez le logement ou le volume'; });
-        setHidden('estimation_min', '');
-        setHidden('estimation_max', '');
-        setHidden('estimation_volume_m3', volume ? String(volume) : '');
-        return null;
-      }
-
-      const brackets: Record<string, Array<[number, number]>> = {
-        local: [[5, 150], [12, 450], [20, 650], [30, 950], [40, 1400], [999, 1900]],
-        france: [[5, 450], [12, 950], [20, 1400], [30, 1800], [40, 2400], [999, 2800]],
-        international: [[12, 2500], [30, 3500], [50, 5000], [999, 6500]],
-      };
-      let price = (brackets[route] || brackets.local).find(([limit]) => volume <= limit)?.[1] || 1900;
-      const accessCost = (suffix: 'depart' | 'arrivee') => {
-        const floor = Number(value(`etage_${suffix}`));
-        const lift = value(`ascenseur_${suffix}`);
-        const parking = value(`stationnement_${suffix}`);
-        let total = lift.startsWith('oui') ? 0 : floor * 25;
-        if (parking === '10-30m') total += 40;
-        if (parking === 'plus-30m') total += 90;
-        return total;
-      };
-      price += accessCost('depart') + accessCost('arrivee');
-      if (checked('service_cartons')) price += 120;
-      if (checked('service_emballage')) price += 280;
-      if (checked('service_demontage')) price += 120;
-      if (checked('service_deballage')) price += 160;
-      if (checked('objet_piano')) price += 350;
-      if (checked('objet_lourd')) price += 250;
-
-      const low = Math.max(150, Math.round(price / 10) * 10);
-      const multiplier = route === 'international' ? 1.35 : 1.2;
-      const high = Math.round(price * multiplier / 10) * 10;
-      const output = `${formatPrice(low)} – ${formatPrice(high)} €`;
-      form.querySelectorAll<HTMLElement>('[data-estimate-output]').forEach((element) => { element.textContent = output; });
-      form.querySelectorAll<HTMLElement>('[data-volume-output]').forEach((element) => { element.textContent = `Base de calcul : environ ${volume} m³`; });
-      setHidden('estimation_min', String(low));
-      setHidden('estimation_max', String(high));
-      setHidden('estimation_volume_m3', String(volume));
-      return { low, high, volume, route };
+      const offeredVolume = quoteVolume(params.get('volume_max'));
+      if (offeredVolume) setValue('volume_offer_max', offeredVolume);
     };
 
     const updateDateNotice = () => {
@@ -861,54 +752,87 @@ const {
         if (dateNotice) dateNotice.hidden = true;
         return;
       }
-      const requested = new Date(`${dateInput.value}T12:00:00`);
-      const days = (requested.getTime() - Date.now()) / 86400000;
+      const days = (dateInput.valueAsNumber - Date.parse(dateInput.min)) / 86400000;
       dateNotice.hidden = !(days >= 0 && days < 7);
     };
 
-    const updateVideoSlot = () => {
-      if (!videoSlot) return;
-      videoSlot.hidden = value('visite_video') !== 'oui';
+    const selected = (name: string) => {
+      const control = field(name);
+      return control instanceof HTMLSelectElement && control.value ? control.selectedOptions[0].text : '';
     };
 
-    const updateSummary = () => {
-      const list = form.querySelector<HTMLElement>('[data-summary]');
-      if (!list) return;
-      const routeLabels: Record<string, string> = { local: 'Trajet local', france: 'Longue distance en France', international: 'Trajet international' };
-      const lines = [
-        `${value('depart_ville') || 'Départ à préciser'} → ${value('arrivee_ville') || 'arrivée à préciser'}`,
-        value('date_souhaitee') ? `Date : ${new Date(`${value('date_souhaitee')}T12:00:00`).toLocaleDateString('fr-FR')}` : 'Date à préciser',
-        routeLabels[value('type_trajet')] || 'Type de trajet à préciser',
-        inferredVolume() ? `Volume retenu : environ ${inferredVolume()} m³` : 'Volume à vérifier',
-      ];
-      const formulaLabels: Record<string, string> = { essentielle: 'Essentielle', confort: 'Confort', 'clé-en-main': 'Clé en main' };
-      if (value('formule_prefill')) {
-        lines.push(`Formule demandée : ${formulaLabels[value('formule_prefill')] || value('formule_prefill')}`);
+    const access = (side: 'depart' | 'arrivee') => {
+      const property = selected(`logement_${side}`);
+      const floor = selected(`etage_${side}`);
+      const lift = selected(`ascenseur_${side}`);
+      const parking = selected(`stationnement_${side}`);
+      const surface = side === 'depart' && value('surface_depart_m2');
+      return [
+        property, surface && `${surface} m²`, floor,
+        lift && `ascenseur : ${lift.toLowerCase()}`,
+        parking && `stationnement : ${parking.toLowerCase()}`,
+        side === 'depart' && selected('acces_depart'),
+      ].filter(Boolean).join(', ') || 'accès à préciser';
+    };
+
+    const updateProject = () => {
+      updateDateNotice();
+      const visit = value('visite_video');
+      if (videoSlot) {
+        videoSlot.hidden = visit !== 'oui';
+        const slot = videoSlot.querySelector('input');
+        if (slot) slot.disabled = videoSlot.hidden;
       }
+
+      const measurement = field('volume_m3') as HTMLInputElement;
+      const volume = measurement.validity.valid && measurement.value ? String(measurement.valueAsNumber) : '';
+      setValue('estimation_volume_m3', volume);
+      const routeLabels: Record<string, string> = { local: 'Trajet local', france: 'Longue distance en France', international: 'Trajet international' };
+      const date = value('date_souhaitee');
+      const route = [value('depart_ville').trim() || 'Départ à préciser', value('arrivee_ville').trim() || 'Arrivée à préciser'];
+      const options = Array.from(form.querySelectorAll<HTMLInputElement>('.check-card input:checked'), input => input.nextElementSibling?.textContent).join(', ');
+      const overview = [
+        route.join(' → '),
+        routeLabels[value('type_trajet')] || 'Type de trajet à préciser',
+        date ? [`Date souhaitée : ${new Date(date + 'T12:00:00').toLocaleDateString('fr-FR')}`, selected('flexibilite_date')].filter(Boolean).join(' · ') : 'Date à préciser',
+        volume ? `Volume indiqué : ${volume.replace('.', ',')} m³` : 'Volume à vérifier',
+        `Départ : ${access('depart')}`,
+        `Arrivée : ${access('arrivee')}`,
+      ];
+      if (options) overview.push(`Objets et services : ${options}`);
       if (value('cartons_total')) {
         const details = [
           value('cartons_petits') && `${value('cartons_petits')} petits`,
           value('cartons_grands') && `${value('cartons_grands')} grands`,
-          value('cartons_livres') && `${value('cartons_livres')} livres`,
+          value('cartons_livres') && `${value('cartons_livres')} pour livres`,
         ].filter(Boolean);
-        lines.push(`Cartons calculés : ${value('cartons_total')} au total${details.length ? ` (${details.join(', ')})` : ''}`);
+        overview.push(`Cartons calculés : ${value('cartons_total')}${details.length ? ` (${details.join(', ')})` : ''}`);
       }
-      list.replaceChildren(...lines.map((line) => {
-        const item = document.createElement('li');
-        item.textContent = line;
-        return item;
-      }));
+      const mobile = form.querySelector<HTMLDetailsElement>('[data-mobile-preview]');
+      if (mobile) mobile.hidden = currentStep >= 3;
+      form.querySelectorAll<HTMLElement>('[data-project-preview]').forEach(list => {
+        showProject(list, currentStep >= 3 ? overview.slice(0, 4) : overview);
+      });
+      const visitLabels: Record<string, string> = { oui: 'Oui', 'peut-etre': 'Si nécessaire', non: 'Non' };
+      const lines = [
+        ...overview,
+        selected('nombre_cartons') && `Cartons indiqués : ${selected('nombre_cartons')}`,
+        value('nombre_meubles_volumineux') && `Meubles volumineux : ${value('nombre_meubles_volumineux')}`,
+        value('nombre_electromenager') && `Gros électroménager : ${value('nombre_electromenager')}`,
+        value('inventaire_details').trim() && `Inventaire : ${value('inventaire_details').trim()}`,
+        value('formule_prefill') && `Formule demandée : ${value('formule_prefill')}`,
+        visit && `Visite vidéo : ${visitLabels[visit]}`,
+        visit === 'oui' && value('creneau_visite_video') ? `Créneau : ${value('creneau_visite_video')}` : '',
+      ];
+      form.querySelectorAll<HTMLElement>('[data-summary]').forEach(list => showProject(list, lines));
     };
 
     const validateStep = (index: number) => {
       const controls = Array.from(steps[index].querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'));
-      controls.forEach((control) => {
-        if (!control.checkValidity()) {
-          control.classList.add('is-touched');
-        }
-      });
-      const firstInvalid = controls.find((control) => !control.checkValidity());
+      const firstInvalid = controls.find((control) => !control.validity.valid);
       if (firstInvalid) {
+        if (index !== currentStep) showStep(index);
+        firstInvalid.classList.add('is-touched');
         if (errorBox) {
           errorBox.hidden = false;
           errorBox.focus();
@@ -931,14 +855,8 @@ const {
       });
       if (progressBar) progressBar.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
       if (progressText) progressText.textContent = `Étape ${currentStep + 1} sur ${steps.length} · ${stepNames[currentStep]}`;
-      if (currentStep >= 3) {
-        const estimate = computeEstimate();
-        if (estimate && !estimateViewed) {
-          estimateViewed = true;
-          track('devis_estimate_view', { estimate_min: estimate.low, estimate_max: estimate.high, estimated_volume: estimate.volume, route_type: estimate.route });
-        }
-      }
-      if (currentStep === 4) updateSummary();
+      if (errorBox) errorBox.hidden = true;
+      updateProject();
       track('devis_step_view', { step_number: currentStep + 1, step_name: stepNames[currentStep] });
       if (shouldFocus) {
         steps[currentStep].querySelector<HTMLElement>('legend')?.focus?.();
@@ -949,32 +867,25 @@ const {
     hydrateAttribution();
     restoreDraft();
     applyQueryPrefill();
-    updateDateNotice();
-    updateVideoSlot();
-    computeEstimate();
     showStep(0, false);
 
-    form.addEventListener('input', () => {
+    const updateDraft = () => {
       start();
+      if (currentStep === steps.length - 1) return;
+      updateProject();
       saveDraft();
-      computeEstimate();
-      updateDateNotice();
-      updateVideoSlot();
-    });
-    form.addEventListener('change', () => {
-      saveDraft();
-      computeEstimate();
-      updateDateNotice();
-      updateVideoSlot();
-    });
+    };
+    form.addEventListener('input', updateDraft);
+    form.addEventListener('change', updateDraft);
 
+    const advance = () => {
+      start();
+      if (!validateStep(currentStep)) return;
+      track('devis_step_complete', { step_number: currentStep + 1, step_name: stepNames[currentStep] });
+      showStep(currentStep + 1);
+    };
     form.querySelectorAll<HTMLButtonElement>('.wizard__next').forEach((button) => {
-      button.addEventListener('click', () => {
-        start();
-        if (!validateStep(currentStep)) return;
-        track('devis_step_complete', { step_number: currentStep + 1, step_name: stepNames[currentStep] });
-        showStep(currentStep + 1);
-      });
+      button.addEventListener('click', advance);
     });
     form.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' || currentStep >= steps.length - 1) return;
@@ -982,10 +893,7 @@ const {
       const isSingleLineInput = target instanceof HTMLInputElement && !['checkbox', 'radio', 'file', 'button', 'submit'].includes(target.type);
       if (!isSingleLineInput) return;
       event.preventDefault();
-      start();
-      if (!validateStep(currentStep)) return;
-      track('devis_step_complete', { step_number: currentStep + 1, step_name: stepNames[currentStep] });
-      showStep(currentStep + 1);
+      advance();
     });
     form.querySelectorAll<HTMLButtonElement>('.wizard__back').forEach((button) => {
       button.addEventListener('click', () => showStep(currentStep - 1));
@@ -995,12 +903,21 @@ const {
     });
 
     form.addEventListener('submit', (event) => {
-      if (!validateStep(4)) {
+      if (currentStep < steps.length - 1) {
+        event.preventDefault();
+        advance();
+        return;
+      }
+      if (!steps.every((_, index) => validateStep(index))) {
         event.preventDefault();
         return;
       }
-      computeEstimate();
-      setHidden('wizard_completed', 'oui');
+      updateProject();
+      setValue('wizard_completed', 'oui');
     });
+    // Reveal the offending fieldset before asking the browser to focus the
+    // invalid field. Without JS, all fieldsets and native validation remain.
+    form.noValidate = true;
+    form.classList.add('is-enhanced');
   }
 </script>

@@ -1,19 +1,25 @@
 import { CITIES } from './cities.ts';
 import { housingPrices } from './removalPrices.ts';
+import { quoteVolume } from '../scripts/quote-project.ts';
+import type { ServiceId } from './serviceDirectory.ts';
 
-export const QUOTE_SERVICE_PARAMS = [
-  'demenagement-local',
-  'demenagement-longue-distance',
-  'demenagement-international',
-  'transport-meubles',
-  'livraison-leboncoin-carcassonne',
-  'transport-box-stockage-carcassonne',
-  'transport-etudiant-carcassonne',
-  'transport-piano',
-  'objet-lourd',
-  'evacuation-dechets-metaux',
-  'mission-logistique',
-] as const;
+// The short form has fewer choices than the navigation. Keep the existing
+// Netlify values separate from the public labels and the landing-page URLs.
+export const QUOTE_SERVICES = [
+  { id: 'local', value: 'demenagement-local', fr: 'Déménagement local (≤ 50 km)', en: 'Local removal (up to 50 km)' },
+  { id: 'distance', value: 'demenagement-longue-distance', fr: 'Déménagement longue distance', en: 'Long-distance removal in France' },
+  { id: 'international', value: 'demenagement-international', fr: 'Déménagement international', en: 'International removal' },
+  { id: 'furniture', value: 'transport-meubles', fr: 'Transport de meubles', en: 'Furniture transport or delivery' },
+  { id: 'marketplace', value: 'livraison-leboncoin-carcassonne', fr: 'Retrait Leboncoin / achat d’occasion', en: 'Marketplace / private-seller collection' },
+  { id: 'storage', value: 'transport-box-stockage-carcassonne', fr: 'Transport vers / depuis un box', en: 'Transport to or from a storage unit' },
+  { id: 'student', value: 'transport-etudiant-carcassonne', fr: 'Déménagement étudiant', en: 'Student move' },
+  { id: 'piano', value: 'transport-piano', fr: 'Transport de piano', en: 'Piano transport' },
+  { id: 'heavy', value: 'objet-lourd', fr: 'Transport d’un objet lourd (frigo, poêle, équipement…)', en: 'Moving a heavy item (fridge, stove, equipment…)' },
+  { id: 'bulky', value: 'evacuation-dechets-metaux', fr: 'Évacuation déchets / métaux', en: 'Bulky item removal' },
+  { id: 'logistics', value: 'mission-logistique', fr: 'Mission logistique longue distance sur mesure', en: 'Bespoke long-distance logistics assistance' },
+] as const satisfies readonly { id: ServiceId; value: string; fr: string; en: string }[];
+
+export const QUOTE_SERVICE_PARAMS = QUOTE_SERVICES.map(service => service.value);
 
 export type QuoteServiceParam = typeof QUOTE_SERVICE_PARAMS[number];
 export type QuoteBusinessContext = 'business';
@@ -33,7 +39,7 @@ export const HEAVY_ITEMS = [
 export function getHeavyQuoteTown(params: URLSearchParams) {
   if (params.get('service') !== 'objet-lourd') return null;
   const towns = params.getAll('town');
-  if (towns.length !== 1 || !['limoux', 'castelnaudary', 'lezignan-corbieres'].includes(towns[0])) return null;
+  if (towns.length !== 1) return null;
   return CITIES.find(city => city.slug === towns[0]) ?? null;
 }
 
@@ -91,7 +97,19 @@ export function getQuoteLanguageSwitchPath(pathname: string, search: string | UR
   const safe = new URLSearchParams();
 
   const price = getPriceSelection(source);
-  if (price) {
+  const tool = source.get('source');
+  if (tool === 'calculateur-volume-visuel' || tool === 'calculateur-cartons') {
+    safe.set('source', tool);
+    const keys = tool === 'calculateur-volume-visuel'
+      ? ['volume'] : ['cartons_total', 'cartons_petits', 'cartons_grands', 'cartons_livres'];
+    for (const key of keys) {
+      const n = source.get(key);
+      const valid = key === 'volume' ? quoteVolume(n) : n && /^\d{1,3}$/.test(n) && Number(n) <= 500;
+      if (n && valid) safe.set(key, n);
+    }
+    // Marker only: the actual inventory stays in this tab, never in the link.
+    if (tool === 'calculateur-volume-visuel' && source.get('inventaire') === '1') safe.set('inventaire', '1');
+  } else if (price) {
     safe.set('source', price.source);
     safe.set('logement', price.housing.id);
     safe.set('distance', price.distance);
