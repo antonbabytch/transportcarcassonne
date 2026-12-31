@@ -206,7 +206,11 @@ const guides = en ? HOME_EN.guides : [
 
   <ComboOffer lang={lang} />
   <div id="quote">
-    <QuoteForm lang={lang} title={en ? t.quoteTitle : 'Demandez votre devis gratuit'} subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`} />
+    <QuoteForm lang={lang}
+      showInsuranceNotice={false}
+      title={en ? t.quoteTitle : 'Demandez votre devis gratuit'}
+      subtitle={en ? t.quoteSubtitle : `Trajet, volume, accès et date · ${SITE.hours}`}
+    />
   </div>
   <Footer lang={lang} invite={false} />
 </BaseLayout>

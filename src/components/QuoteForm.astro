@@ -6,6 +6,7 @@ import { QUOTE_SERVICES } from '../data/quoteContext';
 interface Props {
   title?: string;
   subtitle?: string;
+  showInsuranceNotice?: boolean;
   prefilledCity?: string;
   routeExample?: readonly [string, string];
   prefilledService?: string;
@@ -15,6 +16,7 @@ interface Props {
 const {
   title,
   subtitle,
+  showInsuranceNotice = true,
   prefilledCity = '',
   routeExample,
   prefilledService = '',
@@ -35,7 +37,7 @@ const formSubtitle = subtitle ?? (isEnglish ? 'Tell us about the route, volume, 
       <p class="section-subtitle">{formSubtitle}</p>
     </div>
 
-    <InsuranceNotice lang={lang} />
+    {showInsuranceNotice && <InsuranceNotice lang={lang} />}
     <form
       class="qf reveal"
       name="devis-transport"
